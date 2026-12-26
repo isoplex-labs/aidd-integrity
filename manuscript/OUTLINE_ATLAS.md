@@ -1,0 +1,94 @@
+# Manuscript Blueprint — *Nature Computational Science* (Atlas / Article)
+
+**中文题目**：现代 AI 药物研发工具链的静默故障图谱与安全加速边界  
+**English Title**: An Atlas of Silent Failure Modes and Safe Acceleration Boundaries in Modern AI Drug Discovery Toolchains  
+**文体定位**：*Nature Computational Science* Article（以 **Pathology Atlas + Predictable Safety Boundaries + Constructive Safe Prescriptions** 为核心范式贡献；配套开源轻量级运行时契约库与 Code Ocean 离线复现胶囊）
+
+---
+
+## 1. 定位校准原则（为什么不是“Debug 清单”）
+
+审稿人往往正是主流 AIDD 开源软件包（Boltz、MACE、FairChem UMA、Chemprop、OpenMM、GROMACS、OpenFE、OpenFF、PoseBusters、RFdiffusion/Foundry、PyTorch 等）的核心维护者与作者。为避免落入“报菜名式现象罗列”或引发作者防御心理，全篇确立四条写作铁律：
+
+1. **病理优先，工具为例（Mechanism-First, Tool-as-Exemplar）**：全文按 **4 类穿透表象的普适病理机制（P1–P4）** 组织章节与主图，而非按工具逐一列举缺陷。同一病理在多个独立生态中重复涌现，直接说明其根源在于现代科学计算栈的架构与表征边界，而非某个团队的局部疏漏。
+2. **先立功绩，再画边界（Credit-First, Envelope-Second）**：在讨论任何边界越界之前，首先定量肯定各工具在其原生假设下的科学突破与已核验的稳健区间（如 `OpenFF Interchange` `86/86`、`AIMNet2` 原生 FP64 读出 `40/40`、`Vina` `180/180`、`GNINA` `2,560/2,560`、`PoseBusters redock` `42/42`、`OpenFE` RBFE 规划器 `10/10` 与 `305/305` 测试、`TDC` 阴性对照）。
+3. **可预测边界为核心贡献（Predictable Boundaries Over Anecdotes）**：每一类病理必须收束到一条**事前可预测的量化判据、相边界公式或兼容矩阵**（$`N_{\text{crit}}`$ 解析上限、编译块宽模余律、跨格式信息守恒矩阵、Regime I/II/III 三区相图），让读者在运行任何任务前即可判别是否处于安全加速域。
+4. **建设性闭环与负责任披露**：每类病理均附带低侵入、即插即用的安全运行处方（普遍保留甚至提升吞吐至 `1.13×–23.62×`），并在预印本公开前向核心上游维护者同步技术复现与修复建议，使上游社区成为本文的直接受益方。
+
+---
+
+## 2. 摘要结构蓝图（~150–180 Words Nature-Style Arc）
+
+1. **生态背景与范式转折**：开源全原子共折叠、等变原子间势（MLIP）、GPU 虚拟筛选与开放自由能引擎已成为现代药物发现的基础设施（我们审计的 34 个主力工具与基准累计超过 `152,000` 次学术引用、近 `950 万`/月领域软件下载与多家跨国药企联合验证）。
+2. **核心矛盾**：当这些异构引擎被串联为高通量自动化流水线并启用编译、低精度或并发加速时，一类以 `exit code 0` 正常结束、却悄悄改变化学身份、物理守恒或候选排序的**静默故障**频繁浮现，促使社区在“保守慢速参考”与“激进高速加速”之间陷入虚假二元对立。
+3. **病理图谱与可预测边界**：通过对 11 轮公开药物、湿实验活性基准（`LIT-PCBA`、同体系对映体悬崖、临床耐药突变、FDA 共价药与金属蛋白）及跨引擎模拟的系统实证，我们将看似零散的故障归约为**四类普适病理机理**（动态范围与离散越界、跨接缝语义投影损耗、多阶段/多目标解耦、隐式状态与并发耦合），并建立四条事前可预测的安全边界与三区安全加速相图。
+4. **定量结果与诚实边界**：在确定性/代数安全区（Regime I）与轻量级领域预言机守卫区（Regime II），主流引擎可在零静默决策损坏的前提下实现 **`1.13×–23.62×`** 认证加速（微秒至毫秒级探针开销）；与此同时，跨种子实验严格界定了当前无参考启发式代理在多链低精度扩散与解耦亲和力打分中的不可认证边界（Regime III），为下一代可信 AIDD 基础设施提供了可操作的工程与评测坐标系。
+
+---
+
+## 3. 全文章节架构与证据映射
+
+### Section 1 · Introduction：从“单点精度竞赛”到“跨栈运行域地图”
+- 用 `TABLE_06` & `IMPACT-01`（34 工具实时生态体量：`152,076` 引用、`9.50M`/月领域 PyPI、`50,913` Stars，OpenFold/OpenFE 跨国药企联盟）确立问题属于行业级计算科学命题。
+- 指出文献中的结构性割裂：系统加速文献按中位/汇总指标验收，CS 编译器验证器缺乏化学/热力学语义，而分子质检基准（`PoseBusters`、`FoldBench`）聚焦单帧静态几何。
+- 明确本文交付物：**四类病理图谱（P1–P4） + 四条可预测安全边界 + 三区安全加速相图 + 开源运行时契约库**。
+
+### Section 2 · Results I：四类穿透表象的普适病理图谱（P1–P4）
+- **2.1 P1 · 动态范围与离散算术越界**（映射 `TABLE_02`、`TABLE_07`、`TABLE_12`）：
+  - 统一剖析 `MACE-OFF23` / `MACE-OMOL-0` 全电子基底能 FP32 尾数耗尽、与 `AIMNet2` 原生 FP64 读出及 `OpenMM` `mixed` 的对比；
+  - 剖析 `PyTorch Inductor` 单槽归约丢掩码（梯度误差精确 `0.0` 绕过自动微分单测）；
+  - 剖析 `Boltz-2` 多链 `FP8` 中位平稳（`0.0119`）与尾部归零（`1AHW` `64/73 -> 0/73`）的双峰分叉。
+- **2.2 P2 · 跨接缝语义投影损耗**（映射 `TABLE_03`、`TABLE_08`、`TABLE_09`、`TABLE_10`、`TABLE_12`）：
+  - 形式化分子完整状态 $`S`$ 经有损线格式投影与无契约重建的通用模型；
+  - 汇合展示 `Chemprop 2.3` SMILES 顺序手性、`GNINA/ProLIF/OpenBabel` PDBQT/无键 PDB/V2000 价态链式损耗、`UMA/MACE-OMOL` `Q=0` 缺省、`RFdiffusion3` PDB vs mmCIF 坐标索引分裂、`ParmEd` `ff19SB` CMAP 塌缩与 `Boltz-2/Chai-1/Protenix` 共价边序列化差异；
+  - 以 `OpenFF Interchange`（`86/86`）与 `Meeko` 模板还原（`50/50`）作为保信息接缝的正面参照。
+- **2.3 P3 · 多阶段与多目标“裂脑”解耦**（映射 `TABLE_03`、`TABLE_09`、`TABLE_11`、`TABLE_12`）：
+  - **引导–打分解耦**：Stage-1 引导清零手性错误（`0/120` 对映体、`0/30` 共价）而 Stage-2 亲和力重采样二次翻转（`72/120`、`13/30`）且屏蔽 `11/11` 直接金属/血红素配对；
+  - **几何–身份/特异性解耦**：`PoseBusters` `redock`（`42/42`）vs 无参考 `mol`/`dock`（`44/44` 错手性、`3NXU` 缺血红素侵占空腔 `5/5`）；`Ab-Ag` 高 `ipTM` 错配诱饵（`12/20`）与 `BTK C481S` / `MET D1228V` 排序与悬崖失真。
+- **2.4 P4 · 隐式状态与并发调度耦合**（映射 `TABLE_02`、`TABLE_04`、`TABLE_07`、`TABLE_09`、`TABLE_10`、`TABLE_12`）：
+  - 汇合并发/顺序耦合（`Uni-Dock OMP=6`、`Boltz-2/RF3` 批序 RNG、`Protenix` 非确定性 `ipTM`）、状态与流耦合（`AIMNet2ASE` 复用串扰、`GPU4PySCF` 非阻塞流梯度、`-tunepme` 并发漂移、`GROMACS 2026.4` HMR 初态热冲击、`OpenFold3/cuEq` `L=100->101`、`parmchk2 -s gaff2` 非确定性分支）。
+
+### Section 3 · Results II：四条可预测的安全边界（从现象到定量预测律）
+- **3.1 数值动态范围解析相边界**（$`N_{\text{crit}}(p, \bar{E}_0, \epsilon_{\text{chem}})`$）：用 40 水合药物簇（4 档水合层 × 10 药）与 960–977 原子 NVE 轨迹验证理论 ULP 阶梯预测曲线，解释为何 `AIMNet2` 与 FP64-读出 `MACE` 跨越相边界达 `40/40 <0.01 kcal/mol`。
+- **3.2 代数与长度分派边界**：Inductor 模余抵消律（`20/20` 动态形状精确命中 + 静态形状块宽混合反例）与 `OpenFold3/cuEq` `L=100->101` 阶跃边界。
+- **3.3 跨接缝信息守恒兼容矩阵**：按 `(分子图, 键级, 电荷/自旋, 3D 手性, 残基索引, 跨链共价/辅因子)` 6 维度绘制全栈主流格式与工具接缝的无损/有损转移边界表。
+- **3.4 公开数据集底座卫生边界**：并列呈现 `LIT-PCBA`（15 靶标 `92` 矛盾）、`CycPeptMPDB-4D`（`100` 区域异构错配 / `0` 手性翻转）、`OpenFE` `thrombin` 与 `TDC` 8 终点阴性对照。
+
+### Section 4 · Results III：三区安全加速相图与真实研发决策保真度
+- **Regime I（确定性/代数安全区，`1.13×–23.62×`）**：汇总 7 份 SHA-256 认证证书 + `W3/W4/W6` 扩展（`MACE-OMOL 23.62×`、`OpenMM mixed 16.25×`、`GPU4PySCF 10.26×`、`MACE-MP-0 8.73×`、`MACE-OFF23 9.48×`、`Uni-Dock 2.66×`、`Chai-1 1.71×`、`GROMACS 1.68×`、`Boltz-2 1.42×`、`BoltzGen 1.13×`）。
+- **Regime II（领域预言机守卫区）**：`W1` 22 策略实时帕累托（`det_select` 唯一 `60/60` 零错 `1.173×`、`1.57 ms/例`）+ `W9` `Φ_chem/Φ_meta` 微秒级探针（`3.81 / 6.83 μs/例`）+ `W5` 四阶段对照（`Stack C` 相对保守参考 `1.60×` 加速、`-10.0%` 能耗）。
+- **Regime III（非可认证边界的严格证伪）**：`W11` 种子 `12011 -> 12012`（`8K4Q` 塌缩漏检）证明无参考启发式代理在多链低精度扩散中不能外推认证；阐明必须引入独立物理/几何预言机或保持 FP32/BF16 参考的边界条件。
+- **真实湿实验与临床决策对照**：在 `LIT-PCBA`（`EF1%` 波动 `2×–3×` vs `5/5` 逐位复现）、12 对真实同源对映体悬崖、8 对临床耐药突变（`BTK C481S` / `MET D1228V`）与 `3,608` 构象 `GNINA` 重打分上，展示越界运行与安全处方在真实药物发现指标上的定量分化。
+
+### Section 5 · Discussion：面向可信 AIDD 基础设施的建设性治理
+- 提出 **Domain-Semantic Invariant Contracts** 作为未来 AIDD 引擎与编译器的标准化接口层（类似 MLIR/OpenAPI 契约，而非事后打补丁）。
+- 讨论负责任预印本前披露流程、开源社区协作（将安全默认配置回馈上游），以及本研究的诚实适用范围（公开基准/单代主卡与跨架构迁移展望、非临床终局外推）。
+
+---
+
+## 4. 主图（Fig 1–6）与扩展数据表（Extended Data）规划
+
+> 全部主图遵循“**图谱 + 相图 + 预测边界曲线**”视觉语言，摒弃“软件缺陷计数柱状图”。
+
+| 图号 | 主题定位 | 视觉核心设计（Atlas / Phase-Diagram 范式） | 对应数据表 |
+| :---: | :--- | :--- | :--- |
+| **Fig. 1** | **全栈病理图谱与 34 工具生态版图** | 左侧：现代 AIDD 五层全漏斗管线与 34 工具生态体量气泡（引用 × PyPI）；右侧：四类普适病理（P1–P4）穿透五层接缝的机理拓扑映射 | `TABLE_00`, `TABLE_01`, `TABLE_06` |
+| **Fig. 2** | **P1 解析相边界：动态范围与离散算术** | (a) $`N_{\text{crit}}(p, \bar{E}_0)`$ 理论相边界曲线叠合 `MACE-OFF23/OMOL` 40 簇与 `AIMNet2` 正面对照实测点；(b) 960 原子 NVE 能量晶格量化 vs 全量 FP64 读出（`23.62×`）；(c) Inductor 块宽模余律 `20/20` 网格热图；(d) `OpenMM` `single/mixed/double` 漂移–吞吐前沿 | `TABLE_02`, `TABLE_04`, `TABLE_07` |
+| **Fig. 3** | **P2 跨接缝信息守恒兼容矩阵** | (a) 6 维语义守恒转移热图（`SMILES/SDF/PDBQT/PDB/mmCIF/ASE/.top` × `Chemprop/GNINA/ProLIF/UMA/RFD3/ParmEd/Interchange/Meeko`）；(b) `Chemprop` 等效 SMILES 漂移分布；(c) `GNINA` V2000 价态因果消融（`882/882` 离群值消除）；(d) `ParmEd` CMAP 塌缩 vs `OpenFF Interchange` `86/86` 零偏差对照 | `TABLE_03`, `TABLE_08`, `TABLE_09`, `TABLE_10`, `TABLE_12` |
+| **Fig. 4** | **P3 多阶段解耦与几何–特异性盲区** | (a) `Boltz-2` Stage-1 引导（`0/120`、`0/30`）vs Stage-2 二次翻转（`72/120`、`13/30`）桑基流向图；(b) `3NXU` 血红素缺失侵占空腔与 `11/11` 零直接配对掩码；(c) 8 对临床耐药突变实测 vs 预测药序散点（高亮 `BTK C481S` / `MET D1228V` 与 `0/120` 侧链无碰撞对照）；(d) `Ab-Ag` `ipTM` vs `ipSAE` 诱饵校准曲线 | `TABLE_03`, `TABLE_09`, `TABLE_11`, `TABLE_12` |
+| **Fig. 5** | **P4 状态/并发耦合与真实湿实验活性决策** | (a) `LIT-PCBA` 三靶标 `OMP=6` vs `OMP=1` `EF1%` 与 Top-25 活性命中分布；(b) `GROMACS` auto-PME 4 网格漂移 vs fixed-PME 锁定、HMR `625 K` 初态热冲击曲线；(c) `GPU4PySCF` 非阻塞流 `20/20` 梯度跳变 vs 默认流 `0/104` 排序保真；(d) `AIMNet2` 复用串扰与 `parmchk2 -s gaff2` 非确定性分支 | `TABLE_04`, `TABLE_07`, `TABLE_09`, `TABLE_10` |
+| **Fig. 6** | **三区安全加速相图（Regime I / II / III）** | (a) 全栈 10 套引擎“认证加速比（`1.13×–23.62×`）× 能耗降幅 × 零违例状态”总相图（Regime I）；(b) `W1` 22 策略实时帕累托前沿（Regime II `det_select`）；(c) `W11` 多链低精度种子 `12011 -> 12012` 跨种子边界失守曲线（Regime III `8K4Q` 红线） | `TABLE_05`, `TABLE_12` |
+
+- **Main Tables（正文 2 张）**：Table 1（四类普适病理 P1–P4 机理、预测边界与安全处方总表）；Table 2（三区安全加速相图与显式基线对照总表）。
+- **Extended Data Tables（12 张，直接零改动映射）**：`TABLE_01`–`TABLE_12` 全部由 `scripts/build_readable_tables.py` 自动从 `125` 份 SHA-256 原始文件生成。
+
+---
+
+## 5. 上游包原作者审稿防御预案（Diplomatic Reviewer-Defense Playbook）
+
+| 潜在审稿人立场 | 典型质疑 | 本文建设性回应与实证锚点 |
+| :--- | :--- | :--- |
+| **共折叠模型作者**<br>*(Boltz / Chai / Protenix / OpenFold / Foundry)* | “你们测的很多边缘工况（无参考对映体、漏辅因子、低精度 FP8、跨格式 contig）超出了我们推荐的默认工作流。” | 完全同意——本文核心结论恰恰是**把这些隐含前提显式化为可预测的运行域边界**；正文同时肯定 Stage-1 引导达到 `0/120` 与 `0/30` 手性保真、精确图捕获达 `1.42×` 无损加速、`Protenix` 写出 `30/30` 显式 CIF 键，并给出微秒/毫秒级前置探针保护用户不误入越界区。 |
+| **MLIP / QM 作者**<br>*(MACE / FairChem / AIMNet2 / GPU4PySCF)* | “FP32 精度受限是浮点硬件常识，为什么单独拎出来讨论？” | 本文从硬件第一性原理推导出统一的 $`N_{\text{crit}}(p, \bar{E}_0)`$ 相边界公式，直接引用并肯定 `AIMNet2` 的原生 FP64 基底读出架构为行业样板，并证明将其推广到 `MACE-OFF23`/`OMOL` 能在 **零步耗时开销** 下解锁 `9.48×–23.62×` 安全加速，直接提升社区对该生态的工程信任度。 |
+| **质检与对接工具作者**<br>*(PoseBusters / Vina / Uni-Dock / GNINA / Meeko)* | “PoseBusters 文档本就说明 `mol`/`dock` 不做参考身份校验；Vina/GNINA 本身是确定性的。” | 正文显式验证并表扬 `PoseBusters redock` `42/42`、`Meeko` 模板导出 `50/50`、`Vina 1.2.7` `180/180` 与 `GNINA 1.3.3` `2,560/2,560` 确定性；指出失真发生在**上游工具拼装至下游工具的未声明接缝**，提出标准化接缝契约而非否定单一工具。 |
+| **MD / FEP 与基准作者**<br>*(GROMACS / OpenMM / OpenFE / OpenFF / TDC)* | “公开基准或复杂脚本难免有历史遗留，是否夸大了数据泄漏与力场风险？” | 正文与阴性对照同等呈现：`OpenFF Interchange` `86/86` 零误差、`OpenFE` RBFE 规划器 `10/10` 自动中和与 `305/305` RDKit 测试全过、`TDC` 8 终点无一致指标虚高、`CycPeptMPDB-4D` `703 万` 次手性零翻转——体现严格的科学校准，而非单边批评。 |
