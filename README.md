@@ -4,7 +4,7 @@
 
 **目标定位**：*Nature Computational Science*（Atlas / Article） · [完整论文蓝图与主图规划](manuscript/OUTLINE_ATLAS.md)  
 **生态覆盖基座（实时 API 核验）**：**34 个**主流开源 AIDD 引擎、质检框架与公开基准；累计 OpenAlex 引用 **`152,076`**（保守下界）、领域专用 PyPI 月下载 **`9,496,241`**（另含 PyTorch `56,162,352`/月）、领域 GitHub Stars **`50,913`**（另含 PyTorch `106,366`）  
-**实证与资产规模**：**14 轮**跨栈实证与运行时底座工程（`W1`–`W14`）、**14 张**可读主数据表（`TABLE_00`–`TABLE_14`，含 50 份配套 CSV）、**161 份** SHA-256 校验原始证据、**7 份**机器可核验等价性证书、**`Atlas v0.2`** 可安装离线审计 CLI 与 **`130` 项**全离线测试（含 RDKit 共 `135` 项）、**44 份**本地最小复现程序（预印本前遵守负责任披露禁发期，见 [EMBARGOED_UNTIL_PREPRINT.md](upstream_disclosures/EMBARGOED_UNTIL_PREPRINT.md)）
+**实证与资产规模**：**15 轮**跨栈实证、运行时底座与跨架构复核工程（`W1`–`W15` Phase 1）、**15 张**可读主数据表（`TABLE_00`–`TABLE_15`，含 54 份配套 CSV）、**162 份** SHA-256 校验顶层原始证据（另附 `W15` `38` 文件完整清单）、**7 份**机器可核验等价性证书、**`Atlas v0.2`** 可安装离线审计 CLI 与 **`130` 项**全离线测试（含 RDKit 共 `135` 项）、**45 份**本地最小复现程序（预印本前遵守负责任披露禁发期，见 [EMBARGOED_UNTIL_PREPRINT.md](upstream_disclosures/EMBARGOED_UNTIL_PREPRINT.md)）
 
 > **核心论点**：过去三年开源全原子共折叠、等变原子间势、GPU 虚拟筛选与开放自由能栈将 AIDD 能力推向了前所未有的高度。实证表明，各主流包在自身原生设计契约内普遍稳健；大量“进程以 `exit code 0` 正常结束、却在底层改变候选排序或物理保真”的静默故障，并非孤立的编码失误，而是异构 AI 与物理引擎跨抽象层拼装、或推向高吞吐/低精度/前瞻新工况时必然涌现的**四类普适结构性病理（P1–P4）**。将病理机理转化为**四条事前可预测的安全边界**与**三区安全加速相图**，可在不牺牲主流工具既有科学优势的前提下，同时获得零静默决策损坏与 **`1.13×–23.62×`** 认证系统加速。
 
@@ -39,6 +39,7 @@ N_{\text{crit}}(p, \bar{E}_0, \epsilon_{\text{chem}}) \approx \frac{2^{b_p}\,\ep
 - **边界 2 · 编译块宽与内核分派相边界**：Inductor 单槽归约的精确抵消边界由 Triton 块宽 $`B`$ 的模余条件 $`N_{\text{complex}} \equiv N_{\text{host}} + N_{\text{guest}} \pmod{B}`$ 决定（动态形状 `20/20` 精确验证），双槽编译将其无条件推广至全输入域；`OpenFold3/cuEq` 的确定性反向边界精确落在序列长度分派阈值 $`L = 100 \to 101`$。
 - **边界 3 · 跨格式 12×6 信息守恒兼容矩阵（`W13` 25 全新配体 300 次盲测，[TABLE_14](evidence/tables/TABLE_14_W13_PROSPECTIVE_BOUNDARIES.md)）**：在 25 个与 W2 零重叠的未见配体上定量验证 `Canonical SMILES`、`SDF V2000/V3000`、`Meeko` 模板导出（`25/25` 键级与电荷、`21/21` CIP）与 `OpenFF Interchange`（`25/25` 拓扑与电荷）处于**保语义安全区**，而裸 `PDBQT`（`0/25` 键级）、`OpenBabel PDBQT→SDF`（`9/25` 拒读、`3/25` 电荷、`2/21` CIP）、无 `CONECT` `PDB`（`0/25` 键级）与默认 `ASE`（`13/25` 电荷）处于**必然有损投影区**。
 - **边界 4 · 安全加速三区相图与同队列五阶段闭环（`W12` + `W13`）**：五项契约探针在批量 `1,000` 时合计仅耗时 **`0.756 ms/分子`**（占 100 步 NVE 的 **`0.056%`**）；在 **同一批 `120` 个湿实验 `LIT-PCBA PKM2` 分子的真正五阶段串联闭环（`W12`，[TABLE_13](evidence/tables/TABLE_13_W12_LINKED_CAMPAIGN.md)）** 中，安全处方路线 `Stack C` 相对保守参照 `Stack B` 实现 **`3.10×`** 累计提速与 **`-65.87%`** 累计板卡节电（`2,871.37 s / 191.21 Wh` vs `8,899.57 s / 560.30 Wh`），五阶段静默违规归零（vs `Stack A` 累计 **`231`** 次违规、湿实验阳性跌至 `1/6` 且含 `p087` 错手性穿通 100 帧 MD），最终留存 **`3/6`** 阳性（诚实记录较 `Stack B` `4/6` 少 1 例随机共折叠差异）；同时 `W13` 回放证明在多链低精度扩散（Regime III）中，`within_jaccard < 0.25` 虽可捕获全部 `11/11` 坍塌但需付出 `113/259` 误报（`48/90` 靶标回退），进一步坐实 Regime III 边界。
+- **跨架构迁移复核（`W15` Phase 1：Turing `T4 sm_75` × CPU × Blackwell `sm_120`，[TABLE_15](evidence/tables/TABLE_15_W15_CROSS_HARDWARE.md)）**：在五套严格版本对齐的 Python `3.12.16` 环境（另加系统 `torch 2.14.1+cu130` 对照臂）上验证核心边界跨越 GPU 世代成立：**①** `Inductor` 单槽丢掩码（`B=128`、`8/20` 非抵消）在 `T4 + torch 2.11.0+cu128` 上与 Blackwell 完全复现，而在 `torch 2.14.1+cu130 / triton 3.8.0` 上已原生修复（`0/20`、`mask=xmask`）；**②** 双条件 P1 边界律在 `T4` 上 `100%` 成立（真 FP64 检查点 `E0` 读出使 `MACE-OFF23` 降为 `0/48`、`max 0.00944 kcal/mol`，`OMOL-0` 降为 `0/36`、`max 0.000905`；而 Turing 原生 `fp16_raw` 在两种 MACE 上均 `48/48` 溢出）；**③** `Boltz-2 FP32` 全 `15/15` 多链靶点跨代零 OOM、`0/15` Top-1 翻转、`0/45` 坍塌（`vs_Blackwell` 中位 DockQ `1.000000`、中位 LRMSD `0.0001 Å`、最大 `1.078 Å` 落在 `1AHW/2`）；**④** `OpenMM 1UBQ` 同起态漂移（`+2,166.30 -> +24.98 kJ/mol/ns`，`mixed` 较 `double` 快 `23.05×`）与 `GPU4PySCF` `gradient_first` 静默梯度失真（`1,753.9–1,761.4 Eh/bohr`）均跨代复现。*（云端 `L4`/`A100`/`H100` 返回 `503`，原生 `FP8`/`BF16` 跨卡比较留待 Phase 2。）*
 
 ### 2.2 三区安全加速相图实证总表
 
@@ -69,13 +70,13 @@ N_{\text{crit}}(p, \bar{E}_0, \epsilon_{\text{chem}}) \approx \frac{2^{b_p}\,\ep
 
 ---
 
-## 4. 论文蓝图、14 张可读主表与 161 份 SHA-256 原始资产索引
+## 4. 论文蓝图、15 张可读主表与 162 份 SHA-256 原始资产索引
 
-### 4.1 论文蓝图与十四张可读汇总主表
+### 4.1 论文蓝图与十五张可读汇总主表
 
 - **NCS 论文架构与主图规划**：[manuscript/OUTLINE_ATLAS.md](manuscript/OUTLINE_ATLAS.md)（完整章节流、Fig 1–6 相图与边界曲线设计、Extended Data 映射及审稿人建设性回应预案）
-- **总索引、统一 Atlas 目录与 SHA-256 原始数据总目**：[TABLE_00 总目与原始文件目录](evidence/tables/TABLE_00_INDEX_AND_RAW_CATALOG.md) · [evidence/atlas_catalog.json](evidence/atlas_catalog.json)（76 实例 / 20 正面对照 / 3 类边界）· [raw_table_manifest.csv](evidence/tables/raw_table_manifest.csv) · [RAW_TABLES_SHA256SUMS](evidence/tables/RAW_TABLES_SHA256SUMS)（`161/161 OK`）
-- **生态体量与 Wave 1–4 主汇总表（Markdown + 50 份 CSV）**：
+- **总索引、统一 Atlas 目录与 SHA-256 原始数据总目**：[TABLE_00 总目与原始文件目录](evidence/tables/TABLE_00_INDEX_AND_RAW_CATALOG.md) · [evidence/atlas_catalog.json](evidence/atlas_catalog.json)（76 实例 / 20 正面对照 / 3 类边界）· [raw_table_manifest.csv](evidence/tables/raw_table_manifest.csv) · [RAW_TABLES_SHA256SUMS](evidence/tables/RAW_TABLES_SHA256SUMS)（`162/162 OK`）
+- **生态体量与 Wave 1–4 + W15 主汇总表（Markdown + 54 份 CSV）**：
   - [TABLE_01 · 12 类核心静默故障分类台账](evidence/tables/TABLE_01_MASTER_FAULT_TAXONOMY.md) · [TABLE_02 · L1/L2 编译器、MACE-OFF23、OpenFold3/cuEq 与 QM](evidence/tables/TABLE_02_L1_L2_COMPILER_MLIP_QM.md)
   - [TABLE_03 · L3 共折叠手性、PoseBusters/AF3 边界与 FairChem UMA](evidence/tables/TABLE_03_L3_COFOLD_STEREO_CHEM_SEAMS.md) · [TABLE_04 · L4/L5 虚拟筛选、大环、管线接缝、MD、OpenFE 与 CycPeptMPDB-4D](evidence/tables/TABLE_04_L4_L5_VS_MD_FEP_DATASET.md)
   - [TABLE_05 · 认证加速证书、W1 22 策略实时帕累托与四阶段对照](evidence/tables/TABLE_05_PARETO_CERTIFICATES_AND_CAMPAIGN.md) · [TABLE_06 · 34 工具实时社区体量、产业口碑与安全运行价值](evidence/tables/TABLE_06_COMMUNITY_ADOPTION_AND_IMPACT.md)
@@ -83,11 +84,12 @@ N_{\text{crit}}(p, \bar{E}_0, \epsilon_{\text{chem}}) \approx \frac{2^{b_p}\,\ep
   - [TABLE_09 · W8 真实 LIT-PCBA、12 对同源对映体与 Foundry RFD3/RF3](evidence/tables/TABLE_09_W8_REAL_ACTIVITY_RFD3_RF3.md) · [TABLE_10 · W10 力场移植、GROMACS HMR、OpenFE 与 15 靶标 LIT-PCBA/TDC](evidence/tables/TABLE_10_W10_FF_CONVERSION_OPENFE_HYGIENE.md)
   - [TABLE_11 · W9 金属蛋白、FDA 共价药与临床耐药突变](evidence/tables/TABLE_11_W9_METAL_COVALENT_RESISTANCE.md) · [TABLE_12 · W11 GNINA 1.3.3、Ab-Ag 诱饵与多链 FP8 2-Seed 帕累托](evidence/tables/TABLE_12_W11_GNINA_ABAG_FP8_PARETO.md)
   - [TABLE_13 · W12 同队列 120 分子五阶段湿实验 PKM2 串联闭环](evidence/tables/TABLE_13_W12_LINKED_CAMPAIGN.md) · [TABLE_14 · W13 预注册 480 点相边界、12×6 接缝矩阵与 Regime III 回放](evidence/tables/TABLE_14_W13_PROSPECTIVE_BOUNDARIES.md)
+  - [TABLE_15 · W15 Phase 1 跨硬件复核（Turing `T4 sm_75` × CPU × Blackwell `sm_120`）](evidence/tables/TABLE_15_W15_CROSS_HARDWARE.md)
 
 ### 4.2 分轮实证档案与 `Atlas v0.2` 运行时契约库
 
-- **生态体量与分轮档案**：[IMPACT-01 34 工具生态体量与工程价值](dossiers/IMPACT-01_community_adoption_and_debug_value.md) · [W1](dossiers/W1_cofold_tail_and_stereo.md) · [W2](dossiers/W2_chem_docking_decision_impact.md) · [W3](dossiers/W3_mlip_qm_compiler_precision.md) · [W4](dossiers/W4_md_fep_dataset_hygiene.md) · [W6](dossiers/W6_omol_aimnet2_gpu4pyscf.md) · [W7](dossiers/W7_chemprop_openff_mdanalysis_prolif.md) · [W8](dossiers/W8_real_activity_and_rfd3_rf3.md) · [W9](dossiers/W9_metal_covalent_resistance.md) · [W10](dossiers/W10_ff_conversion_openfe_datasets.md) · [W11](dossiers/W11_gnina_abag_fp8_tail.md) · [W12](dossiers/W12_linked_end_to_end_campaign.md) · [W13](dossiers/W13_prospective_safety_boundaries.md) · [W14 Atlas SDK 与 CLI](dossiers/W14_atlas_sdk_and_cli.md)
-- **运行时契约与复现设施**：[`src/aidd_integrity/contracts/`](src/aidd_integrity/contracts/) · [`src/aidd_integrity/accel/tiered_runner.py`](src/aidd_integrity/accel/tiered_runner.py) · [130+ 项全离线单元测试](tests/) · [本地禁发 MRE 索引（44 份）](upstream_disclosures/EMBARGOED_UNTIL_PREPRINT.md) · [离线复现胶囊清单](repro/capsule_manifest.json)
+- **生态体量与分轮档案**：[IMPACT-01 34 工具生态体量与工程价值](dossiers/IMPACT-01_community_adoption_and_debug_value.md) · [W1](dossiers/W1_cofold_tail_and_stereo.md) · [W2](dossiers/W2_chem_docking_decision_impact.md) · [W3](dossiers/W3_mlip_qm_compiler_precision.md) · [W4](dossiers/W4_md_fep_dataset_hygiene.md) · [W6](dossiers/W6_omol_aimnet2_gpu4pyscf.md) · [W7](dossiers/W7_chemprop_openff_mdanalysis_prolif.md) · [W8](dossiers/W8_real_activity_and_rfd3_rf3.md) · [W9](dossiers/W9_metal_covalent_resistance.md) · [W10](dossiers/W10_ff_conversion_openfe_datasets.md) · [W11](dossiers/W11_gnina_abag_fp8_tail.md) · [W12](dossiers/W12_linked_end_to_end_campaign.md) · [W13](dossiers/W13_prospective_safety_boundaries.md) · [W14 Atlas SDK 与 CLI](dossiers/W14_atlas_sdk_and_cli.md) · [W15 跨硬件复核](dossiers/W15_cross_hardware_verification.md)
+- **运行时契约与复现设施**：[`src/aidd_integrity/contracts/`](src/aidd_integrity/contracts/) · [`src/aidd_integrity/accel/tiered_runner.py`](src/aidd_integrity/accel/tiered_runner.py) · [130+ 项全离线单元测试](tests/) · [本地禁发 MRE 索引（45 份）](upstream_disclosures/EMBARGOED_UNTIL_PREPRINT.md) · [离线复现胶囊清单](repro/capsule_manifest.json)
 
 ---
 
@@ -102,7 +104,7 @@ aidd-integrity audit-top processed.top
 aidd-integrity audit-sdf input.sdf --fix-out sanitized.sdf
 aidd-integrity atlas-summary --root .
 
-# 2. 重编译 14 张可读主表并校验 161 份原始数据 SHA-256
+# 2. 重编译 15 张可读主表并校验 162 份顶层原始数据 SHA-256
 python3 scripts/build_readable_tables.py
 (cd evidence/tables && shasum -a 256 -c RAW_TABLES_SHA256SUMS)
 

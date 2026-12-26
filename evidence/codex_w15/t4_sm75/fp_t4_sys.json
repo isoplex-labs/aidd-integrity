@@ -1,0 +1,40 @@
+{
+  "arch": "t4_sm75",
+  "label": "T4_sys_torch214",
+  "hostname": "c03a6228e4eb",
+  "platform": "Linux-6.6.159+-x86_64-with-glibc2.39",
+  "python": "3.13.18",
+  "python_full": "3.13.18 (main, Oct 26 2026, 15:28:15) [GCC 13.3.0]",
+  "executable": "/usr/bin/python3",
+  "cpu_count": 2,
+  "cpu_model": "Intel(R) Xeon(R) CPU @ 2.00GHz",
+  "ram_total": "12Gi",
+  "nvidia_smi": "Tesla T4, 7.5, 15360 MiB, 580.82.07, 9.36 W, 70.00 W, P8",
+  "nvcc": "Cuda compilation tools, release 13.0, V13.0.88\nBuild cuda_13.0.r13.0/compiler.36424714_0",
+  "nvml": {
+    "readable": true,
+    "energy_mJ": 13033677,
+    "power_W": 9.36,
+    "name": "Tesla T4"
+  },
+  "nvml_power_readable": true,
+  "torch": "2.14.1+cu130",
+  "torch_cuda": "13.0",
+  "cuda_avail": true,
+  "gpu_name": "Tesla T4",
+  "compute_cap": [
+    7,
+    5
+  ],
+  "vram_bytes": 15637086208,
+  "sm_count": 40,
+  "bf16_supported": true,
+  "fp8_native_tc": false,
+  "packages": {
+    "torch": "2.14.1+cu130",
+    "triton": "3.8.0",
+    "cupy-cuda13x": "14.0.1",
+    "numpy": "2.4.6",
+    "scipy": "1.16.3"
+  }
+}

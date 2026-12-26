@@ -1,7 +1,7 @@
 # Table 00 — Master Readable Data Table Index & Organized Raw Table Catalog
 
 **Generated programmatically by**: `scripts/build_readable_tables.py` (zero hand-typed experimental measurements)  
-**Raw Primary Artifacts Indexed**: `161` files (`164.9 MB` total)  
+**Raw Primary Artifacts Indexed**: `162` files (`165.0 MB` total)  
 **Integrity Verification**: Full SHA-256 digests recorded in `raw_table_manifest.csv` and `RAW_TABLES_SHA256SUMS`  
 **Disclosure & Scope Policy**: 100% public PDB targets, public FDA drugs, and public datasets; upstream disclosures embargoed under `upstream_disclosures/EMBARGOED_UNTIL_PREPRINT.md`.
 
@@ -25,6 +25,7 @@
 | `TABLE_12` | [TABLE_12_W11_GNINA_ABAG_FP8_PARETO.md](TABLE_12_W11_GNINA_ABAG_FP8_PARETO.md) | `table_12a..12d_*.csv` (4 CSVs) | Wave-3 W11: GNINA 1.3.3 LIT-PCBA PDBQT/OpenBabel/V2000-valence audit, Ab-Ag decoy false positives & Protenix nondeterminism, multi-chain FP8/BF16 tail collapse & 2-seed live Pareto |
 | `TABLE_13` | [TABLE_13_W12_LINKED_CAMPAIGN.md](TABLE_13_W12_LINKED_CAMPAIGN.md) | `table_13a..13c_*.csv` (3 CSVs) | Wave-4 W12: True single-cohort 5-stage linked wet-lab LIT-PCBA PKM2 campaign (120 compounds, Stack A vs B vs C: 3.10x speedup, -65.87% Wh, 0 vs 231 silent flags) |
 | `TABLE_14` | [TABLE_14_W13_PROSPECTIVE_BOUNDARIES.md](TABLE_14_W13_PROSPECTIVE_BOUNDARIES.md) | `table_14a..14d_*.csv` (4 CSVs) | Wave-4 W13: Pre-registered 480-point Ncrit phase boundary blind test (Fig. 2a), 25-ligand 12x6 cross-seam matrix (Fig. 3a), 5-probe overhead scaling, & Regime III oracle audit (Fig. 6c) |
+| `TABLE_15` | [TABLE_15_W15_CROSS_HARDWARE.md](TABLE_15_W15_CROSS_HARDWARE.md) | `table_15a..15d_*.csv` (4 CSVs) | W15 Phase 1 Cross-Hardware Verification (Turing T4 sm_75 x CPU x Blackwell sm_120): Inductor torch 2.11 vs 2.14, MLIP P1/FP16 overflow, Boltz-2 FP32 15/15 (0/15 Top-1 flips), OpenMM 1UBQ, & GPU4PySCF streams |
 
 ## 2. Raw Evidence Inventory by Source Group
 
@@ -47,6 +48,7 @@
 | `codex_w11` | 8 | 4 | 4 | 15.1 MB |
 | `codex_w12` | 16 | 9 | 7 | 863.0 KB |
 | `codex_w13` | 19 | 6 | 13 | 9.2 MB |
+| `codex_w15` | 1 | 0 | 1 | 76.1 KB |
 | `certificates` | 8 | 0 | 8 | 9.7 KB |
 | `community_impact` | 2 | 0 | 2 | 88.7 KB |
 
@@ -205,6 +207,7 @@
 | `RAW-W13-17` | `Regime III` | [evidence/codex_w13/w13_regime3_signals.json](../codex_w13/w13_regime3_signals.json) | JSON | 2.0 MB | 7 top keys | `28cd9c68e1eb` | W13 extracted contact, clash, buried-SASA, PAE, and within/cross-seed Jaccard signals |
 | `RAW-W13-18` | `P2` | [evidence/codex_w13/w13_unseen_25_ligands.csv](../codex_w13/w13_unseen_25_ligands.csv) | CSV | 13.1 KB | 25 rows | `8426df07b9ba` | W13 25 unseen public FDA/PDB ligands (zero overlap with W2 50-drug panel) |
 | `RAW-W13-19` | `P1-P4` | [evidence/codex_w13/w13_workload_timings.json](../codex_w13/w13_workload_timings.json) | JSON | 220.3 KB | 4 top keys | `5843fefc6957` | W13 matched OFF23 single-call and 100-step NVE baseline timings |
+| `RAW-W15-01` | `P1,P4,Regime I` | [evidence/codex_w15/w15_summary_cross_hardware.json](../codex_w15/w15_summary_cross_hardware.json) | JSON | 76.1 KB | 5 top keys | `364d2d89980b` | W15 Phase 1 cross-hardware verification summary (Turing T4 sm_75 x CPU x Blackwell sm_120): Inductor torch 2.11 vs 2.14, W13 48-pt MLIP & FP16 overflow, Boltz-2 FP32 15/15 (0/15 Top-1 flips), OpenMM 1UBQ, GPU4PySCF streams |
 | `RAW-CERT-01` | `L1-L5` | [evidence/certificates/CERT-BOLTZ2-EXACT-GRAPH.json](../certificates/CERT-BOLTZ2-EXACT-GRAPH.json) | JSON | 1010 B | 12 top keys | `3fcc81a00deb` | SHA-256 EquivalenceCertificate (CERT-BOLTZ2-EXACT-GRAPH) |
 | `RAW-CERT-02` | `L1-L5` | [evidence/certificates/CERT-BOLTZGEN-EXACT-NATIVE.json](../certificates/CERT-BOLTZGEN-EXACT-NATIVE.json) | JSON | 1018 B | 12 top keys | `0b02f15e603c` | SHA-256 EquivalenceCertificate (CERT-BOLTZGEN-EXACT-NATIVE) |
 | `RAW-CERT-03` | `L1-L5` | [evidence/certificates/CERT-CHAI1-CACHED-LOW-2XMPS.json](../certificates/CERT-CHAI1-CACHED-LOW-2XMPS.json) | JSON | 1.1 KB | 12 top keys | `b1c02f89aac0` | SHA-256 EquivalenceCertificate (CERT-CHAI1-CACHED-LOW-2XMPS) |

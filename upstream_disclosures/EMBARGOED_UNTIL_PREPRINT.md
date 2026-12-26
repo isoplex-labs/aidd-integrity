@@ -48,5 +48,6 @@ The offline capsule checks archived evidence. It does not execute the examples b
 | [Antibody interfaces and precision](MRE-W11_abag_decoy_and_precision_pareto.py) | Crystal contacts, swapped partners, confidence screening, matched precision runs and measured fallback |
 | [Linked 5-stage PKM2 campaign](MRE-W12_linked_campaign_replay.py) | Single-cohort 120-compound wet-lab PKM2 replay across Uni-Dock, GNINA/ProLIF, Boltz-2, MACE-OMOL and GROMACS |
 | [Prospective safety boundaries](MRE-W13_prospective_boundaries.py) | Pre-registered 480-point Ncrit blind test, 25-ligand 12x6 cross-seam matrix, probe overhead scaling and Regime III replay |
+| [Cross-hardware verification](MRE-W15_cross_hardware_replay.py) | Phase 1 Turing `sm_75` × CPU × Blackwell `sm_120` offline verifier and reusable replay wrapper (`Inductor` version parity, `MACE`/`AIMNet2` precision & FP16 overflow, `Boltz-2 FP32`, `OpenMM 1UBQ`, `GPU4PySCF` streams) |
 
 The [finding ledger](../evidence/findings_ledger.json) and [audit dossiers](../dossiers/) describe the underlying observations. An index entry identifies an experiment. It does not establish that an upstream project has confirmed a defect.

@@ -1,0 +1,16 @@
+arch,name,total_res,status,wall_s,peak_GB,arch_top,bw_top,top1_flip,atom_keys_match,n_collapses,worst_delta_DockQ,min_vs_bw_DockQ,max_vs_bw_LRMSD_A
+t4_sm75,9HO4,242,ok,65.24,3.12,0,0,False,True,0,-0.0,1.0,0.0002
+t4_sm75,2P49,247,ok,66.16,3.172,2,2,False,True,0,-0.0,1.0,0.0001
+t4_sm75,7D4B,267,ok,78.36,3.4,2,2,False,True,0,0.0,1.0,0.0001
+t4_sm75,2PTC,281,ok,88.82,3.576,2,2,False,True,0,0.0,1.0,0.0001
+t4_sm75,6XGU,307,ok,102.18,3.948,1,1,False,True,0,0.0,1.0,0.0024
+t4_sm75,1WEJ,328,ok,113.0,4.28,2,2,False,True,0,-1e-06,1.0,0.0001
+t4_sm75,8K4Q,335,ok,119.06,4.401,2,2,False,True,0,-0.0,1.0,0.0
+t4_sm75,1VFB,352,ok,130.42,4.708,2,2,False,True,0,-0.0,1.0,0.0001
+t4_sm75,8RP8,353,ok,131.59,4.726,1,1,False,True,0,-0.0,1.0,0.0002
+t4_sm75,7EOW,369,ok,142.74,5.042,0,0,False,True,0,-7e-06,1.0,0.0006
+t4_sm75,1A22,429,ok,191.09,4.752,2,2,False,True,0,-0.0,1.0,0.0004
+t4_sm75,1AHW,443,ok,202.53,4.924,1,1,False,True,0,-0.002796,0.994065,1.0777
+t4_sm75,1IRA,471,ok,231.08,5.295,1,1,False,True,0,-2e-06,0.997475,0.01
+t4_sm75,9GOX,492,ok,252.85,5.584,1,1,False,True,0,-0.0,1.0,0.0007
+t4_sm75,8CR8,521,ok,286.76,6.005,1,1,False,True,0,-1e-06,1.0,0.0001

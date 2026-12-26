@@ -50,9 +50,10 @@
 
 ### Section 3 · Results II：四条可预测的安全边界（从现象到预注册前瞻盲测验证）
 - **3.1 双条件数值动态范围相边界（`W13` 480 点预注册盲测，mapping `TABLE_14`）**：在 6 个未见新药 × `47–2,199` 原子 × 4 套 MLIP 上，SHA-256 事前冻结的 `0.5 ULP` 规则对末端总能舍入实现 **`0/312`（0.00%）误放行**（$`R^2 = 0.973`$、$`\rho = 0.985`$），同时定量暴露内层 `BF16` 放大（`AIMNet2 BF16` `48/48` 超限）导致完整前向误放行 `36.54%`，严格确立“内层 `>= FP32` + 末端 $`N \le N_{\text{crit}}`$ 或 FP64 读出分离（`0/144` 超限）”双条件边界律。
-- **3.2 代数与长度分派边界**：Inductor 模余抵消律（`20/20` 动态形状精确命中 + 静态形状块宽混合反例）与 `OpenFold3/cuEq` `L=100->101` 阶跃边界。
+- **3.2 代数与长度分派边界**：Inductor 模余抵消律（`20/20` 动态形状精确命中 + 静态形状块宽混合反例）与 `OpenFold3/cuEq` `L=100->101` 阶跃边界；跨硬件对照（`W15` Phase 1，`TABLE_15`）进一步确认在严格版本对齐的 `PyTorch 2.11.0+cu128 / Triton 3.6.0` 下，Turing `T4 (sm_75)` 与 Blackwell `sm_120` 完全一致复现 `8/20` 非抵消，而更新版本 `PyTorch 2.14.1+cu130 / Triton 3.8.0` 已原生恢复 `xmask`（`0/20`）。
 - **3.3 跨接缝 12×6 信息守恒兼容矩阵（`W13` 25 全新配体 300 次盲测，mapping `TABLE_14`）**：按 `(HeavyGraph, BondOrder, ChargeSpin, StereoCIP, AtomResidueIndex, CrossEntityEdge)` 6 维度定量刻画 12 条主流格式/引擎流转的保真与有损转移率。
 - **3.4 公开数据集底座卫生边界**：并列呈现 `LIT-PCBA`（15 靶标 `92` 矛盾）、`CycPeptMPDB-4D`（`100` 区域异构错配 / `0` 手性翻转）、`OpenFE` `thrombin` 与 `TDC` 8 终点阴性对照。
+- **3.5 跨硬件可移植性复核（`W15` Phase 1：Turing `sm_75` × CPU × Blackwell `sm_120`，mapping `TABLE_15`）**：版本对齐的 48 点 MLIP 梯队复核验证双条件 P1 律跨代成立（真 FP64 检查点 `E0` 读出下 `MACE-OFF23` `0/48`、`OMOL-0` `0/36`、`AIMNet2` `0/48`；Turing 原生 `fp16_raw` 在两套 MACE 上均 `48/48` 溢出）；`Boltz-2 FP32` 全 `15/15` 多链靶点实现 `0/15` Top-1 翻转与 `0/45` 坍塌（`vs_Blackwell` 中位 LRMSD `0.0001 Å`，最大 `1.078 Å` 落在 `1AHW/2`）；`OpenMM 1UBQ` 同起态漂移与 `GPU4PySCF` `gradient_first` 静默梯度失真（`1,753.9–1,761.4 Eh/bohr`）均跨代复现。*（云端 `L4`/`A100`/`H100` 返回 `503`，原生 `FP8`/`BF16` 跨卡比较留待 Phase 2。）*
 
 ### Section 4 · Results III：三区安全加速相图与同队列五阶段湿实验闭环
 - **Regime I（确定性/代数安全区，`1.13×–23.62×`）**：汇总 7 份 SHA-256 认证证书 + `W3/W4/W6` 扩展（`MACE-OMOL 23.62×`、`OpenMM mixed 16.25×`、`GPU4PySCF 10.26×`、`MACE-MP-0 8.73×`、`MACE-OFF23 9.48×`、`Uni-Dock 2.66×`、`Chai-1 1.71×`、`GROMACS 1.68×`、`Boltz-2 1.42×`、`BoltzGen 1.13×`）。
@@ -79,7 +80,7 @@
 | **Fig. 6** | **三区安全加速相图与同队列五阶段湿实验闭环** | (a) 全栈 10 套引擎 Regime I 认证加速相图（`1.13×–23.62×`）；(b) `W12` 同队列 120 分子五阶段漏斗对照（`Stack A` 231 违规 / `1/6` 阳性 vs `Stack B` `4/6` vs `Stack C` **`3.10×`** / `-65.87%` Wh / `0` 违规 / `3/6`）；(c) `W1` 22 策略帕累托与 `W13` 探针扩展（`0.756 ms/分子`）+ Regime III `11/11` 捕获 vs `113/259` 误报红线 | `TABLE_05`, `TABLE_12`, `TABLE_13`, `TABLE_14` |
 
 - **Main Tables（正文 2 张）**：Table 1（四类普适病理 P1–P4 机理、预测边界与安全处方总表）；Table 2（三区安全加速相图与同队列五阶段闭环总表）。
-- **Extended Data Tables（14 张，直接零改动映射）**：`TABLE_01`–`TABLE_14` 全部由 `scripts/build_readable_tables.py` 自动从 `161` 份 SHA-256 原始文件生成。
+- **Extended Data Tables（15 张，直接零改动映射）**：`TABLE_01`–`TABLE_15` 全部由 `scripts/build_readable_tables.py` 自动从 `162` 份 SHA-256 顶层原始文件生成（含 `W15` Phase 1 38 文件子清单）。
 
 ---
 

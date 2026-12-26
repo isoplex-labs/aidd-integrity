@@ -1,0 +1,19 @@
+arch,gpu,torch,triton,op,slots,block,noncancel_count,n_pairs,mask,grad_max_abs_err
+blackwell_sm120,NVIDIA RTX PRO 5000 72GB Blackwell,2.11.0+cu128,3.6.0,scatter_add_,1,128,8,20,None,0.0
+blackwell_sm120,NVIDIA RTX PRO 5000 72GB Blackwell,2.11.0+cu128,3.6.0,scatter_add_,2,None,0,20,xmask,0.0
+blackwell_sm120,NVIDIA RTX PRO 5000 72GB Blackwell,2.11.0+cu128,3.6.0,index_add_,1,128,8,20,None,0.0
+blackwell_sm120,NVIDIA RTX PRO 5000 72GB Blackwell,2.11.0+cu128,3.6.0,index_add_,2,None,0,20,xmask,0.0
+blackwell_sm120,NVIDIA RTX PRO 5000 72GB Blackwell,2.11.0+cu128,3.6.0,scatter_reduce_,1,128,8,20,None,0.0
+blackwell_sm120,NVIDIA RTX PRO 5000 72GB Blackwell,2.11.0+cu128,3.6.0,scatter_reduce_,2,None,0,20,xmask,0.0
+t4_sm75 (T4_torch2.11.0+cu128),Tesla T4,2.11.0+cu128,3.6.0,scatter_add_,1,128,8,20,None,0.0
+t4_sm75 (T4_torch2.11.0+cu128),Tesla T4,2.11.0+cu128,3.6.0,scatter_add_,2,None,0,20,xmask,0.0
+t4_sm75 (T4_torch2.11.0+cu128),Tesla T4,2.11.0+cu128,3.6.0,index_add_,1,128,8,20,None,0.0
+t4_sm75 (T4_torch2.11.0+cu128),Tesla T4,2.11.0+cu128,3.6.0,index_add_,2,None,0,20,xmask,0.0
+t4_sm75 (T4_torch2.11.0+cu128),Tesla T4,2.11.0+cu128,3.6.0,scatter_reduce_,1,128,8,20,None,0.0
+t4_sm75 (T4_torch2.11.0+cu128),Tesla T4,2.11.0+cu128,3.6.0,scatter_reduce_,2,None,0,20,xmask,0.0
+t4_sm75 (T4_torch2.14.1+cu130_triton3.8),Tesla T4,2.14.1+cu130,3.8.0,scatter_add_,1,None,0,20,xmask,0.0
+t4_sm75 (T4_torch2.14.1+cu130_triton3.8),Tesla T4,2.14.1+cu130,3.8.0,scatter_add_,2,None,0,20,xmask,0.0
+t4_sm75 (T4_torch2.14.1+cu130_triton3.8),Tesla T4,2.14.1+cu130,3.8.0,index_add_,1,None,0,20,xmask,0.0
+t4_sm75 (T4_torch2.14.1+cu130_triton3.8),Tesla T4,2.14.1+cu130,3.8.0,index_add_,2,None,0,20,xmask,0.0
+t4_sm75 (T4_torch2.14.1+cu130_triton3.8),Tesla T4,2.14.1+cu130,3.8.0,scatter_reduce_,1,None,0,20,xmask,0.0
+t4_sm75 (T4_torch2.14.1+cu130_triton3.8),Tesla T4,2.14.1+cu130,3.8.0,scatter_reduce_,2,None,0,20,xmask,0.0
