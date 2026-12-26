@@ -4,7 +4,7 @@
 
 **目标定位**：*Nature Computational Science*（Atlas / Article） · [完整论文蓝图与主图规划](manuscript/OUTLINE_ATLAS.md)  
 **生态覆盖基座（实时 API 核验）**：**34 个**主流开源 AIDD 引擎、质检框架与公开基准；累计 OpenAlex 引用 **`152,076`**（保守下界）、领域专用 PyPI 月下载 **`9,496,241`**（另含 PyTorch `56,162,352`/月）、领域 GitHub Stars **`50,913`**（另含 PyTorch `106,366`）  
-**实证与资产规模**：**11 轮**跨栈实证研究（`W1`–`W11`）、**12 张**可读主数据表（`TABLE_00`–`TABLE_12`，含 42 份配套 CSV）、**125 份** SHA-256 校验原始证据（`154.8 MB`）、**7 份**机器可核验等价性证书、**42 份**本地最小复现程序（预印本前遵守负责任披露禁发期，见 [EMBARGOED_UNTIL_PREPRINT.md](upstream_disclosures/EMBARGOED_UNTIL_PREPRINT.md)）
+**实证与资产规模**：**14 轮**跨栈实证与运行时底座工程（`W1`–`W14`）、**14 张**可读主数据表（`TABLE_00`–`TABLE_14`，含 50 份配套 CSV）、**161 份** SHA-256 校验原始证据、**7 份**机器可核验等价性证书、**`Atlas v0.2`** 可安装离线审计 CLI 与 **`130` 项**全离线测试（含 RDKit 共 `135` 项）、**44 份**本地最小复现程序（预印本前遵守负责任披露禁发期，见 [EMBARGOED_UNTIL_PREPRINT.md](upstream_disclosures/EMBARGOED_UNTIL_PREPRINT.md)）
 
 > **核心论点**：过去三年开源全原子共折叠、等变原子间势、GPU 虚拟筛选与开放自由能栈将 AIDD 能力推向了前所未有的高度。实证表明，各主流包在自身原生设计契约内普遍稳健；大量“进程以 `exit code 0` 正常结束、却在底层改变候选排序或物理保真”的静默故障，并非孤立的编码失误，而是异构 AI 与物理引擎跨抽象层拼装、或推向高吞吐/低精度/前瞻新工况时必然涌现的**四类普适结构性病理（P1–P4）**。将病理机理转化为**四条事前可预测的安全边界**与**三区安全加速相图**，可在不牺牲主流工具既有科学优势的前提下，同时获得零静默决策损坏与 **`1.13×–23.62×`** 认证系统加速。
 
@@ -27,18 +27,18 @@
 
 ## 2. 四条可预测的安全边界与三区安全加速相图
 
-### 2.1 事前可预测的量化判据（无需盲跑试错）
+### 2.1 事前可预测的量化判据（已由 `W13` 预注册前瞻盲测检验）
 
-- **边界 1 · 数值动态范围上限（解析相边界）**：给定浮点尾数位宽 $`b_p`$（FP32 为 `23`，BF16 为 `7`，FP64 为 `52`）、模型单原子参考能标度 $`\bar{E}_0`$ 与化学能量分辨率目标 $`\epsilon_{\text{chem}}`$，不引入基底能拆分时的安全体系规模上限可由下式事前预测：
+- **边界 1 · 双条件数值动态范围边界（`W13` 480 未见点盲测，[TABLE_14](evidence/tables/TABLE_14_W13_PROSPECTIVE_BOUNDARIES.md)）**：给定浮点尾数位宽 $`b_p`$（FP32 为 `23`，BF16 为 `7`，FP64 为 `52`）、模型单原子参考能标度 $`\bar{E}_0`$ 与化学能量分辨率目标 $`\epsilon_{\text{chem}}`$，末端总能读出的解析上限为：
 
 ```math
 N_{\text{crit}}(p, \bar{E}_0, \epsilon_{\text{chem}}) \approx \frac{2^{b_p}\,\epsilon_{\text{chem}}}{\bar{E}_0}
 ```
 
-  当 $`N > N_{\text{crit}}`$ 时，相邻浮点步长 $`\mathrm{ULP}_p(N\bar{E}_0)`$ 超出化学精度容限（如 `960–977` 原子水合药物簇下 FP32 步长达 `1.4413 kcal/mol`）；将总能拆分为 $`E_{\text{tot}} = E_0^{\text{FP64}} + \Delta E_{\text{int}}^{\text{FP32}}`$（`AIMNet2` 原生设计及本文 `MACE-OFF23/OMOL` 全量 FP64 读出）可将 $`N_{\text{crit}}`$ 推高 $`>10^8`$ 倍，同时保持零步耗时开销。
+  在 **480 个预注册未见测试点**（`6` 个与旧面板零重叠新药 × `47–2,199` 原子 × 4 套 MLIP，SHA-256 冻结时间戳先于首次 GPU 前向）上实证分离出两条缺一不可的充要条件：① **末端标量舍入界**：`0.5 ULP` 规则对末端总能舍入达成 **`462/480`（96.25%）准确、`150/150`（100%）超限检出、`0/312`（0.00%）误放行**（跨 `15.35` 数量级双对数 $`R^2 = 0.973`$、Spearman $`\rho = 0.985`$）；② **内层前向精度下限**：若内层消息传递使用 `BF16`，即使末端为 FP64 读出（`AIMNet2 BF16` `48/48` 超限）仍会导致整图误放行率达 `36.54%`，而同时满足**内层 `>= FP32` + FP64 读出分离**（`MACE-OFF23` / `MACE-OMOL` / `AIMNet2`）在 `47–2,199` 原子全程实现 **`0/144` 超限**（最大误差 `<= 0.0090 kcal/mol`）。
 - **边界 2 · 编译块宽与内核分派相边界**：Inductor 单槽归约的精确抵消边界由 Triton 块宽 $`B`$ 的模余条件 $`N_{\text{complex}} \equiv N_{\text{host}} + N_{\text{guest}} \pmod{B}`$ 决定（动态形状 `20/20` 精确验证），双槽编译将其无条件推广至全输入域；`OpenFold3/cuEq` 的确定性反向边界精确落在序列长度分派阈值 $`L = 100 \to 101`$。
-- **边界 3 · 跨格式信息守恒边界**：`RDKit → Meeko` 模板导出（`50/50`）、`OpenFF Interchange` 跨引擎导出（`86/86`）、`mmCIF` 原生解析与规范 CIP 编码处于**保语义安全区**；原始 `PDBQT`、无 `CONECT` `PDB`、依赖原子序的局部 SMILES 手性标记及混用 `auth_seq_id`/`label_seq_id` 处于**必然有损投影区**。
-- **边界 4 · 安全加速三区相图（Regime I / II / III）**：下表将全部实测加速方案按**可认证性等级**划定清晰边界——既证明高吞吐与零静默损坏在 Regime I/II 中完全兼得，也如实标明 Regime III 的不可认证红线。
+- **边界 3 · 跨格式 12×6 信息守恒兼容矩阵（`W13` 25 全新配体 300 次盲测，[TABLE_14](evidence/tables/TABLE_14_W13_PROSPECTIVE_BOUNDARIES.md)）**：在 25 个与 W2 零重叠的未见配体上定量验证 `Canonical SMILES`、`SDF V2000/V3000`、`Meeko` 模板导出（`25/25` 键级与电荷、`21/21` CIP）与 `OpenFF Interchange`（`25/25` 拓扑与电荷）处于**保语义安全区**，而裸 `PDBQT`（`0/25` 键级）、`OpenBabel PDBQT→SDF`（`9/25` 拒读、`3/25` 电荷、`2/21` CIP）、无 `CONECT` `PDB`（`0/25` 键级）与默认 `ASE`（`13/25` 电荷）处于**必然有损投影区**。
+- **边界 4 · 安全加速三区相图与同队列五阶段闭环（`W12` + `W13`）**：五项契约探针在批量 `1,000` 时合计仅耗时 **`0.756 ms/分子`**（占 100 步 NVE 的 **`0.056%`**）；在 **同一批 `120` 个湿实验 `LIT-PCBA PKM2` 分子的真正五阶段串联闭环（`W12`，[TABLE_13](evidence/tables/TABLE_13_W12_LINKED_CAMPAIGN.md)）** 中，安全处方路线 `Stack C` 相对保守参照 `Stack B` 实现 **`3.10×`** 累计提速与 **`-65.87%`** 累计板卡节电（`2,871.37 s / 191.21 Wh` vs `8,899.57 s / 560.30 Wh`），五阶段静默违规归零（vs `Stack A` 累计 **`231`** 次违规、湿实验阳性跌至 `1/6` 且含 `p087` 错手性穿通 100 帧 MD），最终留存 **`3/6`** 阳性（诚实记录较 `Stack B` `4/6` 少 1 例随机共折叠差异）；同时 `W13` 回放证明在多链低精度扩散（Regime III）中，`within_jaccard < 0.25` 虽可捕获全部 `11/11` 坍塌但需付出 `113/259` 误报（`48/90` 靶标回退），进一步坐实 Regime III 边界。
 
 ### 2.2 三区安全加速相图实证总表
 
@@ -53,8 +53,9 @@ N_{\text{crit}}(p, \bar{E}_0, \epsilon_{\text{chem}}) \approx \frac{2^{b_p}\,\ep
 | **Regime I**<br>确定性/代数安全 | **Chai-1 `0.6.1`** (常驻缓存 + 2×MPS + `mmCIF` 直读) | 官方 `chai_lab 0.6.1` 默认单进程重载 | **`1.71×`** `[1.57, 1.85]` | 能耗 **`-14.04%`** | 修复 `30/30` 定宽 PDB 截断，精度在参考波动界内 | [CERT-CHAI1](evidence/certificates/CERT-CHAI1-CACHED-LOW-2XMPS.json) |
 | **Regime I**<br>确定性/代数安全 | **GROMACS `2026.4`** (固定 `72³` PME + 4×MPS) | 官方 `GROMACS 2026.4` 默认自动 PME 单进程（`1UBQ`） | **`1.68×`** `[1.67, 1.69]` | 能耗 **`-11.76%`** | `80/80` worker 哈密顿量参数 100% 锁定，IQR 收窄 `55×` | [CERT-GROMACS](evidence/certificates/CERT-GROMACS-FIXED-PME-4XMPS.json) · [TABLE_04](evidence/tables/TABLE_04_L4_L5_VS_MD_FEP_DATASET.md) |
 | **Regime I**<br>确定性/代数安全 | **Boltz-2 `2.2.1`** (精确图捕获) / **BoltzGen `0.3.2`** (原生修复) | 官方各自默认 Eager / CLI 基线 | **`1.42×`** / **`1.13×`** | 能耗 **`-18.17%`** / **`-4.92%`** | `Boltz-2` 坐标逐位一致；`BoltzGen` `192/192` CIF 逐字节一致 | [CERT-BOLTZ2](evidence/certificates/CERT-BOLTZ2-EXACT-GRAPH.json) · [CERT-BOLTZGEN](evidence/certificates/CERT-BOLTZGEN-EXACT-NATIVE.json) |
-| **Regime II**<br>预言机守卫安全 | **单配体手性/辅因子/掩码选择性回退** (`det_select` + $`\Phi_{\text{chem}}/\Phi_{\text{meta}}`$) | `Boltz-2` 确定性全引导基线（60 实例 / 金属蛋白 66 例） | **`1.173×`** | 探针 `1.57 ms/例`（手性）/`3.8–6.8 μs/例`（金属/掩码） | 22 策略中唯一 `60/60` 零手性/化学/尾错且逐位一致；`33/33` 缺辅因子与 `11/11` 掩码 100% 检出 | [TABLE_05](evidence/tables/TABLE_05_PARETO_CERTIFICATES_AND_CAMPAIGN.md) · [TABLE_11](evidence/tables/TABLE_11_W9_METAL_COVALENT_RESISTANCE.md) |
-| **Regime III**<br>非可认证红线区 | **无参考代理守卫的多链低精度扩散** (`Boltz-2` FP8/BF16-medium，15 多链复合物 × 2 种子) | 驻留 FP32 参考 | 种子 `12011` `-33.1%` 耗时 / `-32.4%` Wh | — | **边界证伪**：规则冻结至新种子 `12012` 后漏检 `8K4Q` 样本 0 塌缩（`30/51 -> 0/51`、`pLDDT 86.92`），证明无参考代理尚不可宣称跨种子认证 | [TABLE_12](evidence/tables/TABLE_12_W11_GNINA_ABAG_FP8_PARETO.md) · [W11](dossiers/W11_gnina_abag_fp8_tail.md) |
+| **Regime II**<br>预言机守卫安全 | **单队列五阶段全链认证加速** (`W12 Stack C`: `120` 湿实验 `PKM2` 分子串联 5 引擎) | 同队列串行全精度/全引导参照 (`W12 Stack B`) | **`3.10×`**（逐阶段 `1.01×–3.35×`） | 累计板卡能耗 **`-65.87%`**（`-369.09 Wh`） | 五阶段 `0` 静默违规（vs `Stack A` `231` 次违规、`1/6` 阳性）；留存 `3/6` 阳性（诚实记录较 B `4/6` 少 1 例） | [TABLE_13](evidence/tables/TABLE_13_W12_LINKED_CAMPAIGN.md) · [W12](dossiers/W12_linked_end_to_end_campaign.md) |
+| **Regime II**<br>预言机守卫安全 | **单配体手性/辅因子/掩码选择性回退** (`det_select` + $`\Phi_{\text{chem}}/\Phi_{\text{meta}}`$) | `Boltz-2` 确定性全引导基线（60 实例 / 金属蛋白 66 例） | **`1.173×`** | 五探针联合 `0.756 ms/分子`（占 100 步 NVE `0.056%`） | 22 策略中唯一 `60/60` 零手性/化学/尾错且逐位一致；`33/33` 缺辅因子与 `11/11` 掩码 100% 检出 | [TABLE_05](evidence/tables/TABLE_05_PARETO_CERTIFICATES_AND_CAMPAIGN.md) · [TABLE_11](evidence/tables/TABLE_11_W9_METAL_COVALENT_RESISTANCE.md) · [TABLE_14](evidence/tables/TABLE_14_W13_PROSPECTIVE_BOUNDARIES.md) |
+| **Regime III**<br>非可认证红线区 | **无参考代理守卫的多链低精度扩散** (`Boltz-2` FP8/BF16-medium，15 多链复合物 × 2 种子) | 驻留 FP32 参考 | 种子 `12011` `-33.1%` 耗时 / `-32.4%` Wh | — | **边界证伪**：规则冻结至种子 `12012` 漏检 `8K4Q` 坍塌；`W13` 进一步证实 `within_jaccard < 0.25` 捕获 `11/11` 坍塌但需 `113/259` 误报（`48/90` 靶标回退） | [TABLE_12](evidence/tables/TABLE_12_W11_GNINA_ABAG_FP8_PARETO.md) · [TABLE_14](evidence/tables/TABLE_14_W13_PROSPECTIVE_BOUNDARIES.md) |
 
 ---
 
@@ -68,42 +69,46 @@ N_{\text{crit}}(p, \bar{E}_0, \epsilon_{\text{chem}}) \approx \frac{2^{b_p}\,\ep
 
 ---
 
-## 4. 论文蓝图、12 张可读主表与 125 份 SHA-256 原始资产索引
+## 4. 论文蓝图、14 张可读主表与 161 份 SHA-256 原始资产索引
 
-### 4.1 论文蓝图与十二张可读汇总主表
+### 4.1 论文蓝图与十四张可读汇总主表
 
 - **NCS 论文架构与主图规划**：[manuscript/OUTLINE_ATLAS.md](manuscript/OUTLINE_ATLAS.md)（完整章节流、Fig 1–6 相图与边界曲线设计、Extended Data 映射及审稿人建设性回应预案）
-- **总索引与 125 份 SHA-256 原始数据目录**：[TABLE_00 总目与原始文件目录](evidence/tables/TABLE_00_INDEX_AND_RAW_CATALOG.md) · [raw_table_manifest.csv](evidence/tables/raw_table_manifest.csv) · [RAW_TABLES_SHA256SUMS](evidence/tables/RAW_TABLES_SHA256SUMS)（`125/125 OK`）
-- **生态体量与 Wave 1–3 主汇总表（Markdown + 42 份 CSV）**：
+- **总索引、统一 Atlas 目录与 SHA-256 原始数据总目**：[TABLE_00 总目与原始文件目录](evidence/tables/TABLE_00_INDEX_AND_RAW_CATALOG.md) · [evidence/atlas_catalog.json](evidence/atlas_catalog.json)（76 实例 / 20 正面对照 / 3 类边界）· [raw_table_manifest.csv](evidence/tables/raw_table_manifest.csv) · [RAW_TABLES_SHA256SUMS](evidence/tables/RAW_TABLES_SHA256SUMS)（`161/161 OK`）
+- **生态体量与 Wave 1–4 主汇总表（Markdown + 50 份 CSV）**：
   - [TABLE_01 · 12 类核心静默故障分类台账](evidence/tables/TABLE_01_MASTER_FAULT_TAXONOMY.md) · [TABLE_02 · L1/L2 编译器、MACE-OFF23、OpenFold3/cuEq 与 QM](evidence/tables/TABLE_02_L1_L2_COMPILER_MLIP_QM.md)
   - [TABLE_03 · L3 共折叠手性、PoseBusters/AF3 边界与 FairChem UMA](evidence/tables/TABLE_03_L3_COFOLD_STEREO_CHEM_SEAMS.md) · [TABLE_04 · L4/L5 虚拟筛选、大环、管线接缝、MD、OpenFE 与 CycPeptMPDB-4D](evidence/tables/TABLE_04_L4_L5_VS_MD_FEP_DATASET.md)
   - [TABLE_05 · 认证加速证书、W1 22 策略实时帕累托与四阶段对照](evidence/tables/TABLE_05_PARETO_CERTIFICATES_AND_CAMPAIGN.md) · [TABLE_06 · 34 工具实时社区体量、产业口碑与安全运行价值](evidence/tables/TABLE_06_COMMUNITY_ADOPTION_AND_IMPACT.md)
   - [TABLE_07 · W6 MACE-OMOL-0、AIMNet2 与 GPU4PySCF 1.9.4](evidence/tables/TABLE_07_W6_OMOL_AIMNET2_GPU4PYSCF.md) · [TABLE_08 · W7 Chemprop 2.3.1、OpenFF/NAGL 0.6.1 与 ProLIF/MDAnalysis](evidence/tables/TABLE_08_W7_CHEMPROP_OPENFF_MDA_PROLIF.md)
   - [TABLE_09 · W8 真实 LIT-PCBA、12 对同源对映体与 Foundry RFD3/RF3](evidence/tables/TABLE_09_W8_REAL_ACTIVITY_RFD3_RF3.md) · [TABLE_10 · W10 力场移植、GROMACS HMR、OpenFE 与 15 靶标 LIT-PCBA/TDC](evidence/tables/TABLE_10_W10_FF_CONVERSION_OPENFE_HYGIENE.md)
   - [TABLE_11 · W9 金属蛋白、FDA 共价药与临床耐药突变](evidence/tables/TABLE_11_W9_METAL_COVALENT_RESISTANCE.md) · [TABLE_12 · W11 GNINA 1.3.3、Ab-Ag 诱饵与多链 FP8 2-Seed 帕累托](evidence/tables/TABLE_12_W11_GNINA_ABAG_FP8_PARETO.md)
+  - [TABLE_13 · W12 同队列 120 分子五阶段湿实验 PKM2 串联闭环](evidence/tables/TABLE_13_W12_LINKED_CAMPAIGN.md) · [TABLE_14 · W13 预注册 480 点相边界、12×6 接缝矩阵与 Regime III 回放](evidence/tables/TABLE_14_W13_PROSPECTIVE_BOUNDARIES.md)
 
-### 4.2 分轮实证档案与运行时契约库
+### 4.2 分轮实证档案与 `Atlas v0.2` 运行时契约库
 
-- **生态体量与分轮档案**：[IMPACT-01 34 工具生态体量与工程价值](dossiers/IMPACT-01_community_adoption_and_debug_value.md) · [W1](dossiers/W1_cofold_tail_and_stereo.md) · [W2](dossiers/W2_chem_docking_decision_impact.md) · [W3](dossiers/W3_mlip_qm_compiler_precision.md) · [W4](dossiers/W4_md_fep_dataset_hygiene.md) · [W6](dossiers/W6_omol_aimnet2_gpu4pyscf.md) · [W7](dossiers/W7_chemprop_openff_mdanalysis_prolif.md) · [W8](dossiers/W8_real_activity_and_rfd3_rf3.md) · [W9](dossiers/W9_metal_covalent_resistance.md) · [W10](dossiers/W10_ff_conversion_openfe_datasets.md) · [W11](dossiers/W11_gnina_abag_fp8_tail.md)
-- **运行时契约与复现设施**：[`src/aidd_integrity/contracts/`](src/aidd_integrity/contracts/) · [`src/aidd_integrity/accel/tiered_runner.py`](src/aidd_integrity/accel/tiered_runner.py) · [49 项单元/集成测试](tests/) · [本地禁发 MRE 索引（42 份）](upstream_disclosures/EMBARGOED_UNTIL_PREPRINT.md) · [离线复现胶囊清单](repro/capsule_manifest.json)
+- **生态体量与分轮档案**：[IMPACT-01 34 工具生态体量与工程价值](dossiers/IMPACT-01_community_adoption_and_debug_value.md) · [W1](dossiers/W1_cofold_tail_and_stereo.md) · [W2](dossiers/W2_chem_docking_decision_impact.md) · [W3](dossiers/W3_mlip_qm_compiler_precision.md) · [W4](dossiers/W4_md_fep_dataset_hygiene.md) · [W6](dossiers/W6_omol_aimnet2_gpu4pyscf.md) · [W7](dossiers/W7_chemprop_openff_mdanalysis_prolif.md) · [W8](dossiers/W8_real_activity_and_rfd3_rf3.md) · [W9](dossiers/W9_metal_covalent_resistance.md) · [W10](dossiers/W10_ff_conversion_openfe_datasets.md) · [W11](dossiers/W11_gnina_abag_fp8_tail.md) · [W12](dossiers/W12_linked_end_to_end_campaign.md) · [W13](dossiers/W13_prospective_safety_boundaries.md) · [W14 Atlas SDK 与 CLI](dossiers/W14_atlas_sdk_and_cli.md)
+- **运行时契约与复现设施**：[`src/aidd_integrity/contracts/`](src/aidd_integrity/contracts/) · [`src/aidd_integrity/accel/tiered_runner.py`](src/aidd_integrity/accel/tiered_runner.py) · [130+ 项全离线单元测试](tests/) · [本地禁发 MRE 索引（44 份）](upstream_disclosures/EMBARGOED_UNTIL_PREPRINT.md) · [离线复现胶囊清单](repro/capsule_manifest.json)
 
 ---
 
-## 5. 离线复核与一键验真（无需 GPU 与外网）
+## 5. `Atlas v0.2` 离线审计 CLI 与一键验真（无需 GPU 与外网）
 
 ```bash
-# 1. 重编译 12 张可读主表并校验 125 份原始数据 SHA-256
+# 1. 安装运行时并调用 5 条实用离线边界审计命令
+python3 -m pip install -e .
+aidd-integrity predict-boundary --precision fp32 --e0-per-atom -750 --unit eV --n-atoms 960 --eps-kcal 1
+aidd-integrity audit-mdp run.mdp --notunepme
+aidd-integrity audit-top processed.top
+aidd-integrity audit-sdf input.sdf --fix-out sanitized.sdf
+aidd-integrity atlas-summary --root .
+
+# 2. 重编译 14 张可读主表并校验 161 份原始数据 SHA-256
 python3 scripts/build_readable_tables.py
 (cd evidence/tables && shasum -a 256 -c RAW_TABLES_SHA256SUMS)
 
-# 2. 运行 49 项契约与框架测试、核心台账复算及四阶段战役核验
+# 3. 运行 130 项全离线测试（含 RDKit 共 135 项）、核心台账复算与防火墙扫描（0 违例）
 PYTHONPATH=src python3 -m pytest -q
 PYTHONPATH=src python3 repro/check_evidence.py
 PYTHONPATH=src python3 repro/scripts/run_public_campaign_eval.py --check
-
-# 3. 运行 Tier-1 校验、隐私/品牌防火墙扫描（0 违例）与 5 项诊断探针
 PYTHONPATH=src python3 scripts/verify_all.py
-
-# 4. 一键离线胶囊验收
-make -C repro check PYTHON=python3
 ```

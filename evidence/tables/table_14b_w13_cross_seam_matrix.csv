@@ -1,0 +1,13 @@
+transition,HeavyGraph,BondOrder,ChargeSpin,StereoCIP,AtomResidueIndex,CrossEntityEdge
+Canonical SMILES to RDKit,25/25,25/25,25/25,21/21,25/25,N/A
+Randomized SMILES to Chemprop 2.3.1,25/25,25/25,25/25,21/21,25/25,N/A
+RDKit to SDF V2000 to RDKit,25/25,25/25,25/25,21/21,25/25,N/A
+RDKit to SDF V3000 to RDKit,25/25,25/25,25/25,21/21,25/25,N/A
+Meeko PDBQT to Meeko template SDF,25/25,25/25,25/25,21/21,24/25,N/A
+Meeko PDBQT to raw RDKit,25/25,0/25,16/25,13/21,0/25,N/A
+Meeko PDBQT to Open Babel SDF to RDKit,14/25,13/25,3/25,2/21,0/25,N/A
+PDB CONECT to RDKit and ProLIF,25/25,25/25,25/25,17/21,25/25,N/A
+PDB no CONECT to RDKit and ProLIF,25/25,0/25,25/25,13/21,25/25,N/A
+Complex to Gemmi mmCIF,0/25,0/25,21/21,0/21,25/25,4/4
+RDKit to ASE default,0/25,0/25,13/25,0/21,25/25,N/A
+Sage 2.3.0 via Interchange to OpenMM and GROMACS,25/25,0/25,25/25,0/21,25/25,N/A

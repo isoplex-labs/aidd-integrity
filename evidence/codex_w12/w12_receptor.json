@@ -1,0 +1,68 @@
+{
+  "pdb": "5X1V",
+  "chains": "AB",
+  "residues_per_chain": 518,
+  "sequence": "QTQQLHAAMADTFLEHMCRLDIDSPPITARNTGIICTIGPASRSVETLKEMIKSGMNVARLNFSHGTHEYHAETIKNVRTATESFASDPILYRPVAVALDTKGPEIRTGLIKGSGTAEVELKKGATLKITLDNAYMEKCDENILWLDYKNICKVVEVGSKIYVDDGLISLQVKQKGADFLVTEVENGGSLGSKKGVNLPGAAVDLPAVSEKDIQDLKFGVEQDVDMVFASFIRKASDVHEVRKVLGEKGKNIKIISKIENHEGVRRFDEILEASDGIMVARGDLGIEIPAEKVFLAQKMMIGRCNRAGKPVICATQMLESMIKKPRPTRAEGSDVANAVLDGADCIMLSGETAKGDYPLEAVRMQHLIAREAEAAIYHLQLFEELRRLAPITSDPTEATAVGAVEASFKCCSGAIIVLTKSGRSAHQVARYRPRAPIIAVTRNPQTARQAHLYRGIFPVLCKDPVQEAWAEDVDLRVNFAMNVGKARGFFKKGDVVIVLTGWRPGSGFTNTMRVVPVP",
+  "repairs": {
+    "A": {
+      "start": 187,
+      "end": 192,
+      "donor": "C",
+      "flank_rmsd_A": 0.3646949185023803,
+      "peptide_min_A": 1.316363931441453,
+      "peptide_max_A": 1.3741735698229705,
+      "min_modelled_heavy_to_7XX_A": 44.620913585443994
+    },
+    "B": {
+      "start": 125,
+      "end": 129,
+      "donor": "C",
+      "flank_rmsd_A": 0.42380194619168654,
+      "peptide_min_A": 1.310939739271032,
+      "peptide_max_A": 1.3812957684724887,
+      "min_modelled_heavy_to_7XX_A": 42.80938784979908
+    }
+  },
+  "contacts_5A": {
+    "A": [
+      26,
+      29,
+      30,
+      33,
+      350,
+      353,
+      354,
+      388,
+      389,
+      390,
+      391,
+      393,
+      394,
+      397
+    ],
+    "B": [
+      26,
+      27,
+      30,
+      311,
+      354
+    ]
+  },
+  "center_A": [
+    6.527421,
+    1.533684,
+    10.682579
+  ],
+  "tleap_atoms": 16034,
+  "prmtop_sha256": "c430d5c5c082d22c156be17a2f009f2c907a1e547ea8d00ee3180d827d4fc67b",
+  "ff14SB_restrained_kJ_mol": [
+    62832.20620157152,
+    51052.947475655565
+  ],
+  "sha256": {
+    "model.pdb": "099cff37c22cb2528098e7b536e57c729321be7440649a166111ed8284a0950d",
+    "receptor.pdb": "162a3f9ce73e7caa32994fdfb9d213695bc12d6674d2e5a4da41cf01531e6767",
+    "protonated.pdb": "a6dbe8882fa69261e17973adcb74e32422cf72a1c7192b8af622304f062d4c96",
+    "receptor.pdbqt": "9072711bd3597c82d3cc651ed3b60114010a365141315d8209604cd81e9be22f"
+  }
+}

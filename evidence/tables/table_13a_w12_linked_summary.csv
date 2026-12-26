@@ -1,0 +1,4 @@
+stack,label,tp_cohort_120,tp_screen_120,tp_rescore_24,tp_cofold_12,tp_mlip_6,tp_md_survivors,cumulative_wall_s,cumulative_nvml_Wh,total_silent_violations,violations_by_stage
+A,Stack A (Default Fast Handoff),40,40,8,4,1,1,2321.86,150.2,231,"91,120,10,4,6"
+B,Stack B (Conservative Reference),40,40,13,8,4,4,8899.57,560.296,0,"0,0,0,0,0"
+C,Stack C (Atlas Safe Acceleration),40,40,13,7,3,3,2871.37,191.206,0,"0,0,0,0,0"

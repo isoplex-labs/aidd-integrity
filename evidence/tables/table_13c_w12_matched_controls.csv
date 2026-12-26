@@ -1,0 +1,6 @@
+stage_control,stack_A_observed,stack_B_C_control
+S1 Screening Reproducibility (3x120),Stack A OMP=6 Top-24 Jaccard 0.778 (90/120 poses flip >2 A; 11 TP/run),Stack B & C OMP=1 Top-24 Jaccard 1.000 (0 pose flips; 15 TP/run; C is 2.99x faster)
+S2 Rescoring Seam (120 poses),"Stack A vs B Top-24 Jaccard 0.455 (rho 0.682); PDB readback drops 52 charges, alters 120 graphs, drops 18/88 H-bonds",Stack B & C identical scores/lists (13/24 TP); restoring template on A poses preserves pure CNN Top-24
+S3 Common-24 Co-Folding Control,Stack A on B's 24 inputs keeps 6/12 TP; 5/24 A primary flips pass PoseBusters dock (p087 R->S persists through 100/100 MD frames!),"Stack B keeps 8/12 TP, Stack C keeps 7/12 TP (3.35x faster, -69.0% Wh; 6/24 flagged retries all pass stereo; Stage-1/2 coordinate lock swaps 9 & 16 pairs)"
+S4 Same-Geometry Water Clusters (B's 12),"Stack A raw FP32 + charge=0: MAE 16.071 kcal/mol (max 110.71), 19/66 inversions","Stack C FP64 readout + charge guard: MAE 0.000842 kcal/mol (max 0.001233), 0/66 inversions (2.26x faster)"
+S5 Minimized B-6 MD Control (6x200 ps),Stack A built-in HMR + gen-vel starts at 618.08 K (primary 617.47 K; 4/6 PME grids drift),Stack C separated HMR + fixed PME starts at 300.53 K (primary 300.15 K; 6/6 PME fixed; 2.49x faster; 90/90 synthetic PBC shifts restored)

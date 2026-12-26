@@ -1,0 +1,6 @@
+{
+  "scope":"Before production S5, while S3 was running",
+  "decision":"All three stacks use dt=2 fs, including A and C with HMR. Keep identical 110000 steps, discard the first 20 ps and analyze 200 ps. Do not override bond-period warnings.",
+  "trigger":"The pilot GROMACS 2026.4 mass pass for a real cofold (p005) rejected dt=4 fs due to an approximately 0.020 ps O1-C2 period. A preliminary minimization with rigid waters had a SETTLE warning at trial step 12. Add a common 250-step flexible-water minimization before rigid-water minimization.",
+  "evidence":"The pilot is excluded from timed production and from all activity and integrity denominators."
+}

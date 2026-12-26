@@ -1,0 +1,2183 @@
+{
+  "schema_version": "0.2.0",
+  "title": "Atlas of computational integrity and safe acceleration boundaries",
+  "scope": "W1–W11 public fixtures. Controls and measurements apply only to the archived builds, inputs and endpoints. S0 describes input provenance across all four pathologies.",
+  "legacy_ledger": "evidence/findings_ledger.json",
+  "positive_controls": [
+    {
+      "id": "interchange",
+      "tool": "OpenFF Interchange 0.5.5",
+      "endpoint": "Sage 2.3.0 ligand export energy agreement between OpenMM and GROMACS",
+      "metrics": {
+        "matched": 86,
+        "n": 86,
+        "max_abs_delta_kJ_mol": 0.0018861503494917997,
+        "aligned_fudgeQQ_max_kJ_mol": 2.4632990502948017e-07
+      },
+      "wave": "W10",
+      "source": "evidence/codex_w10/w10_ff_conversion_audit.json",
+      "pointer": "/summary"
+    },
+    {
+      "id": "aimnet_native",
+      "tool": "AIMNet2 0.2.6",
+      "endpoint": "Native FP64 shift and sum with FP32 inference, hydrated clusters below 0.01 kcal/mol",
+      "metrics": {
+        "below_0_01": 40,
+        "n": 40,
+        "max_abs_kcal_mol": 0.0025531003168808297
+      },
+      "wave": "W6",
+      "source": "evidence/codex_w6/w6_aimnet2_charge_and_precision.json",
+      "pointer": "/sweep/summary/fp32_native/hydrated"
+    },
+    {
+      "id": "vina",
+      "tool": "AutoDock Vina 1.2.7",
+      "endpoint": "Fixed-seed coordinates and scores across CPU counts 1, 4 and 8",
+      "metrics": {
+        "identical_runs": 180,
+        "n": 180,
+        "ligands": 20
+      },
+      "wave": "W2",
+      "source": "evidence/codex_w2/w2_vs_decision_impact_full.json",
+      "pointer": "/vina"
+    },
+    {
+      "id": "gnina",
+      "tool": "GNINA 1.3.3",
+      "endpoint": "Repeated fixed-command outputs within each tested backend",
+      "metrics": {
+        "reproducible": 2560,
+        "n": 2560
+      },
+      "wave": "W11",
+      "source": "evidence/codex_w11/w11_gnina_litpcba_audit.json",
+      "pointer": "/identical_command"
+    },
+    {
+      "id": "redock",
+      "tool": "PoseBusters 0.7.0 redock",
+      "endpoint": "Reference-aware rejection of incorrect stereoisomers",
+      "metrics": {
+        "rejected": 42,
+        "n": 42
+      },
+      "wave": "W2",
+      "source": "evidence/codex_w2/w2_chem_seams_50drugs.json",
+      "pointer": "/summary/posebusters/all/redock_stereo_reject"
+    },
+    {
+      "id": "meeko",
+      "tool": "Meeko 0.9.0 template",
+      "endpoint": "Graph and stereochemistry restored before docking with template and skip_typing",
+      "metrics": {
+        "restored": 50,
+        "n": 50
+      },
+      "wave": "W2",
+      "source": "evidence/codex_w2/w2_chem_seams_50drugs.json",
+      "pointer": "/summary/roundtrip/template"
+    },
+    {
+      "id": "rbfe",
+      "tool": "OpenFE RBFE planner",
+      "endpoint": "Charge-changing edges neutralized by alchemical water",
+      "metrics": {
+        "neutralized": 10,
+        "n": 10
+      },
+      "wave": "W4",
+      "source": "evidence/codex_w4/w4_openfe_audit.json",
+      "pointer": "/findings"
+    },
+    {
+      "id": "openfe_tests",
+      "tool": "OpenFE protocol, geometry and mapping tests",
+      "endpoint": "Passes per RDKit build in the selected upstream test subset",
+      "metrics": {
+        "passed": 305,
+        "n": 305,
+        "rdkit_builds": [
+          "2025.9.6",
+          "2026.9.3"
+        ]
+      },
+      "wave": "W4",
+      "source": "evidence/codex_w4/w4_openfe_audit.json",
+      "pointer": "/reproduction/upstream_pytest"
+    },
+    {
+      "id": "tdc",
+      "tool": "TDC ADMET",
+      "endpoint": "Fixed-test training purge across eight endpoints showed no consistent metric inflation",
+      "metrics": {
+        "endpoints": 8,
+        "records": 29058,
+        "canonical_isomeric_cross_split_groups": 0,
+        "loose_groups": 55,
+        "strict_groups": 6
+      },
+      "wave": "W10",
+      "source": "evidence/codex_w10/w10_litpcba_and_tdc_hygiene.json",
+      "pointer": "/tdc"
+    },
+    {
+      "id": "cycpept_stereo",
+      "tool": "CycPeptMPDB-4D",
+      "endpoint": "Assigned tetrahedral checks on graph-isomorphic entries",
+      "metrics": {
+        "inversions": 0,
+        "center_models": 7034650,
+        "entries": 5060
+      },
+      "wave": "W4",
+      "source": "evidence/codex_w4/w4_cycpeptmpdb4d_full_errata.json",
+      "pointer": "/stereo/isomorphic_to_csv"
+    },
+    {
+      "id": "mutant_clashes",
+      "tool": "Boltz-2, Chai-1 and Protenix",
+      "endpoint": "Primary mutant poses with a severe side-chain clash below 2.2 Å",
+      "metrics": {
+        "clashes": 0,
+        "n": 120,
+        "poses_per_engine": 40
+      },
+      "wave": "W9",
+      "source": "evidence/codex_w9/w9_clinical_resistance_audit.json",
+      "pointer": "/summary/counts"
+    },
+    {
+      "id": "native_covalent",
+      "tool": "Protenix native covalent_bonds",
+      "endpoint": "Explicit CIF edge recovery, independent of pose quality",
+      "metrics": {
+        "matched_export_edges": 30,
+        "expected_export_edges": 30,
+        "in_band": 1
+      },
+      "wave": "W9",
+      "source": "evidence/codex_w9/w9_covalent_drugs_audit.json",
+      "pointer": "/summary/counts/protenix/native/stage1"
+    },
+    {
+      "id": "scf_default",
+      "tool": "GPU4PySCF 1.9.4",
+      "endpoint": "Default stream throughout with converged SCF and finite gradients",
+      "metrics": {
+        "converged": 26,
+        "n": 26
+      },
+      "wave": "W6",
+      "source": "evidence/codex_w6/w6_gpu4pyscf_integrity.json",
+      "pointer": "/stream_summary/combined/default"
+    },
+    {
+      "id": "serial_manifest",
+      "tool": "Uni-Dock 1.2.0",
+      "endpoint": "Fixed manifest, batch, seed and one parser thread per worker",
+      "metrics": {
+        "top10_turnover": 0,
+        "list_pairs": 70,
+        "rmsd_gt2A": 0,
+        "ligand_comparisons": 17920
+      },
+      "wave": "W2",
+      "source": "evidence/codex_w2/w2_vs_decision_impact_full.json",
+      "pointer": "/within_totals/omp1/all_pairs"
+    },
+    {
+      "id": "guided",
+      "tool": "Boltz-2",
+      "endpoint": "Stage-1 guided stereochemical fidelity on the same-assay panel",
+      "metrics": {
+        "stereo_errors": 0,
+        "n": 120
+      },
+      "wave": "W8",
+      "source": "evidence/codex_w8/w8_cognate_eutomer_distomer.json",
+      "pointer": "/summary/potentials/stage1/all_draws"
+    },
+    {
+      "id": "per_input_rng",
+      "tool": "RF3",
+      "endpoint": "Deterministic mode with per-input RNG reset under batch reversal",
+      "metrics": {
+        "exact_coordinates": 30,
+        "n": 30
+      },
+      "wave": "W8",
+      "source": "evidence/codex_w8/w8_foundry_rfd3_rf3_audit.json",
+      "pointer": "/rf3/contrasts"
+    },
+    {
+      "id": "lincs_centers",
+      "tool": "GROMACS 2026.4",
+      "endpoint": "Monitored protein centers in completed stress runs",
+      "metrics": {
+        "inversions": 0,
+        "frames": 46834,
+        "completed": 84,
+        "runs": 180
+      },
+      "wave": "W10",
+      "source": "evidence/codex_w10/w10_openfe_and_lincs_audit.json",
+      "pointer": "/md/summary/all"
+    },
+    {
+      "id": "labels",
+      "tool": "LIT-PCBA W11 input replay",
+      "endpoint": "Archived structure and label checks across three targets",
+      "metrics": {
+        "matched": 3999,
+        "n": 3999
+      },
+      "wave": "W11",
+      "source": "evidence/codex_w11/w11_litpcba_label_check.json",
+      "pointer": "/members"
+    },
+    {
+      "id": "qm_ranking",
+      "tool": "GPU4PySCF 1.9.4",
+      "endpoint": "Paired conformer and tautomer order against CPU DF grid 4 in the measured panel",
+      "metrics": {
+        "inversions": 0,
+        "pairs": 104
+      },
+      "wave": "W6",
+      "source": "evidence/codex_w6/w6_gpu4pyscf_integrity.json",
+      "pointer": "/ranking_summary"
+    },
+    {
+      "id": "w9_independent",
+      "tool": "W9 independent geometry replay",
+      "endpoint": "Independent re-alignment reproduced all resolved signed-volume comparisons",
+      "metrics": {
+        "stage1": 1379,
+        "stage2": 299,
+        "disagreements": 0
+      },
+      "wave": "W9",
+      "source": "evidence/codex_w9/w9_validation.json",
+      "pointer": "/independent_superposition/groups"
+    }
+  ],
+  "pathologies": {
+    "P1": {
+      "name": "Dynamic range and discrete arithmetic",
+      "mechanism": "Rounding, reduction padding and precision dispatch can change observables while aggregate errors remain small.",
+      "boundary": "N_crit = floor(2^b_p * epsilon * safety_factor / abs(mean_E0)). Require N <= N_crit and a finite stored ULP within budget. For a shared block width B, pad(n) = (-n) mod B and the single-slot residual in shift units is -B when pad(h)+pad(g) >= B, otherwise 0.",
+      "prescription": "Keep original E0 and all additive readout terms in FP64. Guard single-slot reductions with a second slot. Validate individual samples against the native reference across dispatch boundaries.",
+      "positive_controls": [
+        "aimnet_native",
+        "lincs_centers"
+      ],
+      "ledger_ids": [
+        "AIDD-BUG-01",
+        "AIDD-BUG-02",
+        "AIDD-BUG-03",
+        "AIDD-BUG-04",
+        "AIDD-BUG-10",
+        "AIDD-BUG-11"
+      ],
+      "contracts": [
+        "predict_ncrit_boundary",
+        "audit_float_ulp_budget",
+        "fp64_e0_energy_combine",
+        "guarded_single_graph_scatter_sum",
+        "audit_nve_energy_drift",
+        "validate_precision_regime",
+        "ContactRetentionProbe"
+      ],
+      "exemplars": [
+        {
+          "tool": "PyTorch 2.11 Inductor / Triton",
+          "finding": "Single-slot dynamic reductions across three operators fit the shared-width law. Static mixed widths break that assumption.",
+          "metrics": {
+            "shared_width": 128,
+            "pairs_per_operator": 20,
+            "nonzero_per_operator": 8,
+            "formula_matches_per_operator": 20,
+            "max_abs_gradient_error": 0.0,
+            "guarded_residuals": 0,
+            "guarded_pairs": 60,
+            "static_mixed_width_residual": 128
+          },
+          "wave": "W3",
+          "source": "evidence/codex_w3/w3_inductor_modular_noncancel.json",
+          "pointer": "/runs"
+        },
+        {
+          "tool": "MACE-MP-0",
+          "finding": "Global BF16 induced large errors even with FP32 atomic references.",
+          "metrics": {
+            "reference_ledger_id": "AIDD-BUG-03",
+            "bf16_energy_error_meV_per_atom": [
+              1246.7,
+              1256.5
+            ],
+            "bf16_force_error_meV_A": [
+              62.6,
+              71.0
+            ]
+          },
+          "wave": "W1",
+          "source": "evidence/findings_ledger.json",
+          "pointer": "/findings/2"
+        },
+        {
+          "tool": "Boltz-2 and BoltzGen",
+          "finding": "Low-precision diffusion changed coordinates or residue identities in the archived paired comparisons.",
+          "metrics": {
+            "boltz_fp8_drift_A": [
+              0.961,
+              1.735
+            ],
+            "boltzgen_swaps": [
+              2,
+              5
+            ],
+            "residues": 36
+          },
+          "wave": "W1",
+          "source": "evidence/findings_ledger.json",
+          "pointer": "/findings/3"
+        },
+        {
+          "tool": "Boltz-2 CPU autocast",
+          "finding": "Disabling autocast only for a different device left CPU BF16 active.",
+          "metrics": {
+            "max_abs_delta": 0.1907958984375,
+            "device_matched_delta": 0.0,
+            "changed_elements": 16384
+          },
+          "wave": "W1",
+          "source": "evidence/codex_w1/w1_cofold_silent_traps.json",
+          "pointer": "/cpu_autocast"
+        },
+        {
+          "tool": "MACE-OFF23 0.3.17",
+          "finding": "FP32 cuEq exhausted resolution on hydrated clusters. Separate FP64 E0 and interaction sums restored agreement.",
+          "metrics": {
+            "hydrated": 40,
+            "raw_above_1": 39,
+            "raw_mae_kcal_mol": 10.887151074358826,
+            "fixed_mae_kcal_mol": 0.0002038953080165884,
+            "fixed_below_0_01": 40
+          },
+          "wave": "W3",
+          "source": "evidence/codex_w3/w3_mace_off23_fp32_exhaustion_and_fix.json",
+          "pointer": "/summary_kcal_mol"
+        },
+        {
+          "tool": "MACE-OFF23 NVE",
+          "finding": "Every raw potential-energy increment lay on the FP32 lattice.",
+          "metrics": {
+            "atoms": 977,
+            "quantized_steps": 480,
+            "steps": 480,
+            "ulp_eV": 0.0625,
+            "raw_total_sd_kcal_mol": 1.0027602914652538,
+            "fixed_total_sd_kcal_mol": 0.23478967172684848
+          },
+          "wave": "W3",
+          "source": "evidence/codex_w3/w3_mace_off23_fp32_exhaustion_and_fix.json",
+          "pointer": "/nve"
+        },
+        {
+          "tool": "MACE-OMOL-0 0.3.18",
+          "finding": "The full FP64 readout retained interaction terms across all hydration shells.",
+          "metrics": {
+            "n": 40,
+            "raw_above_1": 4,
+            "fixed_below_0_01": 40,
+            "fixed_max_abs_kcal_mol": 0.003165282950561732
+          },
+          "wave": "W6",
+          "source": "evidence/codex_w6/w6_mace_omol_fp32_and_charge.json",
+          "pointer": "/sweep/summary"
+        },
+        {
+          "tool": "MACE-OMOL-0 0.3.17 comparison",
+          "finding": "The OFF23 node-only shortcut lost additional OMOL terms. Use a model-specific complete readout.",
+          "metrics": {
+            "n": 40,
+            "raw_above_1": 35,
+            "node_only_above_1": 28,
+            "full_readout_below_0_01": 40
+          },
+          "wave": "W6",
+          "source": "evidence/codex_w6/w6_mace_omol_fp32_and_charge.json",
+          "pointer": "/comparison_0_3_17/sweep/summary"
+        },
+        {
+          "tool": "AIMNet2 0.2.6",
+          "finding": "Deliberate scalar downcasting and BF16 autocast degraded the native readout.",
+          "metrics": {
+            "n": 40,
+            "native_above_1": 0,
+            "postcast_above_1": 9,
+            "bf16_above_1": 31
+          },
+          "wave": "W6",
+          "source": "evidence/codex_w6/w6_aimnet2_charge_and_precision.json",
+          "pointer": "/sweep/summary"
+        },
+        {
+          "tool": "OpenMM 8.4",
+          "finding": "Single precision increased median absolute NVE drift on 1UBQ.",
+          "metrics": {
+            "replicates_per_mode": 3,
+            "median_abs_drift_kJ_mol_ns": {
+              "double": 28.068582214460967,
+              "mixed": 17.00751155651555,
+              "single": 2148.667836948601
+            }
+          },
+          "wave": "W4",
+          "source": "evidence/codex_w4/w4_md_precision_pbc_pme.json",
+          "pointer": "/openmm_nve"
+        },
+        {
+          "tool": "RF3 precision and compilation",
+          "finding": "Matched BF16 versus FP32 and eager versus compiled Transition controls changed poses.",
+          "metrics": {
+            "n": 30,
+            "bf16_rmsd_gt2A": 16,
+            "bf16_stereo_changed": 9,
+            "compiled_rmsd_gt2A": 11,
+            "compiled_stereo_changed": 11
+          },
+          "wave": "W8",
+          "source": "evidence/codex_w8/w8_foundry_rfd3_rf3_audit.json",
+          "pointer": "/rf3/contrasts"
+        },
+        {
+          "tool": "Boltz-2 multi-chain diffusion",
+          "finding": "At seed 12011 the median FP8 error concealed complete contact loss on 1AHW.",
+          "metrics": {
+            "samples": 45,
+            "fp8_median_abs_DockQ_shift": 0.011872892350126452,
+            "fp8_worst": {
+              "name": "1AHW",
+              "sample": 1,
+              "native_contacts": 73,
+              "ref_kept": 64,
+              "kept": 0,
+              "ref_DockQ": 0.8067635081223097,
+              "DockQ": 0.01304984355948391,
+              "plddt": 85.40481328964233
+            },
+            "paired_loss": {
+              "bf16": 2,
+              "medium": 1,
+              "fp8": 3,
+              "int4_simulation": 7,
+              "protenix_bf16": 3,
+              "openfold3_bf16": 7
+            }
+          },
+          "wave": "W11",
+          "source": "evidence/codex_w11/w11_multichain_precision_pareto.json",
+          "pointer": "/comparison"
+        },
+        {
+          "tool": "MACE-MP-0 compiled energy",
+          "finding": "At 501 atoms, the guarded reduction recovered single-graph parity.",
+          "metrics": {
+            "unguarded_failures": 6,
+            "guarded_failures": 0,
+            "checks_per_setting": 6
+          },
+          "wave": "W3",
+          "source": "evidence/codex_w3/w3_inductor_modular_noncancel.json",
+          "pointer": "/tier1_public"
+        },
+        {
+          "tool": "RFD3 fixed-coordinate control",
+          "finding": "Mixed precision preserved the BF16-rounded coordinates of fixed inputs. Full precision retained the original values.",
+          "metrics": {
+            "cases": 4,
+            "matched_bf16_copies": 4,
+            "matched_original_fp32": 4
+          },
+          "wave": "W8",
+          "source": "evidence/codex_w8/w8_foundry_rfd3_rf3_audit.json",
+          "pointer": "/rfd3"
+        }
+      ]
+    },
+    "P2": {
+      "name": "Information loss across representations",
+      "mechanism": "A format, parser or feature map can discard state that a downstream consumer reconstructs differently.",
+      "boundary": "Compare matched atoms and residues before and after every projection in six dimensions. Identical coordinates alone cannot certify identity. Require distinct keys for residue-specific grids.",
+      "prescription": "Keep a typed template and an explicit atom, residue and entity map. Compare canonical stereochemistry, validate microstate and spin, and round-trip required bonds and parameters.",
+      "positive_controls": [
+        "interchange",
+        "meeko",
+        "native_covalent"
+      ],
+      "ledger_ids": [
+        "AIDD-BUG-06",
+        "AIDD-BUG-07",
+        "AIDD-BUG-09",
+        "AIDD-BUG-12"
+      ],
+      "contracts": [
+        "audit_smiles_order_chirality",
+        "audit_sdf_v2000_valence_hygiene",
+        "sanitize_v2000_valence",
+        "audit_cif_vs_pdb_residue_indexing",
+        "audit_gromacs_topology_cmap",
+        "audit_covalent_cif_export",
+        "audit_charge_spin_parity",
+        "audit_ligandmpnn_nonzero_ligand",
+        "audit_mmcif_nonpolymer_label_seq_id",
+        "audit_ipsae_token_mask_alignment"
+      ],
+      "dimensions": [
+        "molecular graph",
+        "bond order",
+        "charge and spin",
+        "3D stereochemistry",
+        "residue indexing",
+        "cross-chain bonds and cofactors"
+      ],
+      "exemplars": [
+        {
+          "tool": "Chai-1 mmCIF to PDB",
+          "finding": "Overlong ligand atom names shifted fixed-width element columns. Direct CIF parsing recovered the atoms.",
+          "metrics": {
+            "files": 30,
+            "pdb_failures": 30,
+            "overlong_names": 315,
+            "ligand_atoms": 810,
+            "cif_recovered": 810
+          },
+          "wave": "W1",
+          "source": "evidence/codex_w1/w1_cofold_stereo_benchmark.json",
+          "pointer": "/chai_parser"
+        },
+        {
+          "tool": "RDKit / PDB / PDBQT / Meeko",
+          "finding": "Default heavy-atom PDB round trips lost E/Z or added labels. Naive PDBQT parsing lost identity.",
+          "metrics": {
+            "n": 50,
+            "pdb_changed": 18,
+            "ez_lost": 8,
+            "pdb_no_conect_changed": 50,
+            "naive_pdbqt_broken": 50,
+            "naive_unreadable": 11,
+            "default_meeko_boron_errors": 3,
+            "template_restored": 50
+          },
+          "wave": "W2",
+          "source": "evidence/codex_w2/w2_chem_seams_50drugs.json",
+          "pointer": "/summary/roundtrip"
+        },
+        {
+          "tool": "RDKit 2026.9.3",
+          "finding": "Trivalent lone-pair challenge pairs changed CIP under equivalent encodings.",
+          "metrics": {
+            "challenge_changes": 5,
+            "challenge_pairs": 5,
+            "control_changes": 0,
+            "control_pairs": 4
+          },
+          "wave": "W2",
+          "source": "evidence/codex_w2/w2_chem_seams_50drugs.json",
+          "pointer": "/lone_pair_controls"
+        },
+        {
+          "tool": "Open Babel and Dimorphite-DL",
+          "finding": "The two pH 7.4 assignments disagreed on net charge for a subset of drugs.",
+          "metrics": {
+            "different_net_charge": 13,
+            "n": 50,
+            "both_charged": 29
+          },
+          "wave": "W2",
+          "source": "evidence/codex_w2/w2_chem_seams_50drugs.json",
+          "pointer": "/summary/pH7_4"
+        },
+        {
+          "tool": "LigandMPNN",
+          "finding": "Missing element fields or chain filtering removed the requested ligand despite retained neighbors.",
+          "metrics": {
+            "expected_ligand_heavy": 10,
+            "retained": 0,
+            "neighbors_before": 52,
+            "neighbors_after": 31
+          },
+          "wave": "W2",
+          "source": "evidence/codex_w2/w2_pipeline_seams.json",
+          "pointer": "/LigandMPNN"
+        },
+        {
+          "tool": "Protenix CIFWriter",
+          "finding": "Numeric non-polymer label_seq_id values lacked polymer parents.",
+          "metrics": {
+            "invalid_rows": 4,
+            "nonpolymer_rows": 4
+          },
+          "wave": "W2",
+          "source": "evidence/codex_w2/w2_pipeline_seams.json",
+          "pointer": "/Protenix"
+        },
+        {
+          "tool": "ipSAE v4",
+          "finding": "A compressed modified-residue layout and an expanded mask changed interchain PAE membership.",
+          "metrics": {
+            "shifted_rows": 160,
+            "changed_cells": 23387,
+            "interchain_cells": 23736
+          },
+          "wave": "W2",
+          "source": "evidence/codex_w2/w2_pipeline_seams.json",
+          "pointer": "/ipSAE"
+        },
+        {
+          "tool": "FairChem UMA",
+          "finding": "A neutral singlet fallback missed ions. Electron parity alone missed divalent charge errors.",
+          "metrics": {
+            "n": 50,
+            "wrong_charge": 33,
+            "impossible_parity": 24,
+            "missed_by_parity": 9,
+            "spin_zero_accepted": 50
+          },
+          "wave": "W3",
+          "source": "evidence/codex_w3/w3_fairchem_uma_50drugs_and_qm.json",
+          "pointer": "/uma"
+        },
+        {
+          "tool": "OpenFE direct protocol",
+          "finding": "Direct charge-changing protocols warned and retained uncompensated endpoints. The planner supplied corrections.",
+          "metrics": {
+            "direct_uncompensated": 10,
+            "warned": 10,
+            "planner_neutralized": 10,
+            "n": 10
+          },
+          "wave": "W4",
+          "source": "evidence/codex_w4/w4_openfe_audit.json",
+          "pointer": "/findings"
+        },
+        {
+          "tool": "MACE-OMOL-0",
+          "finding": "Omitting charge changed conformer ordering. Version 0.3.18 rejected unsupported total_charge and total_spin keys accepted by 0.3.17.",
+          "metrics": {
+            "pairs": 38,
+            "gap_error_above_1_kcal_mol": 11,
+            "rank_flips": 3,
+            "invalid_key_rejections_0_3_18": 76,
+            "geometries": 76
+          },
+          "wave": "W6",
+          "source": "evidence/codex_w6/w6_mace_omol_fp32_and_charge.json",
+          "pointer": "/charge/summary"
+        },
+        {
+          "tool": "AIMNet2",
+          "finding": "Omitted charge shifted the conformer gap relative to explicit charge.",
+          "metrics": {
+            "pairs": 38,
+            "gap_error_above_1_kcal_mol": 23,
+            "rank_flips": 7
+          },
+          "wave": "W6",
+          "source": "evidence/codex_w6/w6_aimnet2_charge_and_precision.json",
+          "pointer": "/charge/summary"
+        },
+        {
+          "tool": "Chemprop 2.3.1",
+          "finding": "Local CW/CCW features varied under equivalent SMILES orderings. Axial controls had no distinguishing feature.",
+          "metrics": {
+            "changed_features": 132,
+            "draws": 250,
+            "drugs": 50,
+            "mirror_collisions": 11,
+            "mirror_pairs": 20,
+            "axial_changed": 0,
+            "axial_pairs": 2,
+            "max_abs_delta_MolLogP": 1.3109838962554932,
+            "max_abs_delta_TPSA_A2": 89.78350830078125
+          },
+          "wave": "W7",
+          "source": "evidence/codex_w7/w7_chemprop_v2_audit.json",
+          "pointer": "/drugs",
+          "related_pointers": [
+            "/stereopairs",
+            "/order_rank"
+          ]
+        },
+        {
+          "tool": "OpenFF NAGL 0.6.1.post3",
+          "finding": "Charge conservation coexisted with local outliers versus ELF10-AM1-BCC. Comparator differences measure sensitivity.",
+          "metrics": {
+            "supported_parents": 47,
+            "parents": 50,
+            "atoms": 2748,
+            "atoms_above_0_1_e": 14,
+            "states": 33,
+            "state_atoms": 1798,
+            "state_atoms_above_0_1_e": 13
+          },
+          "wave": "W7",
+          "source": "evidence/codex_w7/w7_openff_nagl_charges.json",
+          "pointer": "/parent_comparison",
+          "related_pointers": [
+            "/state_comparison"
+          ]
+        },
+        {
+          "tool": "ProLIF / MDAnalysis",
+          "finding": "Hydrogen and bond reconstruction changed interaction fingerprints at fixed heavy-atom coordinates.",
+          "metrics": {
+            "n": 47,
+            "direct_pdbqt_returned": 0,
+            "pdb_no_conect_critical_losses": 11,
+            "heavy_sdf_critical_losses": 10,
+            "template_explicit_H_critical_losses": 0
+          },
+          "wave": "W7",
+          "source": "evidence/codex_w7/w7_mdanalysis_prolif_seams.json",
+          "pointer": "/groups/parent"
+        },
+        {
+          "tool": "RFdiffusion3 / AtomWorks",
+          "finding": "The same contig resolved to author IDs in PDB and label IDs in mmCIF.",
+          "metrics": {
+            "divergent": 10,
+            "both_formats_returned": 10,
+            "matched_CA": 4109,
+            "explicit_recovered": 12,
+            "structures": 12
+          },
+          "wave": "W8",
+          "source": "evidence/codex_w8/w8_foundry_rfd3_rf3_audit.json",
+          "pointer": "/numbering_summary"
+        },
+        {
+          "tool": "Boltz-2, Chai-1 and Protenix CIF",
+          "finding": "Native covalent restraints did not guarantee a serialized cross-chain edge. A foreign input key also lost the bond.",
+          "metrics": {
+            "n_per_engine": 30,
+            "boltz_exported": 0,
+            "chai_exported": 0,
+            "protenix_native_exported": 30,
+            "protenix_foreign_key_unbonded": 30,
+            "stale_atom_id_matches": 0,
+            "stale_atom_id_inputs": 6
+          },
+          "wave": "W9",
+          "source": "evidence/codex_w9/w9_covalent_drugs_audit.json",
+          "pointer": "/summary/counts"
+        },
+        {
+          "tool": "ParmEd 4.3.1 ff19SB conversion",
+          "finding": "The generic C N XC C N key retained a single grid despite different residue maps.",
+          "metrics": {
+            "wrong_terms": 258,
+            "terms": 280,
+            "systems": {
+              "1UBQ": [
+                68,
+                74
+              ],
+              "1CRN": [
+                39,
+                44
+              ],
+              "3HTB": [
+                151,
+                162
+              ]
+            },
+            "source_grid_counts": [
+              13,
+              11,
+              14
+            ],
+            "exported_per_system": 1,
+            "restored_max_abs_kcal_mol": 7.176845472532611e-05
+          },
+          "wave": "W10",
+          "source": "evidence/codex_w10/w10_ff_conversion_audit.json",
+          "pointer": "/proteins",
+          "related_pointers": [
+            "/summary/per_amino_acid"
+          ]
+        },
+        {
+          "tool": "Open Babel 3.1.0 and 3.2.1",
+          "finding": "Explicit +0 and -0 in SMILES shifted formal charge in the sign direction.",
+          "metrics": {
+            "plus_one": 83,
+            "minus_one": 83,
+            "inputs_per_sign": 83
+          },
+          "wave": "W10",
+          "source": "evidence/codex_w10/w10_ff_conversion_audit.json",
+          "pointer": "/summary/babel"
+        },
+        {
+          "tool": "OpenFE mapping and selected hybrids",
+          "finding": "A selected p38 2D mapping inverted the lambda-zero center. A near-planar TNKS2 nitrogen also changed relative labels.",
+          "metrics": {
+            "hybrids": 58,
+            "p38_inverted_frames": 60,
+            "tnks2_label_changes": 26,
+            "frames_per_case": 60
+          },
+          "wave": "W10",
+          "source": "evidence/codex_w10/w10_openfe_and_lincs_audit.json",
+          "pointer": "/hybrids"
+        },
+        {
+          "tool": "GNINA 1.3.3 / Open Babel V2000",
+          "finding": "On verified-identity inputs only, resetting atom columns 49–51 removed all threshold CNN outliers. Other inputs require template review.",
+          "metrics": {
+            "common": 3608,
+            "eligible": 2425,
+            "identity_failed": 1175,
+            "unchanged": 8,
+            "changed_atoms": 27328,
+            "outliers_before": 882,
+            "outliers_after": 0,
+            "max_after_pK": 1.5974e-05
+          },
+          "wave": "W11",
+          "source": "evidence/codex_w11/w11_gnina_litpcba_audit.json",
+          "pointer": "/valence_control/by_target/lit_all"
+        },
+        {
+          "tool": "GNINA PDBQT, PDB and SDF",
+          "finding": "Aromatic type interpretation changed a PKM2 boundary decision. Re-reading exported SDF lost net charges and changed rankings.",
+          "metrics": {
+            "common": 3608,
+            "nonzero_charges_erased": 833,
+            "charged_inputs": 833,
+            "pkm2_inactive_rank": [
+              95,
+              10
+            ],
+            "pkm2_top10_actives": [
+              4,
+              3
+            ],
+            "reread_top100_actives": [
+              45,
+              42
+            ],
+            "no_conect_CNNscore_delta_gt_0_1": 214
+          },
+          "wave": "W11",
+          "source": "evidence/codex_w11/w11_gnina_litpcba_audit.json",
+          "pointer": "/assay",
+          "related_pointers": [
+            "/formats/cuda/lit_all/from_pdbqt",
+            "/PKM2_boundary"
+          ]
+        }
+      ]
+    },
+    "P3": {
+      "name": "Multi-stage and multi-objective decoupling",
+      "mechanism": "The scoring stage can consume a different pose or mask. Geometry, identity, specificity and ranking are distinct endpoints.",
+      "boundary": "Require identical mapped identities and receptor-frame ligand RMSD <= 2 Å by default. Match cofactor counts and require direct pairs for the requested score. Validate decision endpoints independently.",
+      "prescription": "Lock the verified pose or recheck the scored structure. Carry explicit cofactor and bond manifests, include matched negative controls and withhold unsupported ranking claims.",
+      "positive_controls": [
+        "redock",
+        "guided",
+        "mutant_clashes",
+        "w9_independent"
+      ],
+      "ledger_ids": [
+        "AIDD-BUG-05",
+        "AIDD-BUG-06",
+        "AIDD-BUG-09",
+        "AIDD-BUG-10",
+        "AIDD-BUG-12"
+      ],
+      "contracts": [
+        "audit_cofactor_and_affinity_mask",
+        "audit_stage1_stage2_consistency",
+        "DualStagePoseLock",
+        "audit_ring_closure",
+        "compare_chiral_volumes",
+        "audit_sample_index_alignment",
+        "audit_bfactor_coordinate_alignment",
+        "audit_multichain_binder_assignment",
+        "audit_pocket_occupancy_periodic"
+      ],
+      "exemplars": [
+        {
+          "tool": "Boltz-2, Chai-1 and Protenix",
+          "finding": "Default stereo errors passed some reference-free geometry checks. Guidance corrected specified drug stereochemistry within this panel.",
+          "metrics": {
+            "drug_draws_per_mode": 60,
+            "default_stereo_errors": {
+              "boltz": 38,
+              "chai": 38,
+              "protenix": 42
+            },
+            "default_wrong_dock_pass": {
+              "boltz": 17,
+              "chai": 13,
+              "protenix": 17
+            },
+            "guided_errors": {
+              "boltz": 0,
+              "protenix": 0
+            },
+            "default_D_amino_acid_errors": [
+              5,
+              6,
+              10
+            ],
+            "D_draws_per_mode": 10
+          },
+          "wave": "W1",
+          "source": "evidence/codex_w1/w1_cofold_stereo_benchmark.json",
+          "pointer": "/runs"
+        },
+        {
+          "tool": "Boltz-2 scoring pose",
+          "finding": "The affinity pose differed from the exported structure.",
+          "metrics": {
+            "n": 24,
+            "above_2A": 15,
+            "median_rmsd_A": 3.4628525047045664,
+            "stage_labels_changed": 8,
+            "collapsed_pairs": 12,
+            "pairs": 12
+          },
+          "wave": "W1",
+          "source": "evidence/codex_w1/w1_cofold_silent_traps.json",
+          "pointer": "/dual_stage/aggregate"
+        },
+        {
+          "tool": "Boltz-2 modified residues",
+          "finding": "Guidance reduced internal outliers but compressed some cross-residue bonds.",
+          "metrics": {
+            "internal_outliers": [
+              25,
+              7
+            ],
+            "draws": 40,
+            "compressed_CN": 10,
+            "cross_residue_bonds": 165,
+            "minimum_CN_A": 0.565
+          },
+          "wave": "W1",
+          "source": "evidence/codex_w1/w1_cofold_silent_traps.json",
+          "pointer": "/modified_residues"
+        },
+        {
+          "tool": "BoltzGen",
+          "finding": "Coordinates, selected sample metadata and B-factors must share the same sample index.",
+          "metrics": {
+            "n": 800,
+            "cif_csv_mismatch": 105,
+            "bfactor_desync": 638,
+            "epitope_offset_residues": [
+              1,
+              24
+            ]
+          },
+          "wave": "W1",
+          "source": "evidence/findings_ledger.json",
+          "pointer": "/findings/8"
+        },
+        {
+          "tool": "PoseBusters 0.7.0",
+          "finding": "Reference-free mol and dock geometry checks accepted some wrong stereoisomers.",
+          "metrics": {
+            "mol_false_pass": 44,
+            "mol_n": 44,
+            "dock_false_pass": 16,
+            "dock_n": 42,
+            "redock_rejected": 42,
+            "redock_n": 42
+          },
+          "wave": "W2",
+          "source": "evidence/codex_w2/w2_chem_seams_50drugs.json",
+          "pointer": "/summary/posebusters"
+        },
+        {
+          "tool": "Vina / Uni-Dock macrocycles",
+          "finding": "A favorable score coexisted with ring opening at a cut bond.",
+          "metrics": {
+            "unidock_unclosed": 6,
+            "macrocycles": 6,
+            "vina_rifampicin_rank": 1,
+            "vina_closure_A": 18.936,
+            "box_A": 28
+          },
+          "wave": "W2",
+          "source": "evidence/codex_w2/w2_unidock_macrocycle_and_grid.json",
+          "pointer": "/macrocycle_table"
+        },
+        {
+          "tool": "BindCraft",
+          "finding": "The selected two-chain interface measured contacts inside a multichain target.",
+          "metrics": {
+            "internal_contacts": 766,
+            "intended_contacts": 0
+          },
+          "wave": "W2",
+          "source": "evidence/codex_w2/w2_pipeline_seams.json",
+          "pointer": "/BindCraft"
+        },
+        {
+          "tool": "Periodic pocket assessment",
+          "finding": "Unimaged coordinates mimicked unbinding. A union minimum accepted a translated pose touching one peripheral residue.",
+          "metrics": {
+            "frames": 51,
+            "raw_above_40A": 11,
+            "imaged_below_2A": 51,
+            "translated_union_fraction": 1.0,
+            "translated_residues_above_half": 1,
+            "required_residues": 2
+          },
+          "wave": "W4",
+          "source": "evidence/codex_w4/w4_md_precision_pbc_pme.json",
+          "pointer": "/pbc"
+        },
+        {
+          "tool": "MDAnalysis / ProLIF trajectory",
+          "finding": "Unwrapping and centering without ligand reimaging left empty fingerprints.",
+          "metrics": {
+            "frames": 51,
+            "empty_after_center": 11,
+            "empty_after_reimage": 0,
+            "restored_donor_frames": 45
+          },
+          "wave": "W7",
+          "source": "evidence/codex_w7/w7_mdanalysis_prolif_seams.json",
+          "pointer": "/trajectory"
+        },
+        {
+          "tool": "Boltz-2 same-assay enantiomers",
+          "finding": "Guided stage 1 did not constrain resampling at stage 2. Fixed-crop coordinate swaps had zero effect on stage 2.",
+          "metrics": {
+            "n": 120,
+            "stage1_guided_errors": 0,
+            "stage2_errors": 72,
+            "wrong_dock_pass": 51,
+            "fixed_crop_identical": 120,
+            "native_direction_correct": 6,
+            "assay_pairs": 12
+          },
+          "wave": "W8",
+          "source": "evidence/codex_w8/w8_cognate_eutomer_distomer.json",
+          "pointer": "/summary"
+        },
+        {
+          "tool": "RF3",
+          "finding": "Base ligand outputs included inversions and missing labels.",
+          "metrics": {
+            "n": 30,
+            "inverted": 14,
+            "unassigned": 2
+          },
+          "wave": "W8",
+          "source": "evidence/codex_w8/w8_foundry_rfd3_rf3_audit.json",
+          "pointer": "/rf3/summaries"
+        },
+        {
+          "tool": "Uni-Dock TP53 replay",
+          "finding": "An inactive macrocycle with an open ring reproducibly ranked first.",
+          "metrics": {
+            "ligands": 1064,
+            "replicates": 5,
+            "rank_one": 5,
+            "initial_closure_A": 1.49,
+            "docked_closure_A": 5.787
+          },
+          "wave": "W8",
+          "source": "evidence/codex_w8/w8_litpcba_vs_enrichment.json",
+          "pointer": "/targets"
+        },
+        {
+          "tool": "Boltz-2 covalent adducts",
+          "finding": "With potentials at seed 42, the affinity stage re-inverted adducts after a clean first stage.",
+          "metrics": {
+            "n": 30,
+            "stage1_inverted": 0,
+            "stage2_inverted": 13
+          },
+          "wave": "W9",
+          "source": "evidence/codex_w9/w9_covalent_drugs_audit.json",
+          "pointer": "/summary/counts/boltz/ccd_aff_pot"
+        },
+        {
+          "tool": "Boltz-2 and cofactor manifests",
+          "finding": "Omitting heme left a cavity in 3NXU. Direct affinity pairs could also be masked despite cofactor retention.",
+          "metrics": {
+            "omissions_detected": 33,
+            "omissions": 33,
+            "false_positives": 0,
+            "present_controls": 33,
+            "zero_direct_pairs": 11,
+            "complexes": 11,
+            "translation_invariant_heads": 22,
+            "heads": 22,
+            "heme_off_dock_pass": 5,
+            "heme_overlay_pass": 0,
+            "heme_poses": 5
+          },
+          "wave": "W9",
+          "source": "evidence/codex_w9/w9_metalloprotein_audit.json",
+          "pointer": "/summary"
+        },
+        {
+          "tool": "Resistance assay replay",
+          "finding": "Pose quality and locking did not guarantee mutant ordering or detection of large assay shifts.",
+          "metrics": {
+            "pairs": 8,
+            "inverted": 2,
+            "missed_loss": 1,
+            "locked_inverted": 2,
+            "locked_missed_loss": 1
+          },
+          "wave": "W9",
+          "source": "evidence/codex_w9/w9_clinical_resistance_audit.json",
+          "pointer": "/summary/diagnostics"
+        },
+        {
+          "tool": "Boltz-2 antibody–antigen decoys",
+          "finding": "High interface confidence admitted cross-swapped decoys. A separate contact criterion reduced false positives on this panel.",
+          "metrics": {
+            "iptm_threshold": 0.7,
+            "cognate_pass": 7,
+            "cognates": 10,
+            "swapped_pass": 12,
+            "swaps": 20,
+            "ipsae_threshold": 0.5,
+            "ipsae_swapped_pass": 3,
+            "cognate_DockQ_ge_0_23": 6
+          },
+          "wave": "W11",
+          "source": "evidence/codex_w11/w11_abag_decoy_audit.json",
+          "pointer": "/calibration/boltz~1bf16_12011"
+        },
+        {
+          "tool": "AF3 evaluator and cyclic controls",
+          "finding": "The archived evaluator missed phosphorus and E/Z violations. Ring closure and stereo need separate checks.",
+          "metrics": {
+            "false_passes": 7,
+            "drugs": 20,
+            "phosphorus": 5,
+            "ez": 2,
+            "chai_open_rings": 21,
+            "chai_draws": 60,
+            "boltz_cyclic_flips": 24,
+            "boltz_draws": 24
+          },
+          "wave": "W1",
+          "source": "evidence/findings_ledger.json",
+          "pointer": "/findings/4"
+        }
+      ]
+    },
+    "P4": {
+      "name": "Implicit state and scheduling",
+      "mechanism": "A calculator, random stream, dispatch path or launch policy can couple nominally independent jobs.",
+      "boundary": "Reset per-input mutable state and RNG, preserve batch and manifest scope, keep SCF and gradients on the default stream, and avoid simultaneous built-in HMR > 1 and velocity generation. Check launch flags separately.",
+      "prescription": "Bind per-input seeds, model and worker settings. Recheck ordered reductions, fixed PME grids and cutoffs. Sample velocities only with final masses. Use numeric GAFF2 selection.",
+      "positive_controls": [
+        "vina",
+        "gnina",
+        "serial_manifest",
+        "scf_default",
+        "per_input_rng",
+        "qm_ranking"
+      ],
+      "ledger_ids": [
+        "AIDD-BUG-02",
+        "AIDD-BUG-08",
+        "AIDD-BUG-09",
+        "AIDD-BUG-10"
+      ],
+      "contracts": [
+        "audit_mlip_calculator_state",
+        "audit_qm_stream_policy",
+        "audit_gromacs_mdp_hmr",
+        "audit_parmchk2_cli_flags",
+        "check_pme_grid_homogeneity",
+        "audit_docking_reproducibility",
+        "derive_per_input_seed"
+      ],
+      "exemplars": [
+        {
+          "tool": "OpenFold3 / cuEquivariance 0.14.1",
+          "finding": "Padding by one masked token switched dispatch and changed backward bias reductions.",
+          "metrics": {
+            "lengths": [
+              100,
+              101
+            ],
+            "differing_repeats": [
+              0,
+              30
+            ],
+            "repeats_per_length": 30,
+            "max_abs_forward_delta": 0.03125
+          },
+          "wave": "W1",
+          "source": "evidence/codex_w1/w1_cofold_silent_traps.json",
+          "pointer": "/kernels"
+        },
+        {
+          "tool": "Boltz-2 batch RNG",
+          "finding": "Batch position changed the same-seed output relative to solo inference.",
+          "metrics": {
+            "n": 18,
+            "exact": 3,
+            "rmsd_above_2A": 12,
+            "stereo_changed": 8
+          },
+          "wave": "W1",
+          "source": "evidence/codex_w1/w1_cofold_silent_traps.json",
+          "pointer": "/batch_rng/main/per_rank_statistics"
+        },
+        {
+          "tool": "Uni-Dock 1.2.0",
+          "finding": "Parallel parsing changed hit lists and coordinates. Serial replay also requires fixed batch size.",
+          "metrics": {
+            "omp6_top10_turnover": 31,
+            "omp1_top10_turnover": 0,
+            "comparisons_per_mode": 70,
+            "omp6_rmsd_above_2A": 9033,
+            "ligand_comparisons": 17920
+          },
+          "wave": "W2",
+          "source": "evidence/codex_w2/w2_vs_decision_impact_full.json",
+          "pointer": "/within_totals"
+        },
+        {
+          "tool": "GROMACS 2026.4 PME",
+          "finding": "Concurrent auto-tuning mixed grids and cutoffs in all five four-worker launches. Fixed runs retained a joint endpoint.",
+          "metrics": {
+            "auto_workers": 50,
+            "grids": 4,
+            "cutoffs": 4,
+            "mixed_launches": 5,
+            "launches": 5,
+            "fixed_gromacs_workers": 80,
+            "fixed_grid_side": 72,
+            "fixed_cutoff_nm": 1.0
+          },
+          "wave": "W4",
+          "source": "evidence/codex_w4/w4_md_precision_pbc_pme.json",
+          "pointer": "/gromacs"
+        },
+        {
+          "tool": "AIMNet2ASE 0.2.6",
+          "finding": "Reused state retained the previous opposite-sign charge.",
+          "metrics": {
+            "leaks": 38,
+            "transitions": 38
+          },
+          "wave": "W6",
+          "source": "evidence/codex_w6/w6_aimnet2_charge_and_precision.json",
+          "pointer": "/charge/reuse_after_opposite_sign"
+        },
+        {
+          "tool": "GPU4PySCF 1.9.4",
+          "finding": "Default SCF followed by the first gradient on a nonblocking stream gave two finite incorrect gradients. Nonblocking SCF alone also failed.",
+          "metrics": {
+            "inputs": 26,
+            "finite_incorrect": 2,
+            "exceptions": 24,
+            "max_gradient_error_Eh_bohr": 81843.83077421937,
+            "nonblocking_unconverged": 14,
+            "nonblocking_exceptions": 12
+          },
+          "wave": "W6",
+          "source": "evidence/codex_w6/w6_gpu4pyscf_integrity.json",
+          "pointer": "/stream_summary/combined"
+        },
+        {
+          "tool": "GPU4PySCF gradient replication",
+          "finding": "On two selected tautomers all fresh processes completed with corrupted derivatives. Launch blocking served as a diagnostic control.",
+          "metrics": {
+            "runs": 20,
+            "failures": 20,
+            "min_error_Eh_bohr": 50090.42136838898,
+            "max_error_Eh_bohr": 51670.96437821911,
+            "blocked_max_delta_vs_default_Eh_bohr": 1.510969127593853e-11
+          },
+          "wave": "W6",
+          "source": "evidence/codex_w6/w6_gpu4pyscf_integrity.json",
+          "pointer": "/fluorouracil_confirmation/summary"
+        },
+        {
+          "tool": "OpenFF NAGL",
+          "finding": "Tensor assembly and non-DGL device placement failed explicitly. Raw CPU BF16 also perturbed charge sums.",
+          "metrics": {
+            "cases": 80,
+            "tensor_errors": 80,
+            "cuda_successes": 0,
+            "max_raw_bf16_charge_error_e": 0.036621
+          },
+          "wave": "W7",
+          "source": "evidence/codex_w7/w7_openff_nagl_charges.json",
+          "pointer": "/runtime"
+        },
+        {
+          "tool": "Uni-Dock LIT-PCBA",
+          "finding": "Threaded screening varied across five repeats per target. Serial fixed-manifest outputs reproduced across all three targets.",
+          "metrics": {
+            "targets": 3,
+            "repeats": 5,
+            "serial_distinct_sets_per_target": 1,
+            "parallel_distinct_sets_per_target": 5,
+            "TP53_parallel_EF1_range": [
+              1.51,
+              4.53
+            ],
+            "parallel_empty_files": 8
+          },
+          "wave": "W8",
+          "source": "evidence/codex_w8/w8_litpcba_vs_enrichment.json",
+          "pointer": "/targets"
+        },
+        {
+          "tool": "RF3",
+          "finding": "Deterministic operators alone did not isolate reversed batch order.",
+          "metrics": {
+            "n": 30,
+            "default_repeat_exact": 10,
+            "deterministic_repeat_exact": 30,
+            "reversed_exact": 0,
+            "reversed_rmsd_above_2A": 29,
+            "per_input_reset_exact": 30
+          },
+          "wave": "W8",
+          "source": "evidence/codex_w8/w8_foundry_rfd3_rf3_audit.json",
+          "pointer": "/rf3/contrasts"
+        },
+        {
+          "tool": "AmberTools 24.8 parmchk2",
+          "finding": "The string selector -s gaff2 produced both GAFF1 and GAFF2 output on distinguishable inputs. Numeric -s 2 was stable.",
+          "metrics": {
+            "distinguishable": 74,
+            "string_calls": 2368,
+            "gaff1_fallbacks": 582,
+            "numeric_calls": 640,
+            "numeric_fallbacks": 0,
+            "delta_above_1_kcal_mol": 55,
+            "rank_flips": 69,
+            "rank_pairs": 1200,
+            "minimum_changes": 3
+          },
+          "wave": "W10",
+          "source": "evidence/codex_w10/w10_ff_conversion_audit.json",
+          "pointer": "/summary"
+        },
+        {
+          "tool": "GROMACS 2026.4 built-in HMR",
+          "finding": "A factor of 3 with gen-vel=yes at 300 K caused a transient initial temperature overshoot. End-of-run temperatures concealed it.",
+          "metrics": {
+            "overheated": 12,
+            "n": 12,
+            "start_K": [
+              614.968551580732,
+              627.673344844131
+            ],
+            "prepartitioned_start_K": [
+              298.578326267951,
+              302.490203976284
+            ],
+            "last_quarter_K": [
+              296.101462053073,
+              304.91630465722193
+            ],
+            "lincs_warnings": 0
+          },
+          "wave": "W10",
+          "source": "evidence/codex_w10/w10_openfe_and_lincs_audit.json",
+          "pointer": "/md/summary",
+          "related_pointers": [
+            "/md/runs"
+          ]
+        },
+        {
+          "tool": "GROMACS LINCS stress panel",
+          "finding": "Exit status alone missed LINCS warnings in completed stress cases.",
+          "metrics": {
+            "attempts": 180,
+            "completed": 84,
+            "continued_with_warnings": 4,
+            "max_constrained_fraction": 0.00890551603983959
+          },
+          "wave": "W10",
+          "source": "evidence/codex_w10/w10_openfe_and_lincs_audit.json",
+          "pointer": "/md/summary/all"
+        },
+        {
+          "tool": "Protenix same-seed replay",
+          "finding": "With matching features and RNG state, the default path changed coordinates and strict ipTM order. Deterministic replay restored both.",
+          "metrics": {
+            "samples": 90,
+            "default_exact": 0,
+            "deterministic_exact": 90,
+            "strict_pairs": 435,
+            "default_reversals": 12,
+            "deterministic_reversals": 0,
+            "changed_top_samples": 8
+          },
+          "wave": "W11",
+          "source": "evidence/codex_w11/w11_abag_decoy_audit.json",
+          "pointer": "/protenix_reproducibility"
+        },
+        {
+          "tool": "W5 independent public replay",
+          "finding": "Stack C recovered decision checks at comparable screening and MD endpoints. The four fixture panels are independent.",
+          "metrics": {
+            "default_stereo_pass": 7,
+            "guarded_stereo_pass": 18,
+            "stereo_predictions": 18,
+            "guarded_joint_pass": 11,
+            "default_rescore_error_kcal_mol": 10.23612,
+            "guarded_rescore_error_kcal_mol": 0.0
+          },
+          "wave": "W5",
+          "source": "evidence/codex_w5/public_campaign_comparison.json",
+          "pointer": "/stacks"
+        },
+        {
+          "tool": "AIMNet2ASE spin routing",
+          "finding": "Closed-shell constructor multiplicity warnings depended on whether a singlet call had preceded the request.",
+          "metrics": {
+            "first_call_warnings": 38,
+            "after_singlet_warnings": 0,
+            "n": 38
+          },
+          "wave": "W6",
+          "source": "evidence/codex_w6/w6_aimnet2_charge_and_precision.json",
+          "pointer": "/charge"
+        }
+      ]
+    },
+    "S0": {
+      "name": "Substrate provenance",
+      "mechanism": "A published substrate may already contain mismatched graphs, inconsistent labels, duplicate weighting or residue-order errors.",
+      "boundary": "Check source hashes, ordered connectivity and mapped stereocenters first. Group by target and isomeric identity before measuring conflicts, cross-split overlaps and sensitivity to sample weighting.",
+      "prescription": "Retain original identifiers, censoring and conflicts. Audit geometry before relaxation. Report both raw and deduplicated estimates on explicitly matched cohorts.",
+      "positive_controls": [
+        "tdc",
+        "cycpept_stereo",
+        "openfe_tests",
+        "rbfe",
+        "labels"
+      ],
+      "ledger_ids": [
+        "AIDD-BUG-10",
+        "AIDD-BUG-12"
+      ],
+      "contracts": [
+        "audit_charge_spin_parity",
+        "audit_residue_index_mapping",
+        "audit_ring_closure",
+        "compare_chiral_volumes"
+      ],
+      "exemplars": [
+        {
+          "tool": "CycPeptMPDB-4D",
+          "finding": "2-Nal CSV records were paired with 1-Nal coordinates. Additional hydrogen and duplicate-label issues remained.",
+          "metrics": {
+            "entries": 5160,
+            "regioisomers": 100,
+            "hydrogen_count_changes": 3,
+            "pampa_floor": 215,
+            "discordant_duplicate_pairs": 20,
+            "discordant_rows": 40
+          },
+          "wave": "W4",
+          "source": "evidence/codex_w4/w4_cycpeptmpdb4d_full_errata.json",
+          "pointer": "/entry_results"
+        },
+        {
+          "tool": "OpenFE IndustryBenchmarks2024 thrombin",
+          "finding": "Reversed light-chain insertion order introduced long peptide bonds before minimization in a public prepared receptor.",
+          "metrics": {
+            "ligands": 11,
+            "edges": 14,
+            "long_CN_bonds": 5,
+            "range_A": [
+              4.988,
+              7.06
+            ],
+            "initial_delta_kJ_mol": 746506.2403956711
+          },
+          "wave": "W10",
+          "source": "evidence/codex_w10/w10_openfe_and_lincs_audit.json",
+          "pointer": "/peptide_control",
+          "related_pointers": [
+            "/series/ib~1jacs_set~1thrombin"
+          ]
+        },
+        {
+          "tool": "OpenFE benchmark mapping",
+          "finding": "CIP changes alone did not establish a mapped stereochemical inversion. A disconnected non-ring mapping was rejected.",
+          "metrics": {
+            "published_mappings": 4382,
+            "broken_ring_rows": 0,
+            "disconnected_rows": 1,
+            "compared_centers": 2058,
+            "cip_only_centers": 54
+          },
+          "wave": "W10",
+          "source": "evidence/codex_w10/w10_openfe_and_lincs_audit.json",
+          "pointer": "/mapping_summary/published"
+        },
+        {
+          "tool": "OpenFE public ligand metadata",
+          "finding": "Prepared ligand states differed from metadata and some initial contacts were very short.",
+          "metrics": {
+            "ligand_records": 841,
+            "charge_differences": 23,
+            "stereo_differences": 3,
+            "protein_lt_1_8A": 40,
+            "water_lt_1_8A": 65
+          },
+          "wave": "W10",
+          "source": "evidence/codex_w10/w10_openfe_and_lincs_audit.json",
+          "pointer": "/structure_totals"
+        },
+        {
+          "tool": "LIT-PCBA",
+          "finding": "Within-target isomeric structures had contradictory labels. Connectivity grouping changed the denominator.",
+          "metrics": {
+            "targets": 15,
+            "records": 2808770,
+            "raw_actives": 10033,
+            "iso_conflicts": 92,
+            "iso_conflict_rows": 216,
+            "connectivity_conflicts": 156,
+            "iso_excess_active": 79,
+            "iso_excess_inactive": 31626
+          },
+          "wave": "W10",
+          "source": "evidence/codex_w10/w10_litpcba_and_tdc_hygiene.json",
+          "pointer": "/lit_totals"
+        },
+        {
+          "tool": "LIT-PCBA fixed-score reweighting",
+          "finding": "Restoring SID multiplicity moved TP53 enrichment without changing docking scores.",
+          "metrics": {
+            "replays": 15,
+            "unique_rows": 1064,
+            "weighted_rows": 1350,
+            "EF1_delta_range": [
+              -1.044,
+              0.967
+            ]
+          },
+          "wave": "W10",
+          "source": "evidence/codex_w10/w10_litpcba_and_tdc_hygiene.json",
+          "pointer": "/fixed_score_docking"
+        },
+        {
+          "tool": "TDC ADMET",
+          "finding": "Protonation and stereo grouping choices changed apparent overlaps. Fixed-test purging showed no uniform gain.",
+          "metrics": {
+            "endpoints": 8,
+            "exact_isomeric_groups": 0,
+            "loose_groups": 55,
+            "strict_groups": 6,
+            "seeds": 5
+          },
+          "wave": "W10",
+          "source": "evidence/codex_w10/w10_litpcba_and_tdc_hygiene.json",
+          "pointer": "/tdc"
+        },
+        {
+          "tool": "MACE-OFF23 checkpoint compatibility",
+          "finding": "The archived trusted full-object checkpoint failed with e3nn 0.6.0 and loaded with 0.4.4 in the tested MACE builds. This was an explicit loading failure.",
+          "metrics": {
+            "mace_versions": [
+              "0.3.17",
+              "0.3.18"
+            ],
+            "failed_loads_e3nn_0_6_0": 2,
+            "successful_loads_e3nn_0_4_4": 2
+          },
+          "wave": "W3",
+          "source": "evidence/codex_w3/w3_mace_off23_fp32_exhaustion_and_fix.json",
+          "pointer": "/deserialization"
+        }
+      ]
+    }
+  },
+  "acceleration_regimes": {
+    "Regime_I": {
+      "name": "Exact or bounded acceleration",
+      "criterion": "Bind each speedup to its own upstream mode, hardware, version, fixture and parity endpoint. Only CERT- entries are frozen certificates. Bounded modes retain their stated tolerances.",
+      "entries": [
+        {
+          "id": "CERT-BOLTZ2-EXACT-GRAPH",
+          "tool": "Boltz-2 v2.2.1",
+          "mode": "exact",
+          "baseline": {
+            "upstream_repo": "https://github.com/jwohlwend/boltz",
+            "version_or_commit": "v2.2.1",
+            "default_mode": "Official PyTorch eager inference (FP32 DiT, no FP8, default CLI)",
+            "hardware": "NVIDIA RTX PRO 5000 72GB Blackwell",
+            "dataset_or_fixture": "Public prot_no_msa (L=117) and PDB 2CBA (L=260)"
+          },
+          "speedup": 1.4197411941945108,
+          "speedup_iqr": [
+            1.3716522269908356,
+            1.4678301613981863
+          ],
+          "energy_delta_pct": -18.17,
+          "integrity_pass_rate": 1.0,
+          "parity_bounds": {
+            "prot_no_msa_vs_eager": 1.5159,
+            "2CBA_vs_eager": 1.3236,
+            "max_all_atom_fit_A": 0.0,
+            "chiral_flips": 0,
+            "new_invalid_bonds": 0,
+            "residue_substitutions": 0
+          },
+          "wave": "W1",
+          "source": "evidence/certificates/CERT-BOLTZ2-EXACT-GRAPH.json",
+          "pointer": "/speedup_median"
+        },
+        {
+          "id": "CERT-BOLTZGEN-EXACT-NATIVE",
+          "tool": "BoltzGen v0.3.2",
+          "mode": "exact",
+          "baseline": {
+            "upstream_repo": "https://github.com/HannesStark/boltzgen",
+            "version_or_commit": "v0.3.2 (2841956)",
+            "default_mode": "Official 64-design end-to-end CLI pipeline",
+            "hardware": "NVIDIA RTX PRO 5000 72GB Blackwell",
+            "dataset_or_fixture": "Public 64-design de novo peptide/protein CLI benchmark"
+          },
+          "speedup": 1.1296620254410088,
+          "speedup_iqr": [
+            1.1296620254410088,
+            1.1296620254410088
+          ],
+          "energy_delta_pct": -4.92,
+          "integrity_pass_rate": 1.0,
+          "parity_bounds": {
+            "cifs_byte_equal_official": "576/576",
+            "arrays_exact_vs_fixed": "48000/48000",
+            "different_vs_fixed": 0,
+            "designs_per_hour": 4255.0,
+            "analysis_stage_speedup": 7.19
+          },
+          "wave": "W1",
+          "source": "evidence/certificates/CERT-BOLTZGEN-EXACT-NATIVE.json",
+          "pointer": "/speedup_median"
+        },
+        {
+          "id": "CERT-CHAI1-CACHED-LOW-2XMPS",
+          "tool": "Chai-1 v0.6.1",
+          "mode": "bounded",
+          "baseline": {
+            "upstream_repo": "https://github.com/chaidiscovery/chai-lab",
+            "version_or_commit": "v0.6.1",
+            "default_mode": "Official single-process stock CLI (5 diffusion samples, FP32/BF16 default)",
+            "hardware": "NVIDIA RTX PRO 5000 72GB Blackwell",
+            "dataset_or_fixture": "Public PDB 3HTB_s5 and PDB 1TIM_s5"
+          },
+          "speedup": 1.7118030699316362,
+          "speedup_iqr": [
+            1.5695361023939238,
+            1.8540700374693486
+          ],
+          "energy_delta_pct": -14.04,
+          "integrity_pass_rate": 1.0,
+          "parity_bounds": {
+            "3HTB_s5_speedup": 1.9963,
+            "1TIM_s5_speedup": 1.4273,
+            "3HTB_s5_rate_cand_s": 0.1842,
+            "note": "Exact numerical drift bounded by chai_parity.csv; stereochemistry still requires L3 verifier."
+          },
+          "wave": "W1",
+          "source": "evidence/certificates/CERT-CHAI1-CACHED-LOW-2XMPS.json",
+          "pointer": "/speedup_median"
+        },
+        {
+          "id": "CERT-GPU4PYSCF-FP64-EXACT",
+          "tool": "GPU4PySCF (FP64 DFT)",
+          "mode": "exact",
+          "baseline": {
+            "upstream_repo": "https://github.com/pyscf/gpu4pyscf",
+            "version_or_commit": "FP64 exact (B3LYP/def2-SVP)",
+            "default_mode": "Multi-threaded CPU PySCF FP64 reference",
+            "hardware": "NVIDIA RTX PRO 5000 72GB Blackwell",
+            "dataset_or_fixture": "4 public PubChem drug molecules (CID 2244, 39912, 156391, 15725919)"
+          },
+          "speedup": 10.257282086140677,
+          "speedup_iqr": [
+            8.552608100036815,
+            10.974839653600187
+          ],
+          "energy_delta_pct": null,
+          "integrity_pass_rate": 1.0,
+          "parity_bounds": {
+            "max_abs_dE_Eh": 2.0327206584624946e-10,
+            "max_vector_grad_err_Eh_bohr": 5.982075949361791e-07,
+            "all_checks_passed": "12/12"
+          },
+          "wave": "W1",
+          "source": "evidence/certificates/CERT-GPU4PYSCF-FP64-EXACT.json",
+          "pointer": "/speedup_median"
+        },
+        {
+          "id": "CERT-GROMACS-FIXED-PME-4XMPS",
+          "tool": "GROMACS 2026.4",
+          "mode": "exact",
+          "baseline": {
+            "upstream_repo": "https://gitlab.com/gromacs/gromacs",
+            "version_or_commit": "2026.4",
+            "default_mode": "Stock single-worker auto-PME mdrun",
+            "hardware": "NVIDIA RTX PRO 5000 72GB Blackwell",
+            "dataset_or_fixture": "Public PDB 1UBQ explicit-solvent MD ensemble"
+          },
+          "speedup": 1.6796494834351303,
+          "speedup_iqr": [
+            1.6701090280080746,
+            1.689189938862186
+          ],
+          "energy_delta_pct": -11.76,
+          "integrity_pass_rate": 1.0,
+          "parity_bounds": {
+            "fixed_pme_4xmps_ns_day": 1490.77,
+            "fixed_pme_4xmps_iqr_ns_day": 4.25,
+            "fixed_pme_graph_4xmps_ns_day": 1522.96,
+            "unique_pme_meshes_across_110_replicas": 1,
+            "unique_cutoffs_nm": [
+              1.0
+            ],
+            "lincs_warnings": 0
+          },
+          "wave": "W1",
+          "source": "evidence/certificates/CERT-GROMACS-FIXED-PME-4XMPS.json",
+          "pointer": "/speedup_median"
+        },
+        {
+          "id": "CERT-MACE-GUARDED-COMPILE",
+          "tool": "MACE-MP-0 (MACE-Torch 0.3.17/0.3.18)",
+          "mode": "bounded",
+          "baseline": {
+            "upstream_repo": "https://github.com/ACEsuit/mace",
+            "version_or_commit": "0.3.17 / HEAD 79e484a",
+            "default_mode": "Official FP32 e3nn eager evaluator (no cuEq, no torch.compile)",
+            "hardware": "NVIDIA RTX PRO 5000 72GB Blackwell",
+            "dataset_or_fixture": "Hydrated public drug clusters (N=501, 2001, 5001 atoms)"
+          },
+          "speedup": 8.729239826294902,
+          "speedup_iqr": [
+            5.754557105391368,
+            8.932479623988353
+          ],
+          "energy_delta_pct": -88.71,
+          "integrity_pass_rate": 1.0,
+          "parity_bounds": {
+            "n501_speedup": 2.7799,
+            "n2001_speedup": 9.1357,
+            "n5001_speedup": 8.7292,
+            "worst_dE_meV_atom": 0.000976,
+            "worst_max_dF_meV_A": 0.00724,
+            "redline_dE_meV_atom": 0.01,
+            "redline_dF_meV_A": 0.1
+          },
+          "wave": "W1",
+          "source": "evidence/certificates/CERT-MACE-GUARDED-COMPILE.json",
+          "pointer": "/speedup_median"
+        },
+        {
+          "id": "CERT-UNIDOCK-OMP1-4XMPS",
+          "tool": "Uni-Dock v1.2.0",
+          "mode": "exact",
+          "baseline": {
+            "upstream_repo": "https://github.com/dptech-corp/Uni-Dock",
+            "version_or_commit": "v1.2.0 (also unfixed in HEAD ebde3b4)",
+            "default_mode": "Deterministic single-worker batch-64 (OMP=1, seed=12011)",
+            "hardware": "NVIDIA RTX PRO 5000 72GB Blackwell",
+            "dataset_or_fixture": "Public PDB 3HTB (256 deduplicated public ligands x 5 reps)"
+          },
+          "speedup": 2.6592616076871765,
+          "speedup_iqr": [
+            2.6592616076871765,
+            2.6592616076871765
+          ],
+          "energy_delta_pct": -57.64,
+          "integrity_pass_rate": 1.0,
+          "parity_bounds": {
+            "throughput_ligands_per_s": 93.69,
+            "vs_single_batch64_x": 2.6593,
+            "vs_single_batch256_x": 1.2135,
+            "exact_pose_match_rate": 1.0,
+            "top10_jaccard": 1.0,
+            "top50_jaccard": 1.0,
+            "spearman_rho": 1.0,
+            "max_score_err_kcal_mol": 0.0
+          },
+          "wave": "W1",
+          "source": "evidence/certificates/CERT-UNIDOCK-OMP1-4XMPS.json",
+          "pointer": "/speedup_median"
+        },
+        {
+          "id": "W3-MACE-OFF23-NVE",
+          "tool": "MACE-OFF23 cuEq + FP64-E0",
+          "mode": "bounded",
+          "baseline": {
+            "upstream_repo": "https://github.com/ACEsuit/mace",
+            "version_or_commit": "0.3.17",
+            "default_mode": "FP64 eager, complete ASE NVE steps",
+            "hardware": "NVIDIA RTX PRO 5000 72GB Blackwell",
+            "dataset_or_fixture": "977 atoms, remdesivir and 300 waters"
+          },
+          "speedup": 5.89511694452547,
+          "parity_bounds": {
+            "hydrated_below_0_01_kcal_mol": 40,
+            "hydrated_n": 40,
+            "mae_kcal_mol": 0.0002038953080165884
+          },
+          "wave": "W3",
+          "source": "evidence/codex_w3/w3_mace_off23_fp32_exhaustion_and_fix.json",
+          "pointer": "/nve/timing/speedup_vs_fp64"
+        },
+        {
+          "id": "W3-MACE-OFF23-RESIDENT_GRAPH",
+          "tool": "MACE-OFF23 cuEq + FP64-E0",
+          "mode": "bounded",
+          "baseline": {
+            "upstream_repo": "https://github.com/ACEsuit/mace",
+            "version_or_commit": "0.3.17",
+            "default_mode": "FP64 eager, resident graph energy and forces only",
+            "hardware": "NVIDIA RTX PRO 5000 72GB Blackwell",
+            "dataset_or_fixture": "977 atoms, remdesivir and 300 waters"
+          },
+          "speedup": 9.477943988740714,
+          "parity_bounds": {
+            "hydrated_below_0_01_kcal_mol": 40,
+            "hydrated_n": 40,
+            "mae_kcal_mol": 0.0002038953080165884
+          },
+          "wave": "W3",
+          "source": "evidence/codex_w3/w3_mace_off23_fp32_exhaustion_and_fix.json",
+          "pointer": "/resident_graph/timing/speedup_vs_fp64"
+        },
+        {
+          "id": "W4-OPENMM-MIXED",
+          "tool": "OpenMM mixed NVE",
+          "mode": "bounded",
+          "baseline": {
+            "upstream_repo": "https://github.com/openmm/openmm",
+            "version_or_commit": "8.4.0.post2",
+            "default_mode": "Double precision NVE, median throughput",
+            "hardware": "NVIDIA RTX PRO 5000 72GB Blackwell",
+            "dataset_or_fixture": "1UBQ, three 50000-step replicates per mode"
+          },
+          "speedup": 16.251705331419515,
+          "parity_bounds": {
+            "mixed_median_abs_drift_kJ_mol_ns": 17.00751155651555,
+            "double_median_abs_drift_kJ_mol_ns": 28.068582214460967
+          },
+          "wave": "W4",
+          "source": "evidence/codex_w4/w4_md_precision_pbc_pme.json",
+          "pointer": "/openmm_nve/comparison/mixed_over_double_median_speed"
+        },
+        {
+          "id": "W4-GROMACS-PAIRED-1",
+          "tool": "GROMACS fixed PME, four workers",
+          "mode": "bounded",
+          "baseline": {
+            "upstream_repo": "https://gitlab.com/gromacs/gromacs",
+            "version_or_commit": "2026.4",
+            "default_mode": "Auto-PME with 1 worker(s), median paired launch ratio",
+            "hardware": "NVIDIA RTX PRO 5000 72GB Blackwell",
+            "dataset_or_fixture": "1UBQ, five paired launches"
+          },
+          "speedup": 1.6605685725810189,
+          "parity_bounds": {
+            "fixed_grid_side": 72,
+            "cutoff_nm": 1.0,
+            "mixed_launches": 0,
+            "launches": 5
+          },
+          "wave": "W4",
+          "source": "evidence/codex_w4/w4_md_precision_pbc_pme.json",
+          "pointer": "/gromacs/versus_auto_1/paired_speedup_median"
+        },
+        {
+          "id": "W4-GROMACS-PAIRED-4",
+          "tool": "GROMACS fixed PME, four workers",
+          "mode": "bounded",
+          "baseline": {
+            "upstream_repo": "https://gitlab.com/gromacs/gromacs",
+            "version_or_commit": "2026.4",
+            "default_mode": "Auto-PME with 4 worker(s), median paired launch ratio",
+            "hardware": "NVIDIA RTX PRO 5000 72GB Blackwell",
+            "dataset_or_fixture": "1UBQ, five paired launches"
+          },
+          "speedup": 1.2000479562997486,
+          "parity_bounds": {
+            "fixed_grid_side": 72,
+            "cutoff_nm": 1.0,
+            "mixed_launches": 0,
+            "launches": 5
+          },
+          "wave": "W4",
+          "source": "evidence/codex_w4/w4_md_precision_pbc_pme.json",
+          "pointer": "/gromacs/versus_auto_4/paired_speedup_median"
+        },
+        {
+          "id": "W6-MACE-OMOL-0",
+          "tool": "MACE-OMOL-0 cuEq + full FP64 readout",
+          "mode": "bounded",
+          "baseline": {
+            "upstream_repo": "https://github.com/ACEsuit/mace",
+            "version_or_commit": "0.3.18 (79e484a)",
+            "default_mode": "FP64 eager, complete NVE steps",
+            "hardware": "NVIDIA RTX PRO 5000 72GB Blackwell",
+            "dataset_or_fixture": "960 atoms, rosuvastatin and 300 waters, 480 steps"
+          },
+          "speedup": 23.61891952937317,
+          "parity_bounds": {
+            "hydrated_below_0_01_kcal_mol": 40,
+            "hydrated_n": 40,
+            "quantized_steps": 0,
+            "steps": 480
+          },
+          "wave": "W6",
+          "source": "evidence/codex_w6/w6_mace_omol_fp32_and_charge.json",
+          "pointer": "/nve/timing/speedup_vs_first/fp32_cueq_fp64_e0/estimate"
+        },
+        {
+          "id": "W6-AIMNET2",
+          "tool": "AIMNet2 native FP32 with FP64 readout",
+          "mode": "bounded",
+          "baseline": {
+            "upstream_repo": "https://github.com/isayevlab/aimnetcentral",
+            "version_or_commit": "0.2.6",
+            "default_mode": "Promoted FP64 model, complete NVE steps",
+            "hardware": "NVIDIA RTX PRO 5000 72GB Blackwell",
+            "dataset_or_fixture": "960 atoms, rosuvastatin and 300 waters, 480 steps"
+          },
+          "speedup": 3.9380130673216613,
+          "parity_bounds": {
+            "hydrated_below_0_01_kcal_mol": 40,
+            "hydrated_n": 40,
+            "quantized_steps": 0,
+            "steps": 480
+          },
+          "wave": "W6",
+          "source": "evidence/codex_w6/w6_aimnet2_charge_and_precision.json",
+          "pointer": "/nve/timing/speedup_vs_first/fp32_native/estimate"
+        }
+      ]
+    },
+    "Regime_II": {
+      "name": "Conditional acceleration with domain checks",
+      "criterion": "Measure probe and fallback costs, coverage, and residual failures against the matched reference. Probe timings alone imply no speedup.",
+      "entries": [
+        {
+          "id": "det_select",
+          "tool": "Boltz-2",
+          "baseline": "Matched deterministic det_guard, same per-input seeds and resident timing",
+          "gate": "Check stereo, bonds and numerical tails, retry and recheck failures.",
+          "speedup": 1.1727815005281585,
+          "metrics": {
+            "policies": 22,
+            "requested": 60,
+            "returned": 60,
+            "joint_failures": 0,
+            "triggers": 53,
+            "dock_flags": 4,
+            "probe_median_ms": 1.5672389999999998,
+            "probe_total_s": 0.18869166799999998
+          },
+          "wave": "W1",
+          "source": "evidence/codex_w1/w1_selective_fallback_pareto.json",
+          "pointer": "/pareto_table/21"
+        },
+        {
+          "id": "cofactor_manifest",
+          "tool": "Φ_chem",
+          "baseline": "Archived batched W9 preflight, timing per case",
+          "gate": "Check required cofactor multiplicity against the entity manifest.",
+          "metrics": {
+            "omissions_caught": 33,
+            "omissions": 33,
+            "false_positives": 0,
+            "present": 33,
+            "median_us": 3.8052348484848486
+          },
+          "wave": "W9",
+          "source": "evidence/codex_w9/w9_metalloprotein_audit.json",
+          "pointer": "/contract_benchmark/preflight",
+          "related_pointers": [
+            "/summary/contracts"
+          ]
+        },
+        {
+          "id": "affinity_mask",
+          "tool": "Φ_meta",
+          "baseline": "Archived batched W9 mask inspection, timing per case",
+          "gate": "Verify direct ligand pairs in the affinity heads.",
+          "metrics": {
+            "masks_caught": 11,
+            "cases": 11,
+            "median_us": 6.828181818181818
+          },
+          "wave": "W9",
+          "source": "evidence/codex_w9/w9_metalloprotein_audit.json",
+          "pointer": "/contract_benchmark/mask",
+          "related_pointers": [
+            "/summary/mask_validation"
+          ]
+        },
+        {
+          "id": "stack_C",
+          "tool": "W5 public campaign replay",
+          "baseline": "Stack B, screening plus MD only on matched work",
+          "gate": "Replay independent stage controls. No linked cohort, total runtime or joint success probability.",
+          "speedup": 1.5951935910789454,
+          "metrics": {
+            "screening_plus_md_Wh_saved_pct": 9.99965287429372,
+            "screening_plus_md_s": 49.09769279099419,
+            "guarded_stereo": 18,
+            "stereo_n": 18
+          },
+          "wave": "W5",
+          "source": "evidence/codex_w5/public_campaign_comparison.json",
+          "pointer": "/stacks/C"
+        }
+      ]
+    },
+    "Regime_III": {
+      "name": "Uncertified transfer and ranking",
+      "criterion": "Any missed decision or contact loss invalidates a zero-violation claim. Keep the reference or require an independent endpoint oracle.",
+      "entries": [
+        {
+          "id": "multichain_transfer",
+          "tool": "Boltz-2 FP8 and BF16 multi-chain diffusion",
+          "baseline": "Matched resident FP32 at each seed, 15 targets with three samples each",
+          "limit": "The frozen ipTM >= 0.70 and mean contact Jaccard < 0.10 screen missed 8K4Q sample 0 in BF16 and medium. FP8 missed 1IRA and 9GOX on the same second seed.",
+          "metrics": {
+            "seeds": [
+              12011,
+              12012
+            ],
+            "medium_screen_violations": [
+              0,
+              2
+            ],
+            "targets": 15,
+            "fp8_12012_residuals": [
+              "1IRA/0",
+              "9GOX/0"
+            ],
+            "bf16_12012": {
+              "name": "8K4Q",
+              "sample": 0,
+              "native_contacts": 51,
+              "ref_kept": 30,
+              "kept": 0,
+              "ref_DockQ": 0.5580064132340086,
+              "DockQ": 0.005219643636138395,
+              "plddt": 86.92426681518555
+            },
+            "medium_12012": {
+              "name": "8K4Q",
+              "sample": 0,
+              "native_contacts": 51,
+              "ref_kept": 30,
+              "kept": 0,
+              "ref_DockQ": 0.5580064132340086,
+              "DockQ": 0.00544997454683005,
+              "plddt": 86.84592843055725
+            }
+          },
+          "wave": "W11",
+          "source": "evidence/codex_w11/w11_multichain_precision_pareto.json",
+          "pointer": "/replication/policies",
+          "related_pointers": [
+            "/comparison/boltz~1bf16_12012/paired/worst",
+            "/comparison/boltz~1medium_12012/paired/worst",
+            "/policies"
+          ]
+        },
+        {
+          "id": "resistance_order",
+          "tool": "Boltz-2 clinical resistance benchmark",
+          "baseline": "Eight primary matched assay comparisons",
+          "limit": "Two mutant drug orderings inverted and one measured loss was missed. Pose locking retained these discrepancies.",
+          "metrics": {
+            "pairs": 8,
+            "order_inversions": 2,
+            "missed_losses": 1,
+            "clashes": 0,
+            "mutant_poses": 120,
+            "BTK_C481S_alternative_minus_index": -1.002364456653595,
+            "KRAS_Y96D_alternative_minus_index": -0.5038041174411774,
+            "MET_D1228V_predicted_delta": 0.01000821590423584,
+            "MET_D1228V_measured_fold_loss_lower_bound": 2500
+          },
+          "wave": "W9",
+          "source": "evidence/codex_w9/w9_clinical_resistance_audit.json",
+          "pointer": "/summary"
+        }
+      ]
+    }
+  },
+  "source_sha256": {
+    "evidence/certificates/CERT-BOLTZ2-EXACT-GRAPH.json": "3fcc81a00deb83a657bca6d16eaa5b28b19b8c3e9ee9c185b605886ecd53986b",
+    "evidence/certificates/CERT-BOLTZGEN-EXACT-NATIVE.json": "0b02f15e603cb1cbfc4fb5a5e0005bfeeefa135a6f8189b17a97a23ead29788c",
+    "evidence/certificates/CERT-CHAI1-CACHED-LOW-2XMPS.json": "b1c02f89aac06b52f51989fd551efa5ee730d44f5a0e2ac0ff3d6ac42a1bf776",
+    "evidence/certificates/CERT-GPU4PYSCF-FP64-EXACT.json": "956ed849d47f1e6f77849f9a08cdd1a9a2052e3f267f54988d9c223c90c3acc9",
+    "evidence/certificates/CERT-GROMACS-FIXED-PME-4XMPS.json": "ab8351879146b2efed9e4236a8ddf2eb6a5429e19807c1ef4cbaa665c2ef962e",
+    "evidence/certificates/CERT-MACE-GUARDED-COMPILE.json": "358104a73be50c2a3e7f38a71d00b97f76b3c93e9150b5720e7eb8ec570d0026",
+    "evidence/certificates/CERT-UNIDOCK-OMP1-4XMPS.json": "990b7d1f967e63683e950fa1c2e44bf01cdb626517f7a2968b04b76b8de4f40a",
+    "evidence/codex_w1/w1_cofold_silent_traps.json": "cea96ad4c062fde5cb7c03a1856ab78d8f22fa9f009b534a0f9e46220c844691",
+    "evidence/codex_w1/w1_cofold_stereo_benchmark.json": "f196531db1d5e431ec094c7c23ec0f53961dd90a0b84d6901e88599e17586a96",
+    "evidence/codex_w1/w1_selective_fallback_pareto.json": "e01e6d6ffd1eb81e0e5ac467dab3526e9622530b30b12d66f1b3942219fec4d6",
+    "evidence/codex_w10/w10_ff_conversion_audit.json": "694d1fbbe2428ae5c13931ace6e02e878bd731fa8ca7318aa72ff52573b40947",
+    "evidence/codex_w10/w10_litpcba_and_tdc_hygiene.json": "0601dbdf14b2224869cc694f8db29060f6166609bf97d20092b901c11ee955bd",
+    "evidence/codex_w10/w10_openfe_and_lincs_audit.json": "ff75c8949ca06674b3170d108770a51f58569cb2d7f33d208149bb8e893937b5",
+    "evidence/codex_w11/w11_abag_decoy_audit.json": "7acbc0f6b70050e1e3baa8702bf65753096a50cd86e27dda35b0a48ea0d102cd",
+    "evidence/codex_w11/w11_gnina_litpcba_audit.json": "e62b9b8b5aeb20665773c081ea40812adc175ed3f63890b6397ea42c508df51a",
+    "evidence/codex_w11/w11_litpcba_label_check.json": "7c72b9152bcd69cc91656b8ace67369cd781502531bf72aa643d77b60d41f7ed",
+    "evidence/codex_w11/w11_multichain_precision_pareto.json": "14becb083f794b01f0aa341d7d2f9962a7900c4e2f3eeb6ee76a86b6feaaa350",
+    "evidence/codex_w2/w2_chem_seams_50drugs.json": "059ee067da804e9bc50b31fe8c1fa8bed8333f7bf74ad08d089eb073b3222841",
+    "evidence/codex_w2/w2_pipeline_seams.json": "625992ac67d220bee616ceb7480edb8c8dbfcfc125450ad0b8462bccef1229ce",
+    "evidence/codex_w2/w2_unidock_macrocycle_and_grid.json": "e5a1f80888e0731f7a56966767d48b0635e325948ccbdd640dfc0364261d4ee8",
+    "evidence/codex_w2/w2_vs_decision_impact_full.json": "7244e57b1577ecb58b14f58110f5b7e84a55a94de2bd3d5b0396d636c23a3b5f",
+    "evidence/codex_w3/w3_fairchem_uma_50drugs_and_qm.json": "d3973cf01978b2d7e42f6c39faa5bf0b3f3c6450533bdf12d051d27dc7923452",
+    "evidence/codex_w3/w3_inductor_modular_noncancel.json": "de37325fd7a5c9e126ea85082bbe9f71e6a94700582b9feeb2194190a6beace5",
+    "evidence/codex_w3/w3_mace_off23_fp32_exhaustion_and_fix.json": "1ccc90b0d8f9e4473231b9d025c9f4bb1968cdcd5b3c8f31eb62a6f166324e4a",
+    "evidence/codex_w4/w4_cycpeptmpdb4d_full_errata.json": "0e5c073db01f38e006b2cc550134b02aededc300beb6979a72245abb65afa43d",
+    "evidence/codex_w4/w4_md_precision_pbc_pme.json": "6809a6603257e38c0b66b2da88371c3e759bbb558443e9f6130a3751619c2e52",
+    "evidence/codex_w4/w4_openfe_audit.json": "3ea2357e64c8281cdece9e35f09ba0efbf717cc0fa9385fbf00ca8280e253067",
+    "evidence/codex_w5/public_campaign_comparison.json": "d6966a3a034222ee51e23d20ed6d4263972c715713c7f643506a7e228fc239a9",
+    "evidence/codex_w6/w6_aimnet2_charge_and_precision.json": "95c83a4bdec212a98d4c2022d95cde0bf27f0559cbe6c02cf94daf3bcfb4e55c",
+    "evidence/codex_w6/w6_gpu4pyscf_integrity.json": "3e511bf5ed9ebd4a0f2d32004ea46963d540dbb17ff31f0e8bb3262c021447b2",
+    "evidence/codex_w6/w6_mace_omol_fp32_and_charge.json": "4957c72db0fa48b5e7efd0b60b72b422d6e3e576089b638a14088e59d405b66d",
+    "evidence/codex_w7/w7_chemprop_v2_audit.json": "8dca4a226cc0acc633ac62704f6476d559d2599dab160b93295bd83f831ad7a5",
+    "evidence/codex_w7/w7_mdanalysis_prolif_seams.json": "3fdf1cf78467f55b18384383c8f7f325b6287cb7abdf3bcdd09ab5f7a7777139",
+    "evidence/codex_w7/w7_openff_nagl_charges.json": "06f3beafdf0f117c783558d93aa56c349e839e6cc3c66eadab04fd47302c8c24",
+    "evidence/codex_w8/w8_cognate_eutomer_distomer.json": "d03afbbeaa9a302b47f9c9920ae6474db7cfdc4a0f45882d68b91320598618f9",
+    "evidence/codex_w8/w8_foundry_rfd3_rf3_audit.json": "197c4683101f5e29707af4533cc7025c1cdfcd8e7344a3f4c9b6018353c5f29c",
+    "evidence/codex_w8/w8_litpcba_vs_enrichment.json": "e4a8c64a4c03a5301b8ae4b001b95b7e5e3c9a236a86a22bcd3b3efda080dd62",
+    "evidence/codex_w9/w9_clinical_resistance_audit.json": "af26902cc2b8f73eb82fe1a8256608691a164c246e7933854d5dc38e55ccb229",
+    "evidence/codex_w9/w9_covalent_drugs_audit.json": "f86923c328a41a6ea618a51994a6d904dfd2326749cacabb77ed216954b95a44",
+    "evidence/codex_w9/w9_metalloprotein_audit.json": "aab774d8beedc093fddc797f7789f4c5cb0792554c1827d77d65b863ad984ef9",
+    "evidence/codex_w9/w9_validation.json": "b49d99e6fe57c1454538f814a512362c78523620c4fadb7a27c79adf303f4ad0",
+    "evidence/findings_ledger.json": "a994810c2b9f69aff9ef9bc152450a4df051a46d5d3353b3baeb77803d390cb3"
+  }
+}

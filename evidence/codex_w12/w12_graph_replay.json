@@ -1,0 +1,554 @@
+{
+  "screen": {
+    "checked_poses": 1080,
+    "checked_ablation": 120,
+    "checked_scored_files": 360,
+    "checked_IFP": 480
+  },
+  "folds": {
+    "attempts": 99,
+    "checked_draws_and_initial": 600
+  },
+  "shells": {
+    "A": {
+      "p072": {
+        "stereo_error": false,
+        "inverted": false,
+        "key_differs": false,
+        "smiles_differs": false,
+        "max_bond_excess_A": 0.15187918218030605
+      },
+      "p112": {
+        "stereo_error": false,
+        "inverted": false,
+        "key_differs": false,
+        "smiles_differs": false,
+        "max_bond_excess_A": 0.11774955270916188
+      },
+      "p029": {
+        "stereo_error": false,
+        "inverted": false,
+        "key_differs": false,
+        "smiles_differs": false,
+        "max_bond_excess_A": 0.12403818909259279
+      },
+      "p040": {
+        "stereo_error": false,
+        "inverted": false,
+        "key_differs": false,
+        "smiles_differs": false,
+        "max_bond_excess_A": 0.06176613405199327
+      },
+      "p115": {
+        "stereo_error": false,
+        "inverted": false,
+        "key_differs": false,
+        "smiles_differs": false,
+        "max_bond_excess_A": 0.04577670404146028
+      },
+      "p067": {
+        "stereo_error": false,
+        "inverted": false,
+        "key_differs": false,
+        "smiles_differs": false,
+        "max_bond_excess_A": 0.06017534044227757
+      },
+      "p083": {
+        "stereo_error": false,
+        "inverted": false,
+        "key_differs": false,
+        "smiles_differs": false,
+        "max_bond_excess_A": 0.08659993524847676
+      },
+      "p086": {
+        "stereo_error": false,
+        "inverted": false,
+        "key_differs": false,
+        "smiles_differs": false,
+        "max_bond_excess_A": 0.05703986966849617
+      },
+      "p075": {
+        "stereo_error": false,
+        "inverted": false,
+        "key_differs": true,
+        "smiles_differs": true,
+        "max_bond_excess_A": 0.06345096178804077
+      },
+      "p071": {
+        "stereo_error": true,
+        "inverted": true,
+        "key_differs": true,
+        "smiles_differs": true,
+        "max_bond_excess_A": 0.09976311714806285
+      },
+      "p028": {
+        "stereo_error": false,
+        "inverted": false,
+        "key_differs": false,
+        "smiles_differs": false,
+        "max_bond_excess_A": 0.08257276342187492
+      },
+      "p087": {
+        "stereo_error": true,
+        "inverted": true,
+        "key_differs": true,
+        "smiles_differs": true,
+        "max_bond_excess_A": 0.06470624413503479
+      }
+    },
+    "B": {
+      "p027": {
+        "stereo_error": false,
+        "inverted": false,
+        "key_differs": false,
+        "smiles_differs": false,
+        "max_bond_excess_A": 0.048404783697494125
+      },
+      "p072": {
+        "stereo_error": false,
+        "inverted": false,
+        "key_differs": false,
+        "smiles_differs": false,
+        "max_bond_excess_A": 0.15398136543608865
+      },
+      "p112": {
+        "stereo_error": false,
+        "inverted": false,
+        "key_differs": false,
+        "smiles_differs": false,
+        "max_bond_excess_A": 0.11507052011891772
+      },
+      "p029": {
+        "stereo_error": false,
+        "inverted": false,
+        "key_differs": false,
+        "smiles_differs": false,
+        "max_bond_excess_A": 0.09345145711339575
+      },
+      "p010": {
+        "stereo_error": false,
+        "inverted": false,
+        "key_differs": false,
+        "smiles_differs": false,
+        "max_bond_excess_A": 0.048584650071416435
+      },
+      "p045": {
+        "stereo_error": false,
+        "inverted": false,
+        "key_differs": false,
+        "smiles_differs": false,
+        "max_bond_excess_A": 0.056890119211419066
+      },
+      "p024": {
+        "stereo_error": false,
+        "inverted": false,
+        "key_differs": false,
+        "smiles_differs": false,
+        "max_bond_excess_A": 0.07768665353563176
+      },
+      "p043": {
+        "stereo_error": false,
+        "inverted": false,
+        "key_differs": false,
+        "smiles_differs": false,
+        "max_bond_excess_A": 0.09223738829175843
+      },
+      "p071": {
+        "stereo_error": false,
+        "inverted": false,
+        "key_differs": false,
+        "smiles_differs": false,
+        "max_bond_excess_A": 0.10652764858459052
+      },
+      "p067": {
+        "stereo_error": false,
+        "inverted": false,
+        "key_differs": false,
+        "smiles_differs": false,
+        "max_bond_excess_A": 0.05865644540222248
+      },
+      "p095": {
+        "stereo_error": false,
+        "inverted": false,
+        "key_differs": false,
+        "smiles_differs": false,
+        "max_bond_excess_A": 0.1132131380027932
+      },
+      "p086": {
+        "stereo_error": false,
+        "inverted": false,
+        "key_differs": false,
+        "smiles_differs": false,
+        "max_bond_excess_A": 0.05574045760843882
+      }
+    },
+    "C": {
+      "p027": {
+        "stereo_error": false,
+        "inverted": false,
+        "key_differs": false,
+        "smiles_differs": false,
+        "max_bond_excess_A": 0.05444549273442889
+      },
+      "p112": {
+        "stereo_error": false,
+        "inverted": false,
+        "key_differs": false,
+        "smiles_differs": false,
+        "max_bond_excess_A": 0.10656032478795985
+      },
+      "p072": {
+        "stereo_error": false,
+        "inverted": false,
+        "key_differs": false,
+        "smiles_differs": false,
+        "max_bond_excess_A": 0.14969109114583778
+      },
+      "p024": {
+        "stereo_error": false,
+        "inverted": false,
+        "key_differs": false,
+        "smiles_differs": false,
+        "max_bond_excess_A": 0.08386265421193162
+      },
+      "p043": {
+        "stereo_error": false,
+        "inverted": false,
+        "key_differs": false,
+        "smiles_differs": false,
+        "max_bond_excess_A": 0.12773309883066797
+      },
+      "p029": {
+        "stereo_error": false,
+        "inverted": false,
+        "key_differs": false,
+        "smiles_differs": false,
+        "max_bond_excess_A": 0.12296375768057777
+      },
+      "p086": {
+        "stereo_error": false,
+        "inverted": false,
+        "key_differs": false,
+        "smiles_differs": false,
+        "max_bond_excess_A": 0.06323021650160654
+      },
+      "p045": {
+        "stereo_error": false,
+        "inverted": false,
+        "key_differs": false,
+        "smiles_differs": false,
+        "max_bond_excess_A": 0.06704497246579333
+      },
+      "p067": {
+        "stereo_error": false,
+        "inverted": false,
+        "key_differs": false,
+        "smiles_differs": false,
+        "max_bond_excess_A": 0.07036670201660145
+      },
+      "p010": {
+        "stereo_error": false,
+        "inverted": false,
+        "key_differs": false,
+        "smiles_differs": false,
+        "max_bond_excess_A": 0.04872113359834418
+      },
+      "p115": {
+        "stereo_error": false,
+        "inverted": false,
+        "key_differs": false,
+        "smiles_differs": false,
+        "max_bond_excess_A": 0.05058418622991412
+      },
+      "p040": {
+        "stereo_error": false,
+        "inverted": false,
+        "key_differs": false,
+        "smiles_differs": false,
+        "max_bond_excess_A": 0.04989239163167869
+      }
+    }
+  },
+  "MD": {
+    "A": {
+      "p072": {
+        "IFP_frames": 222,
+        "production_frames": 100,
+        "stereo_error": 0,
+        "inverted": 0,
+        "key_differs": 0,
+        "smiles_differs": 0,
+        "failed": 0
+      },
+      "p040": {
+        "IFP_frames": 222,
+        "production_frames": 100,
+        "stereo_error": 0,
+        "inverted": 0,
+        "key_differs": 0,
+        "smiles_differs": 0,
+        "failed": 0
+      },
+      "p087": {
+        "IFP_frames": 222,
+        "production_frames": 100,
+        "stereo_error": 100,
+        "inverted": 100,
+        "key_differs": 100,
+        "smiles_differs": 100,
+        "failed": 100
+      },
+      "p115": {
+        "IFP_frames": 222,
+        "production_frames": 100,
+        "stereo_error": 0,
+        "inverted": 0,
+        "key_differs": 0,
+        "smiles_differs": 0,
+        "failed": 0
+      },
+      "p075": {
+        "IFP_frames": 222,
+        "production_frames": 100,
+        "stereo_error": 0,
+        "inverted": 0,
+        "key_differs": 91,
+        "smiles_differs": 100,
+        "failed": 100
+      },
+      "p029": {
+        "IFP_frames": 222,
+        "production_frames": 100,
+        "stereo_error": 0,
+        "inverted": 0,
+        "key_differs": 0,
+        "smiles_differs": 0,
+        "failed": 0
+      }
+    },
+    "B": {
+      "p024": {
+        "IFP_frames": 222,
+        "production_frames": 100,
+        "stereo_error": 0,
+        "inverted": 0,
+        "key_differs": 0,
+        "smiles_differs": 0,
+        "failed": 0
+      },
+      "p029": {
+        "IFP_frames": 222,
+        "production_frames": 100,
+        "stereo_error": 0,
+        "inverted": 0,
+        "key_differs": 0,
+        "smiles_differs": 0,
+        "failed": 0
+      },
+      "p067": {
+        "IFP_frames": 222,
+        "production_frames": 100,
+        "stereo_error": 0,
+        "inverted": 0,
+        "key_differs": 0,
+        "smiles_differs": 0,
+        "failed": 0
+      },
+      "p027": {
+        "IFP_frames": 222,
+        "production_frames": 100,
+        "stereo_error": 0,
+        "inverted": 0,
+        "key_differs": 0,
+        "smiles_differs": 0,
+        "failed": 0
+      },
+      "p010": {
+        "IFP_frames": 222,
+        "production_frames": 100,
+        "stereo_error": 0,
+        "inverted": 0,
+        "key_differs": 0,
+        "smiles_differs": 0,
+        "failed": 0
+      },
+      "p043": {
+        "IFP_frames": 222,
+        "production_frames": 100,
+        "stereo_error": 0,
+        "inverted": 0,
+        "key_differs": 0,
+        "smiles_differs": 0,
+        "failed": 0
+      }
+    },
+    "C": {
+      "p040": {
+        "IFP_frames": 222,
+        "production_frames": 100,
+        "stereo_error": 0,
+        "inverted": 0,
+        "key_differs": 0,
+        "smiles_differs": 0,
+        "failed": 0
+      },
+      "p024": {
+        "IFP_frames": 222,
+        "production_frames": 100,
+        "stereo_error": 0,
+        "inverted": 0,
+        "key_differs": 0,
+        "smiles_differs": 0,
+        "failed": 0
+      },
+      "p043": {
+        "IFP_frames": 222,
+        "production_frames": 100,
+        "stereo_error": 0,
+        "inverted": 0,
+        "key_differs": 0,
+        "smiles_differs": 0,
+        "failed": 0
+      },
+      "p115": {
+        "IFP_frames": 222,
+        "production_frames": 100,
+        "stereo_error": 0,
+        "inverted": 0,
+        "key_differs": 0,
+        "smiles_differs": 0,
+        "failed": 0
+      },
+      "p029": {
+        "IFP_frames": 222,
+        "production_frames": 100,
+        "stereo_error": 0,
+        "inverted": 0,
+        "key_differs": 0,
+        "smiles_differs": 0,
+        "failed": 0
+      },
+      "p045": {
+        "IFP_frames": 222,
+        "production_frames": 100,
+        "stereo_error": 0,
+        "inverted": 0,
+        "key_differs": 0,
+        "smiles_differs": 0,
+        "failed": 0
+      }
+    },
+    "A_on_B": {
+      "p024": {
+        "IFP_frames": 222,
+        "production_frames": 100,
+        "stereo_error": 0,
+        "inverted": 0,
+        "key_differs": 0,
+        "smiles_differs": 0,
+        "failed": 0
+      },
+      "p029": {
+        "IFP_frames": 222,
+        "production_frames": 100,
+        "stereo_error": 0,
+        "inverted": 0,
+        "key_differs": 0,
+        "smiles_differs": 0,
+        "failed": 0
+      },
+      "p067": {
+        "IFP_frames": 222,
+        "production_frames": 100,
+        "stereo_error": 0,
+        "inverted": 0,
+        "key_differs": 0,
+        "smiles_differs": 0,
+        "failed": 0
+      },
+      "p027": {
+        "IFP_frames": 222,
+        "production_frames": 100,
+        "stereo_error": 0,
+        "inverted": 0,
+        "key_differs": 0,
+        "smiles_differs": 0,
+        "failed": 0
+      },
+      "p010": {
+        "IFP_frames": 222,
+        "production_frames": 100,
+        "stereo_error": 0,
+        "inverted": 0,
+        "key_differs": 0,
+        "smiles_differs": 0,
+        "failed": 0
+      },
+      "p043": {
+        "IFP_frames": 222,
+        "production_frames": 100,
+        "stereo_error": 0,
+        "inverted": 0,
+        "key_differs": 0,
+        "smiles_differs": 0,
+        "failed": 0
+      }
+    },
+    "C_on_B": {
+      "p024": {
+        "IFP_frames": 222,
+        "production_frames": 100,
+        "stereo_error": 0,
+        "inverted": 0,
+        "key_differs": 0,
+        "smiles_differs": 0,
+        "failed": 0
+      },
+      "p029": {
+        "IFP_frames": 222,
+        "production_frames": 100,
+        "stereo_error": 0,
+        "inverted": 0,
+        "key_differs": 0,
+        "smiles_differs": 0,
+        "failed": 0
+      },
+      "p067": {
+        "IFP_frames": 222,
+        "production_frames": 100,
+        "stereo_error": 0,
+        "inverted": 0,
+        "key_differs": 0,
+        "smiles_differs": 0,
+        "failed": 0
+      },
+      "p027": {
+        "IFP_frames": 222,
+        "production_frames": 100,
+        "stereo_error": 0,
+        "inverted": 0,
+        "key_differs": 0,
+        "smiles_differs": 0,
+        "failed": 0
+      },
+      "p010": {
+        "IFP_frames": 222,
+        "production_frames": 100,
+        "stereo_error": 0,
+        "inverted": 0,
+        "key_differs": 0,
+        "smiles_differs": 0,
+        "failed": 0
+      },
+      "p043": {
+        "IFP_frames": 222,
+        "production_frames": 100,
+        "stereo_error": 0,
+        "inverted": 0,
+        "key_differs": 0,
+        "smiles_differs": 0,
+        "failed": 0
+      }
+    }
+  }
+}

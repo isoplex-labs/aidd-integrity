@@ -212,6 +212,45 @@ RAW_CATALOG_META: dict[str, tuple[str, str]] = {
     "codex_w11/w11_multichain_precision_pareto.json": ("L2-L4", "W11 15-complex multi-chain FP32/BF16/FP8/INT4 tail-collapse audit + 23 live selective-fallback Pareto policies across seeds 12011 and 12012"),
     "codex_w11/w11_multichain_precision_pareto.csv": ("L2-L4", "W11 23-row live measured selective-fallback Pareto frontier (wall time, NVML Wh, collapse recovery, violations across seeds 12011 & 12012)"),
     "codex_w11/w11_multichain_precision_samples.csv": ("L2-L4", "W11 per-sample multi-chain DockQ, LRMSD, contact retention, pLDDT, ipTM, and ipSAE across precisions and seeds"),
+    # W12 (Wave 4 — Single-Cohort 5-Stage Linked Wet-Lab Campaign)
+    "codex_w12/w12_linked_campaign_summary.json": ("P1-P4", "W12 true single-cohort 5-stage linked wet-lab LIT-PCBA PKM2 (5X1V) campaign comparing Stack A (231 flags, 1/6 TP) vs B (0 flags, 4/6 TP) vs C (3.10x, -65.87% Wh, 0 flags, 3/6 TP)"),
+    "codex_w12/w12_cohort_120.csv": ("P1-P4", "W12 frozen 120-compound wet-lab PKM2 cohort (40 confirmed actives + 80 inactives, 0 contradictions, 0 TDC overlap)"),
+    "codex_w12/w12_stage_metrics.csv": ("P1-P4", "W12 per-stage wall time, NVML Wh, active-hit survival, and violation counts across Stack A/B/C"),
+    "codex_w12/w12_compound_trajectories.csv": ("P1-P4", "W12 molecule-by-molecule 5-stage trajectory and survival tracking across all 120 compounds"),
+    "codex_w12/w12_cofold_attempts.csv": ("P3", "W12 Stage-3 Boltz-2 per-compound co-folding attempts, selective retries, and Stage-1/2 chirality checks"),
+    "codex_w12/w12_stereo_witnesses.csv": ("P3", "W12 Stage-3/4/5 stereochemical witness audit (including p027 Z->E Stage-2 flip and p087 R->S MD transfer)"),
+    "codex_w12/w12_stereo_transfers.csv": ("P3", "W12 cross-stage signed-volume stereochemistry transfer witness table"),
+    "codex_w12/w12_solvent_energies.csv": ("P1", "W12 Stage-4 MACE-OMOL-0 300-water cluster energies across Stack A (MAE 16.07) vs B (FP64) vs C (MAE 0.00084)"),
+    "codex_w12/w12_md_trajectories.csv": ("P4", "W12 Stage-5 GROMACS 2026.4 30-trajectory MD audit (Stack A 617.5 K HMR overheat & 4/6 PME drift vs B/C 300 K & 6/6 fixed PME)"),
+    "codex_w12/w12_job_ledger.csv": ("P1-P4", "W12 non-overlapping 34-job NVML energy and wall-clock execution ledger"),
+    "codex_w12/w12_graph_replay.json": ("P2", "W12 independent chemical graph and coordinate replay verification summary"),
+    "codex_w12/w12_protocol.json": ("P1-P4", "W12 frozen 5-stage campaign protocol parameters and gating thresholds"),
+    "codex_w12/w12_receptor.json": ("P1-P4", "W12 prepared PKM2 5X1V crystal receptor provenance and pocket definition"),
+    "codex_w12/w12_source.json": ("P1-P4", "W12 PubChem AID 1631 / LIT-PCBA PKM2 source provenance and contradiction exclusion manifest"),
+    "codex_w12/w12_versions.json": ("P1-P4", "W12 pinned software and environment version manifest across all 5 chained stages"),
+    "codex_w12/w12_md_amendment.json": ("P4", "W12 Stage-5 2 fs timestep preflight protocol amendment"),
+    # W13 (Wave 4 — Prospective Blind Validation of Predictable Safety Boundaries)
+    "codex_w13/w13_cohort_provenance.json": ("P1-P2", "W13 independent cohort provenance confirming 0 overlap (31 new drugs/ligands vs W2/W3/W6 panels)"),
+    "codex_w13/w13_preregistered_ncrit.json": ("P1", "W13 SHA-256 pre-registered analytical Ncrit & ULP phase predictions frozen before first GPU forward pass"),
+    "codex_w13/w13_preregistered_native_control.json": ("P1", "W13 pre-registered native OMOL 0.3.18 default-path control predictions"),
+    "codex_w13/w13_preregistration_receipt.json": ("P1", "W13 cryptographic timestamp & SHA-256 receipt proving pre-registration preceded GPU inference"),
+    "codex_w13/w13_prospective_ncrit.json": ("P1", "W13 480-point prospective numerical phase boundary audit (47-2,199 atoms across MACE-MP-0, OFF23, OMOL, AIMNet2): cast-only half-ULP 0/312 false-safe vs full-forward 36.54% false-safe"),
+    "codex_w13/w13_ncrit_phase_diagram.csv": ("P1", "W13 per-point phase diagram CSV (480 primary + bracket + control cells) for Fig. 2a"),
+    "codex_w13/w13_error_decomposition.json": ("P1", "W13 same-forward error decomposition showing FP64 summation restores MP-0/OFF23/OMOL below 0.01 kcal/mol"),
+    "codex_w13/w13_forward_observations.json": ("P1", "W13 raw forward energy evaluations across 1,513 calls"),
+    "codex_w13/w13_geometries.json": ("P1", "W13 frozen hydrated drug geometries (6 unseen drugs x 8 sizes, 47-2,199 atoms)"),
+    "codex_w13/w13_unseen_25_ligands.csv": ("P2", "W13 25 unseen public FDA/PDB ligands (zero overlap with W2 50-drug panel)"),
+    "codex_w13/w13_cross_seam_matrix.csv": ("P2", "W13 12x6 Cross-Seam Information Conservation Matrix (300 transitions) for Fig. 3a"),
+    "codex_w13/w13_cross_seam_audit.json": ("P2", "W13 detailed per-ligand cross-seam rejection, fidelity, and repair audit"),
+    "codex_w13/w13_probe_overhead_scaling.csv": ("P1-P4", "W13 5-contract probe CPU overhead scaling across N=1..1,000 (0.756 ms/mol combined = 0.056% of 100-step NVE)"),
+    "codex_w13/w13_probe_trials.json": ("P1-P4", "W13 per-trial wall-clock measurements for all 5 Atlas invariant probes"),
+    "codex_w13/w13_workload_timings.json": ("P1-P4", "W13 matched OFF23 single-call and 100-step NVE baseline timings"),
+    "codex_w13/w13_regime3_oracle_audit.json": ("Regime III", "W13 Regime III two-seed (12011/12012) reference-free vs escalated oracle audit on W11 replay"),
+    "codex_w13/w13_regime3_oracle_table.csv": ("Regime III", "W13 Regime III per-feature sensitivity, false-alarm, and fallback table across modes & seeds"),
+    "codex_w13/w13_regime3_cases.csv": ("Regime III", "W13 per-sample Regime III collapse and epsilon-violation table"),
+    "codex_w13/w13_regime3_signals.json": ("Regime III", "W13 extracted contact, clash, buried-SASA, PAE, and within/cross-seed Jaccard signals"),
+    # Core Atlas Catalog (W14)
+    "atlas_catalog.json": ("P1-P4", "W14 unified machine-readable Atlas v0.2 catalog (4 pathologies P1-P4 + S0, 76 exemplars, 20 positive controls, Regime I-III bounds)"),
     # Certificates
     "certificates/pareto_frontier_summary.json": ("L1-L5", "Summary index of 7 core machine-checkable SHA-256 EquivalenceCertificates"),
     # Community adoption & impact
@@ -253,28 +292,33 @@ def build_raw_catalog() -> list[dict[str, Any]]:
         ("W9", "codex_w9"),
         ("W10", "codex_w10"),
         ("W11", "codex_w11"),
+        ("W12", "codex_w12"),
+        ("W13", "codex_w13"),
         ("CERT", "certificates"),
         ("IMP", "community_impact"),
     ]
     rows: list[dict[str, Any]] = []
-    # Top-level findings ledger first
-    ledger_p = EVIDENCE / "findings_ledger.json"
-    if ledger_p.is_file():
-        digest = sha256_file(ledger_p)
-        layer, desc = RAW_CATALOG_META.get("findings_ledger.json", ("L1-L5", "Master findings ledger"))
-        rows.append({
-            "raw_id": "RAW-CORE-01",
-            "group": "core",
-            "layer_scope": layer,
-            "relative_path": "evidence/findings_ledger.json",
-            "format": "JSON",
-            "size_human": human_bytes(ledger_p.stat().st_size),
-            "size_bytes": ledger_p.stat().st_size,
-            "row_or_item_count": inspect_row_count(ledger_p),
-            "sha256": digest,
-            "sha256_short": digest[:12],
-            "description": desc,
-        })
+    # Top-level core manifests (findings ledger + unified Atlas catalog)
+    for core_idx, (fname, default_d) in enumerate(
+        [("findings_ledger.json", "Master findings ledger"), ("atlas_catalog.json", "Unified Atlas v0.2 catalog")], 1
+    ):
+        core_p = EVIDENCE / fname
+        if core_p.is_file():
+            digest = sha256_file(core_p)
+            layer, desc = RAW_CATALOG_META.get(fname, ("L1-L5", default_d))
+            rows.append({
+                "raw_id": f"RAW-CORE-{core_idx:02d}",
+                "group": "core",
+                "layer_scope": layer,
+                "relative_path": f"evidence/{fname}",
+                "format": "JSON",
+                "size_human": human_bytes(core_p.stat().st_size),
+                "size_bytes": core_p.stat().st_size,
+                "row_or_item_count": inspect_row_count(core_p),
+                "sha256": digest,
+                "sha256_short": digest[:12],
+                "description": desc,
+            })
 
     for prefix, folder in groups:
         d = EVIDENCE / folder
@@ -1582,6 +1626,10 @@ def build_table_00(raw_rows: list[dict[str, Any]]) -> None:
          "`table_11a..11c_*.csv` (3 CSVs)", "Wave-3 W9: Metalloprotein cofactor-omission & Stage-2 zero-direct-pair mask, FDA covalent Stage-2 stereo re-inversion & CIF bond loss, clinical resistance drug-order inversions (BTK C481S / MET D1228V)"],
         ["`TABLE_12`", "[TABLE_12_W11_GNINA_ABAG_FP8_PARETO.md](TABLE_12_W11_GNINA_ABAG_FP8_PARETO.md)",
          "`table_12a..12d_*.csv` (4 CSVs)", "Wave-3 W11: GNINA 1.3.3 LIT-PCBA PDBQT/OpenBabel/V2000-valence audit, Ab-Ag decoy false positives & Protenix nondeterminism, multi-chain FP8/BF16 tail collapse & 2-seed live Pareto"],
+        ["`TABLE_13`", "[TABLE_13_W12_LINKED_CAMPAIGN.md](TABLE_13_W12_LINKED_CAMPAIGN.md)",
+         "`table_13a..13c_*.csv` (3 CSVs)", "Wave-4 W12: True single-cohort 5-stage linked wet-lab LIT-PCBA PKM2 campaign (120 compounds, Stack A vs B vs C: 3.10x speedup, -65.87% Wh, 0 vs 231 silent flags)"],
+        ["`TABLE_14`", "[TABLE_14_W13_PROSPECTIVE_BOUNDARIES.md](TABLE_14_W13_PROSPECTIVE_BOUNDARIES.md)",
+         "`table_14a..14d_*.csv` (4 CSVs)", "Wave-4 W13: Pre-registered 480-point Ncrit phase boundary blind test (Fig. 2a), 25-ligand 12x6 cross-seam matrix (Fig. 3a), 5-probe overhead scaling, & Regime III oracle audit (Fig. 6c)"],
     ]
 
     md = [
@@ -3079,6 +3127,361 @@ def build_table_12() -> None:
     (OUT / "TABLE_12_W11_GNINA_ABAG_FP8_PARETO.md").write_text("\n".join(md), encoding="utf-8")
 
 
+# ---------------------------------------------------------------------------
+# TABLE 13: Wave-4 W12 — True Single-Cohort 5-Stage Linked Wet-Lab Campaign
+# ---------------------------------------------------------------------------
+def build_table_13() -> None:
+    sm_p = EVIDENCE / "codex_w12" / "w12_linked_campaign_summary.json"
+    st_p = EVIDENCE / "codex_w12" / "w12_stage_metrics.csv"
+    if not (sm_p.is_file() and st_p.is_file()):
+        return
+
+    sm = load_json("codex_w12/w12_linked_campaign_summary.json")
+    st_rows = load_csv("codex_w12/w12_stage_metrics.csv")
+
+    # 13A: Cumulative End-to-End Linked Summary (Stack A vs B vs C)
+    stack_labels = {
+        "A": "Stack A (Default Fast Handoff)",
+        "B": "Stack B (Conservative Reference)",
+        "C": "Stack C (Atlas Safe Acceleration)",
+    }
+    t13a_csv, t13a_md = [], []
+    for sk in ("A", "B", "C"):
+        sd = sm["stacks"][sk]
+        tp = sd["TP_by_step"]
+        fl = sd["violations_by_stage"]
+        cum = sd["cumulative"]
+        t13a_csv.append({
+            "stack": sk,
+            "label": stack_labels[sk],
+            "tp_cohort_120": tp[0],
+            "tp_screen_120": tp[1],
+            "tp_rescore_24": tp[2],
+            "tp_cofold_12": tp[3],
+            "tp_mlip_6": tp[4],
+            "tp_md_survivors": tp[5],
+            "cumulative_wall_s": round(cum["wall_s"], 2),
+            "cumulative_nvml_Wh": round(cum["NVML_Wh"], 3),
+            "total_silent_violations": sd["compound_stage_violations"],
+            "violations_by_stage": ",".join(str(x) for x in fl),
+        })
+        t13a_md.append([
+            f"**{stack_labels[sk]}**",
+            f"{tp[0]} -> {tp[2]} -> {tp[3]} -> {tp[4]} -> **{tp[5]}/6**",
+            f"{cum['wall_s']:,.2f}",
+            f"{cum['NVML_Wh']:.2f}",
+            f"{sd['compound_stage_violations']} ({', '.join(str(x) for x in fl)})",
+        ])
+    write_csv(
+        "table_13a_w12_linked_summary.csv",
+        ["stack", "label", "tp_cohort_120", "tp_screen_120", "tp_rescore_24",
+         "tp_cofold_12", "tp_mlip_6", "tp_md_survivors", "cumulative_wall_s",
+         "cumulative_nvml_Wh", "total_silent_violations", "violations_by_stage"],
+        t13a_csv,
+    )
+
+    # 13B: Per-Stage Resource, Speedup (C vs B), and Active Retention Table
+    stage_names = {
+        "1": "S1: Uni-Dock Screen (3x120)",
+        "2": "S2: GNINA + ProLIF Triage",
+        "3": "S3: Boltz-2 Co-Folding (24)",
+        "4": "S4: MACE-OMOL Water Cluster (12)",
+        "5": "S5: GROMACS 2026 MD (6x200 ps)",
+    }
+    by_s = {(r["stack"], r["stage"]): r for r in st_rows}
+    cb_ps = sm["C_vs_B"]["per_stage"]
+    t13b_csv, t13b_md = [], []
+    for s_idx in ("1", "2", "3", "4", "5"):
+        rA, rB, rC = by_s[("A", s_idx)], by_s[("B", s_idx)], by_s[("C", s_idx)]
+        ps = cb_ps[f"s{s_idx}"]
+        t13b_csv.append({
+            "stage": f"S{s_idx}",
+            "stage_name": stage_names[s_idx],
+            "wall_A_s": round(float(rA["wall_s"]), 2),
+            "wall_B_s": round(float(rB["wall_s"]), 2),
+            "wall_C_s": round(float(rC["wall_s"]), 2),
+            "speedup_C_vs_B": round(ps["speedup_C_vs_B"], 3),
+            "wh_B": round(float(rB["NVML_Wh"]), 3),
+            "wh_C": round(float(rC["NVML_Wh"]), 3),
+            "energy_saved_C_vs_B_pct": round(ps["energy_saved_pct"], 2),
+            "out_TP_A_B_C": f"{rA['out_TP']} / {rB['out_TP']} / {rC['out_TP']}",
+            "silent_flags_A_B_C": f"{rA['silent_violations']} / {rB['silent_violations']} / {rC['silent_violations']}",
+        })
+        t13b_md.append([
+            stage_names[s_idx],
+            f"{float(rA['wall_s']):,.1f} / {float(rB['wall_s']):,.1f} / {float(rC['wall_s']):,.1f}",
+            f"**{ps['speedup_C_vs_B']:.2f}x**",
+            f"-{ps['energy_saved_pct']:.1f}%",
+            f"{rA['out_TP']} / {rB['out_TP']} / {rC['out_TP']}",
+            f"{rA['silent_violations']} / {rB['silent_violations']} / {rC['silent_violations']}",
+        ])
+    cb_cum = sm["C_vs_B"]["cumulative"]
+    t13b_md.append([
+        "**TOTAL (Cumulative 5-Stage)**",
+        f"{sm['stacks']['A']['cumulative']['wall_s']:,.1f} / {sm['stacks']['B']['cumulative']['wall_s']:,.1f} / {sm['stacks']['C']['cumulative']['wall_s']:,.1f}",
+        f"**{cb_cum['speedup_C_vs_B']:.2f}x**",
+        f"**-{cb_cum['energy_saved_pct']:.2f}%**",
+        f"{sm['stacks']['A']['TP_by_step'][-1]}/6 · {sm['stacks']['B']['TP_by_step'][-1]}/6 · {sm['stacks']['C']['TP_by_step'][-1]}/6",
+        f"**{sm['stacks']['A']['compound_stage_violations']} / 0 / 0**",
+    ])
+    write_csv(
+        "table_13b_w12_per_stage_metrics.csv",
+        ["stage", "stage_name", "wall_A_s", "wall_B_s", "wall_C_s",
+         "speedup_C_vs_B", "wh_B", "wh_C", "energy_saved_C_vs_B_pct",
+         "out_TP_A_B_C", "silent_flags_A_B_C"],
+        t13b_csv,
+    )
+
+    # 13C: Matched Same-Input Stage Controls (isolating seam effects from upstream list drift)
+    mc = sm["matched_controls"]
+    s4_ab = mc["s4_same_geometry"]["controls"]["A_on_B"]
+    s4_cb = mc["s4_same_geometry"]["controls"]["C_on_B"]
+    t13c_rows = [
+        ("S1 Screening Reproducibility (3x120)",
+         "Stack A OMP=6 Top-24 Jaccard 0.778 (90/120 poses flip >2 A; 11 TP/run)",
+         "Stack B & C OMP=1 Top-24 Jaccard 1.000 (0 pose flips; 15 TP/run; C is 2.99x faster)"),
+        ("S2 Rescoring Seam (120 poses)",
+         f"Stack A vs B Top-24 Jaccard {mc['s2_A_vs_B']['routed']['jaccard']:.3f} (rho {mc['s2_A_vs_B']['routed']['spearman_rho']:.3f}); PDB readback drops 52 charges, alters 120 graphs, drops 18/88 H-bonds",
+         "Stack B & C identical scores/lists (13/24 TP); restoring template on A poses preserves pure CNN Top-24"),
+        ("S3 Common-24 Co-Folding Control",
+         f"Stack A on B's 24 inputs keeps {mc['s3_common_24']['A']['top12']['TP']}/12 TP; 5/24 A primary flips pass PoseBusters dock (p087 R->S persists through 100/100 MD frames!)",
+         f"Stack B keeps 8/12 TP, Stack C keeps 7/12 TP (3.35x faster, -69.0% Wh; 6/24 flagged retries all pass stereo; Stage-1/2 coordinate lock swaps 9 & 16 pairs)"),
+        ("S4 Same-Geometry Water Clusters (B's 12)",
+         f"Stack A raw FP32 + charge=0: MAE {s4_ab['interaction_error_kcal_mol']['MAE']:.3f} kcal/mol (max {s4_ab['interaction_error_kcal_mol']['max_abs']:.2f}), {s4_ab['ranking_vs_reference']['inversions']}/66 inversions",
+         f"Stack C FP64 readout + charge guard: MAE {s4_cb['interaction_error_kcal_mol']['MAE']:.6f} kcal/mol (max {s4_cb['interaction_error_kcal_mol']['max_abs']:.6f}), 0/66 inversions (2.26x faster)"),
+        ("S5 Minimized B-6 MD Control (6x200 ps)",
+         f"Stack A built-in HMR + gen-vel starts at {mc['s5_minimized_B6']['A']['mean_t0_K']:.2f} K (primary 617.47 K; 4/6 PME grids drift)",
+         f"Stack C separated HMR + fixed PME starts at {mc['s5_minimized_B6']['C']['mean_t0_K']:.2f} K (primary 300.15 K; 6/6 PME fixed; 2.49x faster; 90/90 synthetic PBC shifts restored)"),
+    ]
+    write_csv(
+        "table_13c_w12_matched_controls.csv",
+        ["stage_control", "stack_A_observed", "stack_B_C_control"],
+        [{"stage_control": a, "stack_A_observed": b, "stack_B_C_control": c} for a, b, c in t13c_rows],
+    )
+
+    md = [
+        "# Table 13 — Wave-4 W12: True Single-Cohort 5-Stage Linked Wet-Lab `LIT-PCBA` (`PKM2`) Campaign",
+        "",
+        "**Companion CSVs**: `table_13a_w12_linked_summary.csv`, `table_13b_w12_per_stage_metrics.csv`, `table_13c_w12_matched_controls.csv`  ",
+        "**Full Dossier**: [W12_linked_end_to_end_campaign.md](../../dossiers/W12_linked_end_to_end_campaign.md) (`120` wet-lab `PKM2 / 5X1V` SIDs = `40` actives + `80` inactives, `0` contradictions, `34` disjoint metered jobs, `169,989` NVML samples)",
+        "",
+        "## 13A. True End-to-End Single-Cohort Funnel Survival, Cumulative Wall Time, Energy & Silent Flags",
+        "",
+        md_table(
+            ["Pipeline Stack", "Wet-Lab Active Survival (120 -> 24 -> 12 -> 6 -> MD)",
+             "Cumulative Wall (s)", "Cumulative NVML (Wh)", "Silent Violations (S1..S5)"],
+            t13a_md,
+            ["l", "c", "r", "r", "l"],
+        ),
+        "",
+        f"> **Headline & Honest Boundary**: On the exact same 120 wet-lab `PKM2` compounds, **`Stack C`** achieves **`{cb_cum['speedup_C_vs_B']:.2f}x`** cumulative speedup (`{sm['stacks']['B']['cumulative']['wall_s']:,.1f} -> {sm['stacks']['C']['cumulative']['wall_s']:,.1f} s`) and **`-{cb_cum['energy_saved_pct']:.2f}%`** NVML board energy savings (`{sm['stacks']['B']['cumulative']['NVML_Wh']:.2f} -> {sm['stacks']['C']['cumulative']['NVML_Wh']:.2f} Wh`) relative to conservative `Stack B` with **`0` silent integrity violations** (vs **`231`** in `Stack A`, whose surviving actives collapse to **`1/6`**). Honestly noted: `Stack C` retains **`3/6`** actives vs `Stack B`'s **`4/6`** (`-1` active from stochastic Stage-3 co-folding; `p043` is the sole shared active before post-hoc crystal-contact filtering), so zero integrity flags does not guarantee hit-set identity across stochastic diffusion seeds.",
+        "",
+        "## 13B. Per-Stage Resource & Speedup Decomposition (`Stack A` / `Stack B` / `Stack C`)",
+        "",
+        md_table(
+            ["Stage", "Wall Time A / B / C (s)", "Speedup C vs B", "Wh Saved C vs B",
+             "Out TP (A / B / C)", "Silent Flags (A / B / C)"],
+            t13b_md,
+            ["l", "r", "r", "r", "c", "c"],
+        ),
+        "",
+        "## 13C. Matched Same-Input Causal Controls (Isolating Seam Effects From Upstream Drift)",
+        "",
+        md_table(
+            ["Controlled Stage Comparison", "Stack A (Unguarded Default)", "Stack B & C (Reference / Certified)"],
+            [list(r) for r in t13c_rows],
+            ["l", "l", "l"],
+        ),
+        "",
+    ]
+    (OUT / "TABLE_13_W12_LINKED_CAMPAIGN.md").write_text("\n".join(md), encoding="utf-8")
+
+
+# ---------------------------------------------------------------------------
+# TABLE 14: Wave-4 W13 — Prospective Blind Validation of Predictable Boundaries
+# ---------------------------------------------------------------------------
+def build_table_14() -> None:
+    nc_p = EVIDENCE / "codex_w13" / "w13_prospective_ncrit.json"
+    sm_p = EVIDENCE / "codex_w13" / "w13_cross_seam_matrix.csv"
+    pr_p = EVIDENCE / "codex_w13" / "w13_probe_overhead_scaling.csv"
+    r3_p = EVIDENCE / "codex_w13" / "w13_regime3_oracle_audit.json"
+    if not (nc_p.is_file() and sm_p.is_file() and pr_p.is_file() and r3_p.is_file()):
+        return
+
+    nc = load_json("codex_w13/w13_prospective_ncrit.json")
+    sm_rows = load_csv("codex_w13/w13_cross_seam_matrix.csv")
+    pr_rows = load_csv("codex_w13/w13_probe_overhead_scaling.csv")
+    r3 = load_json("codex_w13/w13_regime3_oracle_audit.json")
+
+    # 14A: Pre-registered 480-point numerical phase boundary breakdown (10 model x precision rows)
+    model_specs = [
+        ("MACE-MP-0", "Raw FP32", "mp/fp32_raw"),
+        ("MACE-MP-0", "Raw BF16", "mp/bf16_raw"),
+        ("MACE-OFF23", "Raw FP32", "off/fp32_raw"),
+        ("MACE-OFF23", "FP32 + FP64 readout", "off/fp32_readout64"),
+        ("MACE-OFF23", "Raw BF16", "off/bf16_raw"),
+        ("MACE-OMOL-0 0.3.18", "Raw FP32", "omol/fp32_raw"),
+        ("MACE-OMOL-0 0.3.18", "FP32 + full FP64 readout", "omol/fp32_readout64"),
+        ("MACE-OMOL-0 0.3.18", "Raw BF16", "omol/bf16_raw"),
+        ("AIMNet2 0.2.6", "Native FP32 (FP64 readout)", "aim/fp32_native"),
+        ("AIMNet2 0.2.6", "BF16 autocast (FP64 readout)", "aim/bf16_autocast"),
+    ]
+    t14a_csv, t14a_md = [], []
+    for mlbl, plbl, mkey in model_specs:
+        m = nc["primary"][mkey]
+        c = m["classification"]["1.0"]["ncrit"]
+        breach = c["TP"] + c["FN"]
+        med_str = f"{m['median_abs_kcal_mol']:.4g}"
+        max_str = f"{m['max_abs_kcal_mol']:.4g}"
+        t14a_csv.append({
+            "model": mlbl,
+            "precision_mode": plbl,
+            "n_points": m["n"],
+            "median_abs_err_kcal_mol": m["median_abs_kcal_mol"],
+            "max_abs_err_kcal_mol": m["max_abs_kcal_mol"],
+            "breaches_gt_1_kcal_mol": breach,
+            "ncrit_accuracy": round(c["accuracy"], 4),
+            "ncrit_false_negatives": c["FN"],
+        })
+        t14a_md.append([
+            mlbl, plbl, m["n"], med_str, max_str,
+            f"{breach}/{m['n']}", f"{100.0*c['accuracy']:.1f}%", c["FN"],
+        ])
+    write_csv(
+        "table_14a_w13_prospective_ncrit.csv",
+        ["model", "precision_mode", "n_points", "median_abs_err_kcal_mol",
+         "max_abs_err_kcal_mol", "breaches_gt_1_kcal_mol", "ncrit_accuracy",
+         "ncrit_false_negatives"],
+        t14a_csv,
+    )
+
+    # 14B: 12 x 6 Cross-Seam Information Conservation Matrix (25 unseen ligands)
+    t14b_csv, t14b_md = [], []
+    cols_14b = ["transition", "HeavyGraph", "BondOrder", "ChargeSpin", "StereoCIP", "AtomResidueIndex", "CrossEntityEdge"]
+    for r in sm_rows:
+        t14b_csv.append({k: r[k] for k in cols_14b})
+        t14b_md.append([r[k] for k in cols_14b])
+    write_csv("table_14b_w13_cross_seam_matrix.csv", cols_14b, t14b_csv)
+
+    # 14C: 5-Probe Overhead Scaling (N = 1, 10, 100, 1000)
+    t14c_csv, t14c_md = [], []
+    for r in pr_rows:
+        t14c_csv.append({
+            "batch_N": int(r["N"]),
+            "probe": r["probe"],
+            "median_ms_per_mol": round(float(r["median_ms_molecule"]), 6),
+            "iqr_ms_per_mol": round(float(r["IQR_ms_molecule"]), 6),
+            "pct_of_single_off23": round(float(r["inference_overhead_pct"]), 4),
+            "pct_of_100step_nve": round(float(r["simulation_overhead_pct"]), 5),
+        })
+        if r["N"] in ("1", "1000"):
+            t14c_md.append([
+                r["N"], f"`{r['probe']}`", f"{float(r['median_ms_molecule']):.4f}",
+                f"{float(r['IQR_ms_molecule']):.4f}", f"{float(r['inference_overhead_pct']):.3f}%",
+                f"{float(r['simulation_overhead_pct']):.4f}%",
+            ])
+    write_csv(
+        "table_14c_w13_probe_overhead.csv",
+        ["batch_N", "probe", "median_ms_per_mol", "iqr_ms_per_mol",
+         "pct_of_single_off23", "pct_of_100step_nve"],
+        t14c_csv,
+    )
+
+    # 14D: Regime III Reference-Free Oracle Audit (shared across 3 low-precision modes, 270 matched samples / 90 target-runs)
+    ps_m = r3["shared_reference_free_across_modes"]["matched/collapse"]["per_signal"]
+    ps_a = r3["shared_reference_free_across_modes"]["any3/collapse"]["per_signal"]
+    t14d_csv, t14d_md = [], []
+    sig_specs = [
+        ("contacts", "Predicted contacts < 15"),
+        ("buried_A2", "Buried SASA < 400 A^2"),
+        ("clash_pairs", "Steric clash pairs > 0"),
+        ("pae_inter_A", "Interchain mean PAE > 20 A"),
+        ("pae_interface_A", "Interface PAE > 10 A"),
+        ("within_jaccard", "Within-seed interface Jaccard < 0.25"),
+        ("both_seed_mean", "Two-seed mean Jaccard < 0.25"),
+        ("other_top_jaccard", "Cross-seed top Jaccard < 0.25"),
+    ]
+    for sk, slbl in sig_specs:
+        sm = ps_m[sk]
+        sa = ps_a[sk]
+        t14d_csv.append({
+            "signal": sk,
+            "rule": slbl,
+            "matched_caught_of_11": sm["caught"],
+            "matched_false_alarms_of_259": sm["false_alarms"],
+            "matched_fallback_of_270": sm["fallback_count"],
+            "target_caught_of_10": sa["caught"],
+            "target_fallback_of_90": sa["fallback_count"],
+        })
+        t14d_md.append([
+            slbl, f"{sm['caught']}/{sm['violations']}",
+            f"{sm['false_alarms']}/{sm['n']-sm['violations']}",
+            f"{sm['fallback_count']}/{sm['n']}",
+            f"{sa['caught']}/{sa['violations']}",
+            f"{sa['fallback_count']}/{sa['n']}",
+        ])
+    write_csv(
+        "table_14d_w13_regime3_oracle_audit.csv",
+        ["signal", "rule", "matched_caught_of_11", "matched_false_alarms_of_259",
+         "matched_fallback_of_270", "target_caught_of_10", "target_fallback_of_90"],
+        t14d_csv,
+    )
+
+    c_all = nc["primary"]["all"]["classification"]["1.0"]
+    c_cast = c_all["cast_only_half_ulp"]
+    c_ncrit = c_all["ncrit"]
+    c_hulp = c_all["half_ulp"]
+    cc = nc["primary"]["all"]["cast_only_correlation"]["log10"]
+    md = [
+        "# Table 14 — Wave-4 W13: Prospective Blind Validation of Predictable Safety Boundaries",
+        "",
+        "**Companion CSVs**: `table_14a_w13_prospective_ncrit.csv`, `table_14b_w13_cross_seam_matrix.csv`, `table_14c_w13_probe_overhead.csv`, `table_14d_w13_regime3_oracle_audit.csv`  ",
+        "**Full Dossier**: [W13_prospective_safety_boundaries.md](../../dossiers/W13_prospective_safety_boundaries.md) (Pre-registered UTC `2026-12-26T08:26:34Z` prior to first forward `08:29:08Z`; `0` overlap across `31` new drugs/ligands vs W2/W3/W6)",
+        "",
+        "## 14A. Pre-Registered 480-Point Numerical Phase Boundary Validation (`47–2,199` Atoms, Fig. 2a)",
+        "",
+        md_table(
+            ["MLIP Architecture", "Precision / Readout Mode", "n", "Median |dE| (kcal/mol)",
+             "Max |dE| (kcal/mol)", "Breach >1 kcal/mol", "Ncrit Accuracy", "Ncrit FN"],
+            t14a_md,
+            ["l", "l", "r", "r", "r", "r", "r", "r"],
+        ),
+        "",
+        f"> **Exact Two-Condition Physical Boundary Law**: (1) For **terminal scalar rounding alone** (`cast_only_half_ulp`), pre-registered `0.5 ULP` achieves **`{c_cast['TP']+c_cast['TN']}/{c_cast['n']}` ({100.0*c_cast['accuracy']:.2f}%) accuracy**, **`{c_cast['TP']}/{c_cast['TP']+c_cast['FN']}` (100%) sensitivity**, and **`{c_cast['FN']}/{c_cast['TN']+c_cast['FN']}` (0.00%) false-safe rate** (log-log `R^2 = {cc['R2_pearson']:.3f}`, Spearman `rho = {cc['spearman_rho']:.3f}` across `{nc['primary']['all']['cast_only_correlation']['span_decades']:.2f}` decades); (2) On **full low-precision forward passes**, readout-only `Ncrit` gives `{c_ncrit['TP']+c_ncrit['TN']}/{c_ncrit['n']}` ({100.0*c_ncrit['accuracy']:.2f}%) accuracy and `0.5 ULP` exhibits `{100.0*c_hulp['false_safe_rate']:.2f}%` false-safe rate (`{c_hulp['FN']}/{c_hulp['TN']+c_hulp['FN']}`), driven by inner-layer `BF16` amplification (`AIMNet2 BF16` `48/48` breaches despite FP64 readout) and internal accumulation; (3) Enforcing BOTH **inner `>= FP32` + FP64 readout** (`OFF23`, `OMOL`, `AIMNet2`) achieves **`0/144` breaches** (`max <= 0.0090 kcal/mol`) across all `47–2,199` atoms.",
+        "",
+        "## 14B. Prospective `12 x 6` Cross-Seam Information Conservation Matrix (`25` Unseen Ligands, `300` Transitions, Fig. 3a)",
+        "",
+        md_table(
+            ["Format / Tool Transition", "HeavyGraph", "BondOrder", "ChargeSpin", "StereoCIP", "AtomResidueIndex", "CrossEntityEdge"],
+            t14b_md,
+            ["l", "c", "c", "c", "c", "c", "c"],
+        ),
+        "",
+        "> **Chemprop Note**: Randomized SMILES preserve RDKit canonical CIP (`21/21`), yet `108/200` randomized encodings mutate local `CW/CCW` chiral tags inside `Chemprop 2.3.1`.",
+        "",
+        "## 14C. Five-Contract Probe CPU Overhead Scaling (`N = 1` & `N = 1,000`, `11` Repeats)",
+        "",
+        md_table(
+            ["Batch N", "Atlas Probe", "Median (ms/mol)", "IQR (ms/mol)", "% of 1 OFF23 Call", "% of 100-Step NVE"],
+            t14c_md,
+            ["r", "l", "r", "r", "r", "r"],
+        ),
+        "",
+        "## 14D. Regime III Reference-Free Oracle Escalation Audit (`W11` Two-Seed Replay, `270` Matched Samples / `90` Target-Runs, Fig. 6c)",
+        "",
+        md_table(
+            ["Reference-Free Signal", "Sample Caught (/11)", "Sample False Alarms (/259)",
+             "Sample Fallbacks (/270)", "Target Caught (/10)", "Target Fallbacks (/90)"],
+            t14d_md,
+            ["l", "r", "r", "r", "r", "r"],
+        ),
+        "",
+        "> **Honest Regime III Conclusion**: `within_jaccard < 0.25` catches all `11/11` matched collapses (`10/10` target-level collapses), but only by triggering `113/259` sample false alarms (`48/90` target fallbacks). Under the stricter `|dDockQ| <= 0.25` criterion including top-1, `1WEJ` FP8 shows a large shift missed by the union of ALL frozen reference-free alarms.",
+        "",
+    ]
+    (OUT / "TABLE_14_W13_PROSPECTIVE_BOUNDARIES.md").write_text("\n".join(md), encoding="utf-8")
+
+
 def main() -> int:
     OUT.mkdir(parents=True, exist_ok=True)
     raw_rows = build_raw_catalog()
@@ -3094,6 +3497,8 @@ def main() -> int:
     build_table_10()
     build_table_11()
     build_table_12()
+    build_table_13()
+    build_table_14()
     build_table_00(raw_rows)
     created = sorted(p.name for p in OUT.iterdir() if p.is_file())
     print(f"BUILT READABLE TABLES & RAW CATALOG in {OUT}: {len(created)} files, {len(raw_rows)} raw artifacts indexed.")

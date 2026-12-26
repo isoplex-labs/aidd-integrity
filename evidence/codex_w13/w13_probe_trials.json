@@ -1,0 +1,2731 @@
+{
+  "cpu": "AMD EPYC 9K65 192-Core Processor",
+  "threads": {
+    "OMP_NUM_THREADS": "1",
+    "MKL_NUM_THREADS": "1",
+    "OPENBLAS_NUM_THREADS": "1"
+  },
+  "versions": {
+    "python": "3.12.13",
+    "rdkit": "2026.9.3",
+    "gemmi": "0.7.5",
+    "numpy": "2.5.5",
+    "openmm": "8.6.1"
+  },
+  "workload_sha256": "5843fefc69577f2e8207b4c87cf49aef9bdf27bc78aa233d8b8e9e9676f7ab94",
+  "inputs": {
+    "molecules": {
+      "Rivaroxaban": {
+        "atoms": 47,
+        "bonds": 50,
+        "ring_bonds": 22,
+        "mmcif_sha256": "c61cdce6dd2110ed9b80274472f5967bf4bca7741a9e3be2f8774fa27915afeb",
+        "seed": 2728811414183813989,
+        "prng_draw": 26653272
+      },
+      "Lorlatinib": {
+        "atoms": 49,
+        "bonds": 52,
+        "ring_bonds": 25,
+        "mmcif_sha256": "0a02cd4e7db0840c7a7cc6882a57105af33570e32dd7bbd64c385470579e1b15",
+        "seed": 15114988710991864539,
+        "prng_draw": 1192063378
+      },
+      "Finasteride": {
+        "atoms": 63,
+        "bonds": 66,
+        "ring_bonds": 20,
+        "mmcif_sha256": "92dc51b2007978942c6f18cc5cdd9c768ad1c731c9c5a7e7d834acdede43a8ce",
+        "seed": 10352267545386688202,
+        "prng_draw": 2103188232
+      },
+      "Lopinavir": {
+        "atoms": 94,
+        "bonds": 97,
+        "ring_bonds": 24,
+        "mmcif_sha256": "18d06fd1cae44dcddf978d71bfc261d445d157c8d488df79d1ea1c5cfd592a3c",
+        "seed": 3857423159038338480,
+        "prng_draw": 1015359568
+      },
+      "Venetoclax": {
+        "atoms": 111,
+        "bonds": 118,
+        "ring_bonds": 46,
+        "mmcif_sha256": "f2ee31856c342821c532c7e699cfc4793f26fe54a3b8981ee177e4a08d552805",
+        "seed": 11099955614828375254,
+        "prng_draw": 1003550789
+      },
+      "Paclitaxel": {
+        "atoms": 113,
+        "bonds": 119,
+        "ring_bonds": 38,
+        "mmcif_sha256": "d7b2eaeda2916e6481fab12f65bf5c06ee8bca4003befb3177c3e784122f0b1d",
+        "seed": 15976280631168333099,
+        "prng_draw": 1915082007
+      }
+    },
+    "ff19SB_xml_sha256": "086bfdb1c05e7d5cb1d330e6c39fab5056a95e89492cdbd3044c746db13e9d09",
+    "grid_index": 0,
+    "grid_sha256": "d7ab1b2a27f7252709bd99804e68b8d70f50cfeb8a5493004fd2df6ff26c35bc",
+    "pointenergy_mdp": "; Single point energy\nnsteps                   = 0      ; Perform no MD steps\nnstenergy                = 1000   ; Write energies to .EDR file\ncontinuation             = yes    ; Do not apply constraints at start\ncutoff-scheme            = verlet ; Use a Verlet pair list for cutoffs\n\n; Force field configuration\ndisp-corr                = Ener\npbc                      = xyz\nconstraints              = h-bonds\ncoulombtype              = PME\nrcoulomb                 = 0.9\ncoulomb-modifier         = None\nfourier-spacing          = 0.12\newald-rtol               = 1e-4\nvdwtype                  = cutoff\nrvdw                     = 0.9\nvdw-modifier             = Potential-switch\nrvdw-switch              = 0.8\n",
+    "scope": "Components are a synthetic audit bundle. The force-field metadata fixtures are independent of the dry NVE simulation."
+  },
+  "negative_controls_detected": {
+    "chem_graph": true,
+    "chem_stereo": true,
+    "charge": true,
+    "ring": true,
+    "slope": true,
+    "margin": true,
+    "ncrit": true,
+    "mask": true,
+    "grid": true,
+    "mdp": true,
+    "manifest": true,
+    "rng": true,
+    "schema": true
+  },
+  "order_seed": 134140,
+  "trials": [
+    {
+      "N": 100,
+      "probe": "Phi_chem",
+      "replicate": 0,
+      "wall_ns": 42528364,
+      "passed": 100,
+      "inference_ns": 1133311083,
+      "simulation_ns": 135791155948,
+      "warm_simulation_ns": 116051077500.0
+    },
+    {
+      "N": 100,
+      "probe": "Phi_num",
+      "replicate": 0,
+      "wall_ns": 31960,
+      "passed": 100,
+      "inference_ns": 1133311083,
+      "simulation_ns": 135791155948,
+      "warm_simulation_ns": 116051077500.0
+    },
+    {
+      "N": 1,
+      "probe": "Phi_chem",
+      "replicate": 0,
+      "wall_ns": 323660,
+      "passed": 1,
+      "inference_ns": 11158003,
+      "simulation_ns": 2269751646,
+      "warm_simulation_ns": 1144472250.0
+    },
+    {
+      "N": 100,
+      "probe": "all_five",
+      "replicate": 0,
+      "wall_ns": 74037894,
+      "passed": 100,
+      "inference_ns": 1133311083,
+      "simulation_ns": 135791155948,
+      "warm_simulation_ns": 116051077500.0
+    },
+    {
+      "N": 10,
+      "probe": "Phi_chem",
+      "replicate": 0,
+      "wall_ns": 4116107,
+      "passed": 10,
+      "inference_ns": 112868628,
+      "simulation_ns": 13866314653,
+      "warm_simulation_ns": 11552712750.0
+    },
+    {
+      "N": 1000,
+      "probe": "Phi_phys",
+      "replicate": 0,
+      "wall_ns": 16478290,
+      "passed": 1000,
+      "inference_ns": 11337735633,
+      "simulation_ns": 1355039568898,
+      "warm_simulation_ns": 1161034725000.0
+    },
+    {
+      "N": 10,
+      "probe": "Phi_num",
+      "replicate": 0,
+      "wall_ns": 6120,
+      "passed": 10,
+      "inference_ns": 112868628,
+      "simulation_ns": 13866314653,
+      "warm_simulation_ns": 11552712750.0
+    },
+    {
+      "N": 1,
+      "probe": "Phi_num",
+      "replicate": 0,
+      "wall_ns": 790,
+      "passed": 1,
+      "inference_ns": 11158003,
+      "simulation_ns": 2269751646,
+      "warm_simulation_ns": 1144472250.0
+    },
+    {
+      "N": 1,
+      "probe": "all_five",
+      "replicate": 0,
+      "wall_ns": 629530,
+      "passed": 1,
+      "inference_ns": 11158003,
+      "simulation_ns": 2269751646,
+      "warm_simulation_ns": 1144472250.0
+    },
+    {
+      "N": 1000,
+      "probe": "Phi_meta",
+      "replicate": 0,
+      "wall_ns": 109513983,
+      "passed": 1000,
+      "inference_ns": 11337735633,
+      "simulation_ns": 1355039568898,
+      "warm_simulation_ns": 1161034725000.0
+    },
+    {
+      "N": 10,
+      "probe": "Phi_det",
+      "replicate": 0,
+      "wall_ns": 103749,
+      "passed": 10,
+      "inference_ns": 112868628,
+      "simulation_ns": 13866314653,
+      "warm_simulation_ns": 11552712750.0
+    },
+    {
+      "N": 100,
+      "probe": "Phi_phys",
+      "replicate": 0,
+      "wall_ns": 1691869,
+      "passed": 100,
+      "inference_ns": 1133311083,
+      "simulation_ns": 135791155948,
+      "warm_simulation_ns": 116051077500.0
+    },
+    {
+      "N": 1,
+      "probe": "Phi_phys",
+      "replicate": 0,
+      "wall_ns": 17920,
+      "passed": 1,
+      "inference_ns": 11158003,
+      "simulation_ns": 2269751646,
+      "warm_simulation_ns": 1144472250.0
+    },
+    {
+      "N": 1,
+      "probe": "Phi_det",
+      "replicate": 0,
+      "wall_ns": 16040,
+      "passed": 1,
+      "inference_ns": 11158003,
+      "simulation_ns": 2269751646,
+      "warm_simulation_ns": 1144472250.0
+    },
+    {
+      "N": 1000,
+      "probe": "Phi_det",
+      "replicate": 0,
+      "wall_ns": 7443185,
+      "passed": 1000,
+      "inference_ns": 11337735633,
+      "simulation_ns": 1355039568898,
+      "warm_simulation_ns": 1161034725000.0
+    },
+    {
+      "N": 1000,
+      "probe": "all_five",
+      "replicate": 0,
+      "wall_ns": 747563477,
+      "passed": 1000,
+      "inference_ns": 11337735633,
+      "simulation_ns": 1355039568898,
+      "warm_simulation_ns": 1161034725000.0
+    },
+    {
+      "N": 1,
+      "probe": "Phi_meta",
+      "replicate": 0,
+      "wall_ns": 105289,
+      "passed": 1,
+      "inference_ns": 11158003,
+      "simulation_ns": 2269751646,
+      "warm_simulation_ns": 1144472250.0
+    },
+    {
+      "N": 1000,
+      "probe": "Phi_num",
+      "replicate": 0,
+      "wall_ns": 265369,
+      "passed": 1000,
+      "inference_ns": 11337735633,
+      "simulation_ns": 1355039568898,
+      "warm_simulation_ns": 1161034725000.0
+    },
+    {
+      "N": 100,
+      "probe": "Phi_meta",
+      "replicate": 0,
+      "wall_ns": 10965454,
+      "passed": 100,
+      "inference_ns": 1133311083,
+      "simulation_ns": 135791155948,
+      "warm_simulation_ns": 116051077500.0
+    },
+    {
+      "N": 10,
+      "probe": "all_five",
+      "replicate": 0,
+      "wall_ns": 7186645,
+      "passed": 10,
+      "inference_ns": 112868628,
+      "simulation_ns": 13866314653,
+      "warm_simulation_ns": 11552712750.0
+    },
+    {
+      "N": 10,
+      "probe": "Phi_meta",
+      "replicate": 0,
+      "wall_ns": 1079729,
+      "passed": 10,
+      "inference_ns": 112868628,
+      "simulation_ns": 13866314653,
+      "warm_simulation_ns": 11552712750.0
+    },
+    {
+      "N": 1000,
+      "probe": "Phi_chem",
+      "replicate": 0,
+      "wall_ns": 430800843,
+      "passed": 1000,
+      "inference_ns": 11337735633,
+      "simulation_ns": 1355039568898,
+      "warm_simulation_ns": 1161034725000.0
+    },
+    {
+      "N": 100,
+      "probe": "Phi_det",
+      "replicate": 0,
+      "wall_ns": 802439,
+      "passed": 100,
+      "inference_ns": 1133311083,
+      "simulation_ns": 135791155948,
+      "warm_simulation_ns": 116051077500.0
+    },
+    {
+      "N": 10,
+      "probe": "Phi_phys",
+      "replicate": 0,
+      "wall_ns": 259960,
+      "passed": 10,
+      "inference_ns": 112868628,
+      "simulation_ns": 13866314653,
+      "warm_simulation_ns": 11552712750.0
+    },
+    {
+      "N": 1,
+      "probe": "Phi_phys",
+      "replicate": 1,
+      "wall_ns": 25250,
+      "passed": 1,
+      "inference_ns": 11165122,
+      "simulation_ns": 1145656626,
+      "warm_simulation_ns": 1136779750.0
+    },
+    {
+      "N": 100,
+      "probe": "Phi_chem",
+      "replicate": 1,
+      "wall_ns": 44162903,
+      "passed": 100,
+      "inference_ns": 1133639333,
+      "simulation_ns": 134710508052,
+      "warm_simulation_ns": 116086827600.0
+    },
+    {
+      "N": 1,
+      "probe": "Phi_chem",
+      "replicate": 1,
+      "wall_ns": 354080,
+      "passed": 1,
+      "inference_ns": 11165122,
+      "simulation_ns": 1145656626,
+      "warm_simulation_ns": 1136779750.0
+    },
+    {
+      "N": 10,
+      "probe": "Phi_meta",
+      "replicate": 1,
+      "wall_ns": 1245979,
+      "passed": 10,
+      "inference_ns": 113196878,
+      "simulation_ns": 12785666757,
+      "warm_simulation_ns": 11588462850.0
+    },
+    {
+      "N": 100,
+      "probe": "all_five",
+      "replicate": 1,
+      "wall_ns": 74958884,
+      "passed": 100,
+      "inference_ns": 1133639333,
+      "simulation_ns": 134710508052,
+      "warm_simulation_ns": 116086827600.0
+    },
+    {
+      "N": 1000,
+      "probe": "Phi_phys",
+      "replicate": 1,
+      "wall_ns": 16470260,
+      "passed": 1000,
+      "inference_ns": 11338063883,
+      "simulation_ns": 1353958921002,
+      "warm_simulation_ns": 1161070475100.0
+    },
+    {
+      "N": 100,
+      "probe": "Phi_num",
+      "replicate": 1,
+      "wall_ns": 29630,
+      "passed": 100,
+      "inference_ns": 1133639333,
+      "simulation_ns": 134710508052,
+      "warm_simulation_ns": 116086827600.0
+    },
+    {
+      "N": 1,
+      "probe": "Phi_num",
+      "replicate": 1,
+      "wall_ns": 730,
+      "passed": 1,
+      "inference_ns": 11165122,
+      "simulation_ns": 1145656626,
+      "warm_simulation_ns": 1136779750.0
+    },
+    {
+      "N": 100,
+      "probe": "Phi_phys",
+      "replicate": 1,
+      "wall_ns": 1646799,
+      "passed": 100,
+      "inference_ns": 1133639333,
+      "simulation_ns": 134710508052,
+      "warm_simulation_ns": 116086827600.0
+    },
+    {
+      "N": 1000,
+      "probe": "all_five",
+      "replicate": 1,
+      "wall_ns": 755891501,
+      "passed": 1000,
+      "inference_ns": 11338063883,
+      "simulation_ns": 1353958921002,
+      "warm_simulation_ns": 1161070475100.0
+    },
+    {
+      "N": 1000,
+      "probe": "Phi_num",
+      "replicate": 1,
+      "wall_ns": 272550,
+      "passed": 1000,
+      "inference_ns": 11338063883,
+      "simulation_ns": 1353958921002,
+      "warm_simulation_ns": 1161070475100.0
+    },
+    {
+      "N": 10,
+      "probe": "Phi_phys",
+      "replicate": 1,
+      "wall_ns": 194160,
+      "passed": 10,
+      "inference_ns": 113196878,
+      "simulation_ns": 12785666757,
+      "warm_simulation_ns": 11588462850.0
+    },
+    {
+      "N": 10,
+      "probe": "Phi_num",
+      "replicate": 1,
+      "wall_ns": 3731,
+      "passed": 10,
+      "inference_ns": 113196878,
+      "simulation_ns": 12785666757,
+      "warm_simulation_ns": 11588462850.0
+    },
+    {
+      "N": 1,
+      "probe": "Phi_meta",
+      "replicate": 1,
+      "wall_ns": 114800,
+      "passed": 1,
+      "inference_ns": 11165122,
+      "simulation_ns": 1145656626,
+      "warm_simulation_ns": 1136779750.0
+    },
+    {
+      "N": 1000,
+      "probe": "Phi_chem",
+      "replicate": 1,
+      "wall_ns": 432434472,
+      "passed": 1000,
+      "inference_ns": 11338063883,
+      "simulation_ns": 1353958921002,
+      "warm_simulation_ns": 1161070475100.0
+    },
+    {
+      "N": 100,
+      "probe": "Phi_meta",
+      "replicate": 1,
+      "wall_ns": 11125514,
+      "passed": 100,
+      "inference_ns": 1133639333,
+      "simulation_ns": 134710508052,
+      "warm_simulation_ns": 116086827600.0
+    },
+    {
+      "N": 10,
+      "probe": "Phi_det",
+      "replicate": 1,
+      "wall_ns": 134240,
+      "passed": 10,
+      "inference_ns": 113196878,
+      "simulation_ns": 12785666757,
+      "warm_simulation_ns": 11588462850.0
+    },
+    {
+      "N": 1,
+      "probe": "Phi_det",
+      "replicate": 1,
+      "wall_ns": 8411,
+      "passed": 1,
+      "inference_ns": 11165122,
+      "simulation_ns": 1145656626,
+      "warm_simulation_ns": 1136779750.0
+    },
+    {
+      "N": 1000,
+      "probe": "Phi_det",
+      "replicate": 1,
+      "wall_ns": 7547175,
+      "passed": 1000,
+      "inference_ns": 11338063883,
+      "simulation_ns": 1353958921002,
+      "warm_simulation_ns": 1161070475100.0
+    },
+    {
+      "N": 10,
+      "probe": "all_five",
+      "replicate": 1,
+      "wall_ns": 7618946,
+      "passed": 10,
+      "inference_ns": 113196878,
+      "simulation_ns": 12785666757,
+      "warm_simulation_ns": 11588462850.0
+    },
+    {
+      "N": 100,
+      "probe": "Phi_det",
+      "replicate": 1,
+      "wall_ns": 754749,
+      "passed": 100,
+      "inference_ns": 1133639333,
+      "simulation_ns": 134710508052,
+      "warm_simulation_ns": 116086827600.0
+    },
+    {
+      "N": 1000,
+      "probe": "Phi_meta",
+      "replicate": 1,
+      "wall_ns": 111079001,
+      "passed": 1000,
+      "inference_ns": 11338063883,
+      "simulation_ns": 1353958921002,
+      "warm_simulation_ns": 1161070475100.0
+    },
+    {
+      "N": 10,
+      "probe": "Phi_chem",
+      "replicate": 1,
+      "wall_ns": 4425308,
+      "passed": 10,
+      "inference_ns": 113196878,
+      "simulation_ns": 12785666757,
+      "warm_simulation_ns": 11588462850.0
+    },
+    {
+      "N": 1,
+      "probe": "all_five",
+      "replicate": 1,
+      "wall_ns": 617159,
+      "passed": 1,
+      "inference_ns": 11165122,
+      "simulation_ns": 1145656626,
+      "warm_simulation_ns": 1136779750.0
+    },
+    {
+      "N": 1000,
+      "probe": "Phi_meta",
+      "replicate": 2,
+      "wall_ns": 109905132,
+      "passed": 1000,
+      "inference_ns": 11338602874,
+      "simulation_ns": 1354014491479,
+      "warm_simulation_ns": 1161133875550.0
+    },
+    {
+      "N": 100,
+      "probe": "Phi_chem",
+      "replicate": 2,
+      "wall_ns": 43351563,
+      "passed": 100,
+      "inference_ns": 1134178324,
+      "simulation_ns": 134766078529,
+      "warm_simulation_ns": 116150228050.0
+    },
+    {
+      "N": 100,
+      "probe": "Phi_meta",
+      "replicate": 2,
+      "wall_ns": 11177413,
+      "passed": 100,
+      "inference_ns": 1134178324,
+      "simulation_ns": 134766078529,
+      "warm_simulation_ns": 116150228050.0
+    },
+    {
+      "N": 1,
+      "probe": "Phi_phys",
+      "replicate": 2,
+      "wall_ns": 70690,
+      "passed": 1,
+      "inference_ns": 11186633,
+      "simulation_ns": 1145827473,
+      "warm_simulation_ns": 1140424800.0
+    },
+    {
+      "N": 1000,
+      "probe": "Phi_phys",
+      "replicate": 2,
+      "wall_ns": 16462710,
+      "passed": 1000,
+      "inference_ns": 11338602874,
+      "simulation_ns": 1354014491479,
+      "warm_simulation_ns": 1161133875550.0
+    },
+    {
+      "N": 10,
+      "probe": "Phi_meta",
+      "replicate": 2,
+      "wall_ns": 1206819,
+      "passed": 10,
+      "inference_ns": 113735869,
+      "simulation_ns": 12841237234,
+      "warm_simulation_ns": 11651863300.0
+    },
+    {
+      "N": 10,
+      "probe": "Phi_num",
+      "replicate": 2,
+      "wall_ns": 6750,
+      "passed": 10,
+      "inference_ns": 113735869,
+      "simulation_ns": 12841237234,
+      "warm_simulation_ns": 11651863300.0
+    },
+    {
+      "N": 1,
+      "probe": "Phi_meta",
+      "replicate": 2,
+      "wall_ns": 95930,
+      "passed": 1,
+      "inference_ns": 11186633,
+      "simulation_ns": 1145827473,
+      "warm_simulation_ns": 1140424800.0
+    },
+    {
+      "N": 1,
+      "probe": "Phi_chem",
+      "replicate": 2,
+      "wall_ns": 411849,
+      "passed": 1,
+      "inference_ns": 11186633,
+      "simulation_ns": 1145827473,
+      "warm_simulation_ns": 1140424800.0
+    },
+    {
+      "N": 10,
+      "probe": "Phi_phys",
+      "replicate": 2,
+      "wall_ns": 227450,
+      "passed": 10,
+      "inference_ns": 113735869,
+      "simulation_ns": 12841237234,
+      "warm_simulation_ns": 11651863300.0
+    },
+    {
+      "N": 1000,
+      "probe": "all_five",
+      "replicate": 2,
+      "wall_ns": 754988062,
+      "passed": 1000,
+      "inference_ns": 11338602874,
+      "simulation_ns": 1354014491479,
+      "warm_simulation_ns": 1161133875550.0
+    },
+    {
+      "N": 1,
+      "probe": "all_five",
+      "replicate": 2,
+      "wall_ns": 789940,
+      "passed": 1,
+      "inference_ns": 11186633,
+      "simulation_ns": 1145827473,
+      "warm_simulation_ns": 1140424800.0
+    },
+    {
+      "N": 100,
+      "probe": "all_five",
+      "replicate": 2,
+      "wall_ns": 75142923,
+      "passed": 100,
+      "inference_ns": 1134178324,
+      "simulation_ns": 134766078529,
+      "warm_simulation_ns": 116150228050.0
+    },
+    {
+      "N": 10,
+      "probe": "Phi_det",
+      "replicate": 2,
+      "wall_ns": 84420,
+      "passed": 10,
+      "inference_ns": 113735869,
+      "simulation_ns": 12841237234,
+      "warm_simulation_ns": 11651863300.0
+    },
+    {
+      "N": 1000,
+      "probe": "Phi_num",
+      "replicate": 2,
+      "wall_ns": 263680,
+      "passed": 1000,
+      "inference_ns": 11338602874,
+      "simulation_ns": 1354014491479,
+      "warm_simulation_ns": 1161133875550.0
+    },
+    {
+      "N": 100,
+      "probe": "Phi_num",
+      "replicate": 2,
+      "wall_ns": 27460,
+      "passed": 100,
+      "inference_ns": 1134178324,
+      "simulation_ns": 134766078529,
+      "warm_simulation_ns": 116150228050.0
+    },
+    {
+      "N": 100,
+      "probe": "Phi_det",
+      "replicate": 2,
+      "wall_ns": 747859,
+      "passed": 100,
+      "inference_ns": 1134178324,
+      "simulation_ns": 134766078529,
+      "warm_simulation_ns": 116150228050.0
+    },
+    {
+      "N": 100,
+      "probe": "Phi_phys",
+      "replicate": 2,
+      "wall_ns": 1664289,
+      "passed": 100,
+      "inference_ns": 1134178324,
+      "simulation_ns": 134766078529,
+      "warm_simulation_ns": 116150228050.0
+    },
+    {
+      "N": 1,
+      "probe": "Phi_det",
+      "replicate": 2,
+      "wall_ns": 12450,
+      "passed": 1,
+      "inference_ns": 11186633,
+      "simulation_ns": 1145827473,
+      "warm_simulation_ns": 1140424800.0
+    },
+    {
+      "N": 10,
+      "probe": "Phi_chem",
+      "replicate": 2,
+      "wall_ns": 4763687,
+      "passed": 10,
+      "inference_ns": 113735869,
+      "simulation_ns": 12841237234,
+      "warm_simulation_ns": 11651863300.0
+    },
+    {
+      "N": 1,
+      "probe": "Phi_num",
+      "replicate": 2,
+      "wall_ns": 3750,
+      "passed": 1,
+      "inference_ns": 11186633,
+      "simulation_ns": 1145827473,
+      "warm_simulation_ns": 1140424800.0
+    },
+    {
+      "N": 10,
+      "probe": "all_five",
+      "replicate": 2,
+      "wall_ns": 7836695,
+      "passed": 10,
+      "inference_ns": 113735869,
+      "simulation_ns": 12841237234,
+      "warm_simulation_ns": 11651863300.0
+    },
+    {
+      "N": 1000,
+      "probe": "Phi_chem",
+      "replicate": 2,
+      "wall_ns": 433221462,
+      "passed": 1000,
+      "inference_ns": 11338602874,
+      "simulation_ns": 1354014491479,
+      "warm_simulation_ns": 1161133875550.0
+    },
+    {
+      "N": 1000,
+      "probe": "Phi_det",
+      "replicate": 2,
+      "wall_ns": 7468396,
+      "passed": 1000,
+      "inference_ns": 11338602874,
+      "simulation_ns": 1354014491479,
+      "warm_simulation_ns": 1161133875550.0
+    },
+    {
+      "N": 100,
+      "probe": "Phi_chem",
+      "replicate": 3,
+      "wall_ns": 43516483,
+      "passed": 100,
+      "inference_ns": 1134149694,
+      "simulation_ns": 135890002702,
+      "warm_simulation_ns": 116154275500.0
+    },
+    {
+      "N": 1,
+      "probe": "Phi_num",
+      "replicate": 3,
+      "wall_ns": 4650,
+      "passed": 1,
+      "inference_ns": 11329373,
+      "simulation_ns": 1176756155,
+      "warm_simulation_ns": 1164478300.0
+    },
+    {
+      "N": 10,
+      "probe": "Phi_det",
+      "replicate": 3,
+      "wall_ns": 126849,
+      "passed": 10,
+      "inference_ns": 113707239,
+      "simulation_ns": 13965161407,
+      "warm_simulation_ns": 11655910750.0
+    },
+    {
+      "N": 10,
+      "probe": "Phi_meta",
+      "replicate": 3,
+      "wall_ns": 1289599,
+      "passed": 10,
+      "inference_ns": 113707239,
+      "simulation_ns": 13965161407,
+      "warm_simulation_ns": 11655910750.0
+    },
+    {
+      "N": 10,
+      "probe": "all_five",
+      "replicate": 3,
+      "wall_ns": 7859435,
+      "passed": 10,
+      "inference_ns": 113707239,
+      "simulation_ns": 13965161407,
+      "warm_simulation_ns": 11655910750.0
+    },
+    {
+      "N": 100,
+      "probe": "Phi_num",
+      "replicate": 3,
+      "wall_ns": 28260,
+      "passed": 100,
+      "inference_ns": 1134149694,
+      "simulation_ns": 135890002702,
+      "warm_simulation_ns": 116154275500.0
+    },
+    {
+      "N": 1000,
+      "probe": "all_five",
+      "replicate": 3,
+      "wall_ns": 758051160,
+      "passed": 1000,
+      "inference_ns": 11338574244,
+      "simulation_ns": 1355138415652,
+      "warm_simulation_ns": 1161137923000.0
+    },
+    {
+      "N": 1,
+      "probe": "Phi_meta",
+      "replicate": 3,
+      "wall_ns": 152640,
+      "passed": 1,
+      "inference_ns": 11329373,
+      "simulation_ns": 1176756155,
+      "warm_simulation_ns": 1164478300.0
+    },
+    {
+      "N": 100,
+      "probe": "all_five",
+      "replicate": 3,
+      "wall_ns": 75032963,
+      "passed": 100,
+      "inference_ns": 1134149694,
+      "simulation_ns": 135890002702,
+      "warm_simulation_ns": 116154275500.0
+    },
+    {
+      "N": 1,
+      "probe": "Phi_phys",
+      "replicate": 3,
+      "wall_ns": 34780,
+      "passed": 1,
+      "inference_ns": 11329373,
+      "simulation_ns": 1176756155,
+      "warm_simulation_ns": 1164478300.0
+    },
+    {
+      "N": 10,
+      "probe": "Phi_chem",
+      "replicate": 3,
+      "wall_ns": 4666697,
+      "passed": 10,
+      "inference_ns": 113707239,
+      "simulation_ns": 13965161407,
+      "warm_simulation_ns": 11655910750.0
+    },
+    {
+      "N": 1000,
+      "probe": "Phi_phys",
+      "replicate": 3,
+      "wall_ns": 16567710,
+      "passed": 1000,
+      "inference_ns": 11338574244,
+      "simulation_ns": 1355138415652,
+      "warm_simulation_ns": 1161137923000.0
+    },
+    {
+      "N": 1,
+      "probe": "all_five",
+      "replicate": 3,
+      "wall_ns": 805060,
+      "passed": 1,
+      "inference_ns": 11329373,
+      "simulation_ns": 1176756155,
+      "warm_simulation_ns": 1164478300.0
+    },
+    {
+      "N": 1,
+      "probe": "Phi_det",
+      "replicate": 3,
+      "wall_ns": 13260,
+      "passed": 1,
+      "inference_ns": 11329373,
+      "simulation_ns": 1176756155,
+      "warm_simulation_ns": 1164478300.0
+    },
+    {
+      "N": 100,
+      "probe": "Phi_meta",
+      "replicate": 3,
+      "wall_ns": 11071613,
+      "passed": 100,
+      "inference_ns": 1134149694,
+      "simulation_ns": 135890002702,
+      "warm_simulation_ns": 116154275500.0
+    },
+    {
+      "N": 1000,
+      "probe": "Phi_meta",
+      "replicate": 3,
+      "wall_ns": 109740472,
+      "passed": 1000,
+      "inference_ns": 11338574244,
+      "simulation_ns": 1355138415652,
+      "warm_simulation_ns": 1161137923000.0
+    },
+    {
+      "N": 1,
+      "probe": "Phi_chem",
+      "replicate": 3,
+      "wall_ns": 747710,
+      "passed": 1,
+      "inference_ns": 11329373,
+      "simulation_ns": 1176756155,
+      "warm_simulation_ns": 1164478300.0
+    },
+    {
+      "N": 10,
+      "probe": "Phi_phys",
+      "replicate": 3,
+      "wall_ns": 331050,
+      "passed": 10,
+      "inference_ns": 113707239,
+      "simulation_ns": 13965161407,
+      "warm_simulation_ns": 11655910750.0
+    },
+    {
+      "N": 100,
+      "probe": "Phi_det",
+      "replicate": 3,
+      "wall_ns": 789539,
+      "passed": 100,
+      "inference_ns": 1134149694,
+      "simulation_ns": 135890002702,
+      "warm_simulation_ns": 116154275500.0
+    },
+    {
+      "N": 1000,
+      "probe": "Phi_num",
+      "replicate": 3,
+      "wall_ns": 266240,
+      "passed": 1000,
+      "inference_ns": 11338574244,
+      "simulation_ns": 1355138415652,
+      "warm_simulation_ns": 1161137923000.0
+    },
+    {
+      "N": 100,
+      "probe": "Phi_phys",
+      "replicate": 3,
+      "wall_ns": 1684129,
+      "passed": 100,
+      "inference_ns": 1134149694,
+      "simulation_ns": 135890002702,
+      "warm_simulation_ns": 116154275500.0
+    },
+    {
+      "N": 10,
+      "probe": "Phi_num",
+      "replicate": 3,
+      "wall_ns": 4100,
+      "passed": 10,
+      "inference_ns": 113707239,
+      "simulation_ns": 13965161407,
+      "warm_simulation_ns": 11655910750.0
+    },
+    {
+      "N": 1000,
+      "probe": "Phi_det",
+      "replicate": 3,
+      "wall_ns": 7546075,
+      "passed": 1000,
+      "inference_ns": 11338574244,
+      "simulation_ns": 1355138415652,
+      "warm_simulation_ns": 1161137923000.0
+    },
+    {
+      "N": 1000,
+      "probe": "Phi_chem",
+      "replicate": 3,
+      "wall_ns": 432635062,
+      "passed": 1000,
+      "inference_ns": 11338574244,
+      "simulation_ns": 1355138415652,
+      "warm_simulation_ns": 1161137923000.0
+    },
+    {
+      "N": 1000,
+      "probe": "Phi_phys",
+      "replicate": 4,
+      "wall_ns": 16601270,
+      "passed": 1000,
+      "inference_ns": 11338409993,
+      "simulation_ns": 1355107316123,
+      "warm_simulation_ns": 1161110224450.0
+    },
+    {
+      "N": 100,
+      "probe": "all_five",
+      "replicate": 4,
+      "wall_ns": 75644463,
+      "passed": 100,
+      "inference_ns": 1133985443,
+      "simulation_ns": 135858903173,
+      "warm_simulation_ns": 116126576950.0
+    },
+    {
+      "N": 1,
+      "probe": "Phi_phys",
+      "replicate": 4,
+      "wall_ns": 34670,
+      "passed": 1,
+      "inference_ns": 11486253,
+      "simulation_ns": 1189103750,
+      "warm_simulation_ns": 1180222350.0
+    },
+    {
+      "N": 100,
+      "probe": "Phi_chem",
+      "replicate": 4,
+      "wall_ns": 43108403,
+      "passed": 100,
+      "inference_ns": 1133985443,
+      "simulation_ns": 135858903173,
+      "warm_simulation_ns": 116126576950.0
+    },
+    {
+      "N": 100,
+      "probe": "Phi_phys",
+      "replicate": 4,
+      "wall_ns": 1728489,
+      "passed": 100,
+      "inference_ns": 1133985443,
+      "simulation_ns": 135858903173,
+      "warm_simulation_ns": 116126576950.0
+    },
+    {
+      "N": 1,
+      "probe": "Phi_det",
+      "replicate": 4,
+      "wall_ns": 43750,
+      "passed": 1,
+      "inference_ns": 11486253,
+      "simulation_ns": 1189103750,
+      "warm_simulation_ns": 1180222350.0
+    },
+    {
+      "N": 1000,
+      "probe": "Phi_chem",
+      "replicate": 4,
+      "wall_ns": 431343263,
+      "passed": 1000,
+      "inference_ns": 11338409993,
+      "simulation_ns": 1355107316123,
+      "warm_simulation_ns": 1161110224450.0
+    },
+    {
+      "N": 100,
+      "probe": "Phi_meta",
+      "replicate": 4,
+      "wall_ns": 11174373,
+      "passed": 100,
+      "inference_ns": 1133985443,
+      "simulation_ns": 135858903173,
+      "warm_simulation_ns": 116126576950.0
+    },
+    {
+      "N": 1000,
+      "probe": "Phi_det",
+      "replicate": 4,
+      "wall_ns": 7519115,
+      "passed": 1000,
+      "inference_ns": 11338409993,
+      "simulation_ns": 1355107316123,
+      "warm_simulation_ns": 1161110224450.0
+    },
+    {
+      "N": 10,
+      "probe": "Phi_det",
+      "replicate": 4,
+      "wall_ns": 81740,
+      "passed": 10,
+      "inference_ns": 113542988,
+      "simulation_ns": 13934061878,
+      "warm_simulation_ns": 11628212200.0
+    },
+    {
+      "N": 100,
+      "probe": "Phi_num",
+      "replicate": 4,
+      "wall_ns": 30909,
+      "passed": 100,
+      "inference_ns": 1133985443,
+      "simulation_ns": 135858903173,
+      "warm_simulation_ns": 116126576950.0
+    },
+    {
+      "N": 1,
+      "probe": "Phi_meta",
+      "replicate": 4,
+      "wall_ns": 164350,
+      "passed": 1,
+      "inference_ns": 11486253,
+      "simulation_ns": 1189103750,
+      "warm_simulation_ns": 1180222350.0
+    },
+    {
+      "N": 10,
+      "probe": "Phi_chem",
+      "replicate": 4,
+      "wall_ns": 4623148,
+      "passed": 10,
+      "inference_ns": 113542988,
+      "simulation_ns": 13934061878,
+      "warm_simulation_ns": 11628212200.0
+    },
+    {
+      "N": 1,
+      "probe": "Phi_chem",
+      "replicate": 4,
+      "wall_ns": 476029,
+      "passed": 1,
+      "inference_ns": 11486253,
+      "simulation_ns": 1189103750,
+      "warm_simulation_ns": 1180222350.0
+    },
+    {
+      "N": 1000,
+      "probe": "all_five",
+      "replicate": 4,
+      "wall_ns": 751141775,
+      "passed": 1000,
+      "inference_ns": 11338409993,
+      "simulation_ns": 1355107316123,
+      "warm_simulation_ns": 1161110224450.0
+    },
+    {
+      "N": 1,
+      "probe": "all_five",
+      "replicate": 4,
+      "wall_ns": 832690,
+      "passed": 1,
+      "inference_ns": 11486253,
+      "simulation_ns": 1189103750,
+      "warm_simulation_ns": 1180222350.0
+    },
+    {
+      "N": 1000,
+      "probe": "Phi_num",
+      "replicate": 4,
+      "wall_ns": 264630,
+      "passed": 1000,
+      "inference_ns": 11338409993,
+      "simulation_ns": 1355107316123,
+      "warm_simulation_ns": 1161110224450.0
+    },
+    {
+      "N": 1000,
+      "probe": "Phi_meta",
+      "replicate": 4,
+      "wall_ns": 110748482,
+      "passed": 1000,
+      "inference_ns": 11338409993,
+      "simulation_ns": 1355107316123,
+      "warm_simulation_ns": 1161110224450.0
+    },
+    {
+      "N": 10,
+      "probe": "all_five",
+      "replicate": 4,
+      "wall_ns": 7714195,
+      "passed": 10,
+      "inference_ns": 113542988,
+      "simulation_ns": 13934061878,
+      "warm_simulation_ns": 11628212200.0
+    },
+    {
+      "N": 10,
+      "probe": "Phi_meta",
+      "replicate": 4,
+      "wall_ns": 1154569,
+      "passed": 10,
+      "inference_ns": 113542988,
+      "simulation_ns": 13934061878,
+      "warm_simulation_ns": 11628212200.0
+    },
+    {
+      "N": 100,
+      "probe": "Phi_det",
+      "replicate": 4,
+      "wall_ns": 773080,
+      "passed": 100,
+      "inference_ns": 1133985443,
+      "simulation_ns": 135858903173,
+      "warm_simulation_ns": 116126576950.0
+    },
+    {
+      "N": 10,
+      "probe": "Phi_num",
+      "replicate": 4,
+      "wall_ns": 4869,
+      "passed": 10,
+      "inference_ns": 113542988,
+      "simulation_ns": 13934061878,
+      "warm_simulation_ns": 11628212200.0
+    },
+    {
+      "N": 10,
+      "probe": "Phi_phys",
+      "replicate": 4,
+      "wall_ns": 194499,
+      "passed": 10,
+      "inference_ns": 113542988,
+      "simulation_ns": 13934061878,
+      "warm_simulation_ns": 11628212200.0
+    },
+    {
+      "N": 1,
+      "probe": "Phi_num",
+      "replicate": 4,
+      "wall_ns": 1160,
+      "passed": 1,
+      "inference_ns": 11486253,
+      "simulation_ns": 1189103750,
+      "warm_simulation_ns": 1180222350.0
+    },
+    {
+      "N": 100,
+      "probe": "Phi_det",
+      "replicate": 5,
+      "wall_ns": 751890,
+      "passed": 100,
+      "inference_ns": 1133685823,
+      "simulation_ns": 135815626896,
+      "warm_simulation_ns": 116086779400.0
+    },
+    {
+      "N": 100,
+      "probe": "Phi_meta",
+      "replicate": 5,
+      "wall_ns": 10991923,
+      "passed": 100,
+      "inference_ns": 1133685823,
+      "simulation_ns": 135815626896,
+      "warm_simulation_ns": 116086779400.0
+    },
+    {
+      "N": 100,
+      "probe": "Phi_num",
+      "replicate": 5,
+      "wall_ns": 28180,
+      "passed": 100,
+      "inference_ns": 1133685823,
+      "simulation_ns": 135815626896,
+      "warm_simulation_ns": 116086779400.0
+    },
+    {
+      "N": 1000,
+      "probe": "Phi_chem",
+      "replicate": 5,
+      "wall_ns": 433714271,
+      "passed": 1000,
+      "inference_ns": 11338110373,
+      "simulation_ns": 1355064039846,
+      "warm_simulation_ns": 1161070426900.0
+    },
+    {
+      "N": 1000,
+      "probe": "Phi_num",
+      "replicate": 5,
+      "wall_ns": 272219,
+      "passed": 1000,
+      "inference_ns": 11338110373,
+      "simulation_ns": 1355064039846,
+      "warm_simulation_ns": 1161070426900.0
+    },
+    {
+      "N": 100,
+      "probe": "all_five",
+      "replicate": 5,
+      "wall_ns": 75322233,
+      "passed": 100,
+      "inference_ns": 1133685823,
+      "simulation_ns": 135815626896,
+      "warm_simulation_ns": 116086779400.0
+    },
+    {
+      "N": 10,
+      "probe": "Phi_chem",
+      "replicate": 5,
+      "wall_ns": 4367057,
+      "passed": 10,
+      "inference_ns": 113243368,
+      "simulation_ns": 13890785601,
+      "warm_simulation_ns": 11588414650.0
+    },
+    {
+      "N": 1,
+      "probe": "Phi_det",
+      "replicate": 5,
+      "wall_ns": 46900,
+      "passed": 1,
+      "inference_ns": 11704113,
+      "simulation_ns": 1201227103,
+      "warm_simulation_ns": 1200180200.0
+    },
+    {
+      "N": 100,
+      "probe": "Phi_chem",
+      "replicate": 5,
+      "wall_ns": 42843434,
+      "passed": 100,
+      "inference_ns": 1133685823,
+      "simulation_ns": 135815626896,
+      "warm_simulation_ns": 116086779400.0
+    },
+    {
+      "N": 10,
+      "probe": "Phi_meta",
+      "replicate": 5,
+      "wall_ns": 1262109,
+      "passed": 10,
+      "inference_ns": 113243368,
+      "simulation_ns": 13890785601,
+      "warm_simulation_ns": 11588414650.0
+    },
+    {
+      "N": 1000,
+      "probe": "Phi_phys",
+      "replicate": 5,
+      "wall_ns": 16635789,
+      "passed": 1000,
+      "inference_ns": 11338110373,
+      "simulation_ns": 1355064039846,
+      "warm_simulation_ns": 1161070426900.0
+    },
+    {
+      "N": 100,
+      "probe": "Phi_phys",
+      "replicate": 5,
+      "wall_ns": 1646409,
+      "passed": 100,
+      "inference_ns": 1133685823,
+      "simulation_ns": 135815626896,
+      "warm_simulation_ns": 116086779400.0
+    },
+    {
+      "N": 10,
+      "probe": "Phi_phys",
+      "replicate": 5,
+      "wall_ns": 163350,
+      "passed": 10,
+      "inference_ns": 113243368,
+      "simulation_ns": 13890785601,
+      "warm_simulation_ns": 11588414650.0
+    },
+    {
+      "N": 1,
+      "probe": "all_five",
+      "replicate": 5,
+      "wall_ns": 1082840,
+      "passed": 1,
+      "inference_ns": 11704113,
+      "simulation_ns": 1201227103,
+      "warm_simulation_ns": 1200180200.0
+    },
+    {
+      "N": 1,
+      "probe": "Phi_phys",
+      "replicate": 5,
+      "wall_ns": 35569,
+      "passed": 1,
+      "inference_ns": 11704113,
+      "simulation_ns": 1201227103,
+      "warm_simulation_ns": 1200180200.0
+    },
+    {
+      "N": 10,
+      "probe": "Phi_num",
+      "replicate": 5,
+      "wall_ns": 4571,
+      "passed": 10,
+      "inference_ns": 113243368,
+      "simulation_ns": 13890785601,
+      "warm_simulation_ns": 11588414650.0
+    },
+    {
+      "N": 1,
+      "probe": "Phi_meta",
+      "replicate": 5,
+      "wall_ns": 171879,
+      "passed": 1,
+      "inference_ns": 11704113,
+      "simulation_ns": 1201227103,
+      "warm_simulation_ns": 1200180200.0
+    },
+    {
+      "N": 1,
+      "probe": "Phi_num",
+      "replicate": 5,
+      "wall_ns": 1080,
+      "passed": 1,
+      "inference_ns": 11704113,
+      "simulation_ns": 1201227103,
+      "warm_simulation_ns": 1200180200.0
+    },
+    {
+      "N": 1,
+      "probe": "Phi_chem",
+      "replicate": 5,
+      "wall_ns": 749620,
+      "passed": 1,
+      "inference_ns": 11704113,
+      "simulation_ns": 1201227103,
+      "warm_simulation_ns": 1200180200.0
+    },
+    {
+      "N": 1000,
+      "probe": "all_five",
+      "replicate": 5,
+      "wall_ns": 750925125,
+      "passed": 1000,
+      "inference_ns": 11338110373,
+      "simulation_ns": 1355064039846,
+      "warm_simulation_ns": 1161070426900.0
+    },
+    {
+      "N": 1000,
+      "probe": "Phi_meta",
+      "replicate": 5,
+      "wall_ns": 110785632,
+      "passed": 1000,
+      "inference_ns": 11338110373,
+      "simulation_ns": 1355064039846,
+      "warm_simulation_ns": 1161070426900.0
+    },
+    {
+      "N": 10,
+      "probe": "Phi_det",
+      "replicate": 5,
+      "wall_ns": 102709,
+      "passed": 10,
+      "inference_ns": 113243368,
+      "simulation_ns": 13890785601,
+      "warm_simulation_ns": 11588414650.0
+    },
+    {
+      "N": 10,
+      "probe": "all_five",
+      "replicate": 5,
+      "wall_ns": 7484275,
+      "passed": 10,
+      "inference_ns": 113243368,
+      "simulation_ns": 13890785601,
+      "warm_simulation_ns": 11588414650.0
+    },
+    {
+      "N": 1000,
+      "probe": "Phi_det",
+      "replicate": 5,
+      "wall_ns": 7473176,
+      "passed": 1000,
+      "inference_ns": 11338110373,
+      "simulation_ns": 1355064039846,
+      "warm_simulation_ns": 1161070426900.0
+    },
+    {
+      "N": 100,
+      "probe": "Phi_det",
+      "replicate": 6,
+      "wall_ns": 753739,
+      "passed": 100,
+      "inference_ns": 1133311083,
+      "simulation_ns": 135791155948,
+      "warm_simulation_ns": 116051077500.0
+    },
+    {
+      "N": 1000,
+      "probe": "Phi_meta",
+      "replicate": 6,
+      "wall_ns": 109604232,
+      "passed": 1000,
+      "inference_ns": 11337735633,
+      "simulation_ns": 1355039568898,
+      "warm_simulation_ns": 1161034725000.0
+    },
+    {
+      "N": 10,
+      "probe": "Phi_phys",
+      "replicate": 6,
+      "wall_ns": 208030,
+      "passed": 10,
+      "inference_ns": 112868628,
+      "simulation_ns": 13866314653,
+      "warm_simulation_ns": 11552712750.0
+    },
+    {
+      "N": 1000,
+      "probe": "Phi_num",
+      "replicate": 6,
+      "wall_ns": 262470,
+      "passed": 1000,
+      "inference_ns": 11337735633,
+      "simulation_ns": 1355039568898,
+      "warm_simulation_ns": 1161034725000.0
+    },
+    {
+      "N": 1000,
+      "probe": "Phi_det",
+      "replicate": 6,
+      "wall_ns": 7498906,
+      "passed": 1000,
+      "inference_ns": 11337735633,
+      "simulation_ns": 1355039568898,
+      "warm_simulation_ns": 1161034725000.0
+    },
+    {
+      "N": 10,
+      "probe": "Phi_chem",
+      "replicate": 6,
+      "wall_ns": 4281897,
+      "passed": 10,
+      "inference_ns": 112868628,
+      "simulation_ns": 13866314653,
+      "warm_simulation_ns": 11552712750.0
+    },
+    {
+      "N": 100,
+      "probe": "Phi_phys",
+      "replicate": 6,
+      "wall_ns": 1734469,
+      "passed": 100,
+      "inference_ns": 1133311083,
+      "simulation_ns": 135791155948,
+      "warm_simulation_ns": 116051077500.0
+    },
+    {
+      "N": 100,
+      "probe": "Phi_meta",
+      "replicate": 6,
+      "wall_ns": 11035713,
+      "passed": 100,
+      "inference_ns": 1133311083,
+      "simulation_ns": 135791155948,
+      "warm_simulation_ns": 116051077500.0
+    },
+    {
+      "N": 10,
+      "probe": "Phi_num",
+      "replicate": 6,
+      "wall_ns": 6060,
+      "passed": 10,
+      "inference_ns": 112868628,
+      "simulation_ns": 13866314653,
+      "warm_simulation_ns": 11552712750.0
+    },
+    {
+      "N": 1,
+      "probe": "Phi_phys",
+      "replicate": 6,
+      "wall_ns": 34140,
+      "passed": 1,
+      "inference_ns": 11158003,
+      "simulation_ns": 2269751646,
+      "warm_simulation_ns": 1144472250.0
+    },
+    {
+      "N": 1,
+      "probe": "Phi_chem",
+      "replicate": 6,
+      "wall_ns": 391670,
+      "passed": 1,
+      "inference_ns": 11158003,
+      "simulation_ns": 2269751646,
+      "warm_simulation_ns": 1144472250.0
+    },
+    {
+      "N": 100,
+      "probe": "Phi_num",
+      "replicate": 6,
+      "wall_ns": 29170,
+      "passed": 100,
+      "inference_ns": 1133311083,
+      "simulation_ns": 135791155948,
+      "warm_simulation_ns": 116051077500.0
+    },
+    {
+      "N": 1000,
+      "probe": "all_five",
+      "replicate": 6,
+      "wall_ns": 753809712,
+      "passed": 1000,
+      "inference_ns": 11337735633,
+      "simulation_ns": 1355039568898,
+      "warm_simulation_ns": 1161034725000.0
+    },
+    {
+      "N": 10,
+      "probe": "all_five",
+      "replicate": 6,
+      "wall_ns": 7115306,
+      "passed": 10,
+      "inference_ns": 112868628,
+      "simulation_ns": 13866314653,
+      "warm_simulation_ns": 11552712750.0
+    },
+    {
+      "N": 1,
+      "probe": "all_five",
+      "replicate": 6,
+      "wall_ns": 593640,
+      "passed": 1,
+      "inference_ns": 11158003,
+      "simulation_ns": 2269751646,
+      "warm_simulation_ns": 1144472250.0
+    },
+    {
+      "N": 1000,
+      "probe": "Phi_phys",
+      "replicate": 6,
+      "wall_ns": 16478910,
+      "passed": 1000,
+      "inference_ns": 11337735633,
+      "simulation_ns": 1355039568898,
+      "warm_simulation_ns": 1161034725000.0
+    },
+    {
+      "N": 100,
+      "probe": "all_five",
+      "replicate": 6,
+      "wall_ns": 74683864,
+      "passed": 100,
+      "inference_ns": 1133311083,
+      "simulation_ns": 135791155948,
+      "warm_simulation_ns": 116051077500.0
+    },
+    {
+      "N": 1,
+      "probe": "Phi_det",
+      "replicate": 6,
+      "wall_ns": 12570,
+      "passed": 1,
+      "inference_ns": 11158003,
+      "simulation_ns": 2269751646,
+      "warm_simulation_ns": 1144472250.0
+    },
+    {
+      "N": 10,
+      "probe": "Phi_meta",
+      "replicate": 6,
+      "wall_ns": 1083179,
+      "passed": 10,
+      "inference_ns": 112868628,
+      "simulation_ns": 13866314653,
+      "warm_simulation_ns": 11552712750.0
+    },
+    {
+      "N": 1,
+      "probe": "Phi_num",
+      "replicate": 6,
+      "wall_ns": 2060,
+      "passed": 1,
+      "inference_ns": 11158003,
+      "simulation_ns": 2269751646,
+      "warm_simulation_ns": 1144472250.0
+    },
+    {
+      "N": 100,
+      "probe": "Phi_chem",
+      "replicate": 6,
+      "wall_ns": 43749093,
+      "passed": 100,
+      "inference_ns": 1133311083,
+      "simulation_ns": 135791155948,
+      "warm_simulation_ns": 116051077500.0
+    },
+    {
+      "N": 10,
+      "probe": "Phi_det",
+      "replicate": 6,
+      "wall_ns": 128280,
+      "passed": 10,
+      "inference_ns": 112868628,
+      "simulation_ns": 13866314653,
+      "warm_simulation_ns": 11552712750.0
+    },
+    {
+      "N": 1,
+      "probe": "Phi_meta",
+      "replicate": 6,
+      "wall_ns": 162840,
+      "passed": 1,
+      "inference_ns": 11158003,
+      "simulation_ns": 2269751646,
+      "warm_simulation_ns": 1144472250.0
+    },
+    {
+      "N": 1000,
+      "probe": "Phi_chem",
+      "replicate": 6,
+      "wall_ns": 434309491,
+      "passed": 1000,
+      "inference_ns": 11337735633,
+      "simulation_ns": 1355039568898,
+      "warm_simulation_ns": 1161034725000.0
+    },
+    {
+      "N": 100,
+      "probe": "Phi_chem",
+      "replicate": 7,
+      "wall_ns": 43208223,
+      "passed": 100,
+      "inference_ns": 1133639333,
+      "simulation_ns": 134710508052,
+      "warm_simulation_ns": 116086827600.0
+    },
+    {
+      "N": 1000,
+      "probe": "Phi_num",
+      "replicate": 7,
+      "wall_ns": 261700,
+      "passed": 1000,
+      "inference_ns": 11338063883,
+      "simulation_ns": 1353958921002,
+      "warm_simulation_ns": 1161070475100.0
+    },
+    {
+      "N": 1000,
+      "probe": "Phi_meta",
+      "replicate": 7,
+      "wall_ns": 110787712,
+      "passed": 1000,
+      "inference_ns": 11338063883,
+      "simulation_ns": 1353958921002,
+      "warm_simulation_ns": 1161070475100.0
+    },
+    {
+      "N": 1000,
+      "probe": "Phi_chem",
+      "replicate": 7,
+      "wall_ns": 435301549,
+      "passed": 1000,
+      "inference_ns": 11338063883,
+      "simulation_ns": 1353958921002,
+      "warm_simulation_ns": 1161070475100.0
+    },
+    {
+      "N": 10,
+      "probe": "Phi_num",
+      "replicate": 7,
+      "wall_ns": 9410,
+      "passed": 10,
+      "inference_ns": 113196878,
+      "simulation_ns": 12785666757,
+      "warm_simulation_ns": 11588462850.0
+    },
+    {
+      "N": 1,
+      "probe": "Phi_meta",
+      "replicate": 7,
+      "wall_ns": 190530,
+      "passed": 1,
+      "inference_ns": 11165122,
+      "simulation_ns": 1145656626,
+      "warm_simulation_ns": 1136779750.0
+    },
+    {
+      "N": 10,
+      "probe": "Phi_det",
+      "replicate": 7,
+      "wall_ns": 145010,
+      "passed": 10,
+      "inference_ns": 113196878,
+      "simulation_ns": 12785666757,
+      "warm_simulation_ns": 11588462850.0
+    },
+    {
+      "N": 10,
+      "probe": "Phi_chem",
+      "replicate": 7,
+      "wall_ns": 4346067,
+      "passed": 10,
+      "inference_ns": 113196878,
+      "simulation_ns": 12785666757,
+      "warm_simulation_ns": 11588462850.0
+    },
+    {
+      "N": 1,
+      "probe": "Phi_num",
+      "replicate": 7,
+      "wall_ns": 3860,
+      "passed": 1,
+      "inference_ns": 11165122,
+      "simulation_ns": 1145656626,
+      "warm_simulation_ns": 1136779750.0
+    },
+    {
+      "N": 1,
+      "probe": "Phi_phys",
+      "replicate": 7,
+      "wall_ns": 110600,
+      "passed": 1,
+      "inference_ns": 11165122,
+      "simulation_ns": 1145656626,
+      "warm_simulation_ns": 1136779750.0
+    },
+    {
+      "N": 1000,
+      "probe": "all_five",
+      "replicate": 7,
+      "wall_ns": 756756571,
+      "passed": 1000,
+      "inference_ns": 11338063883,
+      "simulation_ns": 1353958921002,
+      "warm_simulation_ns": 1161070475100.0
+    },
+    {
+      "N": 1,
+      "probe": "all_five",
+      "replicate": 7,
+      "wall_ns": 631430,
+      "passed": 1,
+      "inference_ns": 11165122,
+      "simulation_ns": 1145656626,
+      "warm_simulation_ns": 1136779750.0
+    },
+    {
+      "N": 100,
+      "probe": "Phi_phys",
+      "replicate": 7,
+      "wall_ns": 1693668,
+      "passed": 100,
+      "inference_ns": 1133639333,
+      "simulation_ns": 134710508052,
+      "warm_simulation_ns": 116086827600.0
+    },
+    {
+      "N": 100,
+      "probe": "all_five",
+      "replicate": 7,
+      "wall_ns": 75457534,
+      "passed": 100,
+      "inference_ns": 1133639333,
+      "simulation_ns": 134710508052,
+      "warm_simulation_ns": 116086827600.0
+    },
+    {
+      "N": 10,
+      "probe": "Phi_phys",
+      "replicate": 7,
+      "wall_ns": 191020,
+      "passed": 10,
+      "inference_ns": 113196878,
+      "simulation_ns": 12785666757,
+      "warm_simulation_ns": 11588462850.0
+    },
+    {
+      "N": 100,
+      "probe": "Phi_det",
+      "replicate": 7,
+      "wall_ns": 754979,
+      "passed": 100,
+      "inference_ns": 1133639333,
+      "simulation_ns": 134710508052,
+      "warm_simulation_ns": 116086827600.0
+    },
+    {
+      "N": 1,
+      "probe": "Phi_chem",
+      "replicate": 7,
+      "wall_ns": 411630,
+      "passed": 1,
+      "inference_ns": 11165122,
+      "simulation_ns": 1145656626,
+      "warm_simulation_ns": 1136779750.0
+    },
+    {
+      "N": 100,
+      "probe": "Phi_meta",
+      "replicate": 7,
+      "wall_ns": 11150843,
+      "passed": 100,
+      "inference_ns": 1133639333,
+      "simulation_ns": 134710508052,
+      "warm_simulation_ns": 116086827600.0
+    },
+    {
+      "N": 100,
+      "probe": "Phi_num",
+      "replicate": 7,
+      "wall_ns": 30230,
+      "passed": 100,
+      "inference_ns": 1133639333,
+      "simulation_ns": 134710508052,
+      "warm_simulation_ns": 116086827600.0
+    },
+    {
+      "N": 1,
+      "probe": "Phi_det",
+      "replicate": 7,
+      "wall_ns": 39160,
+      "passed": 1,
+      "inference_ns": 11165122,
+      "simulation_ns": 1145656626,
+      "warm_simulation_ns": 1136779750.0
+    },
+    {
+      "N": 1000,
+      "probe": "Phi_det",
+      "replicate": 7,
+      "wall_ns": 7447315,
+      "passed": 1000,
+      "inference_ns": 11338063883,
+      "simulation_ns": 1353958921002,
+      "warm_simulation_ns": 1161070475100.0
+    },
+    {
+      "N": 10,
+      "probe": "all_five",
+      "replicate": 7,
+      "wall_ns": 7553066,
+      "passed": 10,
+      "inference_ns": 113196878,
+      "simulation_ns": 12785666757,
+      "warm_simulation_ns": 11588462850.0
+    },
+    {
+      "N": 1000,
+      "probe": "Phi_phys",
+      "replicate": 7,
+      "wall_ns": 16584670,
+      "passed": 1000,
+      "inference_ns": 11338063883,
+      "simulation_ns": 1353958921002,
+      "warm_simulation_ns": 1161070475100.0
+    },
+    {
+      "N": 10,
+      "probe": "Phi_meta",
+      "replicate": 7,
+      "wall_ns": 1174039,
+      "passed": 10,
+      "inference_ns": 113196878,
+      "simulation_ns": 12785666757,
+      "warm_simulation_ns": 11588462850.0
+    },
+    {
+      "N": 1,
+      "probe": "all_five",
+      "replicate": 8,
+      "wall_ns": 657670,
+      "passed": 1,
+      "inference_ns": 11186633,
+      "simulation_ns": 1145827473,
+      "warm_simulation_ns": 1140424800.0
+    },
+    {
+      "N": 100,
+      "probe": "Phi_meta",
+      "replicate": 8,
+      "wall_ns": 11025273,
+      "passed": 100,
+      "inference_ns": 1134178324,
+      "simulation_ns": 134766078529,
+      "warm_simulation_ns": 116150228050.0
+    },
+    {
+      "N": 1000,
+      "probe": "Phi_det",
+      "replicate": 8,
+      "wall_ns": 7481755,
+      "passed": 1000,
+      "inference_ns": 11338602874,
+      "simulation_ns": 1354014491479,
+      "warm_simulation_ns": 1161133875550.0
+    },
+    {
+      "N": 10,
+      "probe": "Phi_phys",
+      "replicate": 8,
+      "wall_ns": 204040,
+      "passed": 10,
+      "inference_ns": 113735869,
+      "simulation_ns": 12841237234,
+      "warm_simulation_ns": 11651863300.0
+    },
+    {
+      "N": 1,
+      "probe": "Phi_det",
+      "replicate": 8,
+      "wall_ns": 15180,
+      "passed": 1,
+      "inference_ns": 11186633,
+      "simulation_ns": 1145827473,
+      "warm_simulation_ns": 1140424800.0
+    },
+    {
+      "N": 10,
+      "probe": "all_five",
+      "replicate": 8,
+      "wall_ns": 7965765,
+      "passed": 10,
+      "inference_ns": 113735869,
+      "simulation_ns": 12841237234,
+      "warm_simulation_ns": 11651863300.0
+    },
+    {
+      "N": 10,
+      "probe": "Phi_det",
+      "replicate": 8,
+      "wall_ns": 83520,
+      "passed": 10,
+      "inference_ns": 113735869,
+      "simulation_ns": 12841237234,
+      "warm_simulation_ns": 11651863300.0
+    },
+    {
+      "N": 10,
+      "probe": "Phi_chem",
+      "replicate": 8,
+      "wall_ns": 4837347,
+      "passed": 10,
+      "inference_ns": 113735869,
+      "simulation_ns": 12841237234,
+      "warm_simulation_ns": 11651863300.0
+    },
+    {
+      "N": 100,
+      "probe": "Phi_det",
+      "replicate": 8,
+      "wall_ns": 788999,
+      "passed": 100,
+      "inference_ns": 1134178324,
+      "simulation_ns": 134766078529,
+      "warm_simulation_ns": 116150228050.0
+    },
+    {
+      "N": 1000,
+      "probe": "Phi_chem",
+      "replicate": 8,
+      "wall_ns": 437086399,
+      "passed": 1000,
+      "inference_ns": 11338602874,
+      "simulation_ns": 1354014491479,
+      "warm_simulation_ns": 1161133875550.0
+    },
+    {
+      "N": 1,
+      "probe": "Phi_meta",
+      "replicate": 8,
+      "wall_ns": 199850,
+      "passed": 1,
+      "inference_ns": 11186633,
+      "simulation_ns": 1145827473,
+      "warm_simulation_ns": 1140424800.0
+    },
+    {
+      "N": 100,
+      "probe": "Phi_chem",
+      "replicate": 8,
+      "wall_ns": 43948353,
+      "passed": 100,
+      "inference_ns": 1134178324,
+      "simulation_ns": 134766078529,
+      "warm_simulation_ns": 116150228050.0
+    },
+    {
+      "N": 10,
+      "probe": "Phi_num",
+      "replicate": 8,
+      "wall_ns": 8730,
+      "passed": 10,
+      "inference_ns": 113735869,
+      "simulation_ns": 12841237234,
+      "warm_simulation_ns": 11651863300.0
+    },
+    {
+      "N": 1000,
+      "probe": "Phi_num",
+      "replicate": 8,
+      "wall_ns": 261720,
+      "passed": 1000,
+      "inference_ns": 11338602874,
+      "simulation_ns": 1354014491479,
+      "warm_simulation_ns": 1161133875550.0
+    },
+    {
+      "N": 1000,
+      "probe": "Phi_phys",
+      "replicate": 8,
+      "wall_ns": 16666810,
+      "passed": 1000,
+      "inference_ns": 11338602874,
+      "simulation_ns": 1354014491479,
+      "warm_simulation_ns": 1161133875550.0
+    },
+    {
+      "N": 1,
+      "probe": "Phi_phys",
+      "replicate": 8,
+      "wall_ns": 23950,
+      "passed": 1,
+      "inference_ns": 11186633,
+      "simulation_ns": 1145827473,
+      "warm_simulation_ns": 1140424800.0
+    },
+    {
+      "N": 100,
+      "probe": "Phi_num",
+      "replicate": 8,
+      "wall_ns": 29000,
+      "passed": 100,
+      "inference_ns": 1134178324,
+      "simulation_ns": 134766078529,
+      "warm_simulation_ns": 116150228050.0
+    },
+    {
+      "N": 100,
+      "probe": "Phi_phys",
+      "replicate": 8,
+      "wall_ns": 1657629,
+      "passed": 100,
+      "inference_ns": 1134178324,
+      "simulation_ns": 134766078529,
+      "warm_simulation_ns": 116150228050.0
+    },
+    {
+      "N": 1000,
+      "probe": "all_five",
+      "replicate": 8,
+      "wall_ns": 757947890,
+      "passed": 1000,
+      "inference_ns": 11338602874,
+      "simulation_ns": 1354014491479,
+      "warm_simulation_ns": 1161133875550.0
+    },
+    {
+      "N": 1000,
+      "probe": "Phi_meta",
+      "replicate": 8,
+      "wall_ns": 110051842,
+      "passed": 1000,
+      "inference_ns": 11338602874,
+      "simulation_ns": 1354014491479,
+      "warm_simulation_ns": 1161133875550.0
+    },
+    {
+      "N": 100,
+      "probe": "all_five",
+      "replicate": 8,
+      "wall_ns": 76138642,
+      "passed": 100,
+      "inference_ns": 1134178324,
+      "simulation_ns": 134766078529,
+      "warm_simulation_ns": 116150228050.0
+    },
+    {
+      "N": 10,
+      "probe": "Phi_meta",
+      "replicate": 8,
+      "wall_ns": 1205930,
+      "passed": 10,
+      "inference_ns": 113735869,
+      "simulation_ns": 12841237234,
+      "warm_simulation_ns": 11651863300.0
+    },
+    {
+      "N": 1,
+      "probe": "Phi_chem",
+      "replicate": 8,
+      "wall_ns": 399220,
+      "passed": 1,
+      "inference_ns": 11186633,
+      "simulation_ns": 1145827473,
+      "warm_simulation_ns": 1140424800.0
+    },
+    {
+      "N": 1,
+      "probe": "Phi_num",
+      "replicate": 8,
+      "wall_ns": 3450,
+      "passed": 1,
+      "inference_ns": 11186633,
+      "simulation_ns": 1145827473,
+      "warm_simulation_ns": 1140424800.0
+    },
+    {
+      "N": 1000,
+      "probe": "all_five",
+      "replicate": 9,
+      "wall_ns": 757029631,
+      "passed": 1000,
+      "inference_ns": 11338574244,
+      "simulation_ns": 1355138415652,
+      "warm_simulation_ns": 1161137923000.0
+    },
+    {
+      "N": 1000,
+      "probe": "Phi_det",
+      "replicate": 9,
+      "wall_ns": 7478885,
+      "passed": 1000,
+      "inference_ns": 11338574244,
+      "simulation_ns": 1355138415652,
+      "warm_simulation_ns": 1161137923000.0
+    },
+    {
+      "N": 1,
+      "probe": "Phi_chem",
+      "replicate": 9,
+      "wall_ns": 543210,
+      "passed": 1,
+      "inference_ns": 11329373,
+      "simulation_ns": 1176756155,
+      "warm_simulation_ns": 1164478300.0
+    },
+    {
+      "N": 10,
+      "probe": "Phi_num",
+      "replicate": 9,
+      "wall_ns": 5849,
+      "passed": 10,
+      "inference_ns": 113707239,
+      "simulation_ns": 13965161407,
+      "warm_simulation_ns": 11655910750.0
+    },
+    {
+      "N": 100,
+      "probe": "Phi_phys",
+      "replicate": 9,
+      "wall_ns": 1732428,
+      "passed": 100,
+      "inference_ns": 1134149694,
+      "simulation_ns": 135890002702,
+      "warm_simulation_ns": 116154275500.0
+    },
+    {
+      "N": 1000,
+      "probe": "Phi_meta",
+      "replicate": 9,
+      "wall_ns": 110246721,
+      "passed": 1000,
+      "inference_ns": 11338574244,
+      "simulation_ns": 1355138415652,
+      "warm_simulation_ns": 1161137923000.0
+    },
+    {
+      "N": 1,
+      "probe": "Phi_det",
+      "replicate": 9,
+      "wall_ns": 42790,
+      "passed": 1,
+      "inference_ns": 11329373,
+      "simulation_ns": 1176756155,
+      "warm_simulation_ns": 1164478300.0
+    },
+    {
+      "N": 10,
+      "probe": "Phi_chem",
+      "replicate": 9,
+      "wall_ns": 4805767,
+      "passed": 10,
+      "inference_ns": 113707239,
+      "simulation_ns": 13965161407,
+      "warm_simulation_ns": 11655910750.0
+    },
+    {
+      "N": 100,
+      "probe": "Phi_meta",
+      "replicate": 9,
+      "wall_ns": 11173693,
+      "passed": 100,
+      "inference_ns": 1134149694,
+      "simulation_ns": 135890002702,
+      "warm_simulation_ns": 116154275500.0
+    },
+    {
+      "N": 100,
+      "probe": "all_five",
+      "replicate": 9,
+      "wall_ns": 76464153,
+      "passed": 100,
+      "inference_ns": 1134149694,
+      "simulation_ns": 135890002702,
+      "warm_simulation_ns": 116154275500.0
+    },
+    {
+      "N": 10,
+      "probe": "all_five",
+      "replicate": 9,
+      "wall_ns": 7753715,
+      "passed": 10,
+      "inference_ns": 113707239,
+      "simulation_ns": 13965161407,
+      "warm_simulation_ns": 11655910750.0
+    },
+    {
+      "N": 10,
+      "probe": "Phi_phys",
+      "replicate": 9,
+      "wall_ns": 188610,
+      "passed": 10,
+      "inference_ns": 113707239,
+      "simulation_ns": 13965161407,
+      "warm_simulation_ns": 11655910750.0
+    },
+    {
+      "N": 1000,
+      "probe": "Phi_phys",
+      "replicate": 9,
+      "wall_ns": 16576539,
+      "passed": 1000,
+      "inference_ns": 11338574244,
+      "simulation_ns": 1355138415652,
+      "warm_simulation_ns": 1161137923000.0
+    },
+    {
+      "N": 1000,
+      "probe": "Phi_num",
+      "replicate": 9,
+      "wall_ns": 255510,
+      "passed": 1000,
+      "inference_ns": 11338574244,
+      "simulation_ns": 1355138415652,
+      "warm_simulation_ns": 1161137923000.0
+    },
+    {
+      "N": 100,
+      "probe": "Phi_det",
+      "replicate": 9,
+      "wall_ns": 786509,
+      "passed": 100,
+      "inference_ns": 1134149694,
+      "simulation_ns": 135890002702,
+      "warm_simulation_ns": 116154275500.0
+    },
+    {
+      "N": 1000,
+      "probe": "Phi_chem",
+      "replicate": 9,
+      "wall_ns": 438538819,
+      "passed": 1000,
+      "inference_ns": 11338574244,
+      "simulation_ns": 1355138415652,
+      "warm_simulation_ns": 1161137923000.0
+    },
+    {
+      "N": 10,
+      "probe": "Phi_det",
+      "replicate": 9,
+      "wall_ns": 134159,
+      "passed": 10,
+      "inference_ns": 113707239,
+      "simulation_ns": 13965161407,
+      "warm_simulation_ns": 11655910750.0
+    },
+    {
+      "N": 100,
+      "probe": "Phi_num",
+      "replicate": 9,
+      "wall_ns": 30071,
+      "passed": 100,
+      "inference_ns": 1134149694,
+      "simulation_ns": 135890002702,
+      "warm_simulation_ns": 116154275500.0
+    },
+    {
+      "N": 100,
+      "probe": "Phi_chem",
+      "replicate": 9,
+      "wall_ns": 43993363,
+      "passed": 100,
+      "inference_ns": 1134149694,
+      "simulation_ns": 135890002702,
+      "warm_simulation_ns": 116154275500.0
+    },
+    {
+      "N": 1,
+      "probe": "Phi_phys",
+      "replicate": 9,
+      "wall_ns": 91390,
+      "passed": 1,
+      "inference_ns": 11329373,
+      "simulation_ns": 1176756155,
+      "warm_simulation_ns": 1164478300.0
+    },
+    {
+      "N": 1,
+      "probe": "all_five",
+      "replicate": 9,
+      "wall_ns": 807060,
+      "passed": 1,
+      "inference_ns": 11329373,
+      "simulation_ns": 1176756155,
+      "warm_simulation_ns": 1164478300.0
+    },
+    {
+      "N": 10,
+      "probe": "Phi_meta",
+      "replicate": 9,
+      "wall_ns": 1222289,
+      "passed": 10,
+      "inference_ns": 113707239,
+      "simulation_ns": 13965161407,
+      "warm_simulation_ns": 11655910750.0
+    },
+    {
+      "N": 1,
+      "probe": "Phi_meta",
+      "replicate": 9,
+      "wall_ns": 124950,
+      "passed": 1,
+      "inference_ns": 11329373,
+      "simulation_ns": 1176756155,
+      "warm_simulation_ns": 1164478300.0
+    },
+    {
+      "N": 1,
+      "probe": "Phi_num",
+      "replicate": 9,
+      "wall_ns": 2690,
+      "passed": 1,
+      "inference_ns": 11329373,
+      "simulation_ns": 1176756155,
+      "warm_simulation_ns": 1164478300.0
+    },
+    {
+      "N": 100,
+      "probe": "Phi_phys",
+      "replicate": 10,
+      "wall_ns": 1683428,
+      "passed": 100,
+      "inference_ns": 1133985443,
+      "simulation_ns": 135858903173,
+      "warm_simulation_ns": 116126576950.0
+    },
+    {
+      "N": 100,
+      "probe": "Phi_det",
+      "replicate": 10,
+      "wall_ns": 770830,
+      "passed": 100,
+      "inference_ns": 1133985443,
+      "simulation_ns": 135858903173,
+      "warm_simulation_ns": 116126576950.0
+    },
+    {
+      "N": 1000,
+      "probe": "Phi_phys",
+      "replicate": 10,
+      "wall_ns": 16614660,
+      "passed": 1000,
+      "inference_ns": 11338409993,
+      "simulation_ns": 1355107316123,
+      "warm_simulation_ns": 1161110224450.0
+    },
+    {
+      "N": 1,
+      "probe": "Phi_phys",
+      "replicate": 10,
+      "wall_ns": 26820,
+      "passed": 1,
+      "inference_ns": 11486253,
+      "simulation_ns": 1189103750,
+      "warm_simulation_ns": 1180222350.0
+    },
+    {
+      "N": 100,
+      "probe": "all_five",
+      "replicate": 10,
+      "wall_ns": 77062802,
+      "passed": 100,
+      "inference_ns": 1133985443,
+      "simulation_ns": 135858903173,
+      "warm_simulation_ns": 116126576950.0
+    },
+    {
+      "N": 1000,
+      "probe": "Phi_meta",
+      "replicate": 10,
+      "wall_ns": 109648052,
+      "passed": 1000,
+      "inference_ns": 11338409993,
+      "simulation_ns": 1355107316123,
+      "warm_simulation_ns": 1161110224450.0
+    },
+    {
+      "N": 10,
+      "probe": "Phi_phys",
+      "replicate": 10,
+      "wall_ns": 206769,
+      "passed": 10,
+      "inference_ns": 113542988,
+      "simulation_ns": 13934061878,
+      "warm_simulation_ns": 11628212200.0
+    },
+    {
+      "N": 10,
+      "probe": "all_five",
+      "replicate": 10,
+      "wall_ns": 7760896,
+      "passed": 10,
+      "inference_ns": 113542988,
+      "simulation_ns": 13934061878,
+      "warm_simulation_ns": 11628212200.0
+    },
+    {
+      "N": 1,
+      "probe": "Phi_num",
+      "replicate": 10,
+      "wall_ns": 2140,
+      "passed": 1,
+      "inference_ns": 11486253,
+      "simulation_ns": 1189103750,
+      "warm_simulation_ns": 1180222350.0
+    },
+    {
+      "N": 1,
+      "probe": "Phi_meta",
+      "replicate": 10,
+      "wall_ns": 169389,
+      "passed": 1,
+      "inference_ns": 11486253,
+      "simulation_ns": 1189103750,
+      "warm_simulation_ns": 1180222350.0
+    },
+    {
+      "N": 1,
+      "probe": "Phi_chem",
+      "replicate": 10,
+      "wall_ns": 540919,
+      "passed": 1,
+      "inference_ns": 11486253,
+      "simulation_ns": 1189103750,
+      "warm_simulation_ns": 1180222350.0
+    },
+    {
+      "N": 1,
+      "probe": "all_five",
+      "replicate": 10,
+      "wall_ns": 806630,
+      "passed": 1,
+      "inference_ns": 11486253,
+      "simulation_ns": 1189103750,
+      "warm_simulation_ns": 1180222350.0
+    },
+    {
+      "N": 1000,
+      "probe": "Phi_chem",
+      "replicate": 10,
+      "wall_ns": 435519690,
+      "passed": 1000,
+      "inference_ns": 11338409993,
+      "simulation_ns": 1355107316123,
+      "warm_simulation_ns": 1161110224450.0
+    },
+    {
+      "N": 10,
+      "probe": "Phi_det",
+      "replicate": 10,
+      "wall_ns": 135040,
+      "passed": 10,
+      "inference_ns": 113542988,
+      "simulation_ns": 13934061878,
+      "warm_simulation_ns": 11628212200.0
+    },
+    {
+      "N": 1000,
+      "probe": "Phi_num",
+      "replicate": 10,
+      "wall_ns": 262840,
+      "passed": 1000,
+      "inference_ns": 11338409993,
+      "simulation_ns": 1355107316123,
+      "warm_simulation_ns": 1161110224450.0
+    },
+    {
+      "N": 1000,
+      "probe": "Phi_det",
+      "replicate": 10,
+      "wall_ns": 7577735,
+      "passed": 1000,
+      "inference_ns": 11338409993,
+      "simulation_ns": 1355107316123,
+      "warm_simulation_ns": 1161110224450.0
+    },
+    {
+      "N": 100,
+      "probe": "Phi_meta",
+      "replicate": 10,
+      "wall_ns": 11159243,
+      "passed": 100,
+      "inference_ns": 1133985443,
+      "simulation_ns": 135858903173,
+      "warm_simulation_ns": 116126576950.0
+    },
+    {
+      "N": 10,
+      "probe": "Phi_meta",
+      "replicate": 10,
+      "wall_ns": 1108310,
+      "passed": 10,
+      "inference_ns": 113542988,
+      "simulation_ns": 13934061878,
+      "warm_simulation_ns": 11628212200.0
+    },
+    {
+      "N": 100,
+      "probe": "Phi_chem",
+      "replicate": 10,
+      "wall_ns": 43824042,
+      "passed": 100,
+      "inference_ns": 1133985443,
+      "simulation_ns": 135858903173,
+      "warm_simulation_ns": 116126576950.0
+    },
+    {
+      "N": 1,
+      "probe": "Phi_det",
+      "replicate": 10,
+      "wall_ns": 52289,
+      "passed": 1,
+      "inference_ns": 11486253,
+      "simulation_ns": 1189103750,
+      "warm_simulation_ns": 1180222350.0
+    },
+    {
+      "N": 1000,
+      "probe": "all_five",
+      "replicate": 10,
+      "wall_ns": 757189021,
+      "passed": 1000,
+      "inference_ns": 11338409993,
+      "simulation_ns": 1355107316123,
+      "warm_simulation_ns": 1161110224450.0
+    },
+    {
+      "N": 100,
+      "probe": "Phi_num",
+      "replicate": 10,
+      "wall_ns": 29940,
+      "passed": 100,
+      "inference_ns": 1133985443,
+      "simulation_ns": 135858903173,
+      "warm_simulation_ns": 116126576950.0
+    },
+    {
+      "N": 10,
+      "probe": "Phi_chem",
+      "replicate": 10,
+      "wall_ns": 4583557,
+      "passed": 10,
+      "inference_ns": 113542988,
+      "simulation_ns": 13934061878,
+      "warm_simulation_ns": 11628212200.0
+    },
+    {
+      "N": 10,
+      "probe": "Phi_num",
+      "replicate": 10,
+      "wall_ns": 6530,
+      "passed": 10,
+      "inference_ns": 113542988,
+      "simulation_ns": 13934061878,
+      "warm_simulation_ns": 11628212200.0
+    }
+  ]
+}

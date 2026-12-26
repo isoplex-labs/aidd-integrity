@@ -1,0 +1,6 @@
+stage,stage_name,wall_A_s,wall_B_s,wall_C_s,speedup_C_vs_B,wh_B,wh_C,energy_saved_C_vs_B_pct,out_TP_A_B_C,silent_flags_A_B_C
+S1,S1: Uni-Dock Screen (3x120),64.28,63.13,21.12,2.99,1.358,0.512,62.3,40 / 40 / 40,91 / 0 / 0
+S2,S2: GNINA + ProLIF Triage,10.5,13.33,13.14,1.014,0.296,0.285,3.95,8 / 13 / 13,120 / 0 / 0
+S3,S3: Boltz-2 Co-Folding (24),1436.47,6866.08,2048.34,3.352,501.538,155.595,68.98,4 / 8 / 7,10 / 0 / 0
+S4,S4: MACE-OMOL Water Cluster (12),28.72,65.78,29.16,2.256,2.63,1.094,58.39,1 / 4 / 3,4 / 0 / 0
+S5,S5: GROMACS 2026 MD (6x200 ps),781.89,1891.25,759.62,2.49,54.475,33.72,38.1,1 / 4 / 3,6 / 0 / 0

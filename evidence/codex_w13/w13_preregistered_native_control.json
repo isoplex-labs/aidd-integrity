@@ -1,0 +1,6458 @@
+{
+  "created_utc": "2026-12-26T08:28:04.979797+00:00",
+  "parent_sha256": "4eb7127045d026f06d0432ae12a3142765a411a80edf3a02d3a9f583364c3cee",
+  "reason": "Pre-forward source inspection. The installed OMOL ScaleShiftMACE.forward defaults to float64 graph accumulation. Record this additional unmodified default separately from working-dtype raw (energy_accumulation_dtype=None) and full readout.",
+  "version": "0.3.18",
+  "commit": "79e484ac46e3de5d061caa8be4de885456b41787",
+  "models_py_sha256": "ac1b77dd564c325061c5a8e1fcfd2bf025c276883c5715af50663356ed0d85cf",
+  "cells": [
+    {
+      "id": "Rivaroxaban-0",
+      "model": "omol",
+      "regime": "fp32_default",
+      "n_atoms": 47,
+      "compute": "FP32",
+      "precision": "FP64",
+      "E0_eV": -58059.71697616577,
+      "mean_abs_E0_kcal_mol_atom": 28486.997454490942,
+      "prediction": {
+        "precision": "FP64",
+        "b": 52,
+        "ncrit": {
+          "0.1": 15809316634.949568,
+          "1.0": 158093166349.49567
+        },
+        "ULP_kcal_mol": 1.677875685754336e-10,
+        "hypothetical_kcal_storage_ULP": 2.3283064365386963e-10,
+        "labels": {
+          "0.1": {
+            "ncrit": "SAFE",
+            "half_ulp": "SAFE",
+            "full_ulp": "SAFE",
+            "twice_ulp": "SAFE",
+            "half_ncrit": "SAFE"
+          },
+          "1.0": {
+            "ncrit": "SAFE",
+            "half_ulp": "SAFE",
+            "full_ulp": "SAFE",
+            "twice_ulp": "SAFE",
+            "half_ncrit": "SAFE"
+          }
+        }
+      },
+      "compute_only_labels": {
+        "0.1": {
+          "ncrit": "BREACH",
+          "half_ulp": "SAFE",
+          "full_ulp": "SAFE",
+          "twice_ulp": "BREACH",
+          "half_ncrit": "BREACH"
+        },
+        "1.0": {
+          "ncrit": "SAFE",
+          "half_ulp": "SAFE",
+          "full_ulp": "SAFE",
+          "twice_ulp": "SAFE",
+          "half_ncrit": "SAFE"
+        }
+      }
+    },
+    {
+      "id": "Rivaroxaban-0",
+      "model": "omol",
+      "regime": "bf16_default",
+      "n_atoms": 47,
+      "compute": "BF16",
+      "precision": "FP64",
+      "E0_eV": -58059.71697616577,
+      "mean_abs_E0_kcal_mol_atom": 28486.997454490942,
+      "prediction": {
+        "precision": "FP64",
+        "b": 52,
+        "ncrit": {
+          "0.1": 15809316634.949568,
+          "1.0": 158093166349.49567
+        },
+        "ULP_kcal_mol": 1.677875685754336e-10,
+        "hypothetical_kcal_storage_ULP": 2.3283064365386963e-10,
+        "labels": {
+          "0.1": {
+            "ncrit": "SAFE",
+            "half_ulp": "SAFE",
+            "full_ulp": "SAFE",
+            "twice_ulp": "SAFE",
+            "half_ncrit": "SAFE"
+          },
+          "1.0": {
+            "ncrit": "SAFE",
+            "half_ulp": "SAFE",
+            "full_ulp": "SAFE",
+            "twice_ulp": "SAFE",
+            "half_ncrit": "SAFE"
+          }
+        }
+      },
+      "compute_only_labels": {
+        "0.1": {
+          "ncrit": "BREACH",
+          "half_ulp": "BREACH",
+          "full_ulp": "BREACH",
+          "twice_ulp": "BREACH",
+          "half_ncrit": "BREACH"
+        },
+        "1.0": {
+          "ncrit": "BREACH",
+          "half_ulp": "BREACH",
+          "full_ulp": "BREACH",
+          "twice_ulp": "BREACH",
+          "half_ncrit": "BREACH"
+        }
+      }
+    },
+    {
+      "id": "Lorlatinib-0",
+      "model": "omol",
+      "regime": "fp32_default",
+      "n_atoms": 49,
+      "compute": "FP32",
+      "precision": "FP64",
+      "E0_eV": -37838.24338722229,
+      "mean_abs_E0_kcal_mol_atom": 17807.56370321722,
+      "prediction": {
+        "precision": "FP64",
+        "b": 52,
+        "ncrit": {
+          "0.1": 25290374935.21278,
+          "1.0": 252903749352.12778
+        },
+        "ULP_kcal_mol": 1.677875685754336e-10,
+        "hypothetical_kcal_storage_ULP": 1.1641532182693481e-10,
+        "labels": {
+          "0.1": {
+            "ncrit": "SAFE",
+            "half_ulp": "SAFE",
+            "full_ulp": "SAFE",
+            "twice_ulp": "SAFE",
+            "half_ncrit": "SAFE"
+          },
+          "1.0": {
+            "ncrit": "SAFE",
+            "half_ulp": "SAFE",
+            "full_ulp": "SAFE",
+            "twice_ulp": "SAFE",
+            "half_ncrit": "SAFE"
+          }
+        }
+      },
+      "compute_only_labels": {
+        "0.1": {
+          "ncrit": "BREACH",
+          "half_ulp": "SAFE",
+          "full_ulp": "SAFE",
+          "twice_ulp": "BREACH",
+          "half_ncrit": "BREACH"
+        },
+        "1.0": {
+          "ncrit": "SAFE",
+          "half_ulp": "SAFE",
+          "full_ulp": "SAFE",
+          "twice_ulp": "SAFE",
+          "half_ncrit": "SAFE"
+        }
+      }
+    },
+    {
+      "id": "Lorlatinib-0",
+      "model": "omol",
+      "regime": "bf16_default",
+      "n_atoms": 49,
+      "compute": "BF16",
+      "precision": "FP64",
+      "E0_eV": -37838.24338722229,
+      "mean_abs_E0_kcal_mol_atom": 17807.56370321722,
+      "prediction": {
+        "precision": "FP64",
+        "b": 52,
+        "ncrit": {
+          "0.1": 25290374935.21278,
+          "1.0": 252903749352.12778
+        },
+        "ULP_kcal_mol": 1.677875685754336e-10,
+        "hypothetical_kcal_storage_ULP": 1.1641532182693481e-10,
+        "labels": {
+          "0.1": {
+            "ncrit": "SAFE",
+            "half_ulp": "SAFE",
+            "full_ulp": "SAFE",
+            "twice_ulp": "SAFE",
+            "half_ncrit": "SAFE"
+          },
+          "1.0": {
+            "ncrit": "SAFE",
+            "half_ulp": "SAFE",
+            "full_ulp": "SAFE",
+            "twice_ulp": "SAFE",
+            "half_ncrit": "SAFE"
+          }
+        }
+      },
+      "compute_only_labels": {
+        "0.1": {
+          "ncrit": "BREACH",
+          "half_ulp": "BREACH",
+          "full_ulp": "BREACH",
+          "twice_ulp": "BREACH",
+          "half_ncrit": "BREACH"
+        },
+        "1.0": {
+          "ncrit": "BREACH",
+          "half_ulp": "BREACH",
+          "full_ulp": "BREACH",
+          "twice_ulp": "BREACH",
+          "half_ncrit": "BREACH"
+        }
+      }
+    },
+    {
+      "id": "Finasteride-0",
+      "model": "omol",
+      "regime": "fp32_default",
+      "n_atoms": 63,
+      "compute": "FP32",
+      "precision": "FP64",
+      "E0_eV": -31505.466178894043,
+      "mean_abs_E0_kcal_mol_atom": 11532.274757846606,
+      "prediction": {
+        "precision": "FP64",
+        "b": 52,
+        "ncrit": {
+          "0.1": 39052136043.72571,
+          "1.0": 390521360437.2571
+        },
+        "ULP_kcal_mol": 8.38937842877168e-11,
+        "hypothetical_kcal_storage_ULP": 1.1641532182693481e-10,
+        "labels": {
+          "0.1": {
+            "ncrit": "SAFE",
+            "half_ulp": "SAFE",
+            "full_ulp": "SAFE",
+            "twice_ulp": "SAFE",
+            "half_ncrit": "SAFE"
+          },
+          "1.0": {
+            "ncrit": "SAFE",
+            "half_ulp": "SAFE",
+            "full_ulp": "SAFE",
+            "twice_ulp": "SAFE",
+            "half_ncrit": "SAFE"
+          }
+        }
+      },
+      "compute_only_labels": {
+        "0.1": {
+          "ncrit": "SAFE",
+          "half_ulp": "SAFE",
+          "full_ulp": "SAFE",
+          "twice_ulp": "SAFE",
+          "half_ncrit": "BREACH"
+        },
+        "1.0": {
+          "ncrit": "SAFE",
+          "half_ulp": "SAFE",
+          "full_ulp": "SAFE",
+          "twice_ulp": "SAFE",
+          "half_ncrit": "SAFE"
+        }
+      }
+    },
+    {
+      "id": "Finasteride-0",
+      "model": "omol",
+      "regime": "bf16_default",
+      "n_atoms": 63,
+      "compute": "BF16",
+      "precision": "FP64",
+      "E0_eV": -31505.466178894043,
+      "mean_abs_E0_kcal_mol_atom": 11532.274757846606,
+      "prediction": {
+        "precision": "FP64",
+        "b": 52,
+        "ncrit": {
+          "0.1": 39052136043.72571,
+          "1.0": 390521360437.2571
+        },
+        "ULP_kcal_mol": 8.38937842877168e-11,
+        "hypothetical_kcal_storage_ULP": 1.1641532182693481e-10,
+        "labels": {
+          "0.1": {
+            "ncrit": "SAFE",
+            "half_ulp": "SAFE",
+            "full_ulp": "SAFE",
+            "twice_ulp": "SAFE",
+            "half_ncrit": "SAFE"
+          },
+          "1.0": {
+            "ncrit": "SAFE",
+            "half_ulp": "SAFE",
+            "full_ulp": "SAFE",
+            "twice_ulp": "SAFE",
+            "half_ncrit": "SAFE"
+          }
+        }
+      },
+      "compute_only_labels": {
+        "0.1": {
+          "ncrit": "BREACH",
+          "half_ulp": "BREACH",
+          "full_ulp": "BREACH",
+          "twice_ulp": "BREACH",
+          "half_ncrit": "BREACH"
+        },
+        "1.0": {
+          "ncrit": "BREACH",
+          "half_ulp": "BREACH",
+          "full_ulp": "BREACH",
+          "twice_ulp": "BREACH",
+          "half_ncrit": "BREACH"
+        }
+      }
+    },
+    {
+      "id": "Lopinavir-0",
+      "model": "omol",
+      "regime": "fp32_default",
+      "n_atoms": 94,
+      "compute": "FP32",
+      "precision": "FP64",
+      "E0_eV": -55340.7405090332,
+      "mean_abs_E0_kcal_mol_atom": 13576.46588819613,
+      "prediction": {
+        "precision": "FP64",
+        "b": 52,
+        "ncrit": {
+          "0.1": 33172105792.90807,
+          "1.0": 331721057929.0807
+        },
+        "ULP_kcal_mol": 1.677875685754336e-10,
+        "hypothetical_kcal_storage_ULP": 2.3283064365386963e-10,
+        "labels": {
+          "0.1": {
+            "ncrit": "SAFE",
+            "half_ulp": "SAFE",
+            "full_ulp": "SAFE",
+            "twice_ulp": "SAFE",
+            "half_ncrit": "SAFE"
+          },
+          "1.0": {
+            "ncrit": "SAFE",
+            "half_ulp": "SAFE",
+            "full_ulp": "SAFE",
+            "twice_ulp": "SAFE",
+            "half_ncrit": "SAFE"
+          }
+        }
+      },
+      "compute_only_labels": {
+        "0.1": {
+          "ncrit": "BREACH",
+          "half_ulp": "SAFE",
+          "full_ulp": "SAFE",
+          "twice_ulp": "BREACH",
+          "half_ncrit": "BREACH"
+        },
+        "1.0": {
+          "ncrit": "SAFE",
+          "half_ulp": "SAFE",
+          "full_ulp": "SAFE",
+          "twice_ulp": "SAFE",
+          "half_ncrit": "SAFE"
+        }
+      }
+    },
+    {
+      "id": "Lopinavir-0",
+      "model": "omol",
+      "regime": "bf16_default",
+      "n_atoms": 94,
+      "compute": "BF16",
+      "precision": "FP64",
+      "E0_eV": -55340.7405090332,
+      "mean_abs_E0_kcal_mol_atom": 13576.46588819613,
+      "prediction": {
+        "precision": "FP64",
+        "b": 52,
+        "ncrit": {
+          "0.1": 33172105792.90807,
+          "1.0": 331721057929.0807
+        },
+        "ULP_kcal_mol": 1.677875685754336e-10,
+        "hypothetical_kcal_storage_ULP": 2.3283064365386963e-10,
+        "labels": {
+          "0.1": {
+            "ncrit": "SAFE",
+            "half_ulp": "SAFE",
+            "full_ulp": "SAFE",
+            "twice_ulp": "SAFE",
+            "half_ncrit": "SAFE"
+          },
+          "1.0": {
+            "ncrit": "SAFE",
+            "half_ulp": "SAFE",
+            "full_ulp": "SAFE",
+            "twice_ulp": "SAFE",
+            "half_ncrit": "SAFE"
+          }
+        }
+      },
+      "compute_only_labels": {
+        "0.1": {
+          "ncrit": "BREACH",
+          "half_ulp": "BREACH",
+          "full_ulp": "BREACH",
+          "twice_ulp": "BREACH",
+          "half_ncrit": "BREACH"
+        },
+        "1.0": {
+          "ncrit": "BREACH",
+          "half_ulp": "BREACH",
+          "full_ulp": "BREACH",
+          "twice_ulp": "BREACH",
+          "half_ncrit": "BREACH"
+        }
+      }
+    },
+    {
+      "id": "Venetoclax-0",
+      "model": "omol",
+      "regime": "fp32_default",
+      "n_atoms": 111,
+      "compute": "FP32",
+      "precision": "FP64",
+      "E0_eV": -95593.26256942749,
+      "mean_abs_E0_kcal_mol_atom": 19859.756790695552,
+      "prediction": {
+        "precision": "FP64",
+        "b": 52,
+        "ncrit": {
+          "0.1": 22677012990.816017,
+          "1.0": 226770129908.16016
+        },
+        "ULP_kcal_mol": 3.355751371508672e-10,
+        "hypothetical_kcal_storage_ULP": 4.656612873077393e-10,
+        "labels": {
+          "0.1": {
+            "ncrit": "SAFE",
+            "half_ulp": "SAFE",
+            "full_ulp": "SAFE",
+            "twice_ulp": "SAFE",
+            "half_ncrit": "SAFE"
+          },
+          "1.0": {
+            "ncrit": "SAFE",
+            "half_ulp": "SAFE",
+            "full_ulp": "SAFE",
+            "twice_ulp": "SAFE",
+            "half_ncrit": "SAFE"
+          }
+        }
+      },
+      "compute_only_labels": {
+        "0.1": {
+          "ncrit": "BREACH",
+          "half_ulp": "SAFE",
+          "full_ulp": "BREACH",
+          "twice_ulp": "BREACH",
+          "half_ncrit": "BREACH"
+        },
+        "1.0": {
+          "ncrit": "SAFE",
+          "half_ulp": "SAFE",
+          "full_ulp": "SAFE",
+          "twice_ulp": "SAFE",
+          "half_ncrit": "SAFE"
+        }
+      }
+    },
+    {
+      "id": "Venetoclax-0",
+      "model": "omol",
+      "regime": "bf16_default",
+      "n_atoms": 111,
+      "compute": "BF16",
+      "precision": "FP64",
+      "E0_eV": -95593.26256942749,
+      "mean_abs_E0_kcal_mol_atom": 19859.756790695552,
+      "prediction": {
+        "precision": "FP64",
+        "b": 52,
+        "ncrit": {
+          "0.1": 22677012990.816017,
+          "1.0": 226770129908.16016
+        },
+        "ULP_kcal_mol": 3.355751371508672e-10,
+        "hypothetical_kcal_storage_ULP": 4.656612873077393e-10,
+        "labels": {
+          "0.1": {
+            "ncrit": "SAFE",
+            "half_ulp": "SAFE",
+            "full_ulp": "SAFE",
+            "twice_ulp": "SAFE",
+            "half_ncrit": "SAFE"
+          },
+          "1.0": {
+            "ncrit": "SAFE",
+            "half_ulp": "SAFE",
+            "full_ulp": "SAFE",
+            "twice_ulp": "SAFE",
+            "half_ncrit": "SAFE"
+          }
+        }
+      },
+      "compute_only_labels": {
+        "0.1": {
+          "ncrit": "BREACH",
+          "half_ulp": "BREACH",
+          "full_ulp": "BREACH",
+          "twice_ulp": "BREACH",
+          "half_ncrit": "BREACH"
+        },
+        "1.0": {
+          "ncrit": "BREACH",
+          "half_ulp": "BREACH",
+          "full_ulp": "BREACH",
+          "twice_ulp": "BREACH",
+          "half_ncrit": "BREACH"
+        }
+      }
+    },
+    {
+      "id": "Paclitaxel-0",
+      "model": "omol",
+      "regime": "fp32_default",
+      "n_atoms": 113,
+      "compute": "FP32",
+      "precision": "FP64",
+      "E0_eV": -79717.85123634338,
+      "mean_abs_E0_kcal_mol_atom": 16268.471870706804,
+      "prediction": {
+        "precision": "FP64",
+        "b": 52,
+        "ncrit": {
+          "0.1": 27682991144.85196,
+          "1.0": 276829911448.5196
+        },
+        "ULP_kcal_mol": 3.355751371508672e-10,
+        "hypothetical_kcal_storage_ULP": 2.3283064365386963e-10,
+        "labels": {
+          "0.1": {
+            "ncrit": "SAFE",
+            "half_ulp": "SAFE",
+            "full_ulp": "SAFE",
+            "twice_ulp": "SAFE",
+            "half_ncrit": "SAFE"
+          },
+          "1.0": {
+            "ncrit": "SAFE",
+            "half_ulp": "SAFE",
+            "full_ulp": "SAFE",
+            "twice_ulp": "SAFE",
+            "half_ncrit": "SAFE"
+          }
+        }
+      },
+      "compute_only_labels": {
+        "0.1": {
+          "ncrit": "BREACH",
+          "half_ulp": "SAFE",
+          "full_ulp": "BREACH",
+          "twice_ulp": "BREACH",
+          "half_ncrit": "BREACH"
+        },
+        "1.0": {
+          "ncrit": "SAFE",
+          "half_ulp": "SAFE",
+          "full_ulp": "SAFE",
+          "twice_ulp": "SAFE",
+          "half_ncrit": "SAFE"
+        }
+      }
+    },
+    {
+      "id": "Paclitaxel-0",
+      "model": "omol",
+      "regime": "bf16_default",
+      "n_atoms": 113,
+      "compute": "BF16",
+      "precision": "FP64",
+      "E0_eV": -79717.85123634338,
+      "mean_abs_E0_kcal_mol_atom": 16268.471870706804,
+      "prediction": {
+        "precision": "FP64",
+        "b": 52,
+        "ncrit": {
+          "0.1": 27682991144.85196,
+          "1.0": 276829911448.5196
+        },
+        "ULP_kcal_mol": 3.355751371508672e-10,
+        "hypothetical_kcal_storage_ULP": 2.3283064365386963e-10,
+        "labels": {
+          "0.1": {
+            "ncrit": "SAFE",
+            "half_ulp": "SAFE",
+            "full_ulp": "SAFE",
+            "twice_ulp": "SAFE",
+            "half_ncrit": "SAFE"
+          },
+          "1.0": {
+            "ncrit": "SAFE",
+            "half_ulp": "SAFE",
+            "full_ulp": "SAFE",
+            "twice_ulp": "SAFE",
+            "half_ncrit": "SAFE"
+          }
+        }
+      },
+      "compute_only_labels": {
+        "0.1": {
+          "ncrit": "BREACH",
+          "half_ulp": "BREACH",
+          "full_ulp": "BREACH",
+          "twice_ulp": "BREACH",
+          "half_ncrit": "BREACH"
+        },
+        "1.0": {
+          "ncrit": "BREACH",
+          "half_ulp": "BREACH",
+          "full_ulp": "BREACH",
+          "twice_ulp": "BREACH",
+          "half_ncrit": "BREACH"
+        }
+      }
+    },
+    {
+      "id": "Rivaroxaban-14",
+      "model": "omol",
+      "regime": "fp32_default",
+      "n_atoms": 89,
+      "compute": "FP32",
+      "precision": "FP64",
+      "E0_eV": -87175.70380020142,
+      "mean_abs_E0_kcal_mol_atom": 22587.859406206986,
+      "prediction": {
+        "precision": "FP64",
+        "b": 52,
+        "ncrit": {
+          "0.1": 19938142638.398655,
+          "1.0": 199381426383.98654
+        },
+        "ULP_kcal_mol": 3.355751371508672e-10,
+        "hypothetical_kcal_storage_ULP": 2.3283064365386963e-10,
+        "labels": {
+          "0.1": {
+            "ncrit": "SAFE",
+            "half_ulp": "SAFE",
+            "full_ulp": "SAFE",
+            "twice_ulp": "SAFE",
+            "half_ncrit": "SAFE"
+          },
+          "1.0": {
+            "ncrit": "SAFE",
+            "half_ulp": "SAFE",
+            "full_ulp": "SAFE",
+            "twice_ulp": "SAFE",
+            "half_ncrit": "SAFE"
+          }
+        }
+      },
+      "compute_only_labels": {
+        "0.1": {
+          "ncrit": "BREACH",
+          "half_ulp": "SAFE",
+          "full_ulp": "BREACH",
+          "twice_ulp": "BREACH",
+          "half_ncrit": "BREACH"
+        },
+        "1.0": {
+          "ncrit": "SAFE",
+          "half_ulp": "SAFE",
+          "full_ulp": "SAFE",
+          "twice_ulp": "SAFE",
+          "half_ncrit": "SAFE"
+        }
+      }
+    },
+    {
+      "id": "Rivaroxaban-14",
+      "model": "omol",
+      "regime": "bf16_default",
+      "n_atoms": 89,
+      "compute": "BF16",
+      "precision": "FP64",
+      "E0_eV": -87175.70380020142,
+      "mean_abs_E0_kcal_mol_atom": 22587.859406206986,
+      "prediction": {
+        "precision": "FP64",
+        "b": 52,
+        "ncrit": {
+          "0.1": 19938142638.398655,
+          "1.0": 199381426383.98654
+        },
+        "ULP_kcal_mol": 3.355751371508672e-10,
+        "hypothetical_kcal_storage_ULP": 2.3283064365386963e-10,
+        "labels": {
+          "0.1": {
+            "ncrit": "SAFE",
+            "half_ulp": "SAFE",
+            "full_ulp": "SAFE",
+            "twice_ulp": "SAFE",
+            "half_ncrit": "SAFE"
+          },
+          "1.0": {
+            "ncrit": "SAFE",
+            "half_ulp": "SAFE",
+            "full_ulp": "SAFE",
+            "twice_ulp": "SAFE",
+            "half_ncrit": "SAFE"
+          }
+        }
+      },
+      "compute_only_labels": {
+        "0.1": {
+          "ncrit": "BREACH",
+          "half_ulp": "BREACH",
+          "full_ulp": "BREACH",
+          "twice_ulp": "BREACH",
+          "half_ncrit": "BREACH"
+        },
+        "1.0": {
+          "ncrit": "BREACH",
+          "half_ulp": "BREACH",
+          "full_ulp": "BREACH",
+          "twice_ulp": "BREACH",
+          "half_ncrit": "BREACH"
+        }
+      }
+    },
+    {
+      "id": "Lorlatinib-14",
+      "model": "omol",
+      "regime": "fp32_default",
+      "n_atoms": 91,
+      "compute": "FP32",
+      "precision": "FP64",
+      "E0_eV": -66954.23021125793,
+      "mean_abs_E0_kcal_mol_atom": 16967.04646427463,
+      "prediction": {
+        "precision": "FP64",
+        "b": 52,
+        "ncrit": {
+          "0.1": 26543215030.695873,
+          "1.0": 265432150306.9587
+        },
+        "ULP_kcal_mol": 3.355751371508672e-10,
+        "hypothetical_kcal_storage_ULP": 2.3283064365386963e-10,
+        "labels": {
+          "0.1": {
+            "ncrit": "SAFE",
+            "half_ulp": "SAFE",
+            "full_ulp": "SAFE",
+            "twice_ulp": "SAFE",
+            "half_ncrit": "SAFE"
+          },
+          "1.0": {
+            "ncrit": "SAFE",
+            "half_ulp": "SAFE",
+            "full_ulp": "SAFE",
+            "twice_ulp": "SAFE",
+            "half_ncrit": "SAFE"
+          }
+        }
+      },
+      "compute_only_labels": {
+        "0.1": {
+          "ncrit": "BREACH",
+          "half_ulp": "SAFE",
+          "full_ulp": "BREACH",
+          "twice_ulp": "BREACH",
+          "half_ncrit": "BREACH"
+        },
+        "1.0": {
+          "ncrit": "SAFE",
+          "half_ulp": "SAFE",
+          "full_ulp": "SAFE",
+          "twice_ulp": "SAFE",
+          "half_ncrit": "SAFE"
+        }
+      }
+    },
+    {
+      "id": "Lorlatinib-14",
+      "model": "omol",
+      "regime": "bf16_default",
+      "n_atoms": 91,
+      "compute": "BF16",
+      "precision": "FP64",
+      "E0_eV": -66954.23021125793,
+      "mean_abs_E0_kcal_mol_atom": 16967.04646427463,
+      "prediction": {
+        "precision": "FP64",
+        "b": 52,
+        "ncrit": {
+          "0.1": 26543215030.695873,
+          "1.0": 265432150306.9587
+        },
+        "ULP_kcal_mol": 3.355751371508672e-10,
+        "hypothetical_kcal_storage_ULP": 2.3283064365386963e-10,
+        "labels": {
+          "0.1": {
+            "ncrit": "SAFE",
+            "half_ulp": "SAFE",
+            "full_ulp": "SAFE",
+            "twice_ulp": "SAFE",
+            "half_ncrit": "SAFE"
+          },
+          "1.0": {
+            "ncrit": "SAFE",
+            "half_ulp": "SAFE",
+            "full_ulp": "SAFE",
+            "twice_ulp": "SAFE",
+            "half_ncrit": "SAFE"
+          }
+        }
+      },
+      "compute_only_labels": {
+        "0.1": {
+          "ncrit": "BREACH",
+          "half_ulp": "BREACH",
+          "full_ulp": "BREACH",
+          "twice_ulp": "BREACH",
+          "half_ncrit": "BREACH"
+        },
+        "1.0": {
+          "ncrit": "BREACH",
+          "half_ulp": "BREACH",
+          "full_ulp": "BREACH",
+          "twice_ulp": "BREACH",
+          "half_ncrit": "BREACH"
+        }
+      }
+    },
+    {
+      "id": "Finasteride-15",
+      "model": "omol",
+      "regime": "fp32_default",
+      "n_atoms": 108,
+      "compute": "FP32",
+      "precision": "FP64",
+      "E0_eV": -62701.16634750366,
+      "mean_abs_E0_kcal_mol_atom": 13388.178199927856,
+      "prediction": {
+        "precision": "FP64",
+        "b": 52,
+        "ncrit": {
+          "0.1": 33638629245.27524,
+          "1.0": 336386292452.75244
+        },
+        "ULP_kcal_mol": 1.677875685754336e-10,
+        "hypothetical_kcal_storage_ULP": 2.3283064365386963e-10,
+        "labels": {
+          "0.1": {
+            "ncrit": "SAFE",
+            "half_ulp": "SAFE",
+            "full_ulp": "SAFE",
+            "twice_ulp": "SAFE",
+            "half_ncrit": "SAFE"
+          },
+          "1.0": {
+            "ncrit": "SAFE",
+            "half_ulp": "SAFE",
+            "full_ulp": "SAFE",
+            "twice_ulp": "SAFE",
+            "half_ncrit": "SAFE"
+          }
+        }
+      },
+      "compute_only_labels": {
+        "0.1": {
+          "ncrit": "BREACH",
+          "half_ulp": "SAFE",
+          "full_ulp": "SAFE",
+          "twice_ulp": "BREACH",
+          "half_ncrit": "BREACH"
+        },
+        "1.0": {
+          "ncrit": "SAFE",
+          "half_ulp": "SAFE",
+          "full_ulp": "SAFE",
+          "twice_ulp": "SAFE",
+          "half_ncrit": "SAFE"
+        }
+      }
+    },
+    {
+      "id": "Finasteride-15",
+      "model": "omol",
+      "regime": "bf16_default",
+      "n_atoms": 108,
+      "compute": "BF16",
+      "precision": "FP64",
+      "E0_eV": -62701.16634750366,
+      "mean_abs_E0_kcal_mol_atom": 13388.178199927856,
+      "prediction": {
+        "precision": "FP64",
+        "b": 52,
+        "ncrit": {
+          "0.1": 33638629245.27524,
+          "1.0": 336386292452.75244
+        },
+        "ULP_kcal_mol": 1.677875685754336e-10,
+        "hypothetical_kcal_storage_ULP": 2.3283064365386963e-10,
+        "labels": {
+          "0.1": {
+            "ncrit": "SAFE",
+            "half_ulp": "SAFE",
+            "full_ulp": "SAFE",
+            "twice_ulp": "SAFE",
+            "half_ncrit": "SAFE"
+          },
+          "1.0": {
+            "ncrit": "SAFE",
+            "half_ulp": "SAFE",
+            "full_ulp": "SAFE",
+            "twice_ulp": "SAFE",
+            "half_ncrit": "SAFE"
+          }
+        }
+      },
+      "compute_only_labels": {
+        "0.1": {
+          "ncrit": "BREACH",
+          "half_ulp": "BREACH",
+          "full_ulp": "BREACH",
+          "twice_ulp": "BREACH",
+          "half_ncrit": "BREACH"
+        },
+        "1.0": {
+          "ncrit": "BREACH",
+          "half_ulp": "BREACH",
+          "full_ulp": "BREACH",
+          "twice_ulp": "BREACH",
+          "half_ncrit": "BREACH"
+        }
+      }
+    },
+    {
+      "id": "Lopinavir-15",
+      "model": "omol",
+      "regime": "fp32_default",
+      "n_atoms": 139,
+      "compute": "FP32",
+      "precision": "FP64",
+      "E0_eV": -86536.44067764282,
+      "mean_abs_E0_kcal_mol_atom": 14356.674311786393,
+      "prediction": {
+        "precision": "FP64",
+        "b": 52,
+        "ncrit": {
+          "0.1": 31369379353.21955,
+          "1.0": 313693793532.1955
+        },
+        "ULP_kcal_mol": 3.355751371508672e-10,
+        "hypothetical_kcal_storage_ULP": 2.3283064365386963e-10,
+        "labels": {
+          "0.1": {
+            "ncrit": "SAFE",
+            "half_ulp": "SAFE",
+            "full_ulp": "SAFE",
+            "twice_ulp": "SAFE",
+            "half_ncrit": "SAFE"
+          },
+          "1.0": {
+            "ncrit": "SAFE",
+            "half_ulp": "SAFE",
+            "full_ulp": "SAFE",
+            "twice_ulp": "SAFE",
+            "half_ncrit": "SAFE"
+          }
+        }
+      },
+      "compute_only_labels": {
+        "0.1": {
+          "ncrit": "BREACH",
+          "half_ulp": "SAFE",
+          "full_ulp": "BREACH",
+          "twice_ulp": "BREACH",
+          "half_ncrit": "BREACH"
+        },
+        "1.0": {
+          "ncrit": "SAFE",
+          "half_ulp": "SAFE",
+          "full_ulp": "SAFE",
+          "twice_ulp": "SAFE",
+          "half_ncrit": "SAFE"
+        }
+      }
+    },
+    {
+      "id": "Lopinavir-15",
+      "model": "omol",
+      "regime": "bf16_default",
+      "n_atoms": 139,
+      "compute": "BF16",
+      "precision": "FP64",
+      "E0_eV": -86536.44067764282,
+      "mean_abs_E0_kcal_mol_atom": 14356.674311786393,
+      "prediction": {
+        "precision": "FP64",
+        "b": 52,
+        "ncrit": {
+          "0.1": 31369379353.21955,
+          "1.0": 313693793532.1955
+        },
+        "ULP_kcal_mol": 3.355751371508672e-10,
+        "hypothetical_kcal_storage_ULP": 2.3283064365386963e-10,
+        "labels": {
+          "0.1": {
+            "ncrit": "SAFE",
+            "half_ulp": "SAFE",
+            "full_ulp": "SAFE",
+            "twice_ulp": "SAFE",
+            "half_ncrit": "SAFE"
+          },
+          "1.0": {
+            "ncrit": "SAFE",
+            "half_ulp": "SAFE",
+            "full_ulp": "SAFE",
+            "twice_ulp": "SAFE",
+            "half_ncrit": "SAFE"
+          }
+        }
+      },
+      "compute_only_labels": {
+        "0.1": {
+          "ncrit": "BREACH",
+          "half_ulp": "BREACH",
+          "full_ulp": "BREACH",
+          "twice_ulp": "BREACH",
+          "half_ncrit": "BREACH"
+        },
+        "1.0": {
+          "ncrit": "BREACH",
+          "half_ulp": "BREACH",
+          "full_ulp": "BREACH",
+          "twice_ulp": "BREACH",
+          "half_ncrit": "BREACH"
+        }
+      }
+    },
+    {
+      "id": "Venetoclax-15",
+      "model": "omol",
+      "regime": "fp32_default",
+      "n_atoms": 156,
+      "compute": "FP32",
+      "precision": "FP64",
+      "E0_eV": -126788.96273803711,
+      "mean_abs_E0_kcal_mol_atom": 18742.4547411223,
+      "prediction": {
+        "precision": "FP64",
+        "b": 52,
+        "ncrit": {
+          "0.1": 24028867560.7111,
+          "1.0": 240288675607.11102
+        },
+        "ULP_kcal_mol": 3.355751371508672e-10,
+        "hypothetical_kcal_storage_ULP": 4.656612873077393e-10,
+        "labels": {
+          "0.1": {
+            "ncrit": "SAFE",
+            "half_ulp": "SAFE",
+            "full_ulp": "SAFE",
+            "twice_ulp": "SAFE",
+            "half_ncrit": "SAFE"
+          },
+          "1.0": {
+            "ncrit": "SAFE",
+            "half_ulp": "SAFE",
+            "full_ulp": "SAFE",
+            "twice_ulp": "SAFE",
+            "half_ncrit": "SAFE"
+          }
+        }
+      },
+      "compute_only_labels": {
+        "0.1": {
+          "ncrit": "BREACH",
+          "half_ulp": "SAFE",
+          "full_ulp": "BREACH",
+          "twice_ulp": "BREACH",
+          "half_ncrit": "BREACH"
+        },
+        "1.0": {
+          "ncrit": "SAFE",
+          "half_ulp": "SAFE",
+          "full_ulp": "SAFE",
+          "twice_ulp": "SAFE",
+          "half_ncrit": "SAFE"
+        }
+      }
+    },
+    {
+      "id": "Venetoclax-15",
+      "model": "omol",
+      "regime": "bf16_default",
+      "n_atoms": 156,
+      "compute": "BF16",
+      "precision": "FP64",
+      "E0_eV": -126788.96273803711,
+      "mean_abs_E0_kcal_mol_atom": 18742.4547411223,
+      "prediction": {
+        "precision": "FP64",
+        "b": 52,
+        "ncrit": {
+          "0.1": 24028867560.7111,
+          "1.0": 240288675607.11102
+        },
+        "ULP_kcal_mol": 3.355751371508672e-10,
+        "hypothetical_kcal_storage_ULP": 4.656612873077393e-10,
+        "labels": {
+          "0.1": {
+            "ncrit": "SAFE",
+            "half_ulp": "SAFE",
+            "full_ulp": "SAFE",
+            "twice_ulp": "SAFE",
+            "half_ncrit": "SAFE"
+          },
+          "1.0": {
+            "ncrit": "SAFE",
+            "half_ulp": "SAFE",
+            "full_ulp": "SAFE",
+            "twice_ulp": "SAFE",
+            "half_ncrit": "SAFE"
+          }
+        }
+      },
+      "compute_only_labels": {
+        "0.1": {
+          "ncrit": "BREACH",
+          "half_ulp": "BREACH",
+          "full_ulp": "BREACH",
+          "twice_ulp": "BREACH",
+          "half_ncrit": "BREACH"
+        },
+        "1.0": {
+          "ncrit": "BREACH",
+          "half_ulp": "BREACH",
+          "full_ulp": "BREACH",
+          "twice_ulp": "BREACH",
+          "half_ncrit": "BREACH"
+        }
+      }
+    },
+    {
+      "id": "Paclitaxel-15",
+      "model": "omol",
+      "regime": "fp32_default",
+      "n_atoms": 158,
+      "compute": "FP32",
+      "precision": "FP64",
+      "E0_eV": -110913.551404953,
+      "mean_abs_E0_kcal_mol_atom": 16188.147197707223,
+      "prediction": {
+        "precision": "FP64",
+        "b": 52,
+        "ncrit": {
+          "0.1": 27820352584.935444,
+          "1.0": 278203525849.35443
+        },
+        "ULP_kcal_mol": 3.355751371508672e-10,
+        "hypothetical_kcal_storage_ULP": 4.656612873077393e-10,
+        "labels": {
+          "0.1": {
+            "ncrit": "SAFE",
+            "half_ulp": "SAFE",
+            "full_ulp": "SAFE",
+            "twice_ulp": "SAFE",
+            "half_ncrit": "SAFE"
+          },
+          "1.0": {
+            "ncrit": "SAFE",
+            "half_ulp": "SAFE",
+            "full_ulp": "SAFE",
+            "twice_ulp": "SAFE",
+            "half_ncrit": "SAFE"
+          }
+        }
+      },
+      "compute_only_labels": {
+        "0.1": {
+          "ncrit": "BREACH",
+          "half_ulp": "SAFE",
+          "full_ulp": "BREACH",
+          "twice_ulp": "BREACH",
+          "half_ncrit": "BREACH"
+        },
+        "1.0": {
+          "ncrit": "SAFE",
+          "half_ulp": "SAFE",
+          "full_ulp": "SAFE",
+          "twice_ulp": "SAFE",
+          "half_ncrit": "SAFE"
+        }
+      }
+    },
+    {
+      "id": "Paclitaxel-15",
+      "model": "omol",
+      "regime": "bf16_default",
+      "n_atoms": 158,
+      "compute": "BF16",
+      "precision": "FP64",
+      "E0_eV": -110913.551404953,
+      "mean_abs_E0_kcal_mol_atom": 16188.147197707223,
+      "prediction": {
+        "precision": "FP64",
+        "b": 52,
+        "ncrit": {
+          "0.1": 27820352584.935444,
+          "1.0": 278203525849.35443
+        },
+        "ULP_kcal_mol": 3.355751371508672e-10,
+        "hypothetical_kcal_storage_ULP": 4.656612873077393e-10,
+        "labels": {
+          "0.1": {
+            "ncrit": "SAFE",
+            "half_ulp": "SAFE",
+            "full_ulp": "SAFE",
+            "twice_ulp": "SAFE",
+            "half_ncrit": "SAFE"
+          },
+          "1.0": {
+            "ncrit": "SAFE",
+            "half_ulp": "SAFE",
+            "full_ulp": "SAFE",
+            "twice_ulp": "SAFE",
+            "half_ncrit": "SAFE"
+          }
+        }
+      },
+      "compute_only_labels": {
+        "0.1": {
+          "ncrit": "BREACH",
+          "half_ulp": "BREACH",
+          "full_ulp": "BREACH",
+          "twice_ulp": "BREACH",
+          "half_ncrit": "BREACH"
+        },
+        "1.0": {
+          "ncrit": "BREACH",
+          "half_ulp": "BREACH",
+          "full_ulp": "BREACH",
+          "twice_ulp": "BREACH",
+          "half_ncrit": "BREACH"
+        }
+      }
+    },
+    {
+      "id": "Rivaroxaban-40",
+      "model": "omol",
+      "regime": "fp32_default",
+      "n_atoms": 167,
+      "compute": "FP32",
+      "precision": "FP64",
+      "E0_eV": -141248.25075912476,
+      "mean_abs_E0_kcal_mol_atom": 19504.563129473456,
+      "prediction": {
+        "precision": "FP64",
+        "b": 52,
+        "ncrit": {
+          "0.1": 23089979495.952316,
+          "1.0": 230899794959.52313
+        },
+        "ULP_kcal_mol": 6.711502743017344e-10,
+        "hypothetical_kcal_storage_ULP": 4.656612873077393e-10,
+        "labels": {
+          "0.1": {
+            "ncrit": "SAFE",
+            "half_ulp": "SAFE",
+            "full_ulp": "SAFE",
+            "twice_ulp": "SAFE",
+            "half_ncrit": "SAFE"
+          },
+          "1.0": {
+            "ncrit": "SAFE",
+            "half_ulp": "SAFE",
+            "full_ulp": "SAFE",
+            "twice_ulp": "SAFE",
+            "half_ncrit": "SAFE"
+          }
+        }
+      },
+      "compute_only_labels": {
+        "0.1": {
+          "ncrit": "BREACH",
+          "half_ulp": "BREACH",
+          "full_ulp": "BREACH",
+          "twice_ulp": "BREACH",
+          "half_ncrit": "BREACH"
+        },
+        "1.0": {
+          "ncrit": "SAFE",
+          "half_ulp": "SAFE",
+          "full_ulp": "SAFE",
+          "twice_ulp": "SAFE",
+          "half_ncrit": "SAFE"
+        }
+      }
+    },
+    {
+      "id": "Rivaroxaban-40",
+      "model": "omol",
+      "regime": "bf16_default",
+      "n_atoms": 167,
+      "compute": "BF16",
+      "precision": "FP64",
+      "E0_eV": -141248.25075912476,
+      "mean_abs_E0_kcal_mol_atom": 19504.563129473456,
+      "prediction": {
+        "precision": "FP64",
+        "b": 52,
+        "ncrit": {
+          "0.1": 23089979495.952316,
+          "1.0": 230899794959.52313
+        },
+        "ULP_kcal_mol": 6.711502743017344e-10,
+        "hypothetical_kcal_storage_ULP": 4.656612873077393e-10,
+        "labels": {
+          "0.1": {
+            "ncrit": "SAFE",
+            "half_ulp": "SAFE",
+            "full_ulp": "SAFE",
+            "twice_ulp": "SAFE",
+            "half_ncrit": "SAFE"
+          },
+          "1.0": {
+            "ncrit": "SAFE",
+            "half_ulp": "SAFE",
+            "full_ulp": "SAFE",
+            "twice_ulp": "SAFE",
+            "half_ncrit": "SAFE"
+          }
+        }
+      },
+      "compute_only_labels": {
+        "0.1": {
+          "ncrit": "BREACH",
+          "half_ulp": "BREACH",
+          "full_ulp": "BREACH",
+          "twice_ulp": "BREACH",
+          "half_ncrit": "BREACH"
+        },
+        "1.0": {
+          "ncrit": "BREACH",
+          "half_ulp": "BREACH",
+          "full_ulp": "BREACH",
+          "twice_ulp": "BREACH",
+          "half_ncrit": "BREACH"
+        }
+      }
+    },
+    {
+      "id": "Lorlatinib-40",
+      "model": "omol",
+      "regime": "fp32_default",
+      "n_atoms": 169,
+      "compute": "FP32",
+      "precision": "FP64",
+      "E0_eV": -121026.77717018127,
+      "mean_abs_E0_kcal_mol_atom": 16514.460258690156,
+      "prediction": {
+        "precision": "FP64",
+        "b": 52,
+        "ncrit": {
+          "0.1": 27270643768.091873,
+          "1.0": 272706437680.91873
+        },
+        "ULP_kcal_mol": 3.355751371508672e-10,
+        "hypothetical_kcal_storage_ULP": 4.656612873077393e-10,
+        "labels": {
+          "0.1": {
+            "ncrit": "SAFE",
+            "half_ulp": "SAFE",
+            "full_ulp": "SAFE",
+            "twice_ulp": "SAFE",
+            "half_ncrit": "SAFE"
+          },
+          "1.0": {
+            "ncrit": "SAFE",
+            "half_ulp": "SAFE",
+            "full_ulp": "SAFE",
+            "twice_ulp": "SAFE",
+            "half_ncrit": "SAFE"
+          }
+        }
+      },
+      "compute_only_labels": {
+        "0.1": {
+          "ncrit": "BREACH",
+          "half_ulp": "SAFE",
+          "full_ulp": "BREACH",
+          "twice_ulp": "BREACH",
+          "half_ncrit": "BREACH"
+        },
+        "1.0": {
+          "ncrit": "SAFE",
+          "half_ulp": "SAFE",
+          "full_ulp": "SAFE",
+          "twice_ulp": "SAFE",
+          "half_ncrit": "SAFE"
+        }
+      }
+    },
+    {
+      "id": "Lorlatinib-40",
+      "model": "omol",
+      "regime": "bf16_default",
+      "n_atoms": 169,
+      "compute": "BF16",
+      "precision": "FP64",
+      "E0_eV": -121026.77717018127,
+      "mean_abs_E0_kcal_mol_atom": 16514.460258690156,
+      "prediction": {
+        "precision": "FP64",
+        "b": 52,
+        "ncrit": {
+          "0.1": 27270643768.091873,
+          "1.0": 272706437680.91873
+        },
+        "ULP_kcal_mol": 3.355751371508672e-10,
+        "hypothetical_kcal_storage_ULP": 4.656612873077393e-10,
+        "labels": {
+          "0.1": {
+            "ncrit": "SAFE",
+            "half_ulp": "SAFE",
+            "full_ulp": "SAFE",
+            "twice_ulp": "SAFE",
+            "half_ncrit": "SAFE"
+          },
+          "1.0": {
+            "ncrit": "SAFE",
+            "half_ulp": "SAFE",
+            "full_ulp": "SAFE",
+            "twice_ulp": "SAFE",
+            "half_ncrit": "SAFE"
+          }
+        }
+      },
+      "compute_only_labels": {
+        "0.1": {
+          "ncrit": "BREACH",
+          "half_ulp": "BREACH",
+          "full_ulp": "BREACH",
+          "twice_ulp": "BREACH",
+          "half_ncrit": "BREACH"
+        },
+        "1.0": {
+          "ncrit": "BREACH",
+          "half_ulp": "BREACH",
+          "full_ulp": "BREACH",
+          "twice_ulp": "BREACH",
+          "half_ncrit": "BREACH"
+        }
+      }
+    },
+    {
+      "id": "Finasteride-41",
+      "model": "omol",
+      "regime": "fp32_default",
+      "n_atoms": 186,
+      "compute": "FP32",
+      "precision": "FP64",
+      "E0_eV": -116773.713306427,
+      "mean_abs_E0_kcal_mol_atom": 14477.773123988462,
+      "prediction": {
+        "precision": "FP64",
+        "b": 52,
+        "ncrit": {
+          "0.1": 31106991308.686882,
+          "1.0": 311069913086.86884
+        },
+        "ULP_kcal_mol": 3.355751371508672e-10,
+        "hypothetical_kcal_storage_ULP": 4.656612873077393e-10,
+        "labels": {
+          "0.1": {
+            "ncrit": "SAFE",
+            "half_ulp": "SAFE",
+            "full_ulp": "SAFE",
+            "twice_ulp": "SAFE",
+            "half_ncrit": "SAFE"
+          },
+          "1.0": {
+            "ncrit": "SAFE",
+            "half_ulp": "SAFE",
+            "full_ulp": "SAFE",
+            "twice_ulp": "SAFE",
+            "half_ncrit": "SAFE"
+          }
+        }
+      },
+      "compute_only_labels": {
+        "0.1": {
+          "ncrit": "BREACH",
+          "half_ulp": "SAFE",
+          "full_ulp": "BREACH",
+          "twice_ulp": "BREACH",
+          "half_ncrit": "BREACH"
+        },
+        "1.0": {
+          "ncrit": "SAFE",
+          "half_ulp": "SAFE",
+          "full_ulp": "SAFE",
+          "twice_ulp": "SAFE",
+          "half_ncrit": "SAFE"
+        }
+      }
+    },
+    {
+      "id": "Finasteride-41",
+      "model": "omol",
+      "regime": "bf16_default",
+      "n_atoms": 186,
+      "compute": "BF16",
+      "precision": "FP64",
+      "E0_eV": -116773.713306427,
+      "mean_abs_E0_kcal_mol_atom": 14477.773123988462,
+      "prediction": {
+        "precision": "FP64",
+        "b": 52,
+        "ncrit": {
+          "0.1": 31106991308.686882,
+          "1.0": 311069913086.86884
+        },
+        "ULP_kcal_mol": 3.355751371508672e-10,
+        "hypothetical_kcal_storage_ULP": 4.656612873077393e-10,
+        "labels": {
+          "0.1": {
+            "ncrit": "SAFE",
+            "half_ulp": "SAFE",
+            "full_ulp": "SAFE",
+            "twice_ulp": "SAFE",
+            "half_ncrit": "SAFE"
+          },
+          "1.0": {
+            "ncrit": "SAFE",
+            "half_ulp": "SAFE",
+            "full_ulp": "SAFE",
+            "twice_ulp": "SAFE",
+            "half_ncrit": "SAFE"
+          }
+        }
+      },
+      "compute_only_labels": {
+        "0.1": {
+          "ncrit": "BREACH",
+          "half_ulp": "BREACH",
+          "full_ulp": "BREACH",
+          "twice_ulp": "BREACH",
+          "half_ncrit": "BREACH"
+        },
+        "1.0": {
+          "ncrit": "BREACH",
+          "half_ulp": "BREACH",
+          "full_ulp": "BREACH",
+          "twice_ulp": "BREACH",
+          "half_ncrit": "BREACH"
+        }
+      }
+    },
+    {
+      "id": "Lopinavir-40",
+      "model": "omol",
+      "regime": "fp32_default",
+      "n_atoms": 214,
+      "compute": "FP32",
+      "precision": "FP64",
+      "E0_eV": -138529.2742919922,
+      "mean_abs_E0_kcal_mol_atom": 14927.854933417892,
+      "prediction": {
+        "precision": "FP64",
+        "b": 52,
+        "ncrit": {
+          "0.1": 30169100969.01209,
+          "1.0": 301691009690.1209
+        },
+        "ULP_kcal_mol": 6.711502743017344e-10,
+        "hypothetical_kcal_storage_ULP": 4.656612873077393e-10,
+        "labels": {
+          "0.1": {
+            "ncrit": "SAFE",
+            "half_ulp": "SAFE",
+            "full_ulp": "SAFE",
+            "twice_ulp": "SAFE",
+            "half_ncrit": "SAFE"
+          },
+          "1.0": {
+            "ncrit": "SAFE",
+            "half_ulp": "SAFE",
+            "full_ulp": "SAFE",
+            "twice_ulp": "SAFE",
+            "half_ncrit": "SAFE"
+          }
+        }
+      },
+      "compute_only_labels": {
+        "0.1": {
+          "ncrit": "BREACH",
+          "half_ulp": "BREACH",
+          "full_ulp": "BREACH",
+          "twice_ulp": "BREACH",
+          "half_ncrit": "BREACH"
+        },
+        "1.0": {
+          "ncrit": "SAFE",
+          "half_ulp": "SAFE",
+          "full_ulp": "SAFE",
+          "twice_ulp": "SAFE",
+          "half_ncrit": "SAFE"
+        }
+      }
+    },
+    {
+      "id": "Lopinavir-40",
+      "model": "omol",
+      "regime": "bf16_default",
+      "n_atoms": 214,
+      "compute": "BF16",
+      "precision": "FP64",
+      "E0_eV": -138529.2742919922,
+      "mean_abs_E0_kcal_mol_atom": 14927.854933417892,
+      "prediction": {
+        "precision": "FP64",
+        "b": 52,
+        "ncrit": {
+          "0.1": 30169100969.01209,
+          "1.0": 301691009690.1209
+        },
+        "ULP_kcal_mol": 6.711502743017344e-10,
+        "hypothetical_kcal_storage_ULP": 4.656612873077393e-10,
+        "labels": {
+          "0.1": {
+            "ncrit": "SAFE",
+            "half_ulp": "SAFE",
+            "full_ulp": "SAFE",
+            "twice_ulp": "SAFE",
+            "half_ncrit": "SAFE"
+          },
+          "1.0": {
+            "ncrit": "SAFE",
+            "half_ulp": "SAFE",
+            "full_ulp": "SAFE",
+            "twice_ulp": "SAFE",
+            "half_ncrit": "SAFE"
+          }
+        }
+      },
+      "compute_only_labels": {
+        "0.1": {
+          "ncrit": "BREACH",
+          "half_ulp": "BREACH",
+          "full_ulp": "BREACH",
+          "twice_ulp": "BREACH",
+          "half_ncrit": "BREACH"
+        },
+        "1.0": {
+          "ncrit": "BREACH",
+          "half_ulp": "BREACH",
+          "full_ulp": "BREACH",
+          "twice_ulp": "BREACH",
+          "half_ncrit": "BREACH"
+        }
+      }
+    },
+    {
+      "id": "Venetoclax-40",
+      "model": "omol",
+      "regime": "fp32_default",
+      "n_atoms": 231,
+      "compute": "FP32",
+      "precision": "FP64",
+      "E0_eV": -178781.79635238647,
+      "mean_abs_E0_kcal_mol_atom": 17847.645740381813,
+      "prediction": {
+        "precision": "FP64",
+        "b": 52,
+        "ncrit": {
+          "0.1": 25233578102.57697,
+          "1.0": 252335781025.76968
+        },
+        "ULP_kcal_mol": 6.711502743017344e-10,
+        "hypothetical_kcal_storage_ULP": 4.656612873077393e-10,
+        "labels": {
+          "0.1": {
+            "ncrit": "SAFE",
+            "half_ulp": "SAFE",
+            "full_ulp": "SAFE",
+            "twice_ulp": "SAFE",
+            "half_ncrit": "SAFE"
+          },
+          "1.0": {
+            "ncrit": "SAFE",
+            "half_ulp": "SAFE",
+            "full_ulp": "SAFE",
+            "twice_ulp": "SAFE",
+            "half_ncrit": "SAFE"
+          }
+        }
+      },
+      "compute_only_labels": {
+        "0.1": {
+          "ncrit": "BREACH",
+          "half_ulp": "BREACH",
+          "full_ulp": "BREACH",
+          "twice_ulp": "BREACH",
+          "half_ncrit": "BREACH"
+        },
+        "1.0": {
+          "ncrit": "SAFE",
+          "half_ulp": "SAFE",
+          "full_ulp": "SAFE",
+          "twice_ulp": "SAFE",
+          "half_ncrit": "SAFE"
+        }
+      }
+    },
+    {
+      "id": "Venetoclax-40",
+      "model": "omol",
+      "regime": "bf16_default",
+      "n_atoms": 231,
+      "compute": "BF16",
+      "precision": "FP64",
+      "E0_eV": -178781.79635238647,
+      "mean_abs_E0_kcal_mol_atom": 17847.645740381813,
+      "prediction": {
+        "precision": "FP64",
+        "b": 52,
+        "ncrit": {
+          "0.1": 25233578102.57697,
+          "1.0": 252335781025.76968
+        },
+        "ULP_kcal_mol": 6.711502743017344e-10,
+        "hypothetical_kcal_storage_ULP": 4.656612873077393e-10,
+        "labels": {
+          "0.1": {
+            "ncrit": "SAFE",
+            "half_ulp": "SAFE",
+            "full_ulp": "SAFE",
+            "twice_ulp": "SAFE",
+            "half_ncrit": "SAFE"
+          },
+          "1.0": {
+            "ncrit": "SAFE",
+            "half_ulp": "SAFE",
+            "full_ulp": "SAFE",
+            "twice_ulp": "SAFE",
+            "half_ncrit": "SAFE"
+          }
+        }
+      },
+      "compute_only_labels": {
+        "0.1": {
+          "ncrit": "BREACH",
+          "half_ulp": "BREACH",
+          "full_ulp": "BREACH",
+          "twice_ulp": "BREACH",
+          "half_ncrit": "BREACH"
+        },
+        "1.0": {
+          "ncrit": "BREACH",
+          "half_ulp": "BREACH",
+          "full_ulp": "BREACH",
+          "twice_ulp": "BREACH",
+          "half_ncrit": "BREACH"
+        }
+      }
+    },
+    {
+      "id": "Paclitaxel-40",
+      "model": "omol",
+      "regime": "fp32_default",
+      "n_atoms": 233,
+      "compute": "FP32",
+      "precision": "FP64",
+      "E0_eV": -162906.38501930237,
+      "mean_abs_E0_kcal_mol_atom": 16123.220959874943,
+      "prediction": {
+        "precision": "FP64",
+        "b": 52,
+        "ncrit": {
+          "0.1": 27932381740.462284,
+          "1.0": 279323817404.6228
+        },
+        "ULP_kcal_mol": 6.711502743017344e-10,
+        "hypothetical_kcal_storage_ULP": 4.656612873077393e-10,
+        "labels": {
+          "0.1": {
+            "ncrit": "SAFE",
+            "half_ulp": "SAFE",
+            "full_ulp": "SAFE",
+            "twice_ulp": "SAFE",
+            "half_ncrit": "SAFE"
+          },
+          "1.0": {
+            "ncrit": "SAFE",
+            "half_ulp": "SAFE",
+            "full_ulp": "SAFE",
+            "twice_ulp": "SAFE",
+            "half_ncrit": "SAFE"
+          }
+        }
+      },
+      "compute_only_labels": {
+        "0.1": {
+          "ncrit": "BREACH",
+          "half_ulp": "BREACH",
+          "full_ulp": "BREACH",
+          "twice_ulp": "BREACH",
+          "half_ncrit": "BREACH"
+        },
+        "1.0": {
+          "ncrit": "SAFE",
+          "half_ulp": "SAFE",
+          "full_ulp": "SAFE",
+          "twice_ulp": "SAFE",
+          "half_ncrit": "SAFE"
+        }
+      }
+    },
+    {
+      "id": "Paclitaxel-40",
+      "model": "omol",
+      "regime": "bf16_default",
+      "n_atoms": 233,
+      "compute": "BF16",
+      "precision": "FP64",
+      "E0_eV": -162906.38501930237,
+      "mean_abs_E0_kcal_mol_atom": 16123.220959874943,
+      "prediction": {
+        "precision": "FP64",
+        "b": 52,
+        "ncrit": {
+          "0.1": 27932381740.462284,
+          "1.0": 279323817404.6228
+        },
+        "ULP_kcal_mol": 6.711502743017344e-10,
+        "hypothetical_kcal_storage_ULP": 4.656612873077393e-10,
+        "labels": {
+          "0.1": {
+            "ncrit": "SAFE",
+            "half_ulp": "SAFE",
+            "full_ulp": "SAFE",
+            "twice_ulp": "SAFE",
+            "half_ncrit": "SAFE"
+          },
+          "1.0": {
+            "ncrit": "SAFE",
+            "half_ulp": "SAFE",
+            "full_ulp": "SAFE",
+            "twice_ulp": "SAFE",
+            "half_ncrit": "SAFE"
+          }
+        }
+      },
+      "compute_only_labels": {
+        "0.1": {
+          "ncrit": "BREACH",
+          "half_ulp": "BREACH",
+          "full_ulp": "BREACH",
+          "twice_ulp": "BREACH",
+          "half_ncrit": "BREACH"
+        },
+        "1.0": {
+          "ncrit": "BREACH",
+          "half_ulp": "BREACH",
+          "full_ulp": "BREACH",
+          "twice_ulp": "BREACH",
+          "half_ncrit": "BREACH"
+        }
+      }
+    },
+    {
+      "id": "Rivaroxaban-80",
+      "model": "omol",
+      "regime": "fp32_default",
+      "n_atoms": 287,
+      "compute": "FP32",
+      "precision": "FP64",
+      "E0_eV": -224436.78454208374,
+      "mean_abs_E0_kcal_mol_atom": 18033.572142449684,
+      "prediction": {
+        "precision": "FP64",
+        "b": 52,
+        "ncrit": {
+          "0.1": 24973419529.95191,
+          "1.0": 249734195299.51907
+        },
+        "ULP_kcal_mol": 6.711502743017344e-10,
+        "hypothetical_kcal_storage_ULP": 9.313225746154785e-10,
+        "labels": {
+          "0.1": {
+            "ncrit": "SAFE",
+            "half_ulp": "SAFE",
+            "full_ulp": "SAFE",
+            "twice_ulp": "SAFE",
+            "half_ncrit": "SAFE"
+          },
+          "1.0": {
+            "ncrit": "SAFE",
+            "half_ulp": "SAFE",
+            "full_ulp": "SAFE",
+            "twice_ulp": "SAFE",
+            "half_ncrit": "SAFE"
+          }
+        }
+      },
+      "compute_only_labels": {
+        "0.1": {
+          "ncrit": "BREACH",
+          "half_ulp": "BREACH",
+          "full_ulp": "BREACH",
+          "twice_ulp": "BREACH",
+          "half_ncrit": "BREACH"
+        },
+        "1.0": {
+          "ncrit": "SAFE",
+          "half_ulp": "SAFE",
+          "full_ulp": "SAFE",
+          "twice_ulp": "SAFE",
+          "half_ncrit": "BREACH"
+        }
+      }
+    },
+    {
+      "id": "Rivaroxaban-80",
+      "model": "omol",
+      "regime": "bf16_default",
+      "n_atoms": 287,
+      "compute": "BF16",
+      "precision": "FP64",
+      "E0_eV": -224436.78454208374,
+      "mean_abs_E0_kcal_mol_atom": 18033.572142449684,
+      "prediction": {
+        "precision": "FP64",
+        "b": 52,
+        "ncrit": {
+          "0.1": 24973419529.95191,
+          "1.0": 249734195299.51907
+        },
+        "ULP_kcal_mol": 6.711502743017344e-10,
+        "hypothetical_kcal_storage_ULP": 9.313225746154785e-10,
+        "labels": {
+          "0.1": {
+            "ncrit": "SAFE",
+            "half_ulp": "SAFE",
+            "full_ulp": "SAFE",
+            "twice_ulp": "SAFE",
+            "half_ncrit": "SAFE"
+          },
+          "1.0": {
+            "ncrit": "SAFE",
+            "half_ulp": "SAFE",
+            "full_ulp": "SAFE",
+            "twice_ulp": "SAFE",
+            "half_ncrit": "SAFE"
+          }
+        }
+      },
+      "compute_only_labels": {
+        "0.1": {
+          "ncrit": "BREACH",
+          "half_ulp": "BREACH",
+          "full_ulp": "BREACH",
+          "twice_ulp": "BREACH",
+          "half_ncrit": "BREACH"
+        },
+        "1.0": {
+          "ncrit": "BREACH",
+          "half_ulp": "BREACH",
+          "full_ulp": "BREACH",
+          "twice_ulp": "BREACH",
+          "half_ncrit": "BREACH"
+        }
+      }
+    },
+    {
+      "id": "Lorlatinib-80",
+      "model": "omol",
+      "regime": "fp32_default",
+      "n_atoms": 289,
+      "compute": "FP32",
+      "precision": "FP64",
+      "E0_eV": -204215.31095314026,
+      "mean_abs_E0_kcal_mol_atom": 16295.214345950273,
+      "prediction": {
+        "precision": "FP64",
+        "b": 52,
+        "ncrit": {
+          "0.1": 27637559910.279682,
+          "1.0": 276375599102.7968
+        },
+        "ULP_kcal_mol": 6.711502743017344e-10,
+        "hypothetical_kcal_storage_ULP": 9.313225746154785e-10,
+        "labels": {
+          "0.1": {
+            "ncrit": "SAFE",
+            "half_ulp": "SAFE",
+            "full_ulp": "SAFE",
+            "twice_ulp": "SAFE",
+            "half_ncrit": "SAFE"
+          },
+          "1.0": {
+            "ncrit": "SAFE",
+            "half_ulp": "SAFE",
+            "full_ulp": "SAFE",
+            "twice_ulp": "SAFE",
+            "half_ncrit": "SAFE"
+          }
+        }
+      },
+      "compute_only_labels": {
+        "0.1": {
+          "ncrit": "BREACH",
+          "half_ulp": "BREACH",
+          "full_ulp": "BREACH",
+          "twice_ulp": "BREACH",
+          "half_ncrit": "BREACH"
+        },
+        "1.0": {
+          "ncrit": "SAFE",
+          "half_ulp": "SAFE",
+          "full_ulp": "SAFE",
+          "twice_ulp": "SAFE",
+          "half_ncrit": "BREACH"
+        }
+      }
+    },
+    {
+      "id": "Lorlatinib-80",
+      "model": "omol",
+      "regime": "bf16_default",
+      "n_atoms": 289,
+      "compute": "BF16",
+      "precision": "FP64",
+      "E0_eV": -204215.31095314026,
+      "mean_abs_E0_kcal_mol_atom": 16295.214345950273,
+      "prediction": {
+        "precision": "FP64",
+        "b": 52,
+        "ncrit": {
+          "0.1": 27637559910.279682,
+          "1.0": 276375599102.7968
+        },
+        "ULP_kcal_mol": 6.711502743017344e-10,
+        "hypothetical_kcal_storage_ULP": 9.313225746154785e-10,
+        "labels": {
+          "0.1": {
+            "ncrit": "SAFE",
+            "half_ulp": "SAFE",
+            "full_ulp": "SAFE",
+            "twice_ulp": "SAFE",
+            "half_ncrit": "SAFE"
+          },
+          "1.0": {
+            "ncrit": "SAFE",
+            "half_ulp": "SAFE",
+            "full_ulp": "SAFE",
+            "twice_ulp": "SAFE",
+            "half_ncrit": "SAFE"
+          }
+        }
+      },
+      "compute_only_labels": {
+        "0.1": {
+          "ncrit": "BREACH",
+          "half_ulp": "BREACH",
+          "full_ulp": "BREACH",
+          "twice_ulp": "BREACH",
+          "half_ncrit": "BREACH"
+        },
+        "1.0": {
+          "ncrit": "BREACH",
+          "half_ulp": "BREACH",
+          "full_ulp": "BREACH",
+          "twice_ulp": "BREACH",
+          "half_ncrit": "BREACH"
+        }
+      }
+    },
+    {
+      "id": "Finasteride-80",
+      "model": "omol",
+      "regime": "fp32_default",
+      "n_atoms": 303,
+      "compute": "FP32",
+      "precision": "FP64",
+      "E0_eV": -197882.533744812,
+      "mean_abs_E0_kcal_mol_atom": 15060.328825961456,
+      "prediction": {
+        "precision": "FP64",
+        "b": 52,
+        "ncrit": {
+          "0.1": 29903727066.085392,
+          "1.0": 299037270660.8539
+        },
+        "ULP_kcal_mol": 6.711502743017344e-10,
+        "hypothetical_kcal_storage_ULP": 9.313225746154785e-10,
+        "labels": {
+          "0.1": {
+            "ncrit": "SAFE",
+            "half_ulp": "SAFE",
+            "full_ulp": "SAFE",
+            "twice_ulp": "SAFE",
+            "half_ncrit": "SAFE"
+          },
+          "1.0": {
+            "ncrit": "SAFE",
+            "half_ulp": "SAFE",
+            "full_ulp": "SAFE",
+            "twice_ulp": "SAFE",
+            "half_ncrit": "SAFE"
+          }
+        }
+      },
+      "compute_only_labels": {
+        "0.1": {
+          "ncrit": "BREACH",
+          "half_ulp": "BREACH",
+          "full_ulp": "BREACH",
+          "twice_ulp": "BREACH",
+          "half_ncrit": "BREACH"
+        },
+        "1.0": {
+          "ncrit": "SAFE",
+          "half_ulp": "SAFE",
+          "full_ulp": "SAFE",
+          "twice_ulp": "SAFE",
+          "half_ncrit": "BREACH"
+        }
+      }
+    },
+    {
+      "id": "Finasteride-80",
+      "model": "omol",
+      "regime": "bf16_default",
+      "n_atoms": 303,
+      "compute": "BF16",
+      "precision": "FP64",
+      "E0_eV": -197882.533744812,
+      "mean_abs_E0_kcal_mol_atom": 15060.328825961456,
+      "prediction": {
+        "precision": "FP64",
+        "b": 52,
+        "ncrit": {
+          "0.1": 29903727066.085392,
+          "1.0": 299037270660.8539
+        },
+        "ULP_kcal_mol": 6.711502743017344e-10,
+        "hypothetical_kcal_storage_ULP": 9.313225746154785e-10,
+        "labels": {
+          "0.1": {
+            "ncrit": "SAFE",
+            "half_ulp": "SAFE",
+            "full_ulp": "SAFE",
+            "twice_ulp": "SAFE",
+            "half_ncrit": "SAFE"
+          },
+          "1.0": {
+            "ncrit": "SAFE",
+            "half_ulp": "SAFE",
+            "full_ulp": "SAFE",
+            "twice_ulp": "SAFE",
+            "half_ncrit": "SAFE"
+          }
+        }
+      },
+      "compute_only_labels": {
+        "0.1": {
+          "ncrit": "BREACH",
+          "half_ulp": "BREACH",
+          "full_ulp": "BREACH",
+          "twice_ulp": "BREACH",
+          "half_ncrit": "BREACH"
+        },
+        "1.0": {
+          "ncrit": "BREACH",
+          "half_ulp": "BREACH",
+          "full_ulp": "BREACH",
+          "twice_ulp": "BREACH",
+          "half_ncrit": "BREACH"
+        }
+      }
+    },
+    {
+      "id": "Lopinavir-80",
+      "model": "omol",
+      "regime": "fp32_default",
+      "n_atoms": 334,
+      "compute": "FP32",
+      "precision": "FP64",
+      "E0_eV": -221717.80807495117,
+      "mean_abs_E0_kcal_mol_atom": 15308.185982073119,
+      "prediction": {
+        "precision": "FP64",
+        "b": 52,
+        "ncrit": {
+          "0.1": 29419551295.264534,
+          "1.0": 294195512952.6453
+        },
+        "ULP_kcal_mol": 6.711502743017344e-10,
+        "hypothetical_kcal_storage_ULP": 9.313225746154785e-10,
+        "labels": {
+          "0.1": {
+            "ncrit": "SAFE",
+            "half_ulp": "SAFE",
+            "full_ulp": "SAFE",
+            "twice_ulp": "SAFE",
+            "half_ncrit": "SAFE"
+          },
+          "1.0": {
+            "ncrit": "SAFE",
+            "half_ulp": "SAFE",
+            "full_ulp": "SAFE",
+            "twice_ulp": "SAFE",
+            "half_ncrit": "SAFE"
+          }
+        }
+      },
+      "compute_only_labels": {
+        "0.1": {
+          "ncrit": "BREACH",
+          "half_ulp": "BREACH",
+          "full_ulp": "BREACH",
+          "twice_ulp": "BREACH",
+          "half_ncrit": "BREACH"
+        },
+        "1.0": {
+          "ncrit": "SAFE",
+          "half_ulp": "SAFE",
+          "full_ulp": "SAFE",
+          "twice_ulp": "SAFE",
+          "half_ncrit": "BREACH"
+        }
+      }
+    },
+    {
+      "id": "Lopinavir-80",
+      "model": "omol",
+      "regime": "bf16_default",
+      "n_atoms": 334,
+      "compute": "BF16",
+      "precision": "FP64",
+      "E0_eV": -221717.80807495117,
+      "mean_abs_E0_kcal_mol_atom": 15308.185982073119,
+      "prediction": {
+        "precision": "FP64",
+        "b": 52,
+        "ncrit": {
+          "0.1": 29419551295.264534,
+          "1.0": 294195512952.6453
+        },
+        "ULP_kcal_mol": 6.711502743017344e-10,
+        "hypothetical_kcal_storage_ULP": 9.313225746154785e-10,
+        "labels": {
+          "0.1": {
+            "ncrit": "SAFE",
+            "half_ulp": "SAFE",
+            "full_ulp": "SAFE",
+            "twice_ulp": "SAFE",
+            "half_ncrit": "SAFE"
+          },
+          "1.0": {
+            "ncrit": "SAFE",
+            "half_ulp": "SAFE",
+            "full_ulp": "SAFE",
+            "twice_ulp": "SAFE",
+            "half_ncrit": "SAFE"
+          }
+        }
+      },
+      "compute_only_labels": {
+        "0.1": {
+          "ncrit": "BREACH",
+          "half_ulp": "BREACH",
+          "full_ulp": "BREACH",
+          "twice_ulp": "BREACH",
+          "half_ncrit": "BREACH"
+        },
+        "1.0": {
+          "ncrit": "BREACH",
+          "half_ulp": "BREACH",
+          "full_ulp": "BREACH",
+          "twice_ulp": "BREACH",
+          "half_ncrit": "BREACH"
+        }
+      }
+    },
+    {
+      "id": "Venetoclax-80",
+      "model": "omol",
+      "regime": "fp32_default",
+      "n_atoms": 351,
+      "compute": "FP32",
+      "precision": "FP64",
+      "E0_eV": -261970.33013534546,
+      "mean_abs_E0_kcal_mol_atom": 17211.337117633022,
+      "prediction": {
+        "precision": "FP64",
+        "b": 52,
+        "ncrit": {
+          "0.1": 26166471533.211422,
+          "1.0": 261664715332.11423
+        },
+        "ULP_kcal_mol": 6.711502743017344e-10,
+        "hypothetical_kcal_storage_ULP": 9.313225746154785e-10,
+        "labels": {
+          "0.1": {
+            "ncrit": "SAFE",
+            "half_ulp": "SAFE",
+            "full_ulp": "SAFE",
+            "twice_ulp": "SAFE",
+            "half_ncrit": "SAFE"
+          },
+          "1.0": {
+            "ncrit": "SAFE",
+            "half_ulp": "SAFE",
+            "full_ulp": "SAFE",
+            "twice_ulp": "SAFE",
+            "half_ncrit": "SAFE"
+          }
+        }
+      },
+      "compute_only_labels": {
+        "0.1": {
+          "ncrit": "BREACH",
+          "half_ulp": "BREACH",
+          "full_ulp": "BREACH",
+          "twice_ulp": "BREACH",
+          "half_ncrit": "BREACH"
+        },
+        "1.0": {
+          "ncrit": "SAFE",
+          "half_ulp": "SAFE",
+          "full_ulp": "SAFE",
+          "twice_ulp": "SAFE",
+          "half_ncrit": "BREACH"
+        }
+      }
+    },
+    {
+      "id": "Venetoclax-80",
+      "model": "omol",
+      "regime": "bf16_default",
+      "n_atoms": 351,
+      "compute": "BF16",
+      "precision": "FP64",
+      "E0_eV": -261970.33013534546,
+      "mean_abs_E0_kcal_mol_atom": 17211.337117633022,
+      "prediction": {
+        "precision": "FP64",
+        "b": 52,
+        "ncrit": {
+          "0.1": 26166471533.211422,
+          "1.0": 261664715332.11423
+        },
+        "ULP_kcal_mol": 6.711502743017344e-10,
+        "hypothetical_kcal_storage_ULP": 9.313225746154785e-10,
+        "labels": {
+          "0.1": {
+            "ncrit": "SAFE",
+            "half_ulp": "SAFE",
+            "full_ulp": "SAFE",
+            "twice_ulp": "SAFE",
+            "half_ncrit": "SAFE"
+          },
+          "1.0": {
+            "ncrit": "SAFE",
+            "half_ulp": "SAFE",
+            "full_ulp": "SAFE",
+            "twice_ulp": "SAFE",
+            "half_ncrit": "SAFE"
+          }
+        }
+      },
+      "compute_only_labels": {
+        "0.1": {
+          "ncrit": "BREACH",
+          "half_ulp": "BREACH",
+          "full_ulp": "BREACH",
+          "twice_ulp": "BREACH",
+          "half_ncrit": "BREACH"
+        },
+        "1.0": {
+          "ncrit": "BREACH",
+          "half_ulp": "BREACH",
+          "full_ulp": "BREACH",
+          "twice_ulp": "BREACH",
+          "half_ncrit": "BREACH"
+        }
+      }
+    },
+    {
+      "id": "Paclitaxel-80",
+      "model": "omol",
+      "regime": "fp32_default",
+      "n_atoms": 353,
+      "compute": "FP32",
+      "precision": "FP64",
+      "E0_eV": -246094.91880226135,
+      "mean_abs_E0_kcal_mol_atom": 16076.724209382022,
+      "prediction": {
+        "precision": "FP64",
+        "b": 52,
+        "ncrit": {
+          "0.1": 28013167164.628567,
+          "1.0": 280131671646.28564
+        },
+        "ULP_kcal_mol": 6.711502743017344e-10,
+        "hypothetical_kcal_storage_ULP": 9.313225746154785e-10,
+        "labels": {
+          "0.1": {
+            "ncrit": "SAFE",
+            "half_ulp": "SAFE",
+            "full_ulp": "SAFE",
+            "twice_ulp": "SAFE",
+            "half_ncrit": "SAFE"
+          },
+          "1.0": {
+            "ncrit": "SAFE",
+            "half_ulp": "SAFE",
+            "full_ulp": "SAFE",
+            "twice_ulp": "SAFE",
+            "half_ncrit": "SAFE"
+          }
+        }
+      },
+      "compute_only_labels": {
+        "0.1": {
+          "ncrit": "BREACH",
+          "half_ulp": "BREACH",
+          "full_ulp": "BREACH",
+          "twice_ulp": "BREACH",
+          "half_ncrit": "BREACH"
+        },
+        "1.0": {
+          "ncrit": "SAFE",
+          "half_ulp": "SAFE",
+          "full_ulp": "SAFE",
+          "twice_ulp": "SAFE",
+          "half_ncrit": "BREACH"
+        }
+      }
+    },
+    {
+      "id": "Paclitaxel-80",
+      "model": "omol",
+      "regime": "bf16_default",
+      "n_atoms": 353,
+      "compute": "BF16",
+      "precision": "FP64",
+      "E0_eV": -246094.91880226135,
+      "mean_abs_E0_kcal_mol_atom": 16076.724209382022,
+      "prediction": {
+        "precision": "FP64",
+        "b": 52,
+        "ncrit": {
+          "0.1": 28013167164.628567,
+          "1.0": 280131671646.28564
+        },
+        "ULP_kcal_mol": 6.711502743017344e-10,
+        "hypothetical_kcal_storage_ULP": 9.313225746154785e-10,
+        "labels": {
+          "0.1": {
+            "ncrit": "SAFE",
+            "half_ulp": "SAFE",
+            "full_ulp": "SAFE",
+            "twice_ulp": "SAFE",
+            "half_ncrit": "SAFE"
+          },
+          "1.0": {
+            "ncrit": "SAFE",
+            "half_ulp": "SAFE",
+            "full_ulp": "SAFE",
+            "twice_ulp": "SAFE",
+            "half_ncrit": "SAFE"
+          }
+        }
+      },
+      "compute_only_labels": {
+        "0.1": {
+          "ncrit": "BREACH",
+          "half_ulp": "BREACH",
+          "full_ulp": "BREACH",
+          "twice_ulp": "BREACH",
+          "half_ncrit": "BREACH"
+        },
+        "1.0": {
+          "ncrit": "BREACH",
+          "half_ulp": "BREACH",
+          "full_ulp": "BREACH",
+          "twice_ulp": "BREACH",
+          "half_ncrit": "BREACH"
+        }
+      }
+    },
+    {
+      "id": "Rivaroxaban-149",
+      "model": "omol",
+      "regime": "fp32_default",
+      "n_atoms": 494,
+      "compute": "FP32",
+      "precision": "FP64",
+      "E0_eV": -367937.005317688,
+      "mean_abs_E0_kcal_mol_atom": 17175.76702385278,
+      "prediction": {
+        "precision": "FP64",
+        "b": 52,
+        "ncrit": {
+          "0.1": 26220660894.597256,
+          "1.0": 262206608945.97253
+        },
+        "ULP_kcal_mol": 1.3423005486034689e-09,
+        "hypothetical_kcal_storage_ULP": 1.862645149230957e-09,
+        "labels": {
+          "0.1": {
+            "ncrit": "SAFE",
+            "half_ulp": "SAFE",
+            "full_ulp": "SAFE",
+            "twice_ulp": "SAFE",
+            "half_ncrit": "SAFE"
+          },
+          "1.0": {
+            "ncrit": "SAFE",
+            "half_ulp": "SAFE",
+            "full_ulp": "SAFE",
+            "twice_ulp": "SAFE",
+            "half_ncrit": "SAFE"
+          }
+        }
+      },
+      "compute_only_labels": {
+        "0.1": {
+          "ncrit": "BREACH",
+          "half_ulp": "BREACH",
+          "full_ulp": "BREACH",
+          "twice_ulp": "BREACH",
+          "half_ncrit": "BREACH"
+        },
+        "1.0": {
+          "ncrit": "BREACH",
+          "half_ulp": "SAFE",
+          "full_ulp": "SAFE",
+          "twice_ulp": "BREACH",
+          "half_ncrit": "BREACH"
+        }
+      }
+    },
+    {
+      "id": "Rivaroxaban-149",
+      "model": "omol",
+      "regime": "bf16_default",
+      "n_atoms": 494,
+      "compute": "BF16",
+      "precision": "FP64",
+      "E0_eV": -367937.005317688,
+      "mean_abs_E0_kcal_mol_atom": 17175.76702385278,
+      "prediction": {
+        "precision": "FP64",
+        "b": 52,
+        "ncrit": {
+          "0.1": 26220660894.597256,
+          "1.0": 262206608945.97253
+        },
+        "ULP_kcal_mol": 1.3423005486034689e-09,
+        "hypothetical_kcal_storage_ULP": 1.862645149230957e-09,
+        "labels": {
+          "0.1": {
+            "ncrit": "SAFE",
+            "half_ulp": "SAFE",
+            "full_ulp": "SAFE",
+            "twice_ulp": "SAFE",
+            "half_ncrit": "SAFE"
+          },
+          "1.0": {
+            "ncrit": "SAFE",
+            "half_ulp": "SAFE",
+            "full_ulp": "SAFE",
+            "twice_ulp": "SAFE",
+            "half_ncrit": "SAFE"
+          }
+        }
+      },
+      "compute_only_labels": {
+        "0.1": {
+          "ncrit": "BREACH",
+          "half_ulp": "BREACH",
+          "full_ulp": "BREACH",
+          "twice_ulp": "BREACH",
+          "half_ncrit": "BREACH"
+        },
+        "1.0": {
+          "ncrit": "BREACH",
+          "half_ulp": "BREACH",
+          "full_ulp": "BREACH",
+          "twice_ulp": "BREACH",
+          "half_ncrit": "BREACH"
+        }
+      }
+    },
+    {
+      "id": "Lorlatinib-149",
+      "model": "omol",
+      "regime": "fp32_default",
+      "n_atoms": 496,
+      "compute": "FP32",
+      "precision": "FP64",
+      "E0_eV": -347715.5317287445,
+      "mean_abs_E0_kcal_mol_atom": 16166.352118709357,
+      "prediction": {
+        "precision": "FP64",
+        "b": 52,
+        "ncrit": {
+          "0.1": 27857859301.22399,
+          "1.0": 278578593012.23987
+        },
+        "ULP_kcal_mol": 1.3423005486034689e-09,
+        "hypothetical_kcal_storage_ULP": 9.313225746154785e-10,
+        "labels": {
+          "0.1": {
+            "ncrit": "SAFE",
+            "half_ulp": "SAFE",
+            "full_ulp": "SAFE",
+            "twice_ulp": "SAFE",
+            "half_ncrit": "SAFE"
+          },
+          "1.0": {
+            "ncrit": "SAFE",
+            "half_ulp": "SAFE",
+            "full_ulp": "SAFE",
+            "twice_ulp": "SAFE",
+            "half_ncrit": "SAFE"
+          }
+        }
+      },
+      "compute_only_labels": {
+        "0.1": {
+          "ncrit": "BREACH",
+          "half_ulp": "BREACH",
+          "full_ulp": "BREACH",
+          "twice_ulp": "BREACH",
+          "half_ncrit": "BREACH"
+        },
+        "1.0": {
+          "ncrit": "SAFE",
+          "half_ulp": "SAFE",
+          "full_ulp": "SAFE",
+          "twice_ulp": "BREACH",
+          "half_ncrit": "BREACH"
+        }
+      }
+    },
+    {
+      "id": "Lorlatinib-149",
+      "model": "omol",
+      "regime": "bf16_default",
+      "n_atoms": 496,
+      "compute": "BF16",
+      "precision": "FP64",
+      "E0_eV": -347715.5317287445,
+      "mean_abs_E0_kcal_mol_atom": 16166.352118709357,
+      "prediction": {
+        "precision": "FP64",
+        "b": 52,
+        "ncrit": {
+          "0.1": 27857859301.22399,
+          "1.0": 278578593012.23987
+        },
+        "ULP_kcal_mol": 1.3423005486034689e-09,
+        "hypothetical_kcal_storage_ULP": 9.313225746154785e-10,
+        "labels": {
+          "0.1": {
+            "ncrit": "SAFE",
+            "half_ulp": "SAFE",
+            "full_ulp": "SAFE",
+            "twice_ulp": "SAFE",
+            "half_ncrit": "SAFE"
+          },
+          "1.0": {
+            "ncrit": "SAFE",
+            "half_ulp": "SAFE",
+            "full_ulp": "SAFE",
+            "twice_ulp": "SAFE",
+            "half_ncrit": "SAFE"
+          }
+        }
+      },
+      "compute_only_labels": {
+        "0.1": {
+          "ncrit": "BREACH",
+          "half_ulp": "BREACH",
+          "full_ulp": "BREACH",
+          "twice_ulp": "BREACH",
+          "half_ncrit": "BREACH"
+        },
+        "1.0": {
+          "ncrit": "BREACH",
+          "half_ulp": "BREACH",
+          "full_ulp": "BREACH",
+          "twice_ulp": "BREACH",
+          "half_ncrit": "BREACH"
+        }
+      }
+    },
+    {
+      "id": "Finasteride-151",
+      "model": "omol",
+      "regime": "fp32_default",
+      "n_atoms": 516,
+      "compute": "FP32",
+      "precision": "FP64",
+      "E0_eV": -345542.1812095642,
+      "mean_abs_E0_kcal_mol_atom": 15442.620149766635,
+      "prediction": {
+        "precision": "FP64",
+        "b": 52,
+        "ncrit": {
+          "0.1": 29163442367.249794,
+          "1.0": 291634423672.4979
+        },
+        "ULP_kcal_mol": 1.3423005486034689e-09,
+        "hypothetical_kcal_storage_ULP": 9.313225746154785e-10,
+        "labels": {
+          "0.1": {
+            "ncrit": "SAFE",
+            "half_ulp": "SAFE",
+            "full_ulp": "SAFE",
+            "twice_ulp": "SAFE",
+            "half_ncrit": "SAFE"
+          },
+          "1.0": {
+            "ncrit": "SAFE",
+            "half_ulp": "SAFE",
+            "full_ulp": "SAFE",
+            "twice_ulp": "SAFE",
+            "half_ncrit": "SAFE"
+          }
+        }
+      },
+      "compute_only_labels": {
+        "0.1": {
+          "ncrit": "BREACH",
+          "half_ulp": "BREACH",
+          "full_ulp": "BREACH",
+          "twice_ulp": "BREACH",
+          "half_ncrit": "BREACH"
+        },
+        "1.0": {
+          "ncrit": "SAFE",
+          "half_ulp": "SAFE",
+          "full_ulp": "SAFE",
+          "twice_ulp": "BREACH",
+          "half_ncrit": "BREACH"
+        }
+      }
+    },
+    {
+      "id": "Finasteride-151",
+      "model": "omol",
+      "regime": "bf16_default",
+      "n_atoms": 516,
+      "compute": "BF16",
+      "precision": "FP64",
+      "E0_eV": -345542.1812095642,
+      "mean_abs_E0_kcal_mol_atom": 15442.620149766635,
+      "prediction": {
+        "precision": "FP64",
+        "b": 52,
+        "ncrit": {
+          "0.1": 29163442367.249794,
+          "1.0": 291634423672.4979
+        },
+        "ULP_kcal_mol": 1.3423005486034689e-09,
+        "hypothetical_kcal_storage_ULP": 9.313225746154785e-10,
+        "labels": {
+          "0.1": {
+            "ncrit": "SAFE",
+            "half_ulp": "SAFE",
+            "full_ulp": "SAFE",
+            "twice_ulp": "SAFE",
+            "half_ncrit": "SAFE"
+          },
+          "1.0": {
+            "ncrit": "SAFE",
+            "half_ulp": "SAFE",
+            "full_ulp": "SAFE",
+            "twice_ulp": "SAFE",
+            "half_ncrit": "SAFE"
+          }
+        }
+      },
+      "compute_only_labels": {
+        "0.1": {
+          "ncrit": "BREACH",
+          "half_ulp": "BREACH",
+          "full_ulp": "BREACH",
+          "twice_ulp": "BREACH",
+          "half_ncrit": "BREACH"
+        },
+        "1.0": {
+          "ncrit": "BREACH",
+          "half_ulp": "BREACH",
+          "full_ulp": "BREACH",
+          "twice_ulp": "BREACH",
+          "half_ncrit": "BREACH"
+        }
+      }
+    },
+    {
+      "id": "Lopinavir-149",
+      "model": "omol",
+      "regime": "fp32_default",
+      "n_atoms": 541,
+      "compute": "FP32",
+      "precision": "FP64",
+      "E0_eV": -365218.0288505554,
+      "mean_abs_E0_kcal_mol_atom": 15567.703924052927,
+      "prediction": {
+        "precision": "FP64",
+        "b": 52,
+        "ncrit": {
+          "0.1": 28929119215.918518,
+          "1.0": 289291192159.1852
+        },
+        "ULP_kcal_mol": 1.3423005486034689e-09,
+        "hypothetical_kcal_storage_ULP": 1.862645149230957e-09,
+        "labels": {
+          "0.1": {
+            "ncrit": "SAFE",
+            "half_ulp": "SAFE",
+            "full_ulp": "SAFE",
+            "twice_ulp": "SAFE",
+            "half_ncrit": "SAFE"
+          },
+          "1.0": {
+            "ncrit": "SAFE",
+            "half_ulp": "SAFE",
+            "full_ulp": "SAFE",
+            "twice_ulp": "SAFE",
+            "half_ncrit": "SAFE"
+          }
+        }
+      },
+      "compute_only_labels": {
+        "0.1": {
+          "ncrit": "BREACH",
+          "half_ulp": "BREACH",
+          "full_ulp": "BREACH",
+          "twice_ulp": "BREACH",
+          "half_ncrit": "BREACH"
+        },
+        "1.0": {
+          "ncrit": "BREACH",
+          "half_ulp": "SAFE",
+          "full_ulp": "SAFE",
+          "twice_ulp": "BREACH",
+          "half_ncrit": "BREACH"
+        }
+      }
+    },
+    {
+      "id": "Lopinavir-149",
+      "model": "omol",
+      "regime": "bf16_default",
+      "n_atoms": 541,
+      "compute": "BF16",
+      "precision": "FP64",
+      "E0_eV": -365218.0288505554,
+      "mean_abs_E0_kcal_mol_atom": 15567.703924052927,
+      "prediction": {
+        "precision": "FP64",
+        "b": 52,
+        "ncrit": {
+          "0.1": 28929119215.918518,
+          "1.0": 289291192159.1852
+        },
+        "ULP_kcal_mol": 1.3423005486034689e-09,
+        "hypothetical_kcal_storage_ULP": 1.862645149230957e-09,
+        "labels": {
+          "0.1": {
+            "ncrit": "SAFE",
+            "half_ulp": "SAFE",
+            "full_ulp": "SAFE",
+            "twice_ulp": "SAFE",
+            "half_ncrit": "SAFE"
+          },
+          "1.0": {
+            "ncrit": "SAFE",
+            "half_ulp": "SAFE",
+            "full_ulp": "SAFE",
+            "twice_ulp": "SAFE",
+            "half_ncrit": "SAFE"
+          }
+        }
+      },
+      "compute_only_labels": {
+        "0.1": {
+          "ncrit": "BREACH",
+          "half_ulp": "BREACH",
+          "full_ulp": "BREACH",
+          "twice_ulp": "BREACH",
+          "half_ncrit": "BREACH"
+        },
+        "1.0": {
+          "ncrit": "BREACH",
+          "half_ulp": "BREACH",
+          "full_ulp": "BREACH",
+          "twice_ulp": "BREACH",
+          "half_ncrit": "BREACH"
+        }
+      }
+    },
+    {
+      "id": "Venetoclax-149",
+      "model": "omol",
+      "regime": "fp32_default",
+      "n_atoms": 558,
+      "compute": "FP32",
+      "precision": "FP64",
+      "E0_eV": -405470.5509109497,
+      "mean_abs_E0_kcal_mol_atom": 16756.940919694272,
+      "prediction": {
+        "precision": "FP64",
+        "b": 52,
+        "ncrit": {
+          "0.1": 26876024979.46065,
+          "1.0": 268760249794.6065
+        },
+        "ULP_kcal_mol": 1.3423005486034689e-09,
+        "hypothetical_kcal_storage_ULP": 1.862645149230957e-09,
+        "labels": {
+          "0.1": {
+            "ncrit": "SAFE",
+            "half_ulp": "SAFE",
+            "full_ulp": "SAFE",
+            "twice_ulp": "SAFE",
+            "half_ncrit": "SAFE"
+          },
+          "1.0": {
+            "ncrit": "SAFE",
+            "half_ulp": "SAFE",
+            "full_ulp": "SAFE",
+            "twice_ulp": "SAFE",
+            "half_ncrit": "SAFE"
+          }
+        }
+      },
+      "compute_only_labels": {
+        "0.1": {
+          "ncrit": "BREACH",
+          "half_ulp": "BREACH",
+          "full_ulp": "BREACH",
+          "twice_ulp": "BREACH",
+          "half_ncrit": "BREACH"
+        },
+        "1.0": {
+          "ncrit": "BREACH",
+          "half_ulp": "SAFE",
+          "full_ulp": "SAFE",
+          "twice_ulp": "BREACH",
+          "half_ncrit": "BREACH"
+        }
+      }
+    },
+    {
+      "id": "Venetoclax-149",
+      "model": "omol",
+      "regime": "bf16_default",
+      "n_atoms": 558,
+      "compute": "BF16",
+      "precision": "FP64",
+      "E0_eV": -405470.5509109497,
+      "mean_abs_E0_kcal_mol_atom": 16756.940919694272,
+      "prediction": {
+        "precision": "FP64",
+        "b": 52,
+        "ncrit": {
+          "0.1": 26876024979.46065,
+          "1.0": 268760249794.6065
+        },
+        "ULP_kcal_mol": 1.3423005486034689e-09,
+        "hypothetical_kcal_storage_ULP": 1.862645149230957e-09,
+        "labels": {
+          "0.1": {
+            "ncrit": "SAFE",
+            "half_ulp": "SAFE",
+            "full_ulp": "SAFE",
+            "twice_ulp": "SAFE",
+            "half_ncrit": "SAFE"
+          },
+          "1.0": {
+            "ncrit": "SAFE",
+            "half_ulp": "SAFE",
+            "full_ulp": "SAFE",
+            "twice_ulp": "SAFE",
+            "half_ncrit": "SAFE"
+          }
+        }
+      },
+      "compute_only_labels": {
+        "0.1": {
+          "ncrit": "BREACH",
+          "half_ulp": "BREACH",
+          "full_ulp": "BREACH",
+          "twice_ulp": "BREACH",
+          "half_ncrit": "BREACH"
+        },
+        "1.0": {
+          "ncrit": "BREACH",
+          "half_ulp": "BREACH",
+          "full_ulp": "BREACH",
+          "twice_ulp": "BREACH",
+          "half_ncrit": "BREACH"
+        }
+      }
+    },
+    {
+      "id": "Paclitaxel-149",
+      "model": "omol",
+      "regime": "fp32_default",
+      "n_atoms": 560,
+      "compute": "FP32",
+      "precision": "FP64",
+      "E0_eV": -389595.1395778656,
+      "mean_abs_E0_kcal_mol_atom": 16043.352412164404,
+      "prediction": {
+        "precision": "FP64",
+        "b": 52,
+        "ncrit": {
+          "0.1": 28071437388.333958,
+          "1.0": 280714373883.33954
+        },
+        "ULP_kcal_mol": 1.3423005486034689e-09,
+        "hypothetical_kcal_storage_ULP": 1.862645149230957e-09,
+        "labels": {
+          "0.1": {
+            "ncrit": "SAFE",
+            "half_ulp": "SAFE",
+            "full_ulp": "SAFE",
+            "twice_ulp": "SAFE",
+            "half_ncrit": "SAFE"
+          },
+          "1.0": {
+            "ncrit": "SAFE",
+            "half_ulp": "SAFE",
+            "full_ulp": "SAFE",
+            "twice_ulp": "SAFE",
+            "half_ncrit": "SAFE"
+          }
+        }
+      },
+      "compute_only_labels": {
+        "0.1": {
+          "ncrit": "BREACH",
+          "half_ulp": "BREACH",
+          "full_ulp": "BREACH",
+          "twice_ulp": "BREACH",
+          "half_ncrit": "BREACH"
+        },
+        "1.0": {
+          "ncrit": "BREACH",
+          "half_ulp": "SAFE",
+          "full_ulp": "SAFE",
+          "twice_ulp": "BREACH",
+          "half_ncrit": "BREACH"
+        }
+      }
+    },
+    {
+      "id": "Paclitaxel-149",
+      "model": "omol",
+      "regime": "bf16_default",
+      "n_atoms": 560,
+      "compute": "BF16",
+      "precision": "FP64",
+      "E0_eV": -389595.1395778656,
+      "mean_abs_E0_kcal_mol_atom": 16043.352412164404,
+      "prediction": {
+        "precision": "FP64",
+        "b": 52,
+        "ncrit": {
+          "0.1": 28071437388.333958,
+          "1.0": 280714373883.33954
+        },
+        "ULP_kcal_mol": 1.3423005486034689e-09,
+        "hypothetical_kcal_storage_ULP": 1.862645149230957e-09,
+        "labels": {
+          "0.1": {
+            "ncrit": "SAFE",
+            "half_ulp": "SAFE",
+            "full_ulp": "SAFE",
+            "twice_ulp": "SAFE",
+            "half_ncrit": "SAFE"
+          },
+          "1.0": {
+            "ncrit": "SAFE",
+            "half_ulp": "SAFE",
+            "full_ulp": "SAFE",
+            "twice_ulp": "SAFE",
+            "half_ncrit": "SAFE"
+          }
+        }
+      },
+      "compute_only_labels": {
+        "0.1": {
+          "ncrit": "BREACH",
+          "half_ulp": "BREACH",
+          "full_ulp": "BREACH",
+          "twice_ulp": "BREACH",
+          "half_ncrit": "BREACH"
+        },
+        "1.0": {
+          "ncrit": "BREACH",
+          "half_ulp": "BREACH",
+          "full_ulp": "BREACH",
+          "twice_ulp": "BREACH",
+          "half_ncrit": "BREACH"
+        }
+      }
+    },
+    {
+      "id": "Rivaroxaban-299",
+      "model": "omol",
+      "regime": "fp32_default",
+      "n_atoms": 944,
+      "compute": "FP32",
+      "precision": "FP64",
+      "E0_eV": -679894.0070037842,
+      "mean_abs_E0_kcal_mol_atom": 16608.822318074148,
+      "prediction": {
+        "precision": "FP64",
+        "b": 52,
+        "ncrit": {
+          "0.1": 27115707189.362625,
+          "1.0": 271157071893.62625
+        },
+        "ULP_kcal_mol": 2.6846010972069378e-09,
+        "hypothetical_kcal_storage_ULP": 1.862645149230957e-09,
+        "labels": {
+          "0.1": {
+            "ncrit": "SAFE",
+            "half_ulp": "SAFE",
+            "full_ulp": "SAFE",
+            "twice_ulp": "SAFE",
+            "half_ncrit": "SAFE"
+          },
+          "1.0": {
+            "ncrit": "SAFE",
+            "half_ulp": "SAFE",
+            "full_ulp": "SAFE",
+            "twice_ulp": "SAFE",
+            "half_ncrit": "SAFE"
+          }
+        }
+      },
+      "compute_only_labels": {
+        "0.1": {
+          "ncrit": "BREACH",
+          "half_ulp": "BREACH",
+          "full_ulp": "BREACH",
+          "twice_ulp": "BREACH",
+          "half_ncrit": "BREACH"
+        },
+        "1.0": {
+          "ncrit": "BREACH",
+          "half_ulp": "SAFE",
+          "full_ulp": "BREACH",
+          "twice_ulp": "BREACH",
+          "half_ncrit": "BREACH"
+        }
+      }
+    },
+    {
+      "id": "Rivaroxaban-299",
+      "model": "omol",
+      "regime": "bf16_default",
+      "n_atoms": 944,
+      "compute": "BF16",
+      "precision": "FP64",
+      "E0_eV": -679894.0070037842,
+      "mean_abs_E0_kcal_mol_atom": 16608.822318074148,
+      "prediction": {
+        "precision": "FP64",
+        "b": 52,
+        "ncrit": {
+          "0.1": 27115707189.362625,
+          "1.0": 271157071893.62625
+        },
+        "ULP_kcal_mol": 2.6846010972069378e-09,
+        "hypothetical_kcal_storage_ULP": 1.862645149230957e-09,
+        "labels": {
+          "0.1": {
+            "ncrit": "SAFE",
+            "half_ulp": "SAFE",
+            "full_ulp": "SAFE",
+            "twice_ulp": "SAFE",
+            "half_ncrit": "SAFE"
+          },
+          "1.0": {
+            "ncrit": "SAFE",
+            "half_ulp": "SAFE",
+            "full_ulp": "SAFE",
+            "twice_ulp": "SAFE",
+            "half_ncrit": "SAFE"
+          }
+        }
+      },
+      "compute_only_labels": {
+        "0.1": {
+          "ncrit": "BREACH",
+          "half_ulp": "BREACH",
+          "full_ulp": "BREACH",
+          "twice_ulp": "BREACH",
+          "half_ncrit": "BREACH"
+        },
+        "1.0": {
+          "ncrit": "BREACH",
+          "half_ulp": "BREACH",
+          "full_ulp": "BREACH",
+          "twice_ulp": "BREACH",
+          "half_ncrit": "BREACH"
+        }
+      }
+    },
+    {
+      "id": "Lorlatinib-299",
+      "model": "omol",
+      "regime": "fp32_default",
+      "n_atoms": 946,
+      "compute": "FP32",
+      "precision": "FP64",
+      "E0_eV": -659672.5334148407,
+      "mean_abs_E0_kcal_mol_atom": 16080.77168008305,
+      "prediction": {
+        "precision": "FP64",
+        "b": 52,
+        "ncrit": {
+          "0.1": 28006116354.157684,
+          "1.0": 280061163541.57684
+        },
+        "ULP_kcal_mol": 2.6846010972069378e-09,
+        "hypothetical_kcal_storage_ULP": 1.862645149230957e-09,
+        "labels": {
+          "0.1": {
+            "ncrit": "SAFE",
+            "half_ulp": "SAFE",
+            "full_ulp": "SAFE",
+            "twice_ulp": "SAFE",
+            "half_ncrit": "SAFE"
+          },
+          "1.0": {
+            "ncrit": "SAFE",
+            "half_ulp": "SAFE",
+            "full_ulp": "SAFE",
+            "twice_ulp": "SAFE",
+            "half_ncrit": "SAFE"
+          }
+        }
+      },
+      "compute_only_labels": {
+        "0.1": {
+          "ncrit": "BREACH",
+          "half_ulp": "BREACH",
+          "full_ulp": "BREACH",
+          "twice_ulp": "BREACH",
+          "half_ncrit": "BREACH"
+        },
+        "1.0": {
+          "ncrit": "BREACH",
+          "half_ulp": "SAFE",
+          "full_ulp": "BREACH",
+          "twice_ulp": "BREACH",
+          "half_ncrit": "BREACH"
+        }
+      }
+    },
+    {
+      "id": "Lorlatinib-299",
+      "model": "omol",
+      "regime": "bf16_default",
+      "n_atoms": 946,
+      "compute": "BF16",
+      "precision": "FP64",
+      "E0_eV": -659672.5334148407,
+      "mean_abs_E0_kcal_mol_atom": 16080.77168008305,
+      "prediction": {
+        "precision": "FP64",
+        "b": 52,
+        "ncrit": {
+          "0.1": 28006116354.157684,
+          "1.0": 280061163541.57684
+        },
+        "ULP_kcal_mol": 2.6846010972069378e-09,
+        "hypothetical_kcal_storage_ULP": 1.862645149230957e-09,
+        "labels": {
+          "0.1": {
+            "ncrit": "SAFE",
+            "half_ulp": "SAFE",
+            "full_ulp": "SAFE",
+            "twice_ulp": "SAFE",
+            "half_ncrit": "SAFE"
+          },
+          "1.0": {
+            "ncrit": "SAFE",
+            "half_ulp": "SAFE",
+            "full_ulp": "SAFE",
+            "twice_ulp": "SAFE",
+            "half_ncrit": "SAFE"
+          }
+        }
+      },
+      "compute_only_labels": {
+        "0.1": {
+          "ncrit": "BREACH",
+          "half_ulp": "BREACH",
+          "full_ulp": "BREACH",
+          "twice_ulp": "BREACH",
+          "half_ncrit": "BREACH"
+        },
+        "1.0": {
+          "ncrit": "BREACH",
+          "half_ulp": "BREACH",
+          "full_ulp": "BREACH",
+          "twice_ulp": "BREACH",
+          "half_ncrit": "BREACH"
+        }
+      }
+    },
+    {
+      "id": "Finasteride-301",
+      "model": "omol",
+      "regime": "fp32_default",
+      "n_atoms": 966,
+      "compute": "FP32",
+      "precision": "FP64",
+      "E0_eV": -657499.1828956604,
+      "mean_abs_E0_kcal_mol_atom": 15695.953784428888,
+      "prediction": {
+        "precision": "FP64",
+        "b": 52,
+        "ncrit": {
+          "0.1": 28692742659.820236,
+          "1.0": 286927426598.20233
+        },
+        "ULP_kcal_mol": 2.6846010972069378e-09,
+        "hypothetical_kcal_storage_ULP": 1.862645149230957e-09,
+        "labels": {
+          "0.1": {
+            "ncrit": "SAFE",
+            "half_ulp": "SAFE",
+            "full_ulp": "SAFE",
+            "twice_ulp": "SAFE",
+            "half_ncrit": "SAFE"
+          },
+          "1.0": {
+            "ncrit": "SAFE",
+            "half_ulp": "SAFE",
+            "full_ulp": "SAFE",
+            "twice_ulp": "SAFE",
+            "half_ncrit": "SAFE"
+          }
+        }
+      },
+      "compute_only_labels": {
+        "0.1": {
+          "ncrit": "BREACH",
+          "half_ulp": "BREACH",
+          "full_ulp": "BREACH",
+          "twice_ulp": "BREACH",
+          "half_ncrit": "BREACH"
+        },
+        "1.0": {
+          "ncrit": "BREACH",
+          "half_ulp": "SAFE",
+          "full_ulp": "BREACH",
+          "twice_ulp": "BREACH",
+          "half_ncrit": "BREACH"
+        }
+      }
+    },
+    {
+      "id": "Finasteride-301",
+      "model": "omol",
+      "regime": "bf16_default",
+      "n_atoms": 966,
+      "compute": "BF16",
+      "precision": "FP64",
+      "E0_eV": -657499.1828956604,
+      "mean_abs_E0_kcal_mol_atom": 15695.953784428888,
+      "prediction": {
+        "precision": "FP64",
+        "b": 52,
+        "ncrit": {
+          "0.1": 28692742659.820236,
+          "1.0": 286927426598.20233
+        },
+        "ULP_kcal_mol": 2.6846010972069378e-09,
+        "hypothetical_kcal_storage_ULP": 1.862645149230957e-09,
+        "labels": {
+          "0.1": {
+            "ncrit": "SAFE",
+            "half_ulp": "SAFE",
+            "full_ulp": "SAFE",
+            "twice_ulp": "SAFE",
+            "half_ncrit": "SAFE"
+          },
+          "1.0": {
+            "ncrit": "SAFE",
+            "half_ulp": "SAFE",
+            "full_ulp": "SAFE",
+            "twice_ulp": "SAFE",
+            "half_ncrit": "SAFE"
+          }
+        }
+      },
+      "compute_only_labels": {
+        "0.1": {
+          "ncrit": "BREACH",
+          "half_ulp": "BREACH",
+          "full_ulp": "BREACH",
+          "twice_ulp": "BREACH",
+          "half_ncrit": "BREACH"
+        },
+        "1.0": {
+          "ncrit": "BREACH",
+          "half_ulp": "BREACH",
+          "full_ulp": "BREACH",
+          "twice_ulp": "BREACH",
+          "half_ncrit": "BREACH"
+        }
+      }
+    },
+    {
+      "id": "Lopinavir-299",
+      "model": "omol",
+      "regime": "fp32_default",
+      "n_atoms": 991,
+      "compute": "FP32",
+      "precision": "FP64",
+      "E0_eV": -677175.0305366516,
+      "mean_abs_E0_kcal_mol_atom": 15757.847811696625,
+      "prediction": {
+        "precision": "FP64",
+        "b": 52,
+        "ncrit": {
+          "0.1": 28580042663.10781,
+          "1.0": 285800426631.0781
+        },
+        "ULP_kcal_mol": 2.6846010972069378e-09,
+        "hypothetical_kcal_storage_ULP": 1.862645149230957e-09,
+        "labels": {
+          "0.1": {
+            "ncrit": "SAFE",
+            "half_ulp": "SAFE",
+            "full_ulp": "SAFE",
+            "twice_ulp": "SAFE",
+            "half_ncrit": "SAFE"
+          },
+          "1.0": {
+            "ncrit": "SAFE",
+            "half_ulp": "SAFE",
+            "full_ulp": "SAFE",
+            "twice_ulp": "SAFE",
+            "half_ncrit": "SAFE"
+          }
+        }
+      },
+      "compute_only_labels": {
+        "0.1": {
+          "ncrit": "BREACH",
+          "half_ulp": "BREACH",
+          "full_ulp": "BREACH",
+          "twice_ulp": "BREACH",
+          "half_ncrit": "BREACH"
+        },
+        "1.0": {
+          "ncrit": "BREACH",
+          "half_ulp": "SAFE",
+          "full_ulp": "BREACH",
+          "twice_ulp": "BREACH",
+          "half_ncrit": "BREACH"
+        }
+      }
+    },
+    {
+      "id": "Lopinavir-299",
+      "model": "omol",
+      "regime": "bf16_default",
+      "n_atoms": 991,
+      "compute": "BF16",
+      "precision": "FP64",
+      "E0_eV": -677175.0305366516,
+      "mean_abs_E0_kcal_mol_atom": 15757.847811696625,
+      "prediction": {
+        "precision": "FP64",
+        "b": 52,
+        "ncrit": {
+          "0.1": 28580042663.10781,
+          "1.0": 285800426631.0781
+        },
+        "ULP_kcal_mol": 2.6846010972069378e-09,
+        "hypothetical_kcal_storage_ULP": 1.862645149230957e-09,
+        "labels": {
+          "0.1": {
+            "ncrit": "SAFE",
+            "half_ulp": "SAFE",
+            "full_ulp": "SAFE",
+            "twice_ulp": "SAFE",
+            "half_ncrit": "SAFE"
+          },
+          "1.0": {
+            "ncrit": "SAFE",
+            "half_ulp": "SAFE",
+            "full_ulp": "SAFE",
+            "twice_ulp": "SAFE",
+            "half_ncrit": "SAFE"
+          }
+        }
+      },
+      "compute_only_labels": {
+        "0.1": {
+          "ncrit": "BREACH",
+          "half_ulp": "BREACH",
+          "full_ulp": "BREACH",
+          "twice_ulp": "BREACH",
+          "half_ncrit": "BREACH"
+        },
+        "1.0": {
+          "ncrit": "BREACH",
+          "half_ulp": "BREACH",
+          "full_ulp": "BREACH",
+          "twice_ulp": "BREACH",
+          "half_ncrit": "BREACH"
+        }
+      }
+    },
+    {
+      "id": "Venetoclax-299",
+      "model": "omol",
+      "regime": "fp32_default",
+      "n_atoms": 1008,
+      "compute": "FP32",
+      "precision": "FP64",
+      "E0_eV": -717427.5525970459,
+      "mean_abs_E0_kcal_mol_atom": 16412.968642527903,
+      "prediction": {
+        "precision": "FP64",
+        "b": 52,
+        "ncrit": {
+          "0.1": 27439275157.7015,
+          "1.0": 274392751577.01498
+        },
+        "ULP_kcal_mol": 2.6846010972069378e-09,
+        "hypothetical_kcal_storage_ULP": 1.862645149230957e-09,
+        "labels": {
+          "0.1": {
+            "ncrit": "SAFE",
+            "half_ulp": "SAFE",
+            "full_ulp": "SAFE",
+            "twice_ulp": "SAFE",
+            "half_ncrit": "SAFE"
+          },
+          "1.0": {
+            "ncrit": "SAFE",
+            "half_ulp": "SAFE",
+            "full_ulp": "SAFE",
+            "twice_ulp": "SAFE",
+            "half_ncrit": "SAFE"
+          }
+        }
+      },
+      "compute_only_labels": {
+        "0.1": {
+          "ncrit": "BREACH",
+          "half_ulp": "BREACH",
+          "full_ulp": "BREACH",
+          "twice_ulp": "BREACH",
+          "half_ncrit": "BREACH"
+        },
+        "1.0": {
+          "ncrit": "BREACH",
+          "half_ulp": "SAFE",
+          "full_ulp": "BREACH",
+          "twice_ulp": "BREACH",
+          "half_ncrit": "BREACH"
+        }
+      }
+    },
+    {
+      "id": "Venetoclax-299",
+      "model": "omol",
+      "regime": "bf16_default",
+      "n_atoms": 1008,
+      "compute": "BF16",
+      "precision": "FP64",
+      "E0_eV": -717427.5525970459,
+      "mean_abs_E0_kcal_mol_atom": 16412.968642527903,
+      "prediction": {
+        "precision": "FP64",
+        "b": 52,
+        "ncrit": {
+          "0.1": 27439275157.7015,
+          "1.0": 274392751577.01498
+        },
+        "ULP_kcal_mol": 2.6846010972069378e-09,
+        "hypothetical_kcal_storage_ULP": 1.862645149230957e-09,
+        "labels": {
+          "0.1": {
+            "ncrit": "SAFE",
+            "half_ulp": "SAFE",
+            "full_ulp": "SAFE",
+            "twice_ulp": "SAFE",
+            "half_ncrit": "SAFE"
+          },
+          "1.0": {
+            "ncrit": "SAFE",
+            "half_ulp": "SAFE",
+            "full_ulp": "SAFE",
+            "twice_ulp": "SAFE",
+            "half_ncrit": "SAFE"
+          }
+        }
+      },
+      "compute_only_labels": {
+        "0.1": {
+          "ncrit": "BREACH",
+          "half_ulp": "BREACH",
+          "full_ulp": "BREACH",
+          "twice_ulp": "BREACH",
+          "half_ncrit": "BREACH"
+        },
+        "1.0": {
+          "ncrit": "BREACH",
+          "half_ulp": "BREACH",
+          "full_ulp": "BREACH",
+          "twice_ulp": "BREACH",
+          "half_ncrit": "BREACH"
+        }
+      }
+    },
+    {
+      "id": "Paclitaxel-299",
+      "model": "omol",
+      "regime": "fp32_default",
+      "n_atoms": 1010,
+      "compute": "FP32",
+      "precision": "FP64",
+      "E0_eV": -701552.1412639618,
+      "mean_abs_E0_kcal_mol_atom": 16017.996741872068,
+      "prediction": {
+        "precision": "FP64",
+        "b": 52,
+        "ncrit": {
+          "0.1": 28115873039.21594,
+          "1.0": 281158730392.15936
+        },
+        "ULP_kcal_mol": 2.6846010972069378e-09,
+        "hypothetical_kcal_storage_ULP": 1.862645149230957e-09,
+        "labels": {
+          "0.1": {
+            "ncrit": "SAFE",
+            "half_ulp": "SAFE",
+            "full_ulp": "SAFE",
+            "twice_ulp": "SAFE",
+            "half_ncrit": "SAFE"
+          },
+          "1.0": {
+            "ncrit": "SAFE",
+            "half_ulp": "SAFE",
+            "full_ulp": "SAFE",
+            "twice_ulp": "SAFE",
+            "half_ncrit": "SAFE"
+          }
+        }
+      },
+      "compute_only_labels": {
+        "0.1": {
+          "ncrit": "BREACH",
+          "half_ulp": "BREACH",
+          "full_ulp": "BREACH",
+          "twice_ulp": "BREACH",
+          "half_ncrit": "BREACH"
+        },
+        "1.0": {
+          "ncrit": "BREACH",
+          "half_ulp": "SAFE",
+          "full_ulp": "BREACH",
+          "twice_ulp": "BREACH",
+          "half_ncrit": "BREACH"
+        }
+      }
+    },
+    {
+      "id": "Paclitaxel-299",
+      "model": "omol",
+      "regime": "bf16_default",
+      "n_atoms": 1010,
+      "compute": "BF16",
+      "precision": "FP64",
+      "E0_eV": -701552.1412639618,
+      "mean_abs_E0_kcal_mol_atom": 16017.996741872068,
+      "prediction": {
+        "precision": "FP64",
+        "b": 52,
+        "ncrit": {
+          "0.1": 28115873039.21594,
+          "1.0": 281158730392.15936
+        },
+        "ULP_kcal_mol": 2.6846010972069378e-09,
+        "hypothetical_kcal_storage_ULP": 1.862645149230957e-09,
+        "labels": {
+          "0.1": {
+            "ncrit": "SAFE",
+            "half_ulp": "SAFE",
+            "full_ulp": "SAFE",
+            "twice_ulp": "SAFE",
+            "half_ncrit": "SAFE"
+          },
+          "1.0": {
+            "ncrit": "SAFE",
+            "half_ulp": "SAFE",
+            "full_ulp": "SAFE",
+            "twice_ulp": "SAFE",
+            "half_ncrit": "SAFE"
+          }
+        }
+      },
+      "compute_only_labels": {
+        "0.1": {
+          "ncrit": "BREACH",
+          "half_ulp": "BREACH",
+          "full_ulp": "BREACH",
+          "twice_ulp": "BREACH",
+          "half_ncrit": "BREACH"
+        },
+        "1.0": {
+          "ncrit": "BREACH",
+          "half_ulp": "BREACH",
+          "full_ulp": "BREACH",
+          "twice_ulp": "BREACH",
+          "half_ncrit": "BREACH"
+        }
+      }
+    },
+    {
+      "id": "Rivaroxaban-499",
+      "model": "omol",
+      "regime": "fp32_default",
+      "n_atoms": 1544,
+      "compute": "FP32",
+      "precision": "FP64",
+      "E0_eV": -1095836.675918579,
+      "mean_abs_E0_kcal_mol_atom": 16366.96507743974,
+      "prediction": {
+        "precision": "FP64",
+        "b": 52,
+        "ncrit": {
+          "0.1": 27516400298.17298,
+          "1.0": 275164002981.7298
+        },
+        "ULP_kcal_mol": 5.3692021944138755e-09,
+        "hypothetical_kcal_storage_ULP": 3.725290298461914e-09,
+        "labels": {
+          "0.1": {
+            "ncrit": "SAFE",
+            "half_ulp": "SAFE",
+            "full_ulp": "SAFE",
+            "twice_ulp": "SAFE",
+            "half_ncrit": "SAFE"
+          },
+          "1.0": {
+            "ncrit": "SAFE",
+            "half_ulp": "SAFE",
+            "full_ulp": "SAFE",
+            "twice_ulp": "SAFE",
+            "half_ncrit": "SAFE"
+          }
+        }
+      },
+      "compute_only_labels": {
+        "0.1": {
+          "ncrit": "BREACH",
+          "half_ulp": "BREACH",
+          "full_ulp": "BREACH",
+          "twice_ulp": "BREACH",
+          "half_ncrit": "BREACH"
+        },
+        "1.0": {
+          "ncrit": "BREACH",
+          "half_ulp": "BREACH",
+          "full_ulp": "BREACH",
+          "twice_ulp": "BREACH",
+          "half_ncrit": "BREACH"
+        }
+      }
+    },
+    {
+      "id": "Rivaroxaban-499",
+      "model": "omol",
+      "regime": "bf16_default",
+      "n_atoms": 1544,
+      "compute": "BF16",
+      "precision": "FP64",
+      "E0_eV": -1095836.675918579,
+      "mean_abs_E0_kcal_mol_atom": 16366.96507743974,
+      "prediction": {
+        "precision": "FP64",
+        "b": 52,
+        "ncrit": {
+          "0.1": 27516400298.17298,
+          "1.0": 275164002981.7298
+        },
+        "ULP_kcal_mol": 5.3692021944138755e-09,
+        "hypothetical_kcal_storage_ULP": 3.725290298461914e-09,
+        "labels": {
+          "0.1": {
+            "ncrit": "SAFE",
+            "half_ulp": "SAFE",
+            "full_ulp": "SAFE",
+            "twice_ulp": "SAFE",
+            "half_ncrit": "SAFE"
+          },
+          "1.0": {
+            "ncrit": "SAFE",
+            "half_ulp": "SAFE",
+            "full_ulp": "SAFE",
+            "twice_ulp": "SAFE",
+            "half_ncrit": "SAFE"
+          }
+        }
+      },
+      "compute_only_labels": {
+        "0.1": {
+          "ncrit": "BREACH",
+          "half_ulp": "BREACH",
+          "full_ulp": "BREACH",
+          "twice_ulp": "BREACH",
+          "half_ncrit": "BREACH"
+        },
+        "1.0": {
+          "ncrit": "BREACH",
+          "half_ulp": "BREACH",
+          "full_ulp": "BREACH",
+          "twice_ulp": "BREACH",
+          "half_ncrit": "BREACH"
+        }
+      }
+    },
+    {
+      "id": "Lorlatinib-499",
+      "model": "omol",
+      "regime": "fp32_default",
+      "n_atoms": 1546,
+      "compute": "FP32",
+      "precision": "FP64",
+      "E0_eV": -1075615.2023296356,
+      "mean_abs_E0_kcal_mol_atom": 16044.162885293355,
+      "prediction": {
+        "precision": "FP64",
+        "b": 52,
+        "ncrit": {
+          "0.1": 28070019355.7537,
+          "1.0": 280700193557.537
+        },
+        "ULP_kcal_mol": 5.3692021944138755e-09,
+        "hypothetical_kcal_storage_ULP": 3.725290298461914e-09,
+        "labels": {
+          "0.1": {
+            "ncrit": "SAFE",
+            "half_ulp": "SAFE",
+            "full_ulp": "SAFE",
+            "twice_ulp": "SAFE",
+            "half_ncrit": "SAFE"
+          },
+          "1.0": {
+            "ncrit": "SAFE",
+            "half_ulp": "SAFE",
+            "full_ulp": "SAFE",
+            "twice_ulp": "SAFE",
+            "half_ncrit": "SAFE"
+          }
+        }
+      },
+      "compute_only_labels": {
+        "0.1": {
+          "ncrit": "BREACH",
+          "half_ulp": "BREACH",
+          "full_ulp": "BREACH",
+          "twice_ulp": "BREACH",
+          "half_ncrit": "BREACH"
+        },
+        "1.0": {
+          "ncrit": "BREACH",
+          "half_ulp": "BREACH",
+          "full_ulp": "BREACH",
+          "twice_ulp": "BREACH",
+          "half_ncrit": "BREACH"
+        }
+      }
+    },
+    {
+      "id": "Lorlatinib-499",
+      "model": "omol",
+      "regime": "bf16_default",
+      "n_atoms": 1546,
+      "compute": "BF16",
+      "precision": "FP64",
+      "E0_eV": -1075615.2023296356,
+      "mean_abs_E0_kcal_mol_atom": 16044.162885293355,
+      "prediction": {
+        "precision": "FP64",
+        "b": 52,
+        "ncrit": {
+          "0.1": 28070019355.7537,
+          "1.0": 280700193557.537
+        },
+        "ULP_kcal_mol": 5.3692021944138755e-09,
+        "hypothetical_kcal_storage_ULP": 3.725290298461914e-09,
+        "labels": {
+          "0.1": {
+            "ncrit": "SAFE",
+            "half_ulp": "SAFE",
+            "full_ulp": "SAFE",
+            "twice_ulp": "SAFE",
+            "half_ncrit": "SAFE"
+          },
+          "1.0": {
+            "ncrit": "SAFE",
+            "half_ulp": "SAFE",
+            "full_ulp": "SAFE",
+            "twice_ulp": "SAFE",
+            "half_ncrit": "SAFE"
+          }
+        }
+      },
+      "compute_only_labels": {
+        "0.1": {
+          "ncrit": "BREACH",
+          "half_ulp": "BREACH",
+          "full_ulp": "BREACH",
+          "twice_ulp": "BREACH",
+          "half_ncrit": "BREACH"
+        },
+        "1.0": {
+          "ncrit": "BREACH",
+          "half_ulp": "BREACH",
+          "full_ulp": "BREACH",
+          "twice_ulp": "BREACH",
+          "half_ncrit": "BREACH"
+        }
+      }
+    },
+    {
+      "id": "Finasteride-501",
+      "model": "omol",
+      "regime": "fp32_default",
+      "n_atoms": 1566,
+      "compute": "FP32",
+      "precision": "FP64",
+      "E0_eV": -1073441.8518104553,
+      "mean_abs_E0_kcal_mol_atom": 15807.252341675141,
+      "prediction": {
+        "precision": "FP64",
+        "b": 52,
+        "ncrit": {
+          "0.1": 28490717615.0845,
+          "1.0": 284907176150.845
+        },
+        "ULP_kcal_mol": 5.3692021944138755e-09,
+        "hypothetical_kcal_storage_ULP": 3.725290298461914e-09,
+        "labels": {
+          "0.1": {
+            "ncrit": "SAFE",
+            "half_ulp": "SAFE",
+            "full_ulp": "SAFE",
+            "twice_ulp": "SAFE",
+            "half_ncrit": "SAFE"
+          },
+          "1.0": {
+            "ncrit": "SAFE",
+            "half_ulp": "SAFE",
+            "full_ulp": "SAFE",
+            "twice_ulp": "SAFE",
+            "half_ncrit": "SAFE"
+          }
+        }
+      },
+      "compute_only_labels": {
+        "0.1": {
+          "ncrit": "BREACH",
+          "half_ulp": "BREACH",
+          "full_ulp": "BREACH",
+          "twice_ulp": "BREACH",
+          "half_ncrit": "BREACH"
+        },
+        "1.0": {
+          "ncrit": "BREACH",
+          "half_ulp": "BREACH",
+          "full_ulp": "BREACH",
+          "twice_ulp": "BREACH",
+          "half_ncrit": "BREACH"
+        }
+      }
+    },
+    {
+      "id": "Finasteride-501",
+      "model": "omol",
+      "regime": "bf16_default",
+      "n_atoms": 1566,
+      "compute": "BF16",
+      "precision": "FP64",
+      "E0_eV": -1073441.8518104553,
+      "mean_abs_E0_kcal_mol_atom": 15807.252341675141,
+      "prediction": {
+        "precision": "FP64",
+        "b": 52,
+        "ncrit": {
+          "0.1": 28490717615.0845,
+          "1.0": 284907176150.845
+        },
+        "ULP_kcal_mol": 5.3692021944138755e-09,
+        "hypothetical_kcal_storage_ULP": 3.725290298461914e-09,
+        "labels": {
+          "0.1": {
+            "ncrit": "SAFE",
+            "half_ulp": "SAFE",
+            "full_ulp": "SAFE",
+            "twice_ulp": "SAFE",
+            "half_ncrit": "SAFE"
+          },
+          "1.0": {
+            "ncrit": "SAFE",
+            "half_ulp": "SAFE",
+            "full_ulp": "SAFE",
+            "twice_ulp": "SAFE",
+            "half_ncrit": "SAFE"
+          }
+        }
+      },
+      "compute_only_labels": {
+        "0.1": {
+          "ncrit": "BREACH",
+          "half_ulp": "BREACH",
+          "full_ulp": "BREACH",
+          "twice_ulp": "BREACH",
+          "half_ncrit": "BREACH"
+        },
+        "1.0": {
+          "ncrit": "BREACH",
+          "half_ulp": "BREACH",
+          "full_ulp": "BREACH",
+          "twice_ulp": "BREACH",
+          "half_ncrit": "BREACH"
+        }
+      }
+    },
+    {
+      "id": "Lopinavir-499",
+      "model": "omol",
+      "regime": "fp32_default",
+      "n_atoms": 1591,
+      "compute": "FP32",
+      "precision": "FP64",
+      "E0_eV": -1093117.6994514465,
+      "mean_abs_E0_kcal_mol_atom": 15844.055935069968,
+      "prediction": {
+        "precision": "FP64",
+        "b": 52,
+        "ncrit": {
+          "0.1": 28424537541.564846,
+          "1.0": 284245375415.64844
+        },
+        "ULP_kcal_mol": 5.3692021944138755e-09,
+        "hypothetical_kcal_storage_ULP": 3.725290298461914e-09,
+        "labels": {
+          "0.1": {
+            "ncrit": "SAFE",
+            "half_ulp": "SAFE",
+            "full_ulp": "SAFE",
+            "twice_ulp": "SAFE",
+            "half_ncrit": "SAFE"
+          },
+          "1.0": {
+            "ncrit": "SAFE",
+            "half_ulp": "SAFE",
+            "full_ulp": "SAFE",
+            "twice_ulp": "SAFE",
+            "half_ncrit": "SAFE"
+          }
+        }
+      },
+      "compute_only_labels": {
+        "0.1": {
+          "ncrit": "BREACH",
+          "half_ulp": "BREACH",
+          "full_ulp": "BREACH",
+          "twice_ulp": "BREACH",
+          "half_ncrit": "BREACH"
+        },
+        "1.0": {
+          "ncrit": "BREACH",
+          "half_ulp": "BREACH",
+          "full_ulp": "BREACH",
+          "twice_ulp": "BREACH",
+          "half_ncrit": "BREACH"
+        }
+      }
+    },
+    {
+      "id": "Lopinavir-499",
+      "model": "omol",
+      "regime": "bf16_default",
+      "n_atoms": 1591,
+      "compute": "BF16",
+      "precision": "FP64",
+      "E0_eV": -1093117.6994514465,
+      "mean_abs_E0_kcal_mol_atom": 15844.055935069968,
+      "prediction": {
+        "precision": "FP64",
+        "b": 52,
+        "ncrit": {
+          "0.1": 28424537541.564846,
+          "1.0": 284245375415.64844
+        },
+        "ULP_kcal_mol": 5.3692021944138755e-09,
+        "hypothetical_kcal_storage_ULP": 3.725290298461914e-09,
+        "labels": {
+          "0.1": {
+            "ncrit": "SAFE",
+            "half_ulp": "SAFE",
+            "full_ulp": "SAFE",
+            "twice_ulp": "SAFE",
+            "half_ncrit": "SAFE"
+          },
+          "1.0": {
+            "ncrit": "SAFE",
+            "half_ulp": "SAFE",
+            "full_ulp": "SAFE",
+            "twice_ulp": "SAFE",
+            "half_ncrit": "SAFE"
+          }
+        }
+      },
+      "compute_only_labels": {
+        "0.1": {
+          "ncrit": "BREACH",
+          "half_ulp": "BREACH",
+          "full_ulp": "BREACH",
+          "twice_ulp": "BREACH",
+          "half_ncrit": "BREACH"
+        },
+        "1.0": {
+          "ncrit": "BREACH",
+          "half_ulp": "BREACH",
+          "full_ulp": "BREACH",
+          "twice_ulp": "BREACH",
+          "half_ncrit": "BREACH"
+        }
+      }
+    },
+    {
+      "id": "Venetoclax-499",
+      "model": "omol",
+      "regime": "fp32_default",
+      "n_atoms": 1608,
+      "compute": "FP32",
+      "precision": "FP64",
+      "E0_eV": -1133370.2215118408,
+      "mean_abs_E0_kcal_mol_atom": 16253.81729040615,
+      "prediction": {
+        "precision": "FP64",
+        "b": 52,
+        "ncrit": {
+          "0.1": 27707950365.781185,
+          "1.0": 277079503657.8118
+        },
+        "ULP_kcal_mol": 5.3692021944138755e-09,
+        "hypothetical_kcal_storage_ULP": 3.725290298461914e-09,
+        "labels": {
+          "0.1": {
+            "ncrit": "SAFE",
+            "half_ulp": "SAFE",
+            "full_ulp": "SAFE",
+            "twice_ulp": "SAFE",
+            "half_ncrit": "SAFE"
+          },
+          "1.0": {
+            "ncrit": "SAFE",
+            "half_ulp": "SAFE",
+            "full_ulp": "SAFE",
+            "twice_ulp": "SAFE",
+            "half_ncrit": "SAFE"
+          }
+        }
+      },
+      "compute_only_labels": {
+        "0.1": {
+          "ncrit": "BREACH",
+          "half_ulp": "BREACH",
+          "full_ulp": "BREACH",
+          "twice_ulp": "BREACH",
+          "half_ncrit": "BREACH"
+        },
+        "1.0": {
+          "ncrit": "BREACH",
+          "half_ulp": "BREACH",
+          "full_ulp": "BREACH",
+          "twice_ulp": "BREACH",
+          "half_ncrit": "BREACH"
+        }
+      }
+    },
+    {
+      "id": "Venetoclax-499",
+      "model": "omol",
+      "regime": "bf16_default",
+      "n_atoms": 1608,
+      "compute": "BF16",
+      "precision": "FP64",
+      "E0_eV": -1133370.2215118408,
+      "mean_abs_E0_kcal_mol_atom": 16253.81729040615,
+      "prediction": {
+        "precision": "FP64",
+        "b": 52,
+        "ncrit": {
+          "0.1": 27707950365.781185,
+          "1.0": 277079503657.8118
+        },
+        "ULP_kcal_mol": 5.3692021944138755e-09,
+        "hypothetical_kcal_storage_ULP": 3.725290298461914e-09,
+        "labels": {
+          "0.1": {
+            "ncrit": "SAFE",
+            "half_ulp": "SAFE",
+            "full_ulp": "SAFE",
+            "twice_ulp": "SAFE",
+            "half_ncrit": "SAFE"
+          },
+          "1.0": {
+            "ncrit": "SAFE",
+            "half_ulp": "SAFE",
+            "full_ulp": "SAFE",
+            "twice_ulp": "SAFE",
+            "half_ncrit": "SAFE"
+          }
+        }
+      },
+      "compute_only_labels": {
+        "0.1": {
+          "ncrit": "BREACH",
+          "half_ulp": "BREACH",
+          "full_ulp": "BREACH",
+          "twice_ulp": "BREACH",
+          "half_ncrit": "BREACH"
+        },
+        "1.0": {
+          "ncrit": "BREACH",
+          "half_ulp": "BREACH",
+          "full_ulp": "BREACH",
+          "twice_ulp": "BREACH",
+          "half_ncrit": "BREACH"
+        }
+      }
+    },
+    {
+      "id": "Paclitaxel-499",
+      "model": "omol",
+      "regime": "fp32_default",
+      "n_atoms": 1610,
+      "compute": "FP32",
+      "precision": "FP64",
+      "E0_eV": -1117494.8101787567,
+      "mean_abs_E0_kcal_mol_atom": 16006.237590432143,
+      "prediction": {
+        "precision": "FP64",
+        "b": 52,
+        "ncrit": {
+          "0.1": 28136528662.19204,
+          "1.0": 281365286621.92035
+        },
+        "ULP_kcal_mol": 5.3692021944138755e-09,
+        "hypothetical_kcal_storage_ULP": 3.725290298461914e-09,
+        "labels": {
+          "0.1": {
+            "ncrit": "SAFE",
+            "half_ulp": "SAFE",
+            "full_ulp": "SAFE",
+            "twice_ulp": "SAFE",
+            "half_ncrit": "SAFE"
+          },
+          "1.0": {
+            "ncrit": "SAFE",
+            "half_ulp": "SAFE",
+            "full_ulp": "SAFE",
+            "twice_ulp": "SAFE",
+            "half_ncrit": "SAFE"
+          }
+        }
+      },
+      "compute_only_labels": {
+        "0.1": {
+          "ncrit": "BREACH",
+          "half_ulp": "BREACH",
+          "full_ulp": "BREACH",
+          "twice_ulp": "BREACH",
+          "half_ncrit": "BREACH"
+        },
+        "1.0": {
+          "ncrit": "BREACH",
+          "half_ulp": "BREACH",
+          "full_ulp": "BREACH",
+          "twice_ulp": "BREACH",
+          "half_ncrit": "BREACH"
+        }
+      }
+    },
+    {
+      "id": "Paclitaxel-499",
+      "model": "omol",
+      "regime": "bf16_default",
+      "n_atoms": 1610,
+      "compute": "BF16",
+      "precision": "FP64",
+      "E0_eV": -1117494.8101787567,
+      "mean_abs_E0_kcal_mol_atom": 16006.237590432143,
+      "prediction": {
+        "precision": "FP64",
+        "b": 52,
+        "ncrit": {
+          "0.1": 28136528662.19204,
+          "1.0": 281365286621.92035
+        },
+        "ULP_kcal_mol": 5.3692021944138755e-09,
+        "hypothetical_kcal_storage_ULP": 3.725290298461914e-09,
+        "labels": {
+          "0.1": {
+            "ncrit": "SAFE",
+            "half_ulp": "SAFE",
+            "full_ulp": "SAFE",
+            "twice_ulp": "SAFE",
+            "half_ncrit": "SAFE"
+          },
+          "1.0": {
+            "ncrit": "SAFE",
+            "half_ulp": "SAFE",
+            "full_ulp": "SAFE",
+            "twice_ulp": "SAFE",
+            "half_ncrit": "SAFE"
+          }
+        }
+      },
+      "compute_only_labels": {
+        "0.1": {
+          "ncrit": "BREACH",
+          "half_ulp": "BREACH",
+          "full_ulp": "BREACH",
+          "twice_ulp": "BREACH",
+          "half_ncrit": "BREACH"
+        },
+        "1.0": {
+          "ncrit": "BREACH",
+          "half_ulp": "BREACH",
+          "full_ulp": "BREACH",
+          "twice_ulp": "BREACH",
+          "half_ncrit": "BREACH"
+        }
+      }
+    },
+    {
+      "id": "Rivaroxaban-700",
+      "model": "omol",
+      "regime": "fp32_default",
+      "n_atoms": 2147,
+      "compute": "FP32",
+      "precision": "FP64",
+      "E0_eV": -1513859.058177948,
+      "mean_abs_E0_kcal_mol_atom": 16260.092789906123,
+      "prediction": {
+        "precision": "FP64",
+        "b": 52,
+        "ncrit": {
+          "0.1": 27697256624.30551,
+          "1.0": 276972566243.0551
+        },
+        "ULP_kcal_mol": 5.3692021944138755e-09,
+        "hypothetical_kcal_storage_ULP": 7.450580596923828e-09,
+        "labels": {
+          "0.1": {
+            "ncrit": "SAFE",
+            "half_ulp": "SAFE",
+            "full_ulp": "SAFE",
+            "twice_ulp": "SAFE",
+            "half_ncrit": "SAFE"
+          },
+          "1.0": {
+            "ncrit": "SAFE",
+            "half_ulp": "SAFE",
+            "full_ulp": "SAFE",
+            "twice_ulp": "SAFE",
+            "half_ncrit": "SAFE"
+          }
+        }
+      },
+      "compute_only_labels": {
+        "0.1": {
+          "ncrit": "BREACH",
+          "half_ulp": "BREACH",
+          "full_ulp": "BREACH",
+          "twice_ulp": "BREACH",
+          "half_ncrit": "BREACH"
+        },
+        "1.0": {
+          "ncrit": "BREACH",
+          "half_ulp": "BREACH",
+          "full_ulp": "BREACH",
+          "twice_ulp": "BREACH",
+          "half_ncrit": "BREACH"
+        }
+      }
+    },
+    {
+      "id": "Rivaroxaban-700",
+      "model": "omol",
+      "regime": "bf16_default",
+      "n_atoms": 2147,
+      "compute": "BF16",
+      "precision": "FP64",
+      "E0_eV": -1513859.058177948,
+      "mean_abs_E0_kcal_mol_atom": 16260.092789906123,
+      "prediction": {
+        "precision": "FP64",
+        "b": 52,
+        "ncrit": {
+          "0.1": 27697256624.30551,
+          "1.0": 276972566243.0551
+        },
+        "ULP_kcal_mol": 5.3692021944138755e-09,
+        "hypothetical_kcal_storage_ULP": 7.450580596923828e-09,
+        "labels": {
+          "0.1": {
+            "ncrit": "SAFE",
+            "half_ulp": "SAFE",
+            "full_ulp": "SAFE",
+            "twice_ulp": "SAFE",
+            "half_ncrit": "SAFE"
+          },
+          "1.0": {
+            "ncrit": "SAFE",
+            "half_ulp": "SAFE",
+            "full_ulp": "SAFE",
+            "twice_ulp": "SAFE",
+            "half_ncrit": "SAFE"
+          }
+        }
+      },
+      "compute_only_labels": {
+        "0.1": {
+          "ncrit": "BREACH",
+          "half_ulp": "BREACH",
+          "full_ulp": "BREACH",
+          "twice_ulp": "BREACH",
+          "half_ncrit": "BREACH"
+        },
+        "1.0": {
+          "ncrit": "BREACH",
+          "half_ulp": "BREACH",
+          "full_ulp": "BREACH",
+          "twice_ulp": "BREACH",
+          "half_ncrit": "BREACH"
+        }
+      }
+    },
+    {
+      "id": "Lorlatinib-700",
+      "model": "omol",
+      "regime": "fp32_default",
+      "n_atoms": 2149,
+      "compute": "FP32",
+      "precision": "FP64",
+      "E0_eV": -1493637.5845890045,
+      "mean_abs_E0_kcal_mol_atom": 16027.966943241048,
+      "prediction": {
+        "precision": "FP64",
+        "b": 52,
+        "ncrit": {
+          "0.1": 28098383552.44208,
+          "1.0": 280983835524.4208
+        },
+        "ULP_kcal_mol": 5.3692021944138755e-09,
+        "hypothetical_kcal_storage_ULP": 7.450580596923828e-09,
+        "labels": {
+          "0.1": {
+            "ncrit": "SAFE",
+            "half_ulp": "SAFE",
+            "full_ulp": "SAFE",
+            "twice_ulp": "SAFE",
+            "half_ncrit": "SAFE"
+          },
+          "1.0": {
+            "ncrit": "SAFE",
+            "half_ulp": "SAFE",
+            "full_ulp": "SAFE",
+            "twice_ulp": "SAFE",
+            "half_ncrit": "SAFE"
+          }
+        }
+      },
+      "compute_only_labels": {
+        "0.1": {
+          "ncrit": "BREACH",
+          "half_ulp": "BREACH",
+          "full_ulp": "BREACH",
+          "twice_ulp": "BREACH",
+          "half_ncrit": "BREACH"
+        },
+        "1.0": {
+          "ncrit": "BREACH",
+          "half_ulp": "BREACH",
+          "full_ulp": "BREACH",
+          "twice_ulp": "BREACH",
+          "half_ncrit": "BREACH"
+        }
+      }
+    },
+    {
+      "id": "Lorlatinib-700",
+      "model": "omol",
+      "regime": "bf16_default",
+      "n_atoms": 2149,
+      "compute": "BF16",
+      "precision": "FP64",
+      "E0_eV": -1493637.5845890045,
+      "mean_abs_E0_kcal_mol_atom": 16027.966943241048,
+      "prediction": {
+        "precision": "FP64",
+        "b": 52,
+        "ncrit": {
+          "0.1": 28098383552.44208,
+          "1.0": 280983835524.4208
+        },
+        "ULP_kcal_mol": 5.3692021944138755e-09,
+        "hypothetical_kcal_storage_ULP": 7.450580596923828e-09,
+        "labels": {
+          "0.1": {
+            "ncrit": "SAFE",
+            "half_ulp": "SAFE",
+            "full_ulp": "SAFE",
+            "twice_ulp": "SAFE",
+            "half_ncrit": "SAFE"
+          },
+          "1.0": {
+            "ncrit": "SAFE",
+            "half_ulp": "SAFE",
+            "full_ulp": "SAFE",
+            "twice_ulp": "SAFE",
+            "half_ncrit": "SAFE"
+          }
+        }
+      },
+      "compute_only_labels": {
+        "0.1": {
+          "ncrit": "BREACH",
+          "half_ulp": "BREACH",
+          "full_ulp": "BREACH",
+          "twice_ulp": "BREACH",
+          "half_ncrit": "BREACH"
+        },
+        "1.0": {
+          "ncrit": "BREACH",
+          "half_ulp": "BREACH",
+          "full_ulp": "BREACH",
+          "twice_ulp": "BREACH",
+          "half_ncrit": "BREACH"
+        }
+      }
+    },
+    {
+      "id": "Finasteride-700",
+      "model": "omol",
+      "regime": "fp32_default",
+      "n_atoms": 2163,
+      "compute": "FP32",
+      "precision": "FP64",
+      "E0_eV": -1487304.8073806763,
+      "mean_abs_E0_kcal_mol_atom": 15856.709962696119,
+      "prediction": {
+        "precision": "FP64",
+        "b": 52,
+        "ncrit": {
+          "0.1": 28401854091.835506,
+          "1.0": 284018540918.35504
+        },
+        "ULP_kcal_mol": 5.3692021944138755e-09,
+        "hypothetical_kcal_storage_ULP": 7.450580596923828e-09,
+        "labels": {
+          "0.1": {
+            "ncrit": "SAFE",
+            "half_ulp": "SAFE",
+            "full_ulp": "SAFE",
+            "twice_ulp": "SAFE",
+            "half_ncrit": "SAFE"
+          },
+          "1.0": {
+            "ncrit": "SAFE",
+            "half_ulp": "SAFE",
+            "full_ulp": "SAFE",
+            "twice_ulp": "SAFE",
+            "half_ncrit": "SAFE"
+          }
+        }
+      },
+      "compute_only_labels": {
+        "0.1": {
+          "ncrit": "BREACH",
+          "half_ulp": "BREACH",
+          "full_ulp": "BREACH",
+          "twice_ulp": "BREACH",
+          "half_ncrit": "BREACH"
+        },
+        "1.0": {
+          "ncrit": "BREACH",
+          "half_ulp": "BREACH",
+          "full_ulp": "BREACH",
+          "twice_ulp": "BREACH",
+          "half_ncrit": "BREACH"
+        }
+      }
+    },
+    {
+      "id": "Finasteride-700",
+      "model": "omol",
+      "regime": "bf16_default",
+      "n_atoms": 2163,
+      "compute": "BF16",
+      "precision": "FP64",
+      "E0_eV": -1487304.8073806763,
+      "mean_abs_E0_kcal_mol_atom": 15856.709962696119,
+      "prediction": {
+        "precision": "FP64",
+        "b": 52,
+        "ncrit": {
+          "0.1": 28401854091.835506,
+          "1.0": 284018540918.35504
+        },
+        "ULP_kcal_mol": 5.3692021944138755e-09,
+        "hypothetical_kcal_storage_ULP": 7.450580596923828e-09,
+        "labels": {
+          "0.1": {
+            "ncrit": "SAFE",
+            "half_ulp": "SAFE",
+            "full_ulp": "SAFE",
+            "twice_ulp": "SAFE",
+            "half_ncrit": "SAFE"
+          },
+          "1.0": {
+            "ncrit": "SAFE",
+            "half_ulp": "SAFE",
+            "full_ulp": "SAFE",
+            "twice_ulp": "SAFE",
+            "half_ncrit": "SAFE"
+          }
+        }
+      },
+      "compute_only_labels": {
+        "0.1": {
+          "ncrit": "BREACH",
+          "half_ulp": "BREACH",
+          "full_ulp": "BREACH",
+          "twice_ulp": "BREACH",
+          "half_ncrit": "BREACH"
+        },
+        "1.0": {
+          "ncrit": "BREACH",
+          "half_ulp": "BREACH",
+          "full_ulp": "BREACH",
+          "twice_ulp": "BREACH",
+          "half_ncrit": "BREACH"
+        }
+      }
+    },
+    {
+      "id": "Lopinavir-700",
+      "model": "omol",
+      "regime": "fp32_default",
+      "n_atoms": 2194,
+      "compute": "FP32",
+      "precision": "FP64",
+      "E0_eV": -1511140.0817108154,
+      "mean_abs_E0_kcal_mol_atom": 15883.1896686681,
+      "prediction": {
+        "precision": "FP64",
+        "b": 52,
+        "ncrit": {
+          "0.1": 28354503857.96564,
+          "1.0": 283545038579.6564
+        },
+        "ULP_kcal_mol": 5.3692021944138755e-09,
+        "hypothetical_kcal_storage_ULP": 7.450580596923828e-09,
+        "labels": {
+          "0.1": {
+            "ncrit": "SAFE",
+            "half_ulp": "SAFE",
+            "full_ulp": "SAFE",
+            "twice_ulp": "SAFE",
+            "half_ncrit": "SAFE"
+          },
+          "1.0": {
+            "ncrit": "SAFE",
+            "half_ulp": "SAFE",
+            "full_ulp": "SAFE",
+            "twice_ulp": "SAFE",
+            "half_ncrit": "SAFE"
+          }
+        }
+      },
+      "compute_only_labels": {
+        "0.1": {
+          "ncrit": "BREACH",
+          "half_ulp": "BREACH",
+          "full_ulp": "BREACH",
+          "twice_ulp": "BREACH",
+          "half_ncrit": "BREACH"
+        },
+        "1.0": {
+          "ncrit": "BREACH",
+          "half_ulp": "BREACH",
+          "full_ulp": "BREACH",
+          "twice_ulp": "BREACH",
+          "half_ncrit": "BREACH"
+        }
+      }
+    },
+    {
+      "id": "Lopinavir-700",
+      "model": "omol",
+      "regime": "bf16_default",
+      "n_atoms": 2194,
+      "compute": "BF16",
+      "precision": "FP64",
+      "E0_eV": -1511140.0817108154,
+      "mean_abs_E0_kcal_mol_atom": 15883.1896686681,
+      "prediction": {
+        "precision": "FP64",
+        "b": 52,
+        "ncrit": {
+          "0.1": 28354503857.96564,
+          "1.0": 283545038579.6564
+        },
+        "ULP_kcal_mol": 5.3692021944138755e-09,
+        "hypothetical_kcal_storage_ULP": 7.450580596923828e-09,
+        "labels": {
+          "0.1": {
+            "ncrit": "SAFE",
+            "half_ulp": "SAFE",
+            "full_ulp": "SAFE",
+            "twice_ulp": "SAFE",
+            "half_ncrit": "SAFE"
+          },
+          "1.0": {
+            "ncrit": "SAFE",
+            "half_ulp": "SAFE",
+            "full_ulp": "SAFE",
+            "twice_ulp": "SAFE",
+            "half_ncrit": "SAFE"
+          }
+        }
+      },
+      "compute_only_labels": {
+        "0.1": {
+          "ncrit": "BREACH",
+          "half_ulp": "BREACH",
+          "full_ulp": "BREACH",
+          "twice_ulp": "BREACH",
+          "half_ncrit": "BREACH"
+        },
+        "1.0": {
+          "ncrit": "BREACH",
+          "half_ulp": "BREACH",
+          "full_ulp": "BREACH",
+          "twice_ulp": "BREACH",
+          "half_ncrit": "BREACH"
+        }
+      }
+    },
+    {
+      "id": "Venetoclax-696",
+      "model": "omol",
+      "regime": "fp32_default",
+      "n_atoms": 2199,
+      "compute": "FP32",
+      "precision": "FP64",
+      "E0_eV": -1543073.7503929138,
+      "mean_abs_E0_kcal_mol_atom": 16181.958175128912,
+      "prediction": {
+        "precision": "FP64",
+        "b": 52,
+        "ncrit": {
+          "0.1": 27830992878.799843,
+          "1.0": 278309928787.9984
+        },
+        "ULP_kcal_mol": 5.3692021944138755e-09,
+        "hypothetical_kcal_storage_ULP": 7.450580596923828e-09,
+        "labels": {
+          "0.1": {
+            "ncrit": "SAFE",
+            "half_ulp": "SAFE",
+            "full_ulp": "SAFE",
+            "twice_ulp": "SAFE",
+            "half_ncrit": "SAFE"
+          },
+          "1.0": {
+            "ncrit": "SAFE",
+            "half_ulp": "SAFE",
+            "full_ulp": "SAFE",
+            "twice_ulp": "SAFE",
+            "half_ncrit": "SAFE"
+          }
+        }
+      },
+      "compute_only_labels": {
+        "0.1": {
+          "ncrit": "BREACH",
+          "half_ulp": "BREACH",
+          "full_ulp": "BREACH",
+          "twice_ulp": "BREACH",
+          "half_ncrit": "BREACH"
+        },
+        "1.0": {
+          "ncrit": "BREACH",
+          "half_ulp": "BREACH",
+          "full_ulp": "BREACH",
+          "twice_ulp": "BREACH",
+          "half_ncrit": "BREACH"
+        }
+      }
+    },
+    {
+      "id": "Venetoclax-696",
+      "model": "omol",
+      "regime": "bf16_default",
+      "n_atoms": 2199,
+      "compute": "BF16",
+      "precision": "FP64",
+      "E0_eV": -1543073.7503929138,
+      "mean_abs_E0_kcal_mol_atom": 16181.958175128912,
+      "prediction": {
+        "precision": "FP64",
+        "b": 52,
+        "ncrit": {
+          "0.1": 27830992878.799843,
+          "1.0": 278309928787.9984
+        },
+        "ULP_kcal_mol": 5.3692021944138755e-09,
+        "hypothetical_kcal_storage_ULP": 7.450580596923828e-09,
+        "labels": {
+          "0.1": {
+            "ncrit": "SAFE",
+            "half_ulp": "SAFE",
+            "full_ulp": "SAFE",
+            "twice_ulp": "SAFE",
+            "half_ncrit": "SAFE"
+          },
+          "1.0": {
+            "ncrit": "SAFE",
+            "half_ulp": "SAFE",
+            "full_ulp": "SAFE",
+            "twice_ulp": "SAFE",
+            "half_ncrit": "SAFE"
+          }
+        }
+      },
+      "compute_only_labels": {
+        "0.1": {
+          "ncrit": "BREACH",
+          "half_ulp": "BREACH",
+          "full_ulp": "BREACH",
+          "twice_ulp": "BREACH",
+          "half_ncrit": "BREACH"
+        },
+        "1.0": {
+          "ncrit": "BREACH",
+          "half_ulp": "BREACH",
+          "full_ulp": "BREACH",
+          "twice_ulp": "BREACH",
+          "half_ncrit": "BREACH"
+        }
+      }
+    },
+    {
+      "id": "Paclitaxel-695",
+      "model": "omol",
+      "regime": "fp32_default",
+      "n_atoms": 2198,
+      "compute": "FP32",
+      "precision": "FP64",
+      "E0_eV": -1525118.6257152557,
+      "mean_abs_E0_kcal_mol_atom": 16000.942227331489,
+      "prediction": {
+        "precision": "FP64",
+        "b": 52,
+        "ncrit": {
+          "0.1": 28145840184.822487,
+          "1.0": 281458401848.22485
+        },
+        "ULP_kcal_mol": 5.3692021944138755e-09,
+        "hypothetical_kcal_storage_ULP": 7.450580596923828e-09,
+        "labels": {
+          "0.1": {
+            "ncrit": "SAFE",
+            "half_ulp": "SAFE",
+            "full_ulp": "SAFE",
+            "twice_ulp": "SAFE",
+            "half_ncrit": "SAFE"
+          },
+          "1.0": {
+            "ncrit": "SAFE",
+            "half_ulp": "SAFE",
+            "full_ulp": "SAFE",
+            "twice_ulp": "SAFE",
+            "half_ncrit": "SAFE"
+          }
+        }
+      },
+      "compute_only_labels": {
+        "0.1": {
+          "ncrit": "BREACH",
+          "half_ulp": "BREACH",
+          "full_ulp": "BREACH",
+          "twice_ulp": "BREACH",
+          "half_ncrit": "BREACH"
+        },
+        "1.0": {
+          "ncrit": "BREACH",
+          "half_ulp": "BREACH",
+          "full_ulp": "BREACH",
+          "twice_ulp": "BREACH",
+          "half_ncrit": "BREACH"
+        }
+      }
+    },
+    {
+      "id": "Paclitaxel-695",
+      "model": "omol",
+      "regime": "bf16_default",
+      "n_atoms": 2198,
+      "compute": "BF16",
+      "precision": "FP64",
+      "E0_eV": -1525118.6257152557,
+      "mean_abs_E0_kcal_mol_atom": 16000.942227331489,
+      "prediction": {
+        "precision": "FP64",
+        "b": 52,
+        "ncrit": {
+          "0.1": 28145840184.822487,
+          "1.0": 281458401848.22485
+        },
+        "ULP_kcal_mol": 5.3692021944138755e-09,
+        "hypothetical_kcal_storage_ULP": 7.450580596923828e-09,
+        "labels": {
+          "0.1": {
+            "ncrit": "SAFE",
+            "half_ulp": "SAFE",
+            "full_ulp": "SAFE",
+            "twice_ulp": "SAFE",
+            "half_ncrit": "SAFE"
+          },
+          "1.0": {
+            "ncrit": "SAFE",
+            "half_ulp": "SAFE",
+            "full_ulp": "SAFE",
+            "twice_ulp": "SAFE",
+            "half_ncrit": "SAFE"
+          }
+        }
+      },
+      "compute_only_labels": {
+        "0.1": {
+          "ncrit": "BREACH",
+          "half_ulp": "BREACH",
+          "full_ulp": "BREACH",
+          "twice_ulp": "BREACH",
+          "half_ncrit": "BREACH"
+        },
+        "1.0": {
+          "ncrit": "BREACH",
+          "half_ulp": "BREACH",
+          "full_ulp": "BREACH",
+          "twice_ulp": "BREACH",
+          "half_ncrit": "BREACH"
+        }
+      }
+    },
+    {
+      "id": "Rivaroxaban-146",
+      "model": "omol",
+      "regime": "fp32_default",
+      "n_atoms": 485,
+      "compute": "FP32",
+      "precision": "FP64",
+      "E0_eV": -361697.86528396606,
+      "mean_abs_E0_kcal_mol_atom": 17197.836953842674,
+      "prediction": {
+        "precision": "FP64",
+        "b": 52,
+        "ncrit": {
+          "0.1": 26187012003.06597,
+          "1.0": 261870120030.6597
+        },
+        "ULP_kcal_mol": 1.3423005486034689e-09,
+        "hypothetical_kcal_storage_ULP": 9.313225746154785e-10,
+        "labels": {
+          "0.1": {
+            "ncrit": "SAFE",
+            "half_ulp": "SAFE",
+            "full_ulp": "SAFE",
+            "twice_ulp": "SAFE",
+            "half_ncrit": "SAFE"
+          },
+          "1.0": {
+            "ncrit": "SAFE",
+            "half_ulp": "SAFE",
+            "full_ulp": "SAFE",
+            "twice_ulp": "SAFE",
+            "half_ncrit": "SAFE"
+          }
+        }
+      },
+      "compute_only_labels": {
+        "0.1": {
+          "ncrit": "BREACH",
+          "half_ulp": "BREACH",
+          "full_ulp": "BREACH",
+          "twice_ulp": "BREACH",
+          "half_ncrit": "BREACH"
+        },
+        "1.0": {
+          "ncrit": "SAFE",
+          "half_ulp": "SAFE",
+          "full_ulp": "SAFE",
+          "twice_ulp": "BREACH",
+          "half_ncrit": "BREACH"
+        }
+      }
+    },
+    {
+      "id": "Rivaroxaban-146",
+      "model": "omol",
+      "regime": "bf16_default",
+      "n_atoms": 485,
+      "compute": "BF16",
+      "precision": "FP64",
+      "E0_eV": -361697.86528396606,
+      "mean_abs_E0_kcal_mol_atom": 17197.836953842674,
+      "prediction": {
+        "precision": "FP64",
+        "b": 52,
+        "ncrit": {
+          "0.1": 26187012003.06597,
+          "1.0": 261870120030.6597
+        },
+        "ULP_kcal_mol": 1.3423005486034689e-09,
+        "hypothetical_kcal_storage_ULP": 9.313225746154785e-10,
+        "labels": {
+          "0.1": {
+            "ncrit": "SAFE",
+            "half_ulp": "SAFE",
+            "full_ulp": "SAFE",
+            "twice_ulp": "SAFE",
+            "half_ncrit": "SAFE"
+          },
+          "1.0": {
+            "ncrit": "SAFE",
+            "half_ulp": "SAFE",
+            "full_ulp": "SAFE",
+            "twice_ulp": "SAFE",
+            "half_ncrit": "SAFE"
+          }
+        }
+      },
+      "compute_only_labels": {
+        "0.1": {
+          "ncrit": "BREACH",
+          "half_ulp": "BREACH",
+          "full_ulp": "BREACH",
+          "twice_ulp": "BREACH",
+          "half_ncrit": "BREACH"
+        },
+        "1.0": {
+          "ncrit": "BREACH",
+          "half_ulp": "BREACH",
+          "full_ulp": "BREACH",
+          "twice_ulp": "BREACH",
+          "half_ncrit": "BREACH"
+        }
+      }
+    },
+    {
+      "id": "Rivaroxaban-151",
+      "model": "omol",
+      "regime": "fp32_default",
+      "n_atoms": 500,
+      "compute": "FP32",
+      "precision": "FP64",
+      "E0_eV": -372096.43200683594,
+      "mean_abs_E0_kcal_mol_atom": 17161.495135792644,
+      "prediction": {
+        "precision": "FP64",
+        "b": 52,
+        "ncrit": {
+          "0.1": 26242466590.091114,
+          "1.0": 262424665900.91113
+        },
+        "ULP_kcal_mol": 1.3423005486034689e-09,
+        "hypothetical_kcal_storage_ULP": 1.862645149230957e-09,
+        "labels": {
+          "0.1": {
+            "ncrit": "SAFE",
+            "half_ulp": "SAFE",
+            "full_ulp": "SAFE",
+            "twice_ulp": "SAFE",
+            "half_ncrit": "SAFE"
+          },
+          "1.0": {
+            "ncrit": "SAFE",
+            "half_ulp": "SAFE",
+            "full_ulp": "SAFE",
+            "twice_ulp": "SAFE",
+            "half_ncrit": "SAFE"
+          }
+        }
+      },
+      "compute_only_labels": {
+        "0.1": {
+          "ncrit": "BREACH",
+          "half_ulp": "BREACH",
+          "full_ulp": "BREACH",
+          "twice_ulp": "BREACH",
+          "half_ncrit": "BREACH"
+        },
+        "1.0": {
+          "ncrit": "BREACH",
+          "half_ulp": "SAFE",
+          "full_ulp": "SAFE",
+          "twice_ulp": "BREACH",
+          "half_ncrit": "BREACH"
+        }
+      }
+    },
+    {
+      "id": "Rivaroxaban-151",
+      "model": "omol",
+      "regime": "bf16_default",
+      "n_atoms": 500,
+      "compute": "BF16",
+      "precision": "FP64",
+      "E0_eV": -372096.43200683594,
+      "mean_abs_E0_kcal_mol_atom": 17161.495135792644,
+      "prediction": {
+        "precision": "FP64",
+        "b": 52,
+        "ncrit": {
+          "0.1": 26242466590.091114,
+          "1.0": 262424665900.91113
+        },
+        "ULP_kcal_mol": 1.3423005486034689e-09,
+        "hypothetical_kcal_storage_ULP": 1.862645149230957e-09,
+        "labels": {
+          "0.1": {
+            "ncrit": "SAFE",
+            "half_ulp": "SAFE",
+            "full_ulp": "SAFE",
+            "twice_ulp": "SAFE",
+            "half_ncrit": "SAFE"
+          },
+          "1.0": {
+            "ncrit": "SAFE",
+            "half_ulp": "SAFE",
+            "full_ulp": "SAFE",
+            "twice_ulp": "SAFE",
+            "half_ncrit": "SAFE"
+          }
+        }
+      },
+      "compute_only_labels": {
+        "0.1": {
+          "ncrit": "BREACH",
+          "half_ulp": "BREACH",
+          "full_ulp": "BREACH",
+          "twice_ulp": "BREACH",
+          "half_ncrit": "BREACH"
+        },
+        "1.0": {
+          "ncrit": "BREACH",
+          "half_ulp": "BREACH",
+          "full_ulp": "BREACH",
+          "twice_ulp": "BREACH",
+          "half_ncrit": "BREACH"
+        }
+      }
+    },
+    {
+      "id": "Lorlatinib-156",
+      "model": "omol",
+      "regime": "fp32_default",
+      "n_atoms": 517,
+      "compute": "FP32",
+      "precision": "FP64",
+      "E0_eV": -362273.5251407623,
+      "mean_abs_E0_kcal_mol_atom": 16159.044398985523,
+      "prediction": {
+        "precision": "FP64",
+        "b": 52,
+        "ncrit": {
+          "0.1": 27870457659.323193,
+          "1.0": 278704576593.23193
+        },
+        "ULP_kcal_mol": 1.3423005486034689e-09,
+        "hypothetical_kcal_storage_ULP": 9.313225746154785e-10,
+        "labels": {
+          "0.1": {
+            "ncrit": "SAFE",
+            "half_ulp": "SAFE",
+            "full_ulp": "SAFE",
+            "twice_ulp": "SAFE",
+            "half_ncrit": "SAFE"
+          },
+          "1.0": {
+            "ncrit": "SAFE",
+            "half_ulp": "SAFE",
+            "full_ulp": "SAFE",
+            "twice_ulp": "SAFE",
+            "half_ncrit": "SAFE"
+          }
+        }
+      },
+      "compute_only_labels": {
+        "0.1": {
+          "ncrit": "BREACH",
+          "half_ulp": "BREACH",
+          "full_ulp": "BREACH",
+          "twice_ulp": "BREACH",
+          "half_ncrit": "BREACH"
+        },
+        "1.0": {
+          "ncrit": "SAFE",
+          "half_ulp": "SAFE",
+          "full_ulp": "SAFE",
+          "twice_ulp": "BREACH",
+          "half_ncrit": "BREACH"
+        }
+      }
+    },
+    {
+      "id": "Lorlatinib-156",
+      "model": "omol",
+      "regime": "bf16_default",
+      "n_atoms": 517,
+      "compute": "BF16",
+      "precision": "FP64",
+      "E0_eV": -362273.5251407623,
+      "mean_abs_E0_kcal_mol_atom": 16159.044398985523,
+      "prediction": {
+        "precision": "FP64",
+        "b": 52,
+        "ncrit": {
+          "0.1": 27870457659.323193,
+          "1.0": 278704576593.23193
+        },
+        "ULP_kcal_mol": 1.3423005486034689e-09,
+        "hypothetical_kcal_storage_ULP": 9.313225746154785e-10,
+        "labels": {
+          "0.1": {
+            "ncrit": "SAFE",
+            "half_ulp": "SAFE",
+            "full_ulp": "SAFE",
+            "twice_ulp": "SAFE",
+            "half_ncrit": "SAFE"
+          },
+          "1.0": {
+            "ncrit": "SAFE",
+            "half_ulp": "SAFE",
+            "full_ulp": "SAFE",
+            "twice_ulp": "SAFE",
+            "half_ncrit": "SAFE"
+          }
+        }
+      },
+      "compute_only_labels": {
+        "0.1": {
+          "ncrit": "BREACH",
+          "half_ulp": "BREACH",
+          "full_ulp": "BREACH",
+          "twice_ulp": "BREACH",
+          "half_ncrit": "BREACH"
+        },
+        "1.0": {
+          "ncrit": "BREACH",
+          "half_ulp": "BREACH",
+          "full_ulp": "BREACH",
+          "twice_ulp": "BREACH",
+          "half_ncrit": "BREACH"
+        }
+      }
+    },
+    {
+      "id": "Lorlatinib-158",
+      "model": "omol",
+      "regime": "fp32_default",
+      "n_atoms": 523,
+      "compute": "FP32",
+      "precision": "FP64",
+      "E0_eV": -366432.9518299103,
+      "mean_abs_E0_kcal_mol_atom": 16157.064268429378,
+      "prediction": {
+        "precision": "FP64",
+        "b": 52,
+        "ncrit": {
+          "0.1": 27873873325.926243,
+          "1.0": 278738733259.2624
+        },
+        "ULP_kcal_mol": 1.3423005486034689e-09,
+        "hypothetical_kcal_storage_ULP": 1.862645149230957e-09,
+        "labels": {
+          "0.1": {
+            "ncrit": "SAFE",
+            "half_ulp": "SAFE",
+            "full_ulp": "SAFE",
+            "twice_ulp": "SAFE",
+            "half_ncrit": "SAFE"
+          },
+          "1.0": {
+            "ncrit": "SAFE",
+            "half_ulp": "SAFE",
+            "full_ulp": "SAFE",
+            "twice_ulp": "SAFE",
+            "half_ncrit": "SAFE"
+          }
+        }
+      },
+      "compute_only_labels": {
+        "0.1": {
+          "ncrit": "BREACH",
+          "half_ulp": "BREACH",
+          "full_ulp": "BREACH",
+          "twice_ulp": "BREACH",
+          "half_ncrit": "BREACH"
+        },
+        "1.0": {
+          "ncrit": "BREACH",
+          "half_ulp": "SAFE",
+          "full_ulp": "SAFE",
+          "twice_ulp": "BREACH",
+          "half_ncrit": "BREACH"
+        }
+      }
+    },
+    {
+      "id": "Lorlatinib-158",
+      "model": "omol",
+      "regime": "bf16_default",
+      "n_atoms": 523,
+      "compute": "BF16",
+      "precision": "FP64",
+      "E0_eV": -366432.9518299103,
+      "mean_abs_E0_kcal_mol_atom": 16157.064268429378,
+      "prediction": {
+        "precision": "FP64",
+        "b": 52,
+        "ncrit": {
+          "0.1": 27873873325.926243,
+          "1.0": 278738733259.2624
+        },
+        "ULP_kcal_mol": 1.3423005486034689e-09,
+        "hypothetical_kcal_storage_ULP": 1.862645149230957e-09,
+        "labels": {
+          "0.1": {
+            "ncrit": "SAFE",
+            "half_ulp": "SAFE",
+            "full_ulp": "SAFE",
+            "twice_ulp": "SAFE",
+            "half_ncrit": "SAFE"
+          },
+          "1.0": {
+            "ncrit": "SAFE",
+            "half_ulp": "SAFE",
+            "full_ulp": "SAFE",
+            "twice_ulp": "SAFE",
+            "half_ncrit": "SAFE"
+          }
+        }
+      },
+      "compute_only_labels": {
+        "0.1": {
+          "ncrit": "BREACH",
+          "half_ulp": "BREACH",
+          "full_ulp": "BREACH",
+          "twice_ulp": "BREACH",
+          "half_ncrit": "BREACH"
+        },
+        "1.0": {
+          "ncrit": "BREACH",
+          "half_ulp": "BREACH",
+          "full_ulp": "BREACH",
+          "twice_ulp": "BREACH",
+          "half_ncrit": "BREACH"
+        }
+      }
+    },
+    {
+      "id": "Finasteride-2",
+      "model": "omol",
+      "regime": "fp32_default",
+      "n_atoms": 69,
+      "compute": "FP32",
+      "precision": "FP64",
+      "E0_eV": -35664.89286804199,
+      "mean_abs_E0_kcal_mol_atom": 11919.593737063564,
+      "prediction": {
+        "precision": "FP64",
+        "b": 52,
+        "ncrit": {
+          "0.1": 37783163811.75568,
+          "1.0": 377831638117.5567
+        },
+        "ULP_kcal_mol": 1.677875685754336e-10,
+        "hypothetical_kcal_storage_ULP": 1.1641532182693481e-10,
+        "labels": {
+          "0.1": {
+            "ncrit": "SAFE",
+            "half_ulp": "SAFE",
+            "full_ulp": "SAFE",
+            "twice_ulp": "SAFE",
+            "half_ncrit": "SAFE"
+          },
+          "1.0": {
+            "ncrit": "SAFE",
+            "half_ulp": "SAFE",
+            "full_ulp": "SAFE",
+            "twice_ulp": "SAFE",
+            "half_ncrit": "SAFE"
+          }
+        }
+      },
+      "compute_only_labels": {
+        "0.1": {
+          "ncrit": "SAFE",
+          "half_ulp": "SAFE",
+          "full_ulp": "SAFE",
+          "twice_ulp": "BREACH",
+          "half_ncrit": "BREACH"
+        },
+        "1.0": {
+          "ncrit": "SAFE",
+          "half_ulp": "SAFE",
+          "full_ulp": "SAFE",
+          "twice_ulp": "SAFE",
+          "half_ncrit": "SAFE"
+        }
+      }
+    },
+    {
+      "id": "Finasteride-2",
+      "model": "omol",
+      "regime": "bf16_default",
+      "n_atoms": 69,
+      "compute": "BF16",
+      "precision": "FP64",
+      "E0_eV": -35664.89286804199,
+      "mean_abs_E0_kcal_mol_atom": 11919.593737063564,
+      "prediction": {
+        "precision": "FP64",
+        "b": 52,
+        "ncrit": {
+          "0.1": 37783163811.75568,
+          "1.0": 377831638117.5567
+        },
+        "ULP_kcal_mol": 1.677875685754336e-10,
+        "hypothetical_kcal_storage_ULP": 1.1641532182693481e-10,
+        "labels": {
+          "0.1": {
+            "ncrit": "SAFE",
+            "half_ulp": "SAFE",
+            "full_ulp": "SAFE",
+            "twice_ulp": "SAFE",
+            "half_ncrit": "SAFE"
+          },
+          "1.0": {
+            "ncrit": "SAFE",
+            "half_ulp": "SAFE",
+            "full_ulp": "SAFE",
+            "twice_ulp": "SAFE",
+            "half_ncrit": "SAFE"
+          }
+        }
+      },
+      "compute_only_labels": {
+        "0.1": {
+          "ncrit": "BREACH",
+          "half_ulp": "BREACH",
+          "full_ulp": "BREACH",
+          "twice_ulp": "BREACH",
+          "half_ncrit": "BREACH"
+        },
+        "1.0": {
+          "ncrit": "BREACH",
+          "half_ulp": "BREACH",
+          "full_ulp": "BREACH",
+          "twice_ulp": "BREACH",
+          "half_ncrit": "BREACH"
+        }
+      }
+    },
+    {
+      "id": "Finasteride-3",
+      "model": "omol",
+      "regime": "fp32_default",
+      "n_atoms": 72,
+      "compute": "FP32",
+      "precision": "FP64",
+      "E0_eV": -37744.60621261597,
+      "mean_abs_E0_kcal_mol_atom": 12089.045790470982,
+      "prediction": {
+        "precision": "FP64",
+        "b": 52,
+        "ncrit": {
+          "0.1": 37253557521.639915,
+          "1.0": 372535575216.3992
+        },
+        "ULP_kcal_mol": 1.677875685754336e-10,
+        "hypothetical_kcal_storage_ULP": 1.1641532182693481e-10,
+        "labels": {
+          "0.1": {
+            "ncrit": "SAFE",
+            "half_ulp": "SAFE",
+            "full_ulp": "SAFE",
+            "twice_ulp": "SAFE",
+            "half_ncrit": "SAFE"
+          },
+          "1.0": {
+            "ncrit": "SAFE",
+            "half_ulp": "SAFE",
+            "full_ulp": "SAFE",
+            "twice_ulp": "SAFE",
+            "half_ncrit": "SAFE"
+          }
+        }
+      },
+      "compute_only_labels": {
+        "0.1": {
+          "ncrit": "BREACH",
+          "half_ulp": "SAFE",
+          "full_ulp": "SAFE",
+          "twice_ulp": "BREACH",
+          "half_ncrit": "BREACH"
+        },
+        "1.0": {
+          "ncrit": "SAFE",
+          "half_ulp": "SAFE",
+          "full_ulp": "SAFE",
+          "twice_ulp": "SAFE",
+          "half_ncrit": "SAFE"
+        }
+      }
+    },
+    {
+      "id": "Finasteride-3",
+      "model": "omol",
+      "regime": "bf16_default",
+      "n_atoms": 72,
+      "compute": "BF16",
+      "precision": "FP64",
+      "E0_eV": -37744.60621261597,
+      "mean_abs_E0_kcal_mol_atom": 12089.045790470982,
+      "prediction": {
+        "precision": "FP64",
+        "b": 52,
+        "ncrit": {
+          "0.1": 37253557521.639915,
+          "1.0": 372535575216.3992
+        },
+        "ULP_kcal_mol": 1.677875685754336e-10,
+        "hypothetical_kcal_storage_ULP": 1.1641532182693481e-10,
+        "labels": {
+          "0.1": {
+            "ncrit": "SAFE",
+            "half_ulp": "SAFE",
+            "full_ulp": "SAFE",
+            "twice_ulp": "SAFE",
+            "half_ncrit": "SAFE"
+          },
+          "1.0": {
+            "ncrit": "SAFE",
+            "half_ulp": "SAFE",
+            "full_ulp": "SAFE",
+            "twice_ulp": "SAFE",
+            "half_ncrit": "SAFE"
+          }
+        }
+      },
+      "compute_only_labels": {
+        "0.1": {
+          "ncrit": "BREACH",
+          "half_ulp": "BREACH",
+          "full_ulp": "BREACH",
+          "twice_ulp": "BREACH",
+          "half_ncrit": "BREACH"
+        },
+        "1.0": {
+          "ncrit": "BREACH",
+          "half_ulp": "BREACH",
+          "full_ulp": "BREACH",
+          "twice_ulp": "BREACH",
+          "half_ncrit": "BREACH"
+        }
+      }
+    },
+    {
+      "id": "Finasteride-159",
+      "model": "omol",
+      "regime": "fp32_default",
+      "n_atoms": 540,
+      "compute": "FP32",
+      "precision": "FP64",
+      "E0_eV": -362179.887966156,
+      "mean_abs_E0_kcal_mol_atom": 15466.790055058855,
+      "prediction": {
+        "precision": "FP64",
+        "b": 52,
+        "ncrit": {
+          "0.1": 29117868745.4768,
+          "1.0": 291178687454.768
+        },
+        "ULP_kcal_mol": 1.3423005486034689e-09,
+        "hypothetical_kcal_storage_ULP": 9.313225746154785e-10,
+        "labels": {
+          "0.1": {
+            "ncrit": "SAFE",
+            "half_ulp": "SAFE",
+            "full_ulp": "SAFE",
+            "twice_ulp": "SAFE",
+            "half_ncrit": "SAFE"
+          },
+          "1.0": {
+            "ncrit": "SAFE",
+            "half_ulp": "SAFE",
+            "full_ulp": "SAFE",
+            "twice_ulp": "SAFE",
+            "half_ncrit": "SAFE"
+          }
+        }
+      },
+      "compute_only_labels": {
+        "0.1": {
+          "ncrit": "BREACH",
+          "half_ulp": "BREACH",
+          "full_ulp": "BREACH",
+          "twice_ulp": "BREACH",
+          "half_ncrit": "BREACH"
+        },
+        "1.0": {
+          "ncrit": "SAFE",
+          "half_ulp": "SAFE",
+          "full_ulp": "SAFE",
+          "twice_ulp": "BREACH",
+          "half_ncrit": "BREACH"
+        }
+      }
+    },
+    {
+      "id": "Finasteride-159",
+      "model": "omol",
+      "regime": "bf16_default",
+      "n_atoms": 540,
+      "compute": "BF16",
+      "precision": "FP64",
+      "E0_eV": -362179.887966156,
+      "mean_abs_E0_kcal_mol_atom": 15466.790055058855,
+      "prediction": {
+        "precision": "FP64",
+        "b": 52,
+        "ncrit": {
+          "0.1": 29117868745.4768,
+          "1.0": 291178687454.768
+        },
+        "ULP_kcal_mol": 1.3423005486034689e-09,
+        "hypothetical_kcal_storage_ULP": 9.313225746154785e-10,
+        "labels": {
+          "0.1": {
+            "ncrit": "SAFE",
+            "half_ulp": "SAFE",
+            "full_ulp": "SAFE",
+            "twice_ulp": "SAFE",
+            "half_ncrit": "SAFE"
+          },
+          "1.0": {
+            "ncrit": "SAFE",
+            "half_ulp": "SAFE",
+            "full_ulp": "SAFE",
+            "twice_ulp": "SAFE",
+            "half_ncrit": "SAFE"
+          }
+        }
+      },
+      "compute_only_labels": {
+        "0.1": {
+          "ncrit": "BREACH",
+          "half_ulp": "BREACH",
+          "full_ulp": "BREACH",
+          "twice_ulp": "BREACH",
+          "half_ncrit": "BREACH"
+        },
+        "1.0": {
+          "ncrit": "BREACH",
+          "half_ulp": "BREACH",
+          "full_ulp": "BREACH",
+          "twice_ulp": "BREACH",
+          "half_ncrit": "BREACH"
+        }
+      }
+    },
+    {
+      "id": "Finasteride-161",
+      "model": "omol",
+      "regime": "fp32_default",
+      "n_atoms": 546,
+      "compute": "FP32",
+      "precision": "FP64",
+      "E0_eV": -366339.31465530396,
+      "mean_abs_E0_kcal_mol_atom": 15472.500527188335,
+      "prediction": {
+        "precision": "FP64",
+        "b": 52,
+        "ncrit": {
+          "0.1": 29107122145.23279,
+          "1.0": 291071221452.3279
+        },
+        "ULP_kcal_mol": 1.3423005486034689e-09,
+        "hypothetical_kcal_storage_ULP": 1.862645149230957e-09,
+        "labels": {
+          "0.1": {
+            "ncrit": "SAFE",
+            "half_ulp": "SAFE",
+            "full_ulp": "SAFE",
+            "twice_ulp": "SAFE",
+            "half_ncrit": "SAFE"
+          },
+          "1.0": {
+            "ncrit": "SAFE",
+            "half_ulp": "SAFE",
+            "full_ulp": "SAFE",
+            "twice_ulp": "SAFE",
+            "half_ncrit": "SAFE"
+          }
+        }
+      },
+      "compute_only_labels": {
+        "0.1": {
+          "ncrit": "BREACH",
+          "half_ulp": "BREACH",
+          "full_ulp": "BREACH",
+          "twice_ulp": "BREACH",
+          "half_ncrit": "BREACH"
+        },
+        "1.0": {
+          "ncrit": "BREACH",
+          "half_ulp": "SAFE",
+          "full_ulp": "SAFE",
+          "twice_ulp": "BREACH",
+          "half_ncrit": "BREACH"
+        }
+      }
+    },
+    {
+      "id": "Finasteride-161",
+      "model": "omol",
+      "regime": "bf16_default",
+      "n_atoms": 546,
+      "compute": "BF16",
+      "precision": "FP64",
+      "E0_eV": -366339.31465530396,
+      "mean_abs_E0_kcal_mol_atom": 15472.500527188335,
+      "prediction": {
+        "precision": "FP64",
+        "b": 52,
+        "ncrit": {
+          "0.1": 29107122145.23279,
+          "1.0": 291071221452.3279
+        },
+        "ULP_kcal_mol": 1.3423005486034689e-09,
+        "hypothetical_kcal_storage_ULP": 1.862645149230957e-09,
+        "labels": {
+          "0.1": {
+            "ncrit": "SAFE",
+            "half_ulp": "SAFE",
+            "full_ulp": "SAFE",
+            "twice_ulp": "SAFE",
+            "half_ncrit": "SAFE"
+          },
+          "1.0": {
+            "ncrit": "SAFE",
+            "half_ulp": "SAFE",
+            "full_ulp": "SAFE",
+            "twice_ulp": "SAFE",
+            "half_ncrit": "SAFE"
+          }
+        }
+      },
+      "compute_only_labels": {
+        "0.1": {
+          "ncrit": "BREACH",
+          "half_ulp": "BREACH",
+          "full_ulp": "BREACH",
+          "twice_ulp": "BREACH",
+          "half_ncrit": "BREACH"
+        },
+        "1.0": {
+          "ncrit": "BREACH",
+          "half_ulp": "BREACH",
+          "full_ulp": "BREACH",
+          "twice_ulp": "BREACH",
+          "half_ncrit": "BREACH"
+        }
+      }
+    },
+    {
+      "id": "Lopinavir-148",
+      "model": "omol",
+      "regime": "fp32_default",
+      "n_atoms": 538,
+      "compute": "FP32",
+      "precision": "FP64",
+      "E0_eV": -363138.31550598145,
+      "mean_abs_E0_kcal_mol_atom": 15565.368947687935,
+      "prediction": {
+        "precision": "FP64",
+        "b": 52,
+        "ncrit": {
+          "0.1": 28933458901.65653,
+          "1.0": 289334589016.5653
+        },
+        "ULP_kcal_mol": 1.3423005486034689e-09,
+        "hypothetical_kcal_storage_ULP": 9.313225746154785e-10,
+        "labels": {
+          "0.1": {
+            "ncrit": "SAFE",
+            "half_ulp": "SAFE",
+            "full_ulp": "SAFE",
+            "twice_ulp": "SAFE",
+            "half_ncrit": "SAFE"
+          },
+          "1.0": {
+            "ncrit": "SAFE",
+            "half_ulp": "SAFE",
+            "full_ulp": "SAFE",
+            "twice_ulp": "SAFE",
+            "half_ncrit": "SAFE"
+          }
+        }
+      },
+      "compute_only_labels": {
+        "0.1": {
+          "ncrit": "BREACH",
+          "half_ulp": "BREACH",
+          "full_ulp": "BREACH",
+          "twice_ulp": "BREACH",
+          "half_ncrit": "BREACH"
+        },
+        "1.0": {
+          "ncrit": "SAFE",
+          "half_ulp": "SAFE",
+          "full_ulp": "SAFE",
+          "twice_ulp": "BREACH",
+          "half_ncrit": "BREACH"
+        }
+      }
+    },
+    {
+      "id": "Lopinavir-148",
+      "model": "omol",
+      "regime": "bf16_default",
+      "n_atoms": 538,
+      "compute": "BF16",
+      "precision": "FP64",
+      "E0_eV": -363138.31550598145,
+      "mean_abs_E0_kcal_mol_atom": 15565.368947687935,
+      "prediction": {
+        "precision": "FP64",
+        "b": 52,
+        "ncrit": {
+          "0.1": 28933458901.65653,
+          "1.0": 289334589016.5653
+        },
+        "ULP_kcal_mol": 1.3423005486034689e-09,
+        "hypothetical_kcal_storage_ULP": 9.313225746154785e-10,
+        "labels": {
+          "0.1": {
+            "ncrit": "SAFE",
+            "half_ulp": "SAFE",
+            "full_ulp": "SAFE",
+            "twice_ulp": "SAFE",
+            "half_ncrit": "SAFE"
+          },
+          "1.0": {
+            "ncrit": "SAFE",
+            "half_ulp": "SAFE",
+            "full_ulp": "SAFE",
+            "twice_ulp": "SAFE",
+            "half_ncrit": "SAFE"
+          }
+        }
+      },
+      "compute_only_labels": {
+        "0.1": {
+          "ncrit": "BREACH",
+          "half_ulp": "BREACH",
+          "full_ulp": "BREACH",
+          "twice_ulp": "BREACH",
+          "half_ncrit": "BREACH"
+        },
+        "1.0": {
+          "ncrit": "BREACH",
+          "half_ulp": "BREACH",
+          "full_ulp": "BREACH",
+          "twice_ulp": "BREACH",
+          "half_ncrit": "BREACH"
+        }
+      }
+    },
+    {
+      "id": "Lopinavir-151",
+      "model": "omol",
+      "regime": "fp32_default",
+      "n_atoms": 547,
+      "compute": "FP32",
+      "precision": "FP64",
+      "E0_eV": -369377.45553970337,
+      "mean_abs_E0_kcal_mol_atom": 15572.29704026633,
+      "prediction": {
+        "precision": "FP64",
+        "b": 52,
+        "ncrit": {
+          "0.1": 28920586447.363785,
+          "1.0": 289205864473.6378
+        },
+        "ULP_kcal_mol": 1.3423005486034689e-09,
+        "hypothetical_kcal_storage_ULP": 1.862645149230957e-09,
+        "labels": {
+          "0.1": {
+            "ncrit": "SAFE",
+            "half_ulp": "SAFE",
+            "full_ulp": "SAFE",
+            "twice_ulp": "SAFE",
+            "half_ncrit": "SAFE"
+          },
+          "1.0": {
+            "ncrit": "SAFE",
+            "half_ulp": "SAFE",
+            "full_ulp": "SAFE",
+            "twice_ulp": "SAFE",
+            "half_ncrit": "SAFE"
+          }
+        }
+      },
+      "compute_only_labels": {
+        "0.1": {
+          "ncrit": "BREACH",
+          "half_ulp": "BREACH",
+          "full_ulp": "BREACH",
+          "twice_ulp": "BREACH",
+          "half_ncrit": "BREACH"
+        },
+        "1.0": {
+          "ncrit": "BREACH",
+          "half_ulp": "SAFE",
+          "full_ulp": "SAFE",
+          "twice_ulp": "BREACH",
+          "half_ncrit": "BREACH"
+        }
+      }
+    },
+    {
+      "id": "Lopinavir-151",
+      "model": "omol",
+      "regime": "bf16_default",
+      "n_atoms": 547,
+      "compute": "BF16",
+      "precision": "FP64",
+      "E0_eV": -369377.45553970337,
+      "mean_abs_E0_kcal_mol_atom": 15572.29704026633,
+      "prediction": {
+        "precision": "FP64",
+        "b": 52,
+        "ncrit": {
+          "0.1": 28920586447.363785,
+          "1.0": 289205864473.6378
+        },
+        "ULP_kcal_mol": 1.3423005486034689e-09,
+        "hypothetical_kcal_storage_ULP": 1.862645149230957e-09,
+        "labels": {
+          "0.1": {
+            "ncrit": "SAFE",
+            "half_ulp": "SAFE",
+            "full_ulp": "SAFE",
+            "twice_ulp": "SAFE",
+            "half_ncrit": "SAFE"
+          },
+          "1.0": {
+            "ncrit": "SAFE",
+            "half_ulp": "SAFE",
+            "full_ulp": "SAFE",
+            "twice_ulp": "SAFE",
+            "half_ncrit": "SAFE"
+          }
+        }
+      },
+      "compute_only_labels": {
+        "0.1": {
+          "ncrit": "BREACH",
+          "half_ulp": "BREACH",
+          "full_ulp": "BREACH",
+          "twice_ulp": "BREACH",
+          "half_ncrit": "BREACH"
+        },
+        "1.0": {
+          "ncrit": "BREACH",
+          "half_ulp": "BREACH",
+          "full_ulp": "BREACH",
+          "twice_ulp": "BREACH",
+          "half_ncrit": "BREACH"
+        }
+      }
+    },
+    {
+      "id": "Venetoclax-128",
+      "model": "omol",
+      "regime": "fp32_default",
+      "n_atoms": 495,
+      "compute": "FP32",
+      "precision": "FP64",
+      "E0_eV": -361796.57067489624,
+      "mean_abs_E0_kcal_mol_atom": 16855.004288893702,
+      "prediction": {
+        "precision": "FP64",
+        "b": 52,
+        "ncrit": {
+          "0.1": 26719658744.543076,
+          "1.0": 267196587445.43073
+        },
+        "ULP_kcal_mol": 1.3423005486034689e-09,
+        "hypothetical_kcal_storage_ULP": 9.313225746154785e-10,
+        "labels": {
+          "0.1": {
+            "ncrit": "SAFE",
+            "half_ulp": "SAFE",
+            "full_ulp": "SAFE",
+            "twice_ulp": "SAFE",
+            "half_ncrit": "SAFE"
+          },
+          "1.0": {
+            "ncrit": "SAFE",
+            "half_ulp": "SAFE",
+            "full_ulp": "SAFE",
+            "twice_ulp": "SAFE",
+            "half_ncrit": "SAFE"
+          }
+        }
+      },
+      "compute_only_labels": {
+        "0.1": {
+          "ncrit": "BREACH",
+          "half_ulp": "BREACH",
+          "full_ulp": "BREACH",
+          "twice_ulp": "BREACH",
+          "half_ncrit": "BREACH"
+        },
+        "1.0": {
+          "ncrit": "SAFE",
+          "half_ulp": "SAFE",
+          "full_ulp": "SAFE",
+          "twice_ulp": "BREACH",
+          "half_ncrit": "BREACH"
+        }
+      }
+    },
+    {
+      "id": "Venetoclax-128",
+      "model": "omol",
+      "regime": "bf16_default",
+      "n_atoms": 495,
+      "compute": "BF16",
+      "precision": "FP64",
+      "E0_eV": -361796.57067489624,
+      "mean_abs_E0_kcal_mol_atom": 16855.004288893702,
+      "prediction": {
+        "precision": "FP64",
+        "b": 52,
+        "ncrit": {
+          "0.1": 26719658744.543076,
+          "1.0": 267196587445.43073
+        },
+        "ULP_kcal_mol": 1.3423005486034689e-09,
+        "hypothetical_kcal_storage_ULP": 9.313225746154785e-10,
+        "labels": {
+          "0.1": {
+            "ncrit": "SAFE",
+            "half_ulp": "SAFE",
+            "full_ulp": "SAFE",
+            "twice_ulp": "SAFE",
+            "half_ncrit": "SAFE"
+          },
+          "1.0": {
+            "ncrit": "SAFE",
+            "half_ulp": "SAFE",
+            "full_ulp": "SAFE",
+            "twice_ulp": "SAFE",
+            "half_ncrit": "SAFE"
+          }
+        }
+      },
+      "compute_only_labels": {
+        "0.1": {
+          "ncrit": "BREACH",
+          "half_ulp": "BREACH",
+          "full_ulp": "BREACH",
+          "twice_ulp": "BREACH",
+          "half_ncrit": "BREACH"
+        },
+        "1.0": {
+          "ncrit": "BREACH",
+          "half_ulp": "BREACH",
+          "full_ulp": "BREACH",
+          "twice_ulp": "BREACH",
+          "half_ncrit": "BREACH"
+        }
+      }
+    },
+    {
+      "id": "Venetoclax-130",
+      "model": "omol",
+      "regime": "fp32_default",
+      "n_atoms": 501,
+      "compute": "FP32",
+      "precision": "FP64",
+      "E0_eV": -365955.9973640442,
+      "mean_abs_E0_kcal_mol_atom": 16844.602357515836,
+      "prediction": {
+        "precision": "FP64",
+        "b": 52,
+        "ncrit": {
+          "0.1": 26736158751.536514,
+          "1.0": 267361587515.36514
+        },
+        "ULP_kcal_mol": 1.3423005486034689e-09,
+        "hypothetical_kcal_storage_ULP": 1.862645149230957e-09,
+        "labels": {
+          "0.1": {
+            "ncrit": "SAFE",
+            "half_ulp": "SAFE",
+            "full_ulp": "SAFE",
+            "twice_ulp": "SAFE",
+            "half_ncrit": "SAFE"
+          },
+          "1.0": {
+            "ncrit": "SAFE",
+            "half_ulp": "SAFE",
+            "full_ulp": "SAFE",
+            "twice_ulp": "SAFE",
+            "half_ncrit": "SAFE"
+          }
+        }
+      },
+      "compute_only_labels": {
+        "0.1": {
+          "ncrit": "BREACH",
+          "half_ulp": "BREACH",
+          "full_ulp": "BREACH",
+          "twice_ulp": "BREACH",
+          "half_ncrit": "BREACH"
+        },
+        "1.0": {
+          "ncrit": "BREACH",
+          "half_ulp": "SAFE",
+          "full_ulp": "SAFE",
+          "twice_ulp": "BREACH",
+          "half_ncrit": "BREACH"
+        }
+      }
+    },
+    {
+      "id": "Venetoclax-130",
+      "model": "omol",
+      "regime": "bf16_default",
+      "n_atoms": 501,
+      "compute": "BF16",
+      "precision": "FP64",
+      "E0_eV": -365955.9973640442,
+      "mean_abs_E0_kcal_mol_atom": 16844.602357515836,
+      "prediction": {
+        "precision": "FP64",
+        "b": 52,
+        "ncrit": {
+          "0.1": 26736158751.536514,
+          "1.0": 267361587515.36514
+        },
+        "ULP_kcal_mol": 1.3423005486034689e-09,
+        "hypothetical_kcal_storage_ULP": 1.862645149230957e-09,
+        "labels": {
+          "0.1": {
+            "ncrit": "SAFE",
+            "half_ulp": "SAFE",
+            "full_ulp": "SAFE",
+            "twice_ulp": "SAFE",
+            "half_ncrit": "SAFE"
+          },
+          "1.0": {
+            "ncrit": "SAFE",
+            "half_ulp": "SAFE",
+            "full_ulp": "SAFE",
+            "twice_ulp": "SAFE",
+            "half_ncrit": "SAFE"
+          }
+        }
+      },
+      "compute_only_labels": {
+        "0.1": {
+          "ncrit": "BREACH",
+          "half_ulp": "BREACH",
+          "full_ulp": "BREACH",
+          "twice_ulp": "BREACH",
+          "half_ncrit": "BREACH"
+        },
+        "1.0": {
+          "ncrit": "BREACH",
+          "half_ulp": "BREACH",
+          "full_ulp": "BREACH",
+          "twice_ulp": "BREACH",
+          "half_ncrit": "BREACH"
+        }
+      }
+    },
+    {
+      "id": "Paclitaxel-135",
+      "model": "omol",
+      "regime": "fp32_default",
+      "n_atoms": 518,
+      "compute": "FP32",
+      "precision": "FP64",
+      "E0_eV": -360479.15275382996,
+      "mean_abs_E0_kcal_mol_atom": 16047.966687298685,
+      "prediction": {
+        "precision": "FP64",
+        "b": 52,
+        "ncrit": {
+          "0.1": 28063366002.217045,
+          "1.0": 280633660022.1704
+        },
+        "ULP_kcal_mol": 1.3423005486034689e-09,
+        "hypothetical_kcal_storage_ULP": 9.313225746154785e-10,
+        "labels": {
+          "0.1": {
+            "ncrit": "SAFE",
+            "half_ulp": "SAFE",
+            "full_ulp": "SAFE",
+            "twice_ulp": "SAFE",
+            "half_ncrit": "SAFE"
+          },
+          "1.0": {
+            "ncrit": "SAFE",
+            "half_ulp": "SAFE",
+            "full_ulp": "SAFE",
+            "twice_ulp": "SAFE",
+            "half_ncrit": "SAFE"
+          }
+        }
+      },
+      "compute_only_labels": {
+        "0.1": {
+          "ncrit": "BREACH",
+          "half_ulp": "BREACH",
+          "full_ulp": "BREACH",
+          "twice_ulp": "BREACH",
+          "half_ncrit": "BREACH"
+        },
+        "1.0": {
+          "ncrit": "SAFE",
+          "half_ulp": "SAFE",
+          "full_ulp": "SAFE",
+          "twice_ulp": "BREACH",
+          "half_ncrit": "BREACH"
+        }
+      }
+    },
+    {
+      "id": "Paclitaxel-135",
+      "model": "omol",
+      "regime": "bf16_default",
+      "n_atoms": 518,
+      "compute": "BF16",
+      "precision": "FP64",
+      "E0_eV": -360479.15275382996,
+      "mean_abs_E0_kcal_mol_atom": 16047.966687298685,
+      "prediction": {
+        "precision": "FP64",
+        "b": 52,
+        "ncrit": {
+          "0.1": 28063366002.217045,
+          "1.0": 280633660022.1704
+        },
+        "ULP_kcal_mol": 1.3423005486034689e-09,
+        "hypothetical_kcal_storage_ULP": 9.313225746154785e-10,
+        "labels": {
+          "0.1": {
+            "ncrit": "SAFE",
+            "half_ulp": "SAFE",
+            "full_ulp": "SAFE",
+            "twice_ulp": "SAFE",
+            "half_ncrit": "SAFE"
+          },
+          "1.0": {
+            "ncrit": "SAFE",
+            "half_ulp": "SAFE",
+            "full_ulp": "SAFE",
+            "twice_ulp": "SAFE",
+            "half_ncrit": "SAFE"
+          }
+        }
+      },
+      "compute_only_labels": {
+        "0.1": {
+          "ncrit": "BREACH",
+          "half_ulp": "BREACH",
+          "full_ulp": "BREACH",
+          "twice_ulp": "BREACH",
+          "half_ncrit": "BREACH"
+        },
+        "1.0": {
+          "ncrit": "BREACH",
+          "half_ulp": "BREACH",
+          "full_ulp": "BREACH",
+          "twice_ulp": "BREACH",
+          "half_ncrit": "BREACH"
+        }
+      }
+    },
+    {
+      "id": "Paclitaxel-139",
+      "model": "omol",
+      "regime": "fp32_default",
+      "n_atoms": 530,
+      "compute": "FP32",
+      "precision": "FP64",
+      "E0_eV": -368798.00613212585,
+      "mean_abs_E0_kcal_mol_atom": 16046.5736985789,
+      "prediction": {
+        "precision": "FP64",
+        "b": 52,
+        "ncrit": {
+          "0.1": 28065802157.93568,
+          "1.0": 280658021579.35675
+        },
+        "ULP_kcal_mol": 1.3423005486034689e-09,
+        "hypothetical_kcal_storage_ULP": 1.862645149230957e-09,
+        "labels": {
+          "0.1": {
+            "ncrit": "SAFE",
+            "half_ulp": "SAFE",
+            "full_ulp": "SAFE",
+            "twice_ulp": "SAFE",
+            "half_ncrit": "SAFE"
+          },
+          "1.0": {
+            "ncrit": "SAFE",
+            "half_ulp": "SAFE",
+            "full_ulp": "SAFE",
+            "twice_ulp": "SAFE",
+            "half_ncrit": "SAFE"
+          }
+        }
+      },
+      "compute_only_labels": {
+        "0.1": {
+          "ncrit": "BREACH",
+          "half_ulp": "BREACH",
+          "full_ulp": "BREACH",
+          "twice_ulp": "BREACH",
+          "half_ncrit": "BREACH"
+        },
+        "1.0": {
+          "ncrit": "BREACH",
+          "half_ulp": "SAFE",
+          "full_ulp": "SAFE",
+          "twice_ulp": "BREACH",
+          "half_ncrit": "BREACH"
+        }
+      }
+    },
+    {
+      "id": "Paclitaxel-139",
+      "model": "omol",
+      "regime": "bf16_default",
+      "n_atoms": 530,
+      "compute": "BF16",
+      "precision": "FP64",
+      "E0_eV": -368798.00613212585,
+      "mean_abs_E0_kcal_mol_atom": 16046.5736985789,
+      "prediction": {
+        "precision": "FP64",
+        "b": 52,
+        "ncrit": {
+          "0.1": 28065802157.93568,
+          "1.0": 280658021579.35675
+        },
+        "ULP_kcal_mol": 1.3423005486034689e-09,
+        "hypothetical_kcal_storage_ULP": 1.862645149230957e-09,
+        "labels": {
+          "0.1": {
+            "ncrit": "SAFE",
+            "half_ulp": "SAFE",
+            "full_ulp": "SAFE",
+            "twice_ulp": "SAFE",
+            "half_ncrit": "SAFE"
+          },
+          "1.0": {
+            "ncrit": "SAFE",
+            "half_ulp": "SAFE",
+            "full_ulp": "SAFE",
+            "twice_ulp": "SAFE",
+            "half_ncrit": "SAFE"
+          }
+        }
+      },
+      "compute_only_labels": {
+        "0.1": {
+          "ncrit": "BREACH",
+          "half_ulp": "BREACH",
+          "full_ulp": "BREACH",
+          "twice_ulp": "BREACH",
+          "half_ncrit": "BREACH"
+        },
+        "1.0": {
+          "ncrit": "BREACH",
+          "half_ulp": "BREACH",
+          "full_ulp": "BREACH",
+          "twice_ulp": "BREACH",
+          "half_ncrit": "BREACH"
+        }
+      }
+    }
+  ]
+}

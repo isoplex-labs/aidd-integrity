@@ -48,17 +48,16 @@
 - **2.4 P4 · 隐式状态与并发调度耦合**（映射 `TABLE_02`、`TABLE_04`、`TABLE_07`、`TABLE_09`、`TABLE_10`、`TABLE_12`）：
   - 汇合并发/顺序耦合（`Uni-Dock OMP=6`、`Boltz-2/RF3` 批序 RNG、`Protenix` 非确定性 `ipTM`）、状态与流耦合（`AIMNet2ASE` 复用串扰、`GPU4PySCF` 非阻塞流梯度、`-tunepme` 并发漂移、`GROMACS 2026.4` HMR 初态热冲击、`OpenFold3/cuEq` `L=100->101`、`parmchk2 -s gaff2` 非确定性分支）。
 
-### Section 3 · Results II：四条可预测的安全边界（从现象到定量预测律）
-- **3.1 数值动态范围解析相边界**（$`N_{\text{crit}}(p, \bar{E}_0, \epsilon_{\text{chem}})`$）：用 40 水合药物簇（4 档水合层 × 10 药）与 960–977 原子 NVE 轨迹验证理论 ULP 阶梯预测曲线，解释为何 `AIMNet2` 与 FP64-读出 `MACE` 跨越相边界达 `40/40 <0.01 kcal/mol`。
+### Section 3 · Results II：四条可预测的安全边界（从现象到预注册前瞻盲测验证）
+- **3.1 双条件数值动态范围相边界（`W13` 480 点预注册盲测，mapping `TABLE_14`）**：在 6 个未见新药 × `47–2,199` 原子 × 4 套 MLIP 上，SHA-256 事前冻结的 `0.5 ULP` 规则对末端总能舍入实现 **`0/312`（0.00%）误放行**（$`R^2 = 0.973`$、$`\rho = 0.985`$），同时定量暴露内层 `BF16` 放大（`AIMNet2 BF16` `48/48` 超限）导致完整前向误放行 `36.54%`，严格确立“内层 `>= FP32` + 末端 $`N \le N_{\text{crit}}`$ 或 FP64 读出分离（`0/144` 超限）”双条件边界律。
 - **3.2 代数与长度分派边界**：Inductor 模余抵消律（`20/20` 动态形状精确命中 + 静态形状块宽混合反例）与 `OpenFold3/cuEq` `L=100->101` 阶跃边界。
-- **3.3 跨接缝信息守恒兼容矩阵**：按 `(分子图, 键级, 电荷/自旋, 3D 手性, 残基索引, 跨链共价/辅因子)` 6 维度绘制全栈主流格式与工具接缝的无损/有损转移边界表。
+- **3.3 跨接缝 12×6 信息守恒兼容矩阵（`W13` 25 全新配体 300 次盲测，mapping `TABLE_14`）**：按 `(HeavyGraph, BondOrder, ChargeSpin, StereoCIP, AtomResidueIndex, CrossEntityEdge)` 6 维度定量刻画 12 条主流格式/引擎流转的保真与有损转移率。
 - **3.4 公开数据集底座卫生边界**：并列呈现 `LIT-PCBA`（15 靶标 `92` 矛盾）、`CycPeptMPDB-4D`（`100` 区域异构错配 / `0` 手性翻转）、`OpenFE` `thrombin` 与 `TDC` 8 终点阴性对照。
 
-### Section 4 · Results III：三区安全加速相图与真实研发决策保真度
+### Section 4 · Results III：三区安全加速相图与同队列五阶段湿实验闭环
 - **Regime I（确定性/代数安全区，`1.13×–23.62×`）**：汇总 7 份 SHA-256 认证证书 + `W3/W4/W6` 扩展（`MACE-OMOL 23.62×`、`OpenMM mixed 16.25×`、`GPU4PySCF 10.26×`、`MACE-MP-0 8.73×`、`MACE-OFF23 9.48×`、`Uni-Dock 2.66×`、`Chai-1 1.71×`、`GROMACS 1.68×`、`Boltz-2 1.42×`、`BoltzGen 1.13×`）。
-- **Regime II（领域预言机守卫区）**：`W1` 22 策略实时帕累托（`det_select` 唯一 `60/60` 零错 `1.173×`、`1.57 ms/例`）+ `W9` `Φ_chem/Φ_meta` 微秒级探针（`3.81 / 6.83 μs/例`）+ `W5` 四阶段对照（`Stack C` 相对保守参考 `1.60×` 加速、`-10.0%` 能耗）。
-- **Regime III（非可认证边界的严格证伪）**：`W11` 种子 `12011 -> 12012`（`8K4Q` 塌缩漏检）证明无参考启发式代理在多链低精度扩散中不能外推认证；阐明必须引入独立物理/几何预言机或保持 FP32/BF16 参考的边界条件。
-- **真实湿实验与临床决策对照**：在 `LIT-PCBA`（`EF1%` 波动 `2×–3×` vs `5/5` 逐位复现）、12 对真实同源对映体悬崖、8 对临床耐药突变（`BTK C481S` / `MET D1228V`）与 `3,608` 构象 `GNINA` 重打分上，展示越界运行与安全处方在真实药物发现指标上的定量分化。
+- **Regime II（领域预言机守卫区 & 同队列五阶段闭环，mapping `TABLE_05`, `TABLE_11`, `TABLE_13`, `TABLE_14`）**：`W12` 在同一批 `120` 个湿实验 `PKM2` 分子上完整串联 5 阶段，实证 `Stack C` 相对保守参照 `Stack B` 实现 **`3.10×`** 累计加速与 **`-65.87%`** 累计板卡节电、`0` 静默违规（vs `Stack A` `231` 次违规、`1/6` 阳性与 `p087` 错手性穿通 MD），留存 `3/6` 阳性（诚实记录较 B `4/6` 少 1 例）；五项探针扩展计时仅 `0.756 ms/分子`（占 100 步 NVE 的 `0.056%`）。
+- **Regime III（非可认证边界的严格证伪，mapping `TABLE_12`, `TABLE_14`）**：`W11` 种子 `12011 -> 12012`（`8K4Q` 塌缩漏检）与 `W13` 回放（`within_jaccard < 0.25` 捕获 `11/11` 坍塌需 `113/259` 误报 / `48/90` 靶标回退，`1WEJ` FP8 越过全部无参考规则并集）严格界定当前多链低精度扩散的不可认证边界。
 
 ### Section 5 · Discussion：面向可信 AIDD 基础设施的建设性治理
 - 提出 **Domain-Semantic Invariant Contracts** 作为未来 AIDD 引擎与编译器的标准化接口层（类似 MLIR/OpenAPI 契约，而非事后打补丁）。
@@ -73,14 +72,14 @@
 | 图号 | 主题定位 | 视觉核心设计（Atlas / Phase-Diagram 范式） | 对应数据表 |
 | :---: | :--- | :--- | :--- |
 | **Fig. 1** | **全栈病理图谱与 34 工具生态版图** | 左侧：现代 AIDD 五层全漏斗管线与 34 工具生态体量气泡（引用 × PyPI）；右侧：四类普适病理（P1–P4）穿透五层接缝的机理拓扑映射 | `TABLE_00`, `TABLE_01`, `TABLE_06` |
-| **Fig. 2** | **P1 解析相边界：动态范围与离散算术** | (a) $`N_{\text{crit}}(p, \bar{E}_0)`$ 理论相边界曲线叠合 `MACE-OFF23/OMOL` 40 簇与 `AIMNet2` 正面对照实测点；(b) 960 原子 NVE 能量晶格量化 vs 全量 FP64 读出（`23.62×`）；(c) Inductor 块宽模余律 `20/20` 网格热图；(d) `OpenMM` `single/mixed/double` 漂移–吞吐前沿 | `TABLE_02`, `TABLE_04`, `TABLE_07` |
-| **Fig. 3** | **P2 跨接缝信息守恒兼容矩阵** | (a) 6 维语义守恒转移热图（`SMILES/SDF/PDBQT/PDB/mmCIF/ASE/.top` × `Chemprop/GNINA/ProLIF/UMA/RFD3/ParmEd/Interchange/Meeko`）；(b) `Chemprop` 等效 SMILES 漂移分布；(c) `GNINA` V2000 价态因果消融（`882/882` 离群值消除）；(d) `ParmEd` CMAP 塌缩 vs `OpenFF Interchange` `86/86` 零偏差对照 | `TABLE_03`, `TABLE_08`, `TABLE_09`, `TABLE_10`, `TABLE_12` |
+| **Fig. 2** | **P1 双条件解析相边界：预注册盲测与离散算术** | (a) `W13` 480 未见点预注册相图：末端 `0.5 ULP` 理论曲线（`0/312` 误放行）叠合 `MACE-MP-0/OFF23/OMOL/AIMNet2` 实测点与内层 `BF16` 放大区；(b) 960 原子 NVE 能量晶格量化 vs 全量 FP64 读出（`23.62×`）；(c) Inductor 块宽模余律 `20/20` 网格热图；(d) `OpenMM` `single/mixed/double` 漂移–吞吐前沿 | `TABLE_02`, `TABLE_04`, `TABLE_07`, `TABLE_14` |
+| **Fig. 3** | **P2 跨接缝 12×6 信息守恒兼容矩阵** | (a) `W13` 25 全新配体 12×6 信息守恒实测热图（`SMILES/SDF/Meeko/PDBQT/OpenBabel/PDB/mmCIF/ASE/Interchange`）；(b) `Chemprop` 等效 SMILES 漂移分布；(c) `GNINA` V2000 价态因果消融（`882/882` 离群值消除）；(d) `ParmEd` CMAP 塌缩 vs `OpenFF Interchange` `86/86` 零偏差对照 | `TABLE_03`, `TABLE_08`, `TABLE_09`, `TABLE_10`, `TABLE_12`, `TABLE_14` |
 | **Fig. 4** | **P3 多阶段解耦与几何–特异性盲区** | (a) `Boltz-2` Stage-1 引导（`0/120`、`0/30`）vs Stage-2 二次翻转（`72/120`、`13/30`）桑基流向图；(b) `3NXU` 血红素缺失侵占空腔与 `11/11` 零直接配对掩码；(c) 8 对临床耐药突变实测 vs 预测药序散点（高亮 `BTK C481S` / `MET D1228V` 与 `0/120` 侧链无碰撞对照）；(d) `Ab-Ag` `ipTM` vs `ipSAE` 诱饵校准曲线 | `TABLE_03`, `TABLE_09`, `TABLE_11`, `TABLE_12` |
 | **Fig. 5** | **P4 状态/并发耦合与真实湿实验活性决策** | (a) `LIT-PCBA` 三靶标 `OMP=6` vs `OMP=1` `EF1%` 与 Top-25 活性命中分布；(b) `GROMACS` auto-PME 4 网格漂移 vs fixed-PME 锁定、HMR `625 K` 初态热冲击曲线；(c) `GPU4PySCF` 非阻塞流 `20/20` 梯度跳变 vs 默认流 `0/104` 排序保真；(d) `AIMNet2` 复用串扰与 `parmchk2 -s gaff2` 非确定性分支 | `TABLE_04`, `TABLE_07`, `TABLE_09`, `TABLE_10` |
-| **Fig. 6** | **三区安全加速相图（Regime I / II / III）** | (a) 全栈 10 套引擎“认证加速比（`1.13×–23.62×`）× 能耗降幅 × 零违例状态”总相图（Regime I）；(b) `W1` 22 策略实时帕累托前沿（Regime II `det_select`）；(c) `W11` 多链低精度种子 `12011 -> 12012` 跨种子边界失守曲线（Regime III `8K4Q` 红线） | `TABLE_05`, `TABLE_12` |
+| **Fig. 6** | **三区安全加速相图与同队列五阶段湿实验闭环** | (a) 全栈 10 套引擎 Regime I 认证加速相图（`1.13×–23.62×`）；(b) `W12` 同队列 120 分子五阶段漏斗对照（`Stack A` 231 违规 / `1/6` 阳性 vs `Stack B` `4/6` vs `Stack C` **`3.10×`** / `-65.87%` Wh / `0` 违规 / `3/6`）；(c) `W1` 22 策略帕累托与 `W13` 探针扩展（`0.756 ms/分子`）+ Regime III `11/11` 捕获 vs `113/259` 误报红线 | `TABLE_05`, `TABLE_12`, `TABLE_13`, `TABLE_14` |
 
-- **Main Tables（正文 2 张）**：Table 1（四类普适病理 P1–P4 机理、预测边界与安全处方总表）；Table 2（三区安全加速相图与显式基线对照总表）。
-- **Extended Data Tables（12 张，直接零改动映射）**：`TABLE_01`–`TABLE_12` 全部由 `scripts/build_readable_tables.py` 自动从 `125` 份 SHA-256 原始文件生成。
+- **Main Tables（正文 2 张）**：Table 1（四类普适病理 P1–P4 机理、预测边界与安全处方总表）；Table 2（三区安全加速相图与同队列五阶段闭环总表）。
+- **Extended Data Tables（14 张，直接零改动映射）**：`TABLE_01`–`TABLE_14` 全部由 `scripts/build_readable_tables.py` 自动从 `161` 份 SHA-256 原始文件生成。
 
 ---
 

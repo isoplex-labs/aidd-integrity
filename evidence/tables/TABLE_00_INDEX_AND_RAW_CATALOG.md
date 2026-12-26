@@ -1,7 +1,7 @@
 # Table 00 — Master Readable Data Table Index & Organized Raw Table Catalog
 
 **Generated programmatically by**: `scripts/build_readable_tables.py` (zero hand-typed experimental measurements)  
-**Raw Primary Artifacts Indexed**: `125` files (`154.8 MB` total)  
+**Raw Primary Artifacts Indexed**: `161` files (`164.9 MB` total)  
 **Integrity Verification**: Full SHA-256 digests recorded in `raw_table_manifest.csv` and `RAW_TABLES_SHA256SUMS`  
 **Disclosure & Scope Policy**: 100% public PDB targets, public FDA drugs, and public datasets; upstream disclosures embargoed under `upstream_disclosures/EMBARGOED_UNTIL_PREPRINT.md`.
 
@@ -23,12 +23,14 @@
 | `TABLE_10` | [TABLE_10_W10_FF_CONVERSION_OPENFE_HYGIENE.md](TABLE_10_W10_FF_CONVERSION_OPENFE_HYGIENE.md) | `table_10a..10d_*.csv` (4 CSVs) | Wave-3 W10: ParmEd ff19SB CMAP collapse, AmberTools parmchk2 -s gaff2 nondeterminism, GROMACS 2026 HMR 625 K bug, OpenFE thrombin +746k kJ/mol, 15-target LIT-PCBA & TDC hygiene |
 | `TABLE_11` | [TABLE_11_W9_METAL_COVALENT_RESISTANCE.md](TABLE_11_W9_METAL_COVALENT_RESISTANCE.md) | `table_11a..11c_*.csv` (3 CSVs) | Wave-3 W9: Metalloprotein cofactor-omission & Stage-2 zero-direct-pair mask, FDA covalent Stage-2 stereo re-inversion & CIF bond loss, clinical resistance drug-order inversions (BTK C481S / MET D1228V) |
 | `TABLE_12` | [TABLE_12_W11_GNINA_ABAG_FP8_PARETO.md](TABLE_12_W11_GNINA_ABAG_FP8_PARETO.md) | `table_12a..12d_*.csv` (4 CSVs) | Wave-3 W11: GNINA 1.3.3 LIT-PCBA PDBQT/OpenBabel/V2000-valence audit, Ab-Ag decoy false positives & Protenix nondeterminism, multi-chain FP8/BF16 tail collapse & 2-seed live Pareto |
+| `TABLE_13` | [TABLE_13_W12_LINKED_CAMPAIGN.md](TABLE_13_W12_LINKED_CAMPAIGN.md) | `table_13a..13c_*.csv` (3 CSVs) | Wave-4 W12: True single-cohort 5-stage linked wet-lab LIT-PCBA PKM2 campaign (120 compounds, Stack A vs B vs C: 3.10x speedup, -65.87% Wh, 0 vs 231 silent flags) |
+| `TABLE_14` | [TABLE_14_W13_PROSPECTIVE_BOUNDARIES.md](TABLE_14_W13_PROSPECTIVE_BOUNDARIES.md) | `table_14a..14d_*.csv` (4 CSVs) | Wave-4 W13: Pre-registered 480-point Ncrit phase boundary blind test (Fig. 2a), 25-ligand 12x6 cross-seam matrix (Fig. 3a), 5-probe overhead scaling, & Regime III oracle audit (Fig. 6c) |
 
 ## 2. Raw Evidence Inventory by Source Group
 
 | Evidence Group | Files | CSV | JSON | Total Size |
 | :--- | ---: | ---: | ---: | ---: |
-| `core` | 1 | 0 | 1 | 21.1 KB |
+| `core` | 2 | 0 | 2 | 102.9 KB |
 | `tier1_public` | 18 | 14 | 4 | 523.8 KB |
 | `tier2_probes` | 17 | 0 | 17 | 235.6 KB |
 | `decision_impact` | 1 | 0 | 1 | 12.0 KB |
@@ -43,6 +45,8 @@
 | `codex_w9` | 18 | 13 | 5 | 28.9 MB |
 | `codex_w10` | 10 | 7 | 3 | 41.1 MB |
 | `codex_w11` | 8 | 4 | 4 | 15.1 MB |
+| `codex_w12` | 16 | 9 | 7 | 863.0 KB |
+| `codex_w13` | 19 | 6 | 13 | 9.2 MB |
 | `certificates` | 8 | 0 | 8 | 9.7 KB |
 | `community_impact` | 2 | 0 | 2 | 88.7 KB |
 
@@ -51,6 +55,7 @@
 | Raw ID | Layer | Relative Path | Fmt | Size | Rows / Keys | SHA-256 (12) | Provenance & Scope |
 | :--- | :--- | :--- | :---: | ---: | ---: | :--- | :--- |
 | `RAW-CORE-01` | `L1-L5` | [evidence/findings_ledger.json](../findings_ledger.json) | JSON | 21.1 KB | 2 top keys | `a994810c2b9f` | Machine-checkable master ledger of 12 verified silent integrity fault classes (AIDD-BUG-01..12) |
+| `RAW-CORE-02` | `P1-P4` | [evidence/atlas_catalog.json](../atlas_catalog.json) | JSON | 81.8 KB | 8 top keys | `c90a2219539a` | W14 unified machine-readable Atlas v0.2 catalog (4 pathologies P1-P4 + S0, 76 exemplars, 20 positive controls, Regime I-III bounds) |
 | `RAW-T1-01` | `L1-L2` | [evidence/tier1_public/chai_parity.csv](../tier1_public/chai_parity.csv) | CSV | 78.6 KB | 456 rows | `8a9ef19f1f51` | Chai-1 v0.6.1 cached/MPS numerical parity bounds on 3HTB_s5 and 1TIM_s5 |
 | `RAW-T1-02` | `L1-L2` | [evidence/tier1_public/cuda_phase2_boltz2.csv](../tier1_public/cuda_phase2_boltz2.csv) | CSV | 6.8 KB | 14 rows | `b83e046f8ca6` | Boltz-2 v2.2.1 eager vs CUDA Graph & FP8/BF16 DiT parity, timing, and Wh on prot_no_msa and 2CBA |
 | `RAW-T1-03` | `L1-L2` | [evidence/tier1_public/cuda_phase2_boltzgen.csv](../tier1_public/cuda_phase2_boltzgen.csv) | CSV | 5.3 KB | 12 rows | `113566b9f5f2` | BoltzGen v0.3.2 kernel acceleration parity, residue substitution, and Wh records |
@@ -165,6 +170,41 @@
 | `RAW-W11-06` | `L2-L4` | [evidence/codex_w11/w11_multichain_precision_pareto.csv](../codex_w11/w11_multichain_precision_pareto.csv) | CSV | 9.2 KB | 23 rows | `a8f7b639f3bb` | W11 23-row live measured selective-fallback Pareto frontier (wall time, NVML Wh, collapse recovery, violations across seeds 12011 & 12012) |
 | `RAW-W11-07` | `L2-L4` | [evidence/codex_w11/w11_multichain_precision_pareto.json](../codex_w11/w11_multichain_precision_pareto.json) | JSON | 615.3 KB | 16 top keys | `14becb083f79` | W11 15-complex multi-chain FP32/BF16/FP8/INT4 tail-collapse audit + 23 live selective-fallback Pareto policies across seeds 12011 and 12012 |
 | `RAW-W11-08` | `L2-L4` | [evidence/codex_w11/w11_multichain_precision_samples.csv](../codex_w11/w11_multichain_precision_samples.csv) | CSV | 1.7 MB | 2,220 rows | `243dfe522247` | W11 per-sample multi-chain DockQ, LRMSD, contact retention, pLDDT, ipTM, and ipSAE across precisions and seeds |
+| `RAW-W12-01` | `P3` | [evidence/codex_w12/w12_cofold_attempts.csv](../codex_w12/w12_cofold_attempts.csv) | CSV | 46.5 KB | 96 rows | `1d362efbbf52` | W12 Stage-3 Boltz-2 per-compound co-folding attempts, selective retries, and Stage-1/2 chirality checks |
+| `RAW-W12-02` | `P1-P4` | [evidence/codex_w12/w12_cohort_120.csv](../codex_w12/w12_cohort_120.csv) | CSV | 44.7 KB | 120 rows | `75202576d512` | W12 frozen 120-compound wet-lab PKM2 cohort (40 confirmed actives + 80 inactives, 0 contradictions, 0 TDC overlap) |
+| `RAW-W12-03` | `P1-P4` | [evidence/codex_w12/w12_compound_trajectories.csv](../codex_w12/w12_compound_trajectories.csv) | CSV | 224.5 KB | 360 rows | `01880ff91693` | W12 molecule-by-molecule 5-stage trajectory and survival tracking across all 120 compounds |
+| `RAW-W12-04` | `P2` | [evidence/codex_w12/w12_graph_replay.json](../codex_w12/w12_graph_replay.json) | JSON | 13.4 KB | 4 top keys | `a61ec454a7f2` | W12 independent chemical graph and coordinate replay verification summary |
+| `RAW-W12-05` | `P1-P4` | [evidence/codex_w12/w12_job_ledger.csv](../codex_w12/w12_job_ledger.csv) | CSV | 8.6 KB | 34 rows | `55daa7a6d279` | W12 non-overlapping 34-job NVML energy and wall-clock execution ledger |
+| `RAW-W12-06` | `P1-P4` | [evidence/codex_w12/w12_linked_campaign_summary.json](../codex_w12/w12_linked_campaign_summary.json) | JSON | 239.7 KB | 16 top keys | `1b5ac006e9e2` | W12 true single-cohort 5-stage linked wet-lab LIT-PCBA PKM2 (5X1V) campaign comparing Stack A (231 flags, 1/6 TP) vs B (0 flags, 4/6 TP) vs C (3.10x, -65.87% Wh, 0 flags, 3/6 TP) |
+| `RAW-W12-07` | `P4` | [evidence/codex_w12/w12_md_amendment.json](../codex_w12/w12_md_amendment.json) | JSON | 660 B | 4 top keys | `28af38fef01c` | W12 Stage-5 2 fs timestep preflight protocol amendment |
+| `RAW-W12-08` | `P4` | [evidence/codex_w12/w12_md_trajectories.csv](../codex_w12/w12_md_trajectories.csv) | CSV | 31.8 KB | 30 rows | `01eeebcdbf68` | W12 Stage-5 GROMACS 2026.4 30-trajectory MD audit (Stack A 617.5 K HMR overheat & 4/6 PME drift vs B/C 300 K & 6/6 fixed PME) |
+| `RAW-W12-09` | `P1-P4` | [evidence/codex_w12/w12_protocol.json](../codex_w12/w12_protocol.json) | JSON | 2.5 KB | 10 top keys | `91c969c3f777` | W12 frozen 5-stage campaign protocol parameters and gating thresholds |
+| `RAW-W12-10` | `P1-P4` | [evidence/codex_w12/w12_receptor.json](../codex_w12/w12_receptor.json) | JSON | 2.0 KB | 11 top keys | `21e45da46b98` | W12 prepared PKM2 5X1V crystal receptor provenance and pocket definition |
+| `RAW-W12-11` | `P1` | [evidence/codex_w12/w12_solvent_energies.csv](../codex_w12/w12_solvent_energies.csv) | CSV | 38.3 KB | 108 rows | `5f9f0a31257e` | W12 Stage-4 MACE-OMOL-0 300-water cluster energies across Stack A (MAE 16.07) vs B (FP64) vs C (MAE 0.00084) |
+| `RAW-W12-12` | `P1-P4` | [evidence/codex_w12/w12_source.json](../codex_w12/w12_source.json) | JSON | 146.2 KB | 9 top keys | `0d4bed701a12` | W12 PubChem AID 1631 / LIT-PCBA PKM2 source provenance and contradiction exclusion manifest |
+| `RAW-W12-13` | `P1-P4` | [evidence/codex_w12/w12_stage_metrics.csv](../codex_w12/w12_stage_metrics.csv) | CSV | 4.7 KB | 15 rows | `0b72ad86cb4e` | W12 per-stage wall time, NVML Wh, active-hit survival, and violation counts across Stack A/B/C |
+| `RAW-W12-14` | `P3` | [evidence/codex_w12/w12_stereo_transfers.csv](../codex_w12/w12_stereo_transfers.csv) | CSV | 3.8 KB | 32 rows | `42272f6ddfaa` | W12 cross-stage signed-volume stereochemistry transfer witness table |
+| `RAW-W12-15` | `P3` | [evidence/codex_w12/w12_stereo_witnesses.csv](../codex_w12/w12_stereo_witnesses.csv) | CSV | 52.3 KB | 432 rows | `79ea57711f25` | W12 Stage-3/4/5 stereochemical witness audit (including p027 Z->E Stage-2 flip and p087 R->S MD transfer) |
+| `RAW-W12-16` | `P1-P4` | [evidence/codex_w12/w12_versions.json](../codex_w12/w12_versions.json) | JSON | 3.1 KB | 5 top keys | `b6350296f912` | W12 pinned software and environment version manifest across all 5 chained stages |
+| `RAW-W13-01` | `P1-P2` | [evidence/codex_w13/w13_cohort_provenance.json](../codex_w13/w13_cohort_provenance.json) | JSON | 64.8 KB | 9 top keys | `cdd648d69e42` | W13 independent cohort provenance confirming 0 overlap (31 new drugs/ligands vs W2/W3/W6 panels) |
+| `RAW-W13-02` | `P2` | [evidence/codex_w13/w13_cross_seam_audit.json](../codex_w13/w13_cross_seam_audit.json) | JSON | 1.0 MB | 16 top keys | `d5a2e610a28b` | W13 detailed per-ligand cross-seam rejection, fidelity, and repair audit |
+| `RAW-W13-03` | `P2` | [evidence/codex_w13/w13_cross_seam_matrix.csv](../codex_w13/w13_cross_seam_matrix.csv) | CSV | 854 B | 12 rows | `3e61efbfd9aa` | W13 12x6 Cross-Seam Information Conservation Matrix (300 transitions) for Fig. 3a |
+| `RAW-W13-04` | `P1` | [evidence/codex_w13/w13_error_decomposition.json](../codex_w13/w13_error_decomposition.json) | JSON | 140.7 KB | 7 top keys | `3c3978fe8b0c` | W13 same-forward error decomposition showing FP64 summation restores MP-0/OFF23/OMOL below 0.01 kcal/mol |
+| `RAW-W13-05` | `P1` | [evidence/codex_w13/w13_forward_observations.json](../codex_w13/w13_forward_observations.json) | JSON | 923.6 KB | 2 top keys | `69db4359cb9f` | W13 raw forward energy evaluations across 1,513 calls |
+| `RAW-W13-06` | `P1` | [evidence/codex_w13/w13_geometries.json](../codex_w13/w13_geometries.json) | JSON | 1.6 MB | 2 top keys | `c5f73536254a` | W13 frozen hydrated drug geometries (6 unseen drugs x 8 sizes, 47-2,199 atoms) |
+| `RAW-W13-07` | `P1` | [evidence/codex_w13/w13_ncrit_phase_diagram.csv](../codex_w13/w13_ncrit_phase_diagram.csv) | CSV | 520.0 KB | 1,007 rows | `920a5559ef3b` | W13 per-point phase diagram CSV (480 primary + bracket + control cells) for Fig. 2a |
+| `RAW-W13-08` | `P1` | [evidence/codex_w13/w13_preregistered_native_control.json](../codex_w13/w13_preregistered_native_control.json) | JSON | 166.8 KB | 7 top keys | `17df81b49fff` | W13 pre-registered native OMOL 0.3.18 default-path control predictions |
+| `RAW-W13-09` | `P1` | [evidence/codex_w13/w13_preregistered_ncrit.json](../codex_w13/w13_preregistered_ncrit.json) | JSON | 1.2 MB | 20 top keys | `4eb7127045d0` | W13 SHA-256 pre-registered analytical Ncrit & ULP phase predictions frozen before first GPU forward pass |
+| `RAW-W13-10` | `P1` | [evidence/codex_w13/w13_preregistration_receipt.json](../codex_w13/w13_preregistration_receipt.json) | JSON | 807 B | 11 top keys | `25d2bad52c61` | W13 cryptographic timestamp & SHA-256 receipt proving pre-registration preceded GPU inference |
+| `RAW-W13-11` | `P1-P4` | [evidence/codex_w13/w13_probe_overhead_scaling.csv](../codex_w13/w13_probe_overhead_scaling.csv) | CSV | 7.0 KB | 24 rows | `d943abe1d9f0` | W13 5-contract probe CPU overhead scaling across N=1..1,000 (0.756 ms/mol combined = 0.056% of 100-step NVE) |
+| `RAW-W13-12` | `P1-P4` | [evidence/codex_w13/w13_probe_trials.json](../codex_w13/w13_probe_trials.json) | JSON | 64.1 KB | 8 top keys | `0746ccded3f5` | W13 per-trial wall-clock measurements for all 5 Atlas invariant probes |
+| `RAW-W13-13` | `P1` | [evidence/codex_w13/w13_prospective_ncrit.json](../codex_w13/w13_prospective_ncrit.json) | JSON | 548.8 KB | 30 top keys | `ac14904c47ae` | W13 480-point prospective numerical phase boundary audit (47-2,199 atoms across MACE-MP-0, OFF23, OMOL, AIMNet2): cast-only half-ULP 0/312 false-safe vs full-forward 36.54% false-safe |
+| `RAW-W13-14` | `Regime III` | [evidence/codex_w13/w13_regime3_cases.csv](../codex_w13/w13_regime3_cases.csv) | CSV | 266.2 KB | 600 rows | `ddd9034877a2` | W13 per-sample Regime III collapse and epsilon-violation table |
+| `RAW-W13-15` | `Regime III` | [evidence/codex_w13/w13_regime3_oracle_audit.json](../codex_w13/w13_regime3_oracle_audit.json) | JSON | 329.6 KB | 13 top keys | `d7ad6c7baa57` | W13 Regime III two-seed (12011/12012) reference-free vs escalated oracle audit on W11 replay |
+| `RAW-W13-16` | `Regime III` | [evidence/codex_w13/w13_regime3_oracle_table.csv](../codex_w13/w13_regime3_oracle_table.csv) | CSV | 200.8 KB | 1,752 rows | `2ba7b68cbb88` | W13 Regime III per-feature sensitivity, false-alarm, and fallback table across modes & seeds |
+| `RAW-W13-17` | `Regime III` | [evidence/codex_w13/w13_regime3_signals.json](../codex_w13/w13_regime3_signals.json) | JSON | 2.0 MB | 7 top keys | `28cd9c68e1eb` | W13 extracted contact, clash, buried-SASA, PAE, and within/cross-seed Jaccard signals |
+| `RAW-W13-18` | `P2` | [evidence/codex_w13/w13_unseen_25_ligands.csv](../codex_w13/w13_unseen_25_ligands.csv) | CSV | 13.1 KB | 25 rows | `8426df07b9ba` | W13 25 unseen public FDA/PDB ligands (zero overlap with W2 50-drug panel) |
+| `RAW-W13-19` | `P1-P4` | [evidence/codex_w13/w13_workload_timings.json](../codex_w13/w13_workload_timings.json) | JSON | 220.3 KB | 4 top keys | `5843fefc6957` | W13 matched OFF23 single-call and 100-step NVE baseline timings |
 | `RAW-CERT-01` | `L1-L5` | [evidence/certificates/CERT-BOLTZ2-EXACT-GRAPH.json](../certificates/CERT-BOLTZ2-EXACT-GRAPH.json) | JSON | 1010 B | 12 top keys | `3fcc81a00deb` | SHA-256 EquivalenceCertificate (CERT-BOLTZ2-EXACT-GRAPH) |
 | `RAW-CERT-02` | `L1-L5` | [evidence/certificates/CERT-BOLTZGEN-EXACT-NATIVE.json](../certificates/CERT-BOLTZGEN-EXACT-NATIVE.json) | JSON | 1018 B | 12 top keys | `0b02f15e603c` | SHA-256 EquivalenceCertificate (CERT-BOLTZGEN-EXACT-NATIVE) |
 | `RAW-CERT-03` | `L1-L5` | [evidence/certificates/CERT-CHAI1-CACHED-LOW-2XMPS.json](../certificates/CERT-CHAI1-CACHED-LOW-2XMPS.json) | JSON | 1.1 KB | 12 top keys | `b1c02f89aac0` | SHA-256 EquivalenceCertificate (CERT-CHAI1-CACHED-LOW-2XMPS) |

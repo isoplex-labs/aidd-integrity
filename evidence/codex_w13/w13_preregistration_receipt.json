@@ -1,0 +1,13 @@
+{
+  "sha256": "4eb7127045d026f06d0432ae12a3142765a411a80edf3a02d3a9f583364c3cee",
+  "created_run_clock": "2026-12-26T08:26:34.687876+00:00",
+  "local_validation_utc": "2026-12-26T08:26:11.448055+00:00",
+  "cells": 883,
+  "state": "Verified frozen manifest on separate host before model runs. Self-recorded, no independent timestamp authority.",
+  "native_control_sha256": "17df81b49fffb0b460825b6587d60caf2c4c5ab8d21e54861dad44202810fa0a",
+  "native_control_cells": 124,
+  "clock_note": "Use the run clock for all ordering. The local and run host clocks differ. Paired observation after both manifest checks and before the first GPU call.",
+  "paired_local_begin": "2026-12-26T08:27:19.536268+00:00",
+  "paired_run": "2026-12-26T08:28:06.849416Z",
+  "paired_local_end": "2026-12-26T08:27:20.114468+00:00"
+}

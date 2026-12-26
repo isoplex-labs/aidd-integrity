@@ -1,0 +1,9 @@
+signal,rule,matched_caught_of_11,matched_false_alarms_of_259,matched_fallback_of_270,target_caught_of_10,target_fallback_of_90
+contacts,Predicted contacts < 15,0,0,0,0,0
+buried_A2,Buried SASA < 400 A^2,0,0,0,0,0
+clash_pairs,Steric clash pairs > 0,3,20,23,5,21
+pae_inter_A,Interchain mean PAE > 20 A,3,72,75,7,31
+pae_interface_A,Interface PAE > 10 A,11,124,135,10,52
+within_jaccard,Within-seed interface Jaccard < 0.25,11,113,124,10,48
+both_seed_mean,Two-seed mean Jaccard < 0.25,10,113,123,10,47
+other_top_jaccard,Cross-seed top Jaccard < 0.25,10,115,125,10,52

@@ -1,0 +1,4866 @@
+{
+  "stage": "Secondary diagnostics, all primary observations retained.",
+  "signed_identity": "Total = (returned - same-forward wide) + (same-forward wide - FP64). Wide combines original checkpoint E0 and per-node interaction and, for OMOL, embedding terms. Upstream differences include all input, weight, operation and representation changes.",
+  "stress_scope": "Three largest OMOL BF16 primary deviations and corresponding dry drugs. Three true BF16 repeats and three FP32 repeats. Additional FP32 run with only positions rounded through BF16 at fixed graph. No causal attribution to an individual kernel.",
+  "primary_ladder": {
+    "mp/fp32_raw": {
+      "n": 48,
+      "raw_gt_1": 12,
+      "same_forward_wide_gt_1": 0,
+      "max_abs_wide_kcal_mol": 0.004598905910265781,
+      "smallest_breaching_N": 1544,
+      "max_abs_readout_gap_kcal_mol": 4.56938181489788
+    },
+    "mp/bf16_raw": {
+      "n": 48,
+      "raw_gt_1": 48,
+      "same_forward_wide_gt_1": 48,
+      "max_abs_wide_kcal_mol": 774.8215302673359,
+      "smallest_breaching_N": 47,
+      "max_abs_readout_gap_kcal_mol": 200461.0792044403
+    },
+    "off/fp32_raw": {
+      "n": 48,
+      "raw_gt_1": 39,
+      "same_forward_wide_gt_1": 0,
+      "max_abs_wide_kcal_mol": 0.009001644662607278,
+      "smallest_breaching_N": 108,
+      "max_abs_readout_gap_kcal_mol": 140.31290543424203
+    },
+    "off/bf16_raw": {
+      "n": 48,
+      "raw_gt_1": 48,
+      "same_forward_wide_gt_1": 48,
+      "max_abs_wide_kcal_mol": 501.73088823282546,
+      "smallest_breaching_N": 47,
+      "max_abs_readout_gap_kcal_mol": 23518086.650495574
+    },
+    "omol/fp32_raw": {
+      "n": 48,
+      "raw_gt_1": 39,
+      "same_forward_wide_gt_1": 0,
+      "max_abs_wide_kcal_mol": 0.005340557500706678,
+      "smallest_breaching_N": 111,
+      "max_abs_readout_gap_kcal_mol": 142.2350796158125
+    },
+    "omol/bf16_raw": {
+      "n": 48,
+      "raw_gt_1": 48,
+      "same_forward_wide_gt_1": 48,
+      "max_abs_wide_kcal_mol": 2.18405501928737e+31,
+      "smallest_breaching_N": 47,
+      "max_abs_readout_gap_kcal_mol": 1.4439282246572757e+29
+    }
+  },
+  "leave_one_drug_out_1": {
+    "Rivaroxaban": {
+      "n": 400,
+      "TP": 155,
+      "FN": 81,
+      "TN": 164,
+      "FP": 0,
+      "accuracy": 0.7975,
+      "sensitivity": 0.6567796610169492,
+      "specificity": 1.0,
+      "false_safe_rate": 0.3306122448979592,
+      "miss_rate": 0.3432203389830508,
+      "false_safe_fraction_all": 0.2025
+    },
+    "Lorlatinib": {
+      "n": 400,
+      "TP": 157,
+      "FN": 80,
+      "TN": 163,
+      "FP": 0,
+      "accuracy": 0.8,
+      "sensitivity": 0.6624472573839663,
+      "specificity": 1.0,
+      "false_safe_rate": 0.3292181069958848,
+      "miss_rate": 0.33755274261603374,
+      "false_safe_fraction_all": 0.2
+    },
+    "Finasteride": {
+      "n": 400,
+      "TP": 157,
+      "FN": 79,
+      "TN": 164,
+      "FP": 0,
+      "accuracy": 0.8025,
+      "sensitivity": 0.6652542372881356,
+      "specificity": 1.0,
+      "false_safe_rate": 0.32510288065843623,
+      "miss_rate": 0.3347457627118644,
+      "false_safe_fraction_all": 0.1975
+    },
+    "Lopinavir": {
+      "n": 400,
+      "TP": 156,
+      "FN": 80,
+      "TN": 164,
+      "FP": 0,
+      "accuracy": 0.8,
+      "sensitivity": 0.6610169491525424,
+      "specificity": 1.0,
+      "false_safe_rate": 0.32786885245901637,
+      "miss_rate": 0.3389830508474576,
+      "false_safe_fraction_all": 0.2
+    },
+    "Venetoclax": {
+      "n": 400,
+      "TP": 155,
+      "FN": 78,
+      "TN": 167,
+      "FP": 0,
+      "accuracy": 0.805,
+      "sensitivity": 0.6652360515021459,
+      "specificity": 1.0,
+      "false_safe_rate": 0.3183673469387755,
+      "miss_rate": 0.33476394849785407,
+      "false_safe_fraction_all": 0.195
+    },
+    "Paclitaxel": {
+      "n": 400,
+      "TP": 155,
+      "FN": 77,
+      "TN": 168,
+      "FP": 0,
+      "accuracy": 0.8075,
+      "sensitivity": 0.6681034482758621,
+      "specificity": 1.0,
+      "false_safe_rate": 0.3142857142857143,
+      "miss_rate": 0.33189655172413796,
+      "false_safe_fraction_all": 0.1925
+    }
+  },
+  "stress": {
+    "Rivaroxaban-499": {
+      "fp32_raw": [
+        {
+          "energy_eV": -1095931.0,
+          "full_readout_eV": -1095936.7282829555,
+          "dtypes": {
+            "total": "torch.float32",
+            "input": "torch.float32",
+            "interaction": "torch.float32"
+          },
+          "terms_eV": {
+            "embedding": 52.39222091808915,
+            "interaction": -152.44458529446274
+          },
+          "n_directed_edges": 93142
+        },
+        {
+          "energy_eV": -1095931.125,
+          "full_readout_eV": -1095936.7282840265,
+          "dtypes": {
+            "total": "torch.float32",
+            "input": "torch.float32",
+            "interaction": "torch.float32"
+          },
+          "terms_eV": {
+            "embedding": 52.39222091808915,
+            "interaction": -152.4445863654837
+          },
+          "n_directed_edges": 93142
+        },
+        {
+          "energy_eV": -1095931.0,
+          "full_readout_eV": -1095936.7282841848,
+          "dtypes": {
+            "total": "torch.float32",
+            "input": "torch.float32",
+            "interaction": "torch.float32"
+          },
+          "terms_eV": {
+            "embedding": 52.39222091808915,
+            "interaction": -152.44458652380854
+          },
+          "n_directed_edges": 93142
+        }
+      ],
+      "max_position_quantization_A": 0.061046976298662514,
+      "rounded_coordinate_fp32": {
+        "energy_eV": -1095921.75,
+        "full_readout_eV": -1095927.3841546625,
+        "dtypes": {
+          "total": "torch.float32",
+          "input": "torch.float32",
+          "interaction": "torch.float32"
+        },
+        "terms_eV": {
+          "embedding": 52.39222091808915,
+          "interaction": -143.10045700147748
+        },
+        "n_directed_edges": 93142
+      },
+      "bf16_raw": [
+        {
+          "energy_eV": -9.457861900140305e+29,
+          "full_readout_eV": -9.539545004130002e+29,
+          "dtypes": {
+            "total": "torch.bfloat16",
+            "input": "torch.bfloat16",
+            "interaction": "torch.bfloat16"
+          },
+          "terms_eV": {
+            "embedding": 52.23779296875,
+            "interaction": -9.539545004130002e+29
+          },
+          "n_directed_edges": 93142
+        },
+        {
+          "energy_eV": -9.30930909542606e+29,
+          "full_readout_eV": -9.36015799460564e+29,
+          "dtypes": {
+            "total": "torch.bfloat16",
+            "input": "torch.bfloat16",
+            "interaction": "torch.bfloat16"
+          },
+          "terms_eV": {
+            "embedding": 52.23779296875,
+            "interaction": -9.36015799460564e+29
+          },
+          "n_directed_edges": 93142
+        },
+        {
+          "energy_eV": -9.012203485997568e+29,
+          "full_readout_eV": -9.06493634089278e+29,
+          "dtypes": {
+            "total": "torch.bfloat16",
+            "input": "torch.bfloat16",
+            "interaction": "torch.bfloat16"
+          },
+          "terms_eV": {
+            "embedding": 52.23779296875,
+            "interaction": -9.06493634089278e+29
+          },
+          "n_directed_edges": 93142
+        }
+      ]
+    },
+    "Finasteride-301": {
+      "fp32_raw": [
+        {
+          "energy_eV": -657566.6875,
+          "full_readout_eV": -657568.4228448346,
+          "dtypes": {
+            "total": "torch.float32",
+            "input": "torch.float32",
+            "interaction": "torch.float32"
+          },
+          "terms_eV": {
+            "embedding": 32.16199155151844,
+            "interaction": -101.40194072574377
+          },
+          "n_directed_edges": 55436
+        },
+        {
+          "energy_eV": -657566.5625,
+          "full_readout_eV": -657568.4228442609,
+          "dtypes": {
+            "total": "torch.float32",
+            "input": "torch.float32",
+            "interaction": "torch.float32"
+          },
+          "terms_eV": {
+            "embedding": 32.16199155151844,
+            "interaction": -101.40194015204906
+          },
+          "n_directed_edges": 55436
+        },
+        {
+          "energy_eV": -657566.5625,
+          "full_readout_eV": -657568.4228437021,
+          "dtypes": {
+            "total": "torch.float32",
+            "input": "torch.float32",
+            "interaction": "torch.float32"
+          },
+          "terms_eV": {
+            "embedding": 32.16199155151844,
+            "interaction": -101.40193959325552
+          },
+          "n_directed_edges": 55436
+        }
+      ],
+      "max_position_quantization_A": 0.05693408555279689,
+      "rounded_coordinate_fp32": {
+        "energy_eV": -657561.875,
+        "full_readout_eV": -657563.6038744585,
+        "dtypes": {
+          "total": "torch.float32",
+          "input": "torch.float32",
+          "interaction": "torch.float32"
+        },
+        "terms_eV": {
+          "embedding": 32.16199155151844,
+          "interaction": -96.58297034958377
+        },
+        "n_directed_edges": 55436
+      },
+      "bf16_raw": [
+        {
+          "energy_eV": 9.40834429856889e+29,
+          "full_readout_eV": 9.422594406264863e+29,
+          "dtypes": {
+            "total": "torch.bfloat16",
+            "input": "torch.bfloat16",
+            "interaction": "torch.bfloat16"
+          },
+          "terms_eV": {
+            "embedding": 32.0677490234375,
+            "interaction": 9.422594406264863e+29
+          },
+          "n_directed_edges": 55436
+        },
+        {
+          "energy_eV": 7.873298649855019e+29,
+          "full_readout_eV": 7.880050043438974e+29,
+          "dtypes": {
+            "total": "torch.bfloat16",
+            "input": "torch.bfloat16",
+            "interaction": "torch.bfloat16"
+          },
+          "terms_eV": {
+            "embedding": 32.0677490234375,
+            "interaction": 7.880050043438974e+29
+          },
+          "n_directed_edges": 55436
+        },
+        {
+          "energy_eV": 7.873298649855019e+29,
+          "full_readout_eV": 7.881911972106417e+29,
+          "dtypes": {
+            "total": "torch.bfloat16",
+            "input": "torch.bfloat16",
+            "interaction": "torch.bfloat16"
+          },
+          "terms_eV": {
+            "embedding": 32.0677490234375,
+            "interaction": 7.881911972106417e+29
+          },
+          "n_directed_edges": 55436
+        }
+      ]
+    },
+    "Rivaroxaban-700": {
+      "fp32_raw": [
+        {
+          "energy_eV": -1514005.25,
+          "full_readout_eV": -1514003.4105862258,
+          "dtypes": {
+            "total": "torch.float32",
+            "input": "torch.float32",
+            "interaction": "torch.float32"
+          },
+          "terms_eV": {
+            "embedding": 73.28573270887136,
+            "interaction": -217.63814098667353
+          },
+          "n_directed_edges": 136096
+        },
+        {
+          "energy_eV": -1514005.25,
+          "full_readout_eV": -1514003.4105846202,
+          "dtypes": {
+            "total": "torch.float32",
+            "input": "torch.float32",
+            "interaction": "torch.float32"
+          },
+          "terms_eV": {
+            "embedding": 73.28573270887136,
+            "interaction": -217.63813938107342
+          },
+          "n_directed_edges": 136096
+        },
+        {
+          "energy_eV": -1514005.25,
+          "full_readout_eV": -1514003.4105873136,
+          "dtypes": {
+            "total": "torch.float32",
+            "input": "torch.float32",
+            "interaction": "torch.float32"
+          },
+          "terms_eV": {
+            "embedding": 73.28573270887136,
+            "interaction": -217.6381420744583
+          },
+          "n_directed_edges": 136096
+        }
+      ],
+      "max_position_quantization_A": 0.061046976298662514,
+      "rounded_coordinate_fp32": {
+        "energy_eV": -1513990.25,
+        "full_readout_eV": -1513988.4090759587,
+        "dtypes": {
+          "total": "torch.float32",
+          "input": "torch.float32",
+          "interaction": "torch.float32"
+        },
+        "terms_eV": {
+          "embedding": 73.28573270887136,
+          "interaction": -202.6366307195276
+        },
+        "n_directed_edges": 136096
+      },
+      "bf16_raw": [
+        {
+          "energy_eV": -2.7853650883921056e+29,
+          "full_readout_eV": -2.7877904896853054e+29,
+          "dtypes": {
+            "total": "torch.bfloat16",
+            "input": "torch.bfloat16",
+            "interaction": "torch.bfloat16"
+          },
+          "terms_eV": {
+            "embedding": 73.0689697265625,
+            "interaction": -2.7877904896853054e+29
+          },
+          "n_directed_edges": 136096
+        },
+        {
+          "energy_eV": -2.958676693892059e+29,
+          "full_readout_eV": -2.9799414203039388e+29,
+          "dtypes": {
+            "total": "torch.bfloat16",
+            "input": "torch.bfloat16",
+            "interaction": "torch.bfloat16"
+          },
+          "terms_eV": {
+            "embedding": 73.0689697265625,
+            "interaction": -2.9799414203039388e+29
+          },
+          "n_directed_edges": 136096
+        },
+        {
+          "energy_eV": -3.008194295463474e+29,
+          "full_readout_eV": -3.008687004500895e+29,
+          "dtypes": {
+            "total": "torch.bfloat16",
+            "input": "torch.bfloat16",
+            "interaction": "torch.bfloat16"
+          },
+          "terms_eV": {
+            "embedding": 73.0689697265625,
+            "interaction": -3.008687004500895e+29
+          },
+          "n_directed_edges": 136096
+        }
+      ]
+    },
+    "Rivaroxaban-0": {
+      "fp32_raw": [
+        {
+          "energy_eV": -58061.42578125,
+          "full_readout_eV": -58061.3994905618,
+          "dtypes": {
+            "total": "torch.float32",
+            "input": "torch.float32",
+            "interaction": "torch.float32"
+          },
+          "terms_eV": {
+            "embedding": 0.5221926551312208,
+            "interaction": -2.2047070511616766
+          },
+          "n_directed_edges": 1024
+        },
+        {
+          "energy_eV": -58061.3984375,
+          "full_readout_eV": -58061.39949044259,
+          "dtypes": {
+            "total": "torch.float32",
+            "input": "torch.float32",
+            "interaction": "torch.float32"
+          },
+          "terms_eV": {
+            "embedding": 0.5221926551312208,
+            "interaction": -2.204706931952387
+          },
+          "n_directed_edges": 1024
+        },
+        {
+          "energy_eV": -58061.3984375,
+          "full_readout_eV": -58061.39949055249,
+          "dtypes": {
+            "total": "torch.float32",
+            "input": "torch.float32",
+            "interaction": "torch.float32"
+          },
+          "terms_eV": {
+            "embedding": 0.5221926551312208,
+            "interaction": -2.204707041848451
+          },
+          "n_directed_edges": 1024
+        }
+      ],
+      "max_position_quantization_A": 0.028194038815888334,
+      "rounded_coordinate_fp32": {
+        "energy_eV": -58061.3671875,
+        "full_readout_eV": -58061.36571060214,
+        "dtypes": {
+          "total": "torch.float32",
+          "input": "torch.float32",
+          "interaction": "torch.float32"
+        },
+        "terms_eV": {
+          "embedding": 0.5221926551312208,
+          "interaction": -2.170927091501653
+        },
+        "n_directed_edges": 1024
+      },
+      "bf16_raw": [
+        {
+          "energy_eV": -1.6717361816799281e+19,
+          "full_readout_eV": -1.6712627285370397e+19,
+          "dtypes": {
+            "total": "torch.bfloat16",
+            "input": "torch.bfloat16",
+            "interaction": "torch.bfloat16"
+          },
+          "terms_eV": {
+            "embedding": 0.5225830078125,
+            "interaction": -1.671262728537034e+19
+          },
+          "n_directed_edges": 1024
+        },
+        {
+          "energy_eV": -1.7005592192950993e+19,
+          "full_readout_eV": -1.698530898655739e+19,
+          "dtypes": {
+            "total": "torch.bfloat16",
+            "input": "torch.bfloat16",
+            "interaction": "torch.bfloat16"
+          },
+          "terms_eV": {
+            "embedding": 0.5225830078125,
+            "interaction": -1.6985308986557334e+19
+          },
+          "n_directed_edges": 1024
+        },
+        {
+          "energy_eV": -1.678941941083721e+19,
+          "full_readout_eV": -1.6840569000999051e+19,
+          "dtypes": {
+            "total": "torch.bfloat16",
+            "input": "torch.bfloat16",
+            "interaction": "torch.bfloat16"
+          },
+          "terms_eV": {
+            "embedding": 0.5225830078125,
+            "interaction": -1.6840569000998994e+19
+          },
+          "n_directed_edges": 1024
+        }
+      ]
+    },
+    "Finasteride-0": {
+      "fp32_raw": [
+        {
+          "energy_eV": -31512.705078125,
+          "full_readout_eV": -31512.717430345714,
+          "dtypes": {
+            "total": "torch.float32",
+            "input": "torch.float32",
+            "interaction": "torch.float32"
+          },
+          "terms_eV": {
+            "embedding": 0.8736676536500454,
+            "interaction": -8.124919105321169
+          },
+          "n_directed_edges": 2266
+        },
+        {
+          "energy_eV": -31512.716796875,
+          "full_readout_eV": -31512.717430155724,
+          "dtypes": {
+            "total": "torch.float32",
+            "input": "torch.float32",
+            "interaction": "torch.float32"
+          },
+          "terms_eV": {
+            "embedding": 0.8736676536500454,
+            "interaction": -8.124918915331364
+          },
+          "n_directed_edges": 2266
+        },
+        {
+          "energy_eV": -31512.705078125,
+          "full_readout_eV": -31512.717430707067,
+          "dtypes": {
+            "total": "torch.float32",
+            "input": "torch.float32",
+            "interaction": "torch.float32"
+          },
+          "terms_eV": {
+            "embedding": 0.8736676536500454,
+            "interaction": -8.124919466674328
+          },
+          "n_directed_edges": 2266
+        }
+      ],
+      "max_position_quantization_A": 0.015598577294103855,
+      "rounded_coordinate_fp32": {
+        "energy_eV": -31512.669921875,
+        "full_readout_eV": -31512.68224491924,
+        "dtypes": {
+          "total": "torch.float32",
+          "input": "torch.float32",
+          "interaction": "torch.float32"
+        },
+        "terms_eV": {
+          "embedding": 0.8736676536500454,
+          "interaction": -8.089733678847551
+        },
+        "n_directed_edges": 2266
+      },
+      "bf16_raw": [
+        {
+          "energy_eV": 8.646911284551352e+17,
+          "full_readout_eV": 8.667124383119782e+17,
+          "dtypes": {
+            "total": "torch.bfloat16",
+            "input": "torch.bfloat16",
+            "interaction": "torch.bfloat16"
+          },
+          "terms_eV": {
+            "embedding": 0.872802734375,
+            "interaction": 8.667124383120097e+17
+          },
+          "n_directed_edges": 2266
+        },
+        {
+          "energy_eV": 8.241587318088008e+17,
+          "full_readout_eV": 8.241681206072783e+17,
+          "dtypes": {
+            "total": "torch.bfloat16",
+            "input": "torch.bfloat16",
+            "interaction": "torch.bfloat16"
+          },
+          "terms_eV": {
+            "embedding": 0.872802734375,
+            "interaction": 8.241681206073098e+17
+          },
+          "n_directed_edges": 2266
+        },
+        {
+          "energy_eV": 8.376695306909123e+17,
+          "full_readout_eV": 8.405857090634724e+17,
+          "dtypes": {
+            "total": "torch.bfloat16",
+            "input": "torch.bfloat16",
+            "interaction": "torch.bfloat16"
+          },
+          "terms_eV": {
+            "embedding": 0.872802734375,
+            "interaction": 8.405857090635039e+17
+          },
+          "n_directed_edges": 2266
+        }
+      ]
+    }
+  },
+  "records": [
+    {
+      "id": "Rivaroxaban-0",
+      "model": "mp",
+      "regime": "fp32_raw",
+      "group": "ladder",
+      "N": 47,
+      "full_node_readout_eV": -301.0122905635035,
+      "internal_kcal_mol": 1.9522430976452267e-05,
+      "readout_kcal_mol": -0.0029999649633161295,
+      "total_kcal_mol": -0.0029804425323396774
+    },
+    {
+      "id": "Rivaroxaban-0",
+      "model": "mp",
+      "regime": "bf16_raw",
+      "group": "ladder",
+      "N": 47,
+      "full_node_readout_eV": -300.7914032377994,
+      "internal_kcal_mol": 5.093802262007847,
+      "readout_kcal_mol": 110.49238354105563,
+      "total_kcal_mol": 115.58618580306347
+    },
+    {
+      "id": "Rivaroxaban-0",
+      "model": "off",
+      "regime": "fp32_raw",
+      "group": "ladder",
+      "N": 47,
+      "full_node_readout_eV": -58087.20501520914,
+      "internal_kcal_mol": -0.00020224375250781036,
+      "readout_kcal_mol": 0.223749788202036,
+      "total_kcal_mol": 0.2235475444495282
+    },
+    {
+      "id": "Rivaroxaban-0",
+      "model": "off",
+      "regime": "bf16_raw",
+      "group": "ladder",
+      "N": 47,
+      "full_node_readout_eV": -58088.17846706194,
+      "internal_kcal_mol": -22.448535256016154,
+      "readout_kcal_mol": 5354.162644921629,
+      "total_kcal_mol": 5331.714109665613
+    },
+    {
+      "id": "Rivaroxaban-0",
+      "model": "omol",
+      "regime": "fp32_raw",
+      "group": "ladder",
+      "N": 47,
+      "full_node_readout_eV": -58061.39949057298,
+      "internal_kcal_mol": 0.00020202059504160504,
+      "readout_kcal_mol": 0.02428443977394524,
+      "total_kcal_mol": 0.024486460368986846
+    },
+    {
+      "id": "Rivaroxaban-0",
+      "model": "omol",
+      "regime": "bf16_raw",
+      "group": "ladder",
+      "N": 47,
+      "full_node_readout_eV": -1.6484132250674323e+19,
+      "internal_kcal_mol": -3.8013312021292365e+20,
+      "readout_kcal_mol": 1.2683488103447524e+18,
+      "total_kcal_mol": -3.7886477140257885e+20
+    },
+    {
+      "id": "Lorlatinib-0",
+      "model": "mp",
+      "regime": "fp32_raw",
+      "group": "ladder",
+      "N": 49,
+      "full_node_readout_eV": -322.5685741012227,
+      "internal_kcal_mol": 8.19339324170888e-05,
+      "readout_kcal_mol": -0.002085816371663512,
+      "total_kcal_mol": -0.002003882439246423
+    },
+    {
+      "id": "Lorlatinib-0",
+      "model": "mp",
+      "regime": "bf16_raw",
+      "group": "ladder",
+      "N": 49,
+      "full_node_readout_eV": -322.37519189019315,
+      "internal_kcal_mol": 4.4595816609697465,
+      "readout_kcal_mol": -37.46896513177855,
+      "total_kcal_mol": -33.00938347080881
+    },
+    {
+      "id": "Lorlatinib-0",
+      "model": "off",
+      "regime": "fp32_raw",
+      "group": "ladder",
+      "N": 49,
+      "full_node_readout_eV": -37862.17277740558,
+      "internal_kcal_mol": -0.0003057898235524934,
+      "readout_kcal_mol": 0.9216126167538831,
+      "total_kcal_mol": 0.9213068269303305
+    },
+    {
+      "id": "Lorlatinib-0",
+      "model": "off",
+      "regime": "bf16_raw",
+      "group": "ladder",
+      "N": 49,
+      "full_node_readout_eV": -37863.22948526462,
+      "internal_kcal_mol": -24.368567916190514,
+      "readout_kcal_mol": 5332.278604794252,
+      "total_kcal_mol": 5307.910036878061
+    },
+    {
+      "id": "Lorlatinib-0",
+      "model": "omol",
+      "regime": "fp32_raw",
+      "group": "ladder",
+      "N": 49,
+      "full_node_readout_eV": -37837.99013399752,
+      "internal_kcal_mol": 0.0002654109062369724,
+      "readout_kcal_mol": -0.1374351571566847,
+      "total_kcal_mol": -0.13716974625044773
+    },
+    {
+      "id": "Lorlatinib-0",
+      "model": "omol",
+      "regime": "bf16_raw",
+      "group": "ladder",
+      "N": 49,
+      "full_node_readout_eV": -1.1108752976869539e+22,
+      "internal_kcal_mol": -2.5617392936163153e+23,
+      "readout_kcal_mol": -7.628531530726868e+20,
+      "total_kcal_mol": -2.5693678251470422e+23
+    },
+    {
+      "id": "Finasteride-0",
+      "model": "mp",
+      "regime": "fp32_raw",
+      "group": "ladder",
+      "N": 63,
+      "full_node_readout_eV": -371.83352961824403,
+      "internal_kcal_mol": 0.00010534349144052624,
+      "readout_kcal_mol": -0.006264427502213138,
+      "total_kcal_mol": -0.0061590840107726115
+    },
+    {
+      "id": "Finasteride-0",
+      "model": "mp",
+      "regime": "bf16_raw",
+      "group": "ladder",
+      "N": 63,
+      "full_node_readout_eV": -371.7181581302093,
+      "internal_kcal_mol": 2.6606350616059116,
+      "readout_kcal_mol": 224.10605038721084,
+      "total_kcal_mol": 226.76668544881676
+    },
+    {
+      "id": "Finasteride-0",
+      "model": "off",
+      "regime": "fp32_raw",
+      "group": "ladder",
+      "N": 63,
+      "full_node_readout_eV": -31536.506021910274,
+      "internal_kcal_mol": -0.00024155923221370022,
+      "readout_kcal_mol": -0.13137224497822383,
+      "total_kcal_mol": -0.13161380421043756
+    },
+    {
+      "id": "Finasteride-0",
+      "model": "off",
+      "regime": "bf16_raw",
+      "group": "ladder",
+      "N": 63,
+      "full_node_readout_eV": -31537.14358513888,
+      "internal_kcal_mol": -14.70279888757193,
+      "readout_kcal_mol": 4085.02811798251,
+      "total_kcal_mol": 4070.325319094938
+    },
+    {
+      "id": "Finasteride-0",
+      "model": "omol",
+      "regime": "fp32_raw",
+      "group": "ladder",
+      "N": 63,
+      "full_node_readout_eV": -31512.717429876328,
+      "internal_kcal_mol": 0.0003176361292566247,
+      "readout_kcal_mol": 0.28483815228006365,
+      "total_kcal_mol": 0.28515578840932027
+    },
+    {
+      "id": "Finasteride-0",
+      "model": "omol",
+      "regime": "bf16_raw",
+      "group": "ladder",
+      "N": 63,
+      "full_node_readout_eV": 8.252177584708334e+17,
+      "internal_kcal_mol": 1.9029973589893603e+19,
+      "readout_kcal_mol": -2.4421734993704508e+16,
+      "total_kcal_mol": 1.9005551854899896e+19
+    },
+    {
+      "id": "Lopinavir-0",
+      "model": "mp",
+      "regime": "fp32_raw",
+      "group": "ladder",
+      "N": 94,
+      "full_node_readout_eV": -578.7513126555266,
+      "internal_kcal_mol": 2.7840204749494002e-05,
+      "readout_kcal_mol": -0.00913956036541576,
+      "total_kcal_mol": -0.009111720160666267
+    },
+    {
+      "id": "Lopinavir-0",
+      "model": "mp",
+      "regime": "bf16_raw",
+      "group": "ladder",
+      "N": 94,
+      "full_node_readout_eV": -578.4981735545578,
+      "internal_kcal_mol": 5.837554185896532,
+      "readout_kcal_mol": -219.11732322336175,
+      "total_kcal_mol": -213.27976903746523
+    },
+    {
+      "id": "Lopinavir-0",
+      "model": "off",
+      "regime": "fp32_raw",
+      "group": "ladder",
+      "N": 94,
+      "full_node_readout_eV": -55387.965689536926,
+      "internal_kcal_mol": -0.000517654179667282,
+      "readout_kcal_mol": 0.28974510475667925,
+      "total_kcal_mol": 0.289227450577012
+    },
+    {
+      "id": "Lopinavir-0",
+      "model": "off",
+      "regime": "bf16_raw",
+      "group": "ladder",
+      "N": 94,
+      "full_node_readout_eV": -55389.65485036075,
+      "internal_kcal_mol": -38.953491625535236,
+      "readout_kcal_mol": 13966.732645590446,
+      "total_kcal_mol": 13927.77915396491
+    },
+    {
+      "id": "Lopinavir-0",
+      "model": "omol",
+      "regime": "fp32_raw",
+      "group": "ladder",
+      "N": 94,
+      "full_node_readout_eV": -55348.69477341324,
+      "internal_kcal_mol": 0.00047730563190167316,
+      "readout_kcal_mol": -0.913234285626414,
+      "total_kcal_mol": -0.9127569799945122
+    },
+    {
+      "id": "Lopinavir-0",
+      "model": "omol",
+      "regime": "bf16_raw",
+      "group": "ladder",
+      "N": 94,
+      "full_node_readout_eV": -1.1802911210159098e+25,
+      "internal_kcal_mol": -2.721815985024234e+26,
+      "readout_kcal_mol": 3.663045552120797e+23,
+      "total_kcal_mol": -2.718152939472113e+26
+    },
+    {
+      "id": "Venetoclax-0",
+      "model": "mp",
+      "regime": "fp32_raw",
+      "group": "ladder",
+      "N": 111,
+      "full_node_readout_eV": -695.06517740031,
+      "internal_kcal_mol": 0.0002831353610212606,
+      "readout_kcal_mol": -0.010040393233380683,
+      "total_kcal_mol": -0.009757257872359421
+    },
+    {
+      "id": "Venetoclax-0",
+      "model": "mp",
+      "regime": "bf16_raw",
+      "group": "ladder",
+      "N": 111,
+      "full_node_readout_eV": -694.5512483387183,
+      "internal_kcal_mol": 11.851768841739847,
+      "readout_kcal_mol": -33.40900697967487,
+      "total_kcal_mol": -21.557238137935027
+    },
+    {
+      "id": "Venetoclax-0",
+      "model": "off",
+      "regime": "fp32_raw",
+      "group": "ladder",
+      "N": 111,
+      "full_node_readout_eV": -95647.25292956187,
+      "internal_kcal_mol": -0.0006571903485962584,
+      "readout_kcal_mol": -0.29276375815106465,
+      "total_kcal_mol": -0.29342094849966094
+    },
+    {
+      "id": "Venetoclax-0",
+      "model": "off",
+      "regime": "bf16_raw",
+      "group": "ladder",
+      "N": 111,
+      "full_node_readout_eV": -95648.79823874786,
+      "internal_kcal_mol": -35.63633358677571,
+      "readout_kcal_mol": 21418.596209639625,
+      "total_kcal_mol": 21382.95987605285
+    },
+    {
+      "id": "Venetoclax-0",
+      "model": "omol",
+      "regime": "fp32_raw",
+      "group": "ladder",
+      "N": 111,
+      "full_node_readout_eV": -95594.6415629154,
+      "internal_kcal_mol": 1.988584705242324e-05,
+      "readout_kcal_mol": 1.2827525525939707,
+      "total_kcal_mol": 1.282772438441023
+    },
+    {
+      "id": "Venetoclax-0",
+      "model": "omol",
+      "regime": "bf16_raw",
+      "group": "ladder",
+      "N": 111,
+      "full_node_readout_eV": -1.7279509993394298e+25,
+      "internal_kcal_mol": -3.984749666923287e+26,
+      "readout_kcal_mol": 1.206460154096792e+24,
+      "total_kcal_mol": -3.972685065382319e+26
+    },
+    {
+      "id": "Paclitaxel-0",
+      "model": "mp",
+      "regime": "fp32_raw",
+      "group": "ladder",
+      "N": 113,
+      "full_node_readout_eV": -710.6765511640224,
+      "internal_kcal_mol": 0.00023312920724644114,
+      "readout_kcal_mol": -0.013210451942481976,
+      "total_kcal_mol": -0.012977322735235535
+    },
+    {
+      "id": "Paclitaxel-0",
+      "model": "mp",
+      "regime": "bf16_raw",
+      "group": "ladder",
+      "N": 113,
+      "full_node_readout_eV": -710.3197025962982,
+      "internal_kcal_mol": 8.229356593499698,
+      "readout_kcal_mol": 145.7358039972209,
+      "total_kcal_mol": 153.96516059072061
+    },
+    {
+      "id": "Paclitaxel-0",
+      "model": "off",
+      "regime": "fp32_raw",
+      "group": "ladder",
+      "N": 113,
+      "full_node_readout_eV": -79773.65650137038,
+      "internal_kcal_mol": -0.00046927397656910426,
+      "readout_kcal_mol": 1.6272415080181253,
+      "total_kcal_mol": 1.626772234041556
+    },
+    {
+      "id": "Paclitaxel-0",
+      "model": "off",
+      "regime": "bf16_raw",
+      "group": "ladder",
+      "N": 113,
+      "full_node_readout_eV": -79775.8361788568,
+      "internal_kcal_mol": -50.26502620488101,
+      "readout_kcal_mol": 21396.41058150603,
+      "total_kcal_mol": 21346.145555301147
+    },
+    {
+      "id": "Paclitaxel-0",
+      "model": "omol",
+      "regime": "fp32_raw",
+      "group": "ladder",
+      "N": 113,
+      "full_node_readout_eV": -79721.75355769554,
+      "internal_kcal_mol": 0.00018155520972732225,
+      "readout_kcal_mol": 2.424129297249497,
+      "total_kcal_mol": 2.4243108524592247
+    },
+    {
+      "id": "Paclitaxel-0",
+      "model": "omol",
+      "regime": "bf16_raw",
+      "group": "ladder",
+      "N": 113,
+      "full_node_readout_eV": 4.339113845007491e+27,
+      "internal_kcal_mol": 1.0006234236529648e+29,
+      "readout_kcal_mol": 3.002277075199957e+26,
+      "total_kcal_mol": 1.003625700728165e+29
+    },
+    {
+      "id": "Rivaroxaban-14",
+      "model": "mp",
+      "regime": "fp32_raw",
+      "group": "ladder",
+      "N": 89,
+      "full_node_readout_eV": -498.2571934101191,
+      "internal_kcal_mol": 0.00010124012847537986,
+      "readout_kcal_mol": -0.0072390311096738585,
+      "total_kcal_mol": -0.007137790981198478
+    },
+    {
+      "id": "Rivaroxaban-14",
+      "model": "mp",
+      "regime": "bf16_raw",
+      "group": "ladder",
+      "N": 89,
+      "full_node_readout_eV": -497.93012152733473,
+      "internal_kcal_mol": 7.542558037127982,
+      "readout_kcal_mol": -416.7012968123705,
+      "total_kcal_mol": -409.1587387752425
+    },
+    {
+      "id": "Rivaroxaban-14",
+      "model": "off",
+      "regime": "fp32_raw",
+      "group": "ladder",
+      "N": 89,
+      "full_node_readout_eV": -87222.7836096337,
+      "internal_kcal_mol": -0.00033278415873518345,
+      "readout_kcal_mol": 0.955217095383927,
+      "total_kcal_mol": 0.9548843112251918
+    },
+    {
+      "id": "Rivaroxaban-14",
+      "model": "off",
+      "regime": "bf16_raw",
+      "group": "ladder",
+      "N": 89,
+      "full_node_readout_eV": -87223.78862119223,
+      "internal_kcal_mol": -23.176449900027382,
+      "readout_kcal_mol": 16045.266779003896,
+      "total_kcal_mol": 16022.090329103868
+    },
+    {
+      "id": "Rivaroxaban-14",
+      "model": "omol",
+      "regime": "fp32_raw",
+      "group": "ladder",
+      "N": 89,
+      "full_node_readout_eV": -87179.60053578345,
+      "internal_kcal_mol": 0.0002340764100179416,
+      "readout_kcal_mol": 0.6969654736213071,
+      "total_kcal_mol": 0.697199550031325
+    },
+    {
+      "id": "Rivaroxaban-14",
+      "model": "omol",
+      "regime": "bf16_raw",
+      "group": "ladder",
+      "N": 89,
+      "full_node_readout_eV": -1.7547656185436226e+26,
+      "internal_kcal_mol": -4.0465856477950993e+27,
+      "readout_kcal_mol": -2.367413849134689e+25,
+      "total_kcal_mol": -4.070259786286446e+27
+    },
+    {
+      "id": "Lorlatinib-14",
+      "model": "mp",
+      "regime": "fp32_raw",
+      "group": "ladder",
+      "N": 91,
+      "full_node_readout_eV": -520.8002876022401,
+      "internal_kcal_mol": 0.00012393120671093312,
+      "readout_kcal_mol": -0.007161275357747416,
+      "total_kcal_mol": -0.007037344151036483
+    },
+    {
+      "id": "Lorlatinib-14",
+      "model": "mp",
+      "regime": "bf16_raw",
+      "group": "ladder",
+      "N": 91,
+      "full_node_readout_eV": -520.4968203359786,
+      "internal_kcal_mol": 6.998245339859022,
+      "readout_kcal_mol": -357.5118161688468,
+      "total_kcal_mol": -350.5135708289878
+    },
+    {
+      "id": "Lorlatinib-14",
+      "model": "off",
+      "regime": "fp32_raw",
+      "group": "ladder",
+      "N": 91,
+      "full_node_readout_eV": -66998.33629795854,
+      "internal_kcal_mol": -0.00039628235733714487,
+      "readout_kcal_mol": 0.008312371317448573,
+      "total_kcal_mol": 0.00791608896011143
+    },
+    {
+      "id": "Lorlatinib-14",
+      "model": "off",
+      "regime": "bf16_raw",
+      "group": "ladder",
+      "N": 91,
+      "full_node_readout_eV": -66999.31620189492,
+      "internal_kcal_mol": -22.597517876801057,
+      "readout_kcal_mol": 10130.872286563745,
+      "total_kcal_mol": 10108.274768686944
+    },
+    {
+      "id": "Lorlatinib-14",
+      "model": "omol",
+      "regime": "fp32_raw",
+      "group": "ladder",
+      "N": 91,
+      "full_node_readout_eV": -66956.4563036263,
+      "internal_kcal_mol": 0.00021231167777261068,
+      "readout_kcal_mol": -0.28702019605187346,
+      "total_kcal_mol": -0.2868078843741008
+    },
+    {
+      "id": "Lorlatinib-14",
+      "model": "omol",
+      "regime": "bf16_raw",
+      "group": "ladder",
+      "N": 91,
+      "full_node_readout_eV": -2.208585309688431e+25,
+      "internal_kcal_mol": -5.0931187172072605e+26,
+      "readout_kcal_mol": 5.293984349202637e+23,
+      "total_kcal_mol": -5.087824732858058e+26
+    },
+    {
+      "id": "Finasteride-15",
+      "model": "mp",
+      "regime": "fp32_raw",
+      "group": "ladder",
+      "N": 108,
+      "full_node_readout_eV": -584.2443778764681,
+      "internal_kcal_mol": 0.0001967128083406513,
+      "readout_kcal_mol": -0.014233909132894601,
+      "total_kcal_mol": -0.01403719632455395
+    },
+    {
+      "id": "Finasteride-15",
+      "model": "mp",
+      "regime": "bf16_raw",
+      "group": "ladder",
+      "N": 108,
+      "full_node_readout_eV": -583.8400689091758,
+      "internal_kcal_mol": 9.323782991400812,
+      "readout_kcal_mol": -188.17248121450714,
+      "total_kcal_mol": -178.84869822310634
+    },
+    {
+      "id": "Finasteride-15",
+      "model": "off",
+      "regime": "fp32_raw",
+      "group": "ladder",
+      "N": 108,
+      "full_node_readout_eV": -62753.97475516375,
+      "internal_kcal_mol": -0.0005454434923498824,
+      "readout_kcal_mol": 1.4896863402996543,
+      "total_kcal_mol": 1.4891408968073043
+    },
+    {
+      "id": "Finasteride-15",
+      "model": "off",
+      "regime": "bf16_raw",
+      "group": "ladder",
+      "N": 108,
+      "full_node_readout_eV": -62754.63604938563,
+      "internal_kcal_mol": -15.250352477223155,
+      "readout_kcal_mol": 18509.227007436333,
+      "total_kcal_mol": 18493.97665495911
+    },
+    {
+      "id": "Finasteride-15",
+      "model": "omol",
+      "regime": "fp32_raw",
+      "group": "ladder",
+      "N": 108,
+      "full_node_readout_eV": -62711.571821114514,
+      "internal_kcal_mol": 0.00010675500829368821,
+      "readout_kcal_mol": -0.23545131773147177,
+      "total_kcal_mol": -0.23534456272317808
+    },
+    {
+      "id": "Finasteride-15",
+      "model": "omol",
+      "regime": "bf16_raw",
+      "group": "ladder",
+      "N": 108,
+      "full_node_readout_eV": -6.007999276684348e+22,
+      "internal_kcal_mol": -1.3854775468630395e+24,
+      "readout_kcal_mol": 3.804252810457892e+21,
+      "total_kcal_mol": -1.3816732940525817e+24
+    },
+    {
+      "id": "Lopinavir-15",
+      "model": "mp",
+      "regime": "fp32_raw",
+      "group": "ladder",
+      "N": 139,
+      "full_node_readout_eV": -790.2350883887262,
+      "internal_kcal_mol": 0.00012536739226919681,
+      "readout_kcal_mol": -0.017328964517980418,
+      "total_kcal_mol": -0.01720359712571122
+    },
+    {
+      "id": "Lopinavir-15",
+      "model": "mp",
+      "regime": "bf16_raw",
+      "group": "ladder",
+      "N": 139,
+      "full_node_readout_eV": -789.7919593335242,
+      "internal_kcal_mol": 10.21892414001518,
+      "readout_kcal_mol": -696.6139666585492,
+      "total_kcal_mol": -686.395042518534
+    },
+    {
+      "id": "Lopinavir-15",
+      "model": "off",
+      "regime": "fp32_raw",
+      "group": "ladder",
+      "N": 139,
+      "full_node_readout_eV": -86605.06211072147,
+      "internal_kcal_mol": -0.0007733137757813559,
+      "readout_kcal_mol": 2.5132704427752564,
+      "total_kcal_mol": 2.512497128999475
+    },
+    {
+      "id": "Lopinavir-15",
+      "model": "off",
+      "regime": "bf16_raw",
+      "group": "ladder",
+      "N": 139,
+      "full_node_readout_eV": -86606.6941896075,
+      "internal_kcal_mol": -37.63740652846255,
+      "readout_kcal_mol": 25428.73210198945,
+      "total_kcal_mol": 25391.09469546099
+    },
+    {
+      "id": "Lopinavir-15",
+      "model": "omol",
+      "regime": "fp32_raw",
+      "group": "ladder",
+      "N": 139,
+      "full_node_readout_eV": -86547.08807903063,
+      "internal_kcal_mol": 6.447472225107043e-05,
+      "readout_kcal_mol": -0.3109361904328336,
+      "total_kcal_mol": -0.31087171571058253
+    },
+    {
+      "id": "Lopinavir-15",
+      "model": "omol",
+      "regime": "bf16_raw",
+      "group": "ladder",
+      "N": 139,
+      "full_node_readout_eV": 1.580586256798187e+27,
+      "internal_kcal_mol": 3.644918497531368e+28,
+      "readout_kcal_mol": -3.1865974909974634e+26,
+      "total_kcal_mol": 3.6130525226213936e+28
+    },
+    {
+      "id": "Venetoclax-15",
+      "model": "mp",
+      "regime": "fp32_raw",
+      "group": "ladder",
+      "N": 156,
+      "full_node_readout_eV": -906.7170921292762,
+      "internal_kcal_mol": 0.000362355516966816,
+      "readout_kcal_mol": -0.019933853301599636,
+      "total_kcal_mol": -0.01957149778463282
+    },
+    {
+      "id": "Venetoclax-15",
+      "model": "mp",
+      "regime": "bf16_raw",
+      "group": "ladder",
+      "N": 156,
+      "full_node_readout_eV": -906.0037255239348,
+      "internal_kcal_mol": 16.450987078759447,
+      "readout_kcal_mol": -230.51956568329763,
+      "total_kcal_mol": -214.06857860453817
+    },
+    {
+      "id": "Venetoclax-15",
+      "model": "off",
+      "regime": "fp32_raw",
+      "group": "ladder",
+      "N": 156,
+      "full_node_readout_eV": -126864.5855773051,
+      "internal_kcal_mol": -0.0007161274099340652,
+      "readout_kcal_mol": -1.2694300011896669,
+      "total_kcal_mol": -1.270146128599601
+    },
+    {
+      "id": "Venetoclax-15",
+      "model": "off",
+      "regime": "bf16_raw",
+      "group": "ladder",
+      "N": 156,
+      "full_node_readout_eV": -126866.3610154946,
+      "internal_kcal_mol": -40.94329341683294,
+      "readout_kcal_mol": 32892.66642154372,
+      "total_kcal_mol": 32851.72312812689
+    },
+    {
+      "id": "Venetoclax-15",
+      "model": "omol",
+      "regime": "fp32_raw",
+      "group": "ladder",
+      "N": 156,
+      "full_node_readout_eV": -126793.36390070105,
+      "internal_kcal_mol": -4.955907855498868e-05,
+      "readout_kcal_mol": 2.986933624351421,
+      "total_kcal_mol": 2.9868840652728657
+    },
+    {
+      "id": "Venetoclax-15",
+      "model": "omol",
+      "regime": "bf16_raw",
+      "group": "ladder",
+      "N": 156,
+      "full_node_readout_eV": -1.8283640568764347e+25,
+      "internal_kcal_mol": -4.2163076785383676e+26,
+      "readout_kcal_mol": -1.7738246408578096e+24,
+      "total_kcal_mol": -4.2340459249469456e+26
+    },
+    {
+      "id": "Paclitaxel-15",
+      "model": "mp",
+      "regime": "fp32_raw",
+      "group": "ladder",
+      "N": 158,
+      "full_node_readout_eV": -922.5140849343122,
+      "internal_kcal_mol": 0.0003463117168498867,
+      "readout_kcal_mol": -0.02003221291470721,
+      "total_kcal_mol": -0.019685901197857323
+    },
+    {
+      "id": "Paclitaxel-15",
+      "model": "mp",
+      "regime": "bf16_raw",
+      "group": "ladder",
+      "N": 158,
+      "full_node_readout_eV": -921.9757930627645,
+      "internal_kcal_mol": 12.413651762375997,
+      "readout_kcal_mol": -415.64808618509403,
+      "total_kcal_mol": -403.23443442271804
+    },
+    {
+      "id": "Paclitaxel-15",
+      "model": "off",
+      "regime": "fp32_raw",
+      "group": "ladder",
+      "N": 158,
+      "full_node_readout_eV": -110990.98968317122,
+      "internal_kcal_mol": -0.0006930744047372121,
+      "readout_kcal_mol": 1.3835330459118262,
+      "total_kcal_mol": 1.3828399715070891
+    },
+    {
+      "id": "Paclitaxel-15",
+      "model": "off",
+      "regime": "bf16_raw",
+      "group": "ladder",
+      "N": 158,
+      "full_node_readout_eV": -110993.23489310355,
+      "internal_kcal_mol": -51.776464108618676,
+      "readout_kcal_mol": 32866.697422281664,
+      "total_kcal_mol": 32814.92095817305
+    },
+    {
+      "id": "Paclitaxel-15",
+      "model": "omol",
+      "regime": "fp32_raw",
+      "group": "ladder",
+      "N": 158,
+      "full_node_readout_eV": -110920.38744263584,
+      "internal_kcal_mol": 0.00021667348340529763,
+      "readout_kcal_mol": 3.5298235375606453,
+      "total_kcal_mol": 3.5300402110440507
+    },
+    {
+      "id": "Paclitaxel-15",
+      "model": "omol",
+      "regime": "bf16_raw",
+      "group": "ladder",
+      "N": 158,
+      "full_node_readout_eV": 2.9334528052520534e+27,
+      "internal_kcal_mol": 6.764702872437855e+28,
+      "readout_kcal_mol": 1.5346305814637127e+26,
+      "total_kcal_mol": 6.780049178252491e+28
+    },
+    {
+      "id": "Rivaroxaban-40",
+      "model": "mp",
+      "regime": "fp32_raw",
+      "group": "ladder",
+      "N": 167,
+      "full_node_readout_eV": -866.6362864690536,
+      "internal_kcal_mol": 0.0004171045560244071,
+      "readout_kcal_mol": -0.01841366028034883,
+      "total_kcal_mol": -0.01799655572432442
+    },
+    {
+      "id": "Rivaroxaban-40",
+      "model": "mp",
+      "regime": "bf16_raw",
+      "group": "ladder",
+      "N": 167,
+      "full_node_readout_eV": -865.7548450025433,
+      "internal_kcal_mol": 20.326940202907682,
+      "readout_kcal_mol": -881.9542261082878,
+      "total_kcal_mol": -861.6272859053802
+    },
+    {
+      "id": "Rivaroxaban-40",
+      "model": "off",
+      "regime": "fp32_raw",
+      "group": "ladder",
+      "N": 167,
+      "full_node_readout_eV": -141332.98182979546,
+      "internal_kcal_mol": -0.0008310088735365673,
+      "readout_kcal_mol": -1.4999780503883788,
+      "total_kcal_mol": -1.5008090592619154
+    },
+    {
+      "id": "Rivaroxaban-40",
+      "model": "off",
+      "regime": "bf16_raw",
+      "group": "ladder",
+      "N": 167,
+      "full_node_readout_eV": -141333.31462171994,
+      "internal_kcal_mol": -7.675195100910469,
+      "readout_kcal_mol": 24105.527832218093,
+      "total_kcal_mol": 24097.852637117183
+    },
+    {
+      "id": "Rivaroxaban-40",
+      "model": "omol",
+      "regime": "fp32_raw",
+      "group": "ladder",
+      "N": 167,
+      "full_node_readout_eV": -141257.21571259573,
+      "internal_kcal_mol": 0.00014764299309226705,
+      "readout_kcal_mol": 2.452203212548216,
+      "total_kcal_mol": 2.452350855541308
+    },
+    {
+      "id": "Rivaroxaban-40",
+      "model": "omol",
+      "regime": "bf16_raw",
+      "group": "ladder",
+      "N": 167,
+      "full_node_readout_eV": -3.2103977590433404e+25,
+      "internal_kcal_mol": -7.40335310777311e+26,
+      "readout_kcal_mol": -1.929530386227641e+24,
+      "total_kcal_mol": -7.422648411635386e+26
+    },
+    {
+      "id": "Lorlatinib-40",
+      "model": "mp",
+      "regime": "fp32_raw",
+      "group": "ladder",
+      "N": 169,
+      "full_node_readout_eV": -889.0320705681294,
+      "internal_kcal_mol": 0.0002592459164432936,
+      "readout_kcal_mol": -0.019079861185791212,
+      "total_kcal_mol": -0.018820615269347918
+    },
+    {
+      "id": "Lorlatinib-40",
+      "model": "mp",
+      "regime": "bf16_raw",
+      "group": "ladder",
+      "N": 169,
+      "full_node_readout_eV": -888.4939070924371,
+      "internal_kcal_mol": 12.410603817810268,
+      "readout_kcal_mol": -818.7899537732574,
+      "total_kcal_mol": -806.3793499554471
+    },
+    {
+      "id": "Lorlatinib-40",
+      "model": "off",
+      "regime": "fp32_raw",
+      "group": "ladder",
+      "N": 169,
+      "full_node_readout_eV": -121107.89491629362,
+      "internal_kcal_mol": -0.0008205033582929223,
+      "readout_kcal_mol": 0.27912011167677814,
+      "total_kcal_mol": 0.2782996083184852
+    },
+    {
+      "id": "Lorlatinib-40",
+      "model": "off",
+      "regime": "bf16_raw",
+      "group": "ladder",
+      "N": 169,
+      "full_node_readout_eV": -121108.89688992262,
+      "internal_kcal_mol": -23.10688129988105,
+      "readout_kcal_mol": 29999.394952764036,
+      "total_kcal_mol": 29976.288071464154
+    },
+    {
+      "id": "Lorlatinib-40",
+      "model": "omol",
+      "regime": "fp32_raw",
+      "group": "ladder",
+      "N": 169,
+      "full_node_readout_eV": -121033.2609167099,
+      "internal_kcal_mol": -9.684933360770034e-05,
+      "readout_kcal_mol": 2.053350610066802,
+      "total_kcal_mol": 2.0532537607331944
+    },
+    {
+      "id": "Lorlatinib-40",
+      "model": "omol",
+      "regime": "bf16_raw",
+      "group": "ladder",
+      "N": 169,
+      "full_node_readout_eV": -2.611586662558314e+24,
+      "internal_kcal_mol": -6.022461914573272e+25,
+      "readout_kcal_mol": 5.472228784763897e+23,
+      "total_kcal_mol": -5.967739626725633e+25
+    },
+    {
+      "id": "Finasteride-41",
+      "model": "mp",
+      "regime": "fp32_raw",
+      "group": "ladder",
+      "N": 186,
+      "full_node_readout_eV": -953.1104312347156,
+      "internal_kcal_mol": 0.00040903172195215677,
+      "readout_kcal_mol": -0.022090285441497527,
+      "total_kcal_mol": -0.02168125371954537
+    },
+    {
+      "id": "Finasteride-41",
+      "model": "mp",
+      "regime": "bf16_raw",
+      "group": "ladder",
+      "N": 186,
+      "full_node_readout_eV": -952.1061986343843,
+      "internal_kcal_mol": 23.158562944728967,
+      "readout_kcal_mol": -1012.2151058594711,
+      "total_kcal_mol": -989.0565429147421
+    },
+    {
+      "id": "Finasteride-41",
+      "model": "off",
+      "regime": "fp32_raw",
+      "group": "ladder",
+      "N": 186,
+      "full_node_readout_eV": -116864.8681735038,
+      "internal_kcal_mol": -0.0009022175820648442,
+      "readout_kcal_mol": 1.1037009672856646,
+      "total_kcal_mol": 1.1027987497035996
+    },
+    {
+      "id": "Finasteride-41",
+      "model": "off",
+      "regime": "bf16_raw",
+      "group": "ladder",
+      "N": 186,
+      "full_node_readout_eV": -116866.20111241333,
+      "internal_kcal_mol": -30.73920369610655,
+      "readout_kcal_mol": 26616.509958961236,
+      "total_kcal_mol": 26585.77075526513
+    },
+    {
+      "id": "Finasteride-41",
+      "model": "omol",
+      "regime": "fp32_raw",
+      "group": "ladder",
+      "N": 186,
+      "full_node_readout_eV": -116790.07602051226,
+      "internal_kcal_mol": 9.19026205109594e-05,
+      "readout_kcal_mol": 0.1316298898368493,
+      "total_kcal_mol": 0.13172179245736026
+    },
+    {
+      "id": "Finasteride-41",
+      "model": "omol",
+      "regime": "bf16_raw",
+      "group": "ladder",
+      "N": 186,
+      "full_node_readout_eV": -1.1772153908825938e+28,
+      "internal_kcal_mol": -2.714723182838893e+29,
+      "readout_kcal_mol": -1.5138723141715334e+27,
+      "total_kcal_mol": -2.7298619059806086e+29
+    },
+    {
+      "id": "Lopinavir-40",
+      "model": "mp",
+      "regime": "fp32_raw",
+      "group": "ladder",
+      "N": 214,
+      "full_node_readout_eV": -1144.1910282251736,
+      "internal_kcal_mol": 0.00039556792311351216,
+      "readout_kcal_mol": 0.010987598369637194,
+      "total_kcal_mol": 0.011383166292750706
+    },
+    {
+      "id": "Lopinavir-40",
+      "model": "mp",
+      "regime": "bf16_raw",
+      "group": "ladder",
+      "N": 214,
+      "full_node_readout_eV": -1143.4005801630517,
+      "internal_kcal_mol": 18.228560912104577,
+      "readout_kcal_mol": 724.1145807592408,
+      "total_kcal_mol": 742.3431416713454
+    },
+    {
+      "id": "Lopinavir-40",
+      "model": "off",
+      "regime": "fp32_raw",
+      "group": "ladder",
+      "N": 214,
+      "full_node_readout_eV": -138633.8128699098,
+      "internal_kcal_mol": -0.0010109784907408517,
+      "readout_kcal_mol": 0.3688513825243985,
+      "total_kcal_mol": 0.36784040403365764
+    },
+    {
+      "id": "Lopinavir-40",
+      "model": "off",
+      "regime": "bf16_raw",
+      "group": "ladder",
+      "N": 214,
+      "full_node_readout_eV": -138635.74413001875,
+      "internal_kcal_mol": -44.536927094246934,
+      "readout_kcal_mol": 32740.07741753797,
+      "total_kcal_mol": 32695.540490443724
+    },
+    {
+      "id": "Lopinavir-40",
+      "model": "omol",
+      "regime": "fp32_raw",
+      "group": "ladder",
+      "N": 214,
+      "full_node_readout_eV": -138544.62165510794,
+      "internal_kcal_mol": 5.993103489404768e-05,
+      "readout_kcal_mol": 2.084791315816741,
+      "total_kcal_mol": 2.084851246851635
+    },
+    {
+      "id": "Lopinavir-40",
+      "model": "omol",
+      "regime": "bf16_raw",
+      "group": "ladder",
+      "N": 214,
+      "full_node_readout_eV": 1.0392210404141285e+26,
+      "internal_kcal_mol": 2.396500650905568e+27,
+      "readout_kcal_mol": 1.4988880010716902e+25,
+      "total_kcal_mol": 2.411489530916285e+27
+    },
+    {
+      "id": "Venetoclax-40",
+      "model": "mp",
+      "regime": "fp32_raw",
+      "group": "ladder",
+      "N": 231,
+      "full_node_readout_eV": -1260.7948040761858,
+      "internal_kcal_mol": 0.0006345362635870548,
+      "readout_kcal_mol": 0.031063594170983953,
+      "total_kcal_mol": 0.03169813043457101
+    },
+    {
+      "id": "Venetoclax-40",
+      "model": "mp",
+      "regime": "bf16_raw",
+      "group": "ladder",
+      "N": 231,
+      "full_node_readout_eV": -1259.8310963534623,
+      "internal_kcal_mol": 22.22426257086543,
+      "readout_kcal_mol": 2117.675389797201,
+      "total_kcal_mol": 2139.8996523680667
+    },
+    {
+      "id": "Venetoclax-40",
+      "model": "off",
+      "regime": "fp32_raw",
+      "group": "ladder",
+      "N": 231,
+      "full_node_readout_eV": -178893.97418427462,
+      "internal_kcal_mol": -0.0010820727681473603,
+      "readout_kcal_mol": -7.441424907232079,
+      "total_kcal_mol": -7.442506980000227
+    },
+    {
+      "id": "Venetoclax-40",
+      "model": "off",
+      "regime": "bf16_raw",
+      "group": "ladder",
+      "N": 231,
+      "full_node_readout_eV": -178895.55939340586,
+      "internal_kcal_mol": -36.556873065281685,
+      "readout_kcal_mol": 40207.43478716085,
+      "total_kcal_mol": 40170.87791409557
+    },
+    {
+      "id": "Venetoclax-40",
+      "model": "omol",
+      "regime": "fp32_raw",
+      "group": "ladder",
+      "N": 231,
+      "full_node_readout_eV": -178791.69099063752,
+      "internal_kcal_mol": -4.969263745957472e-05,
+      "readout_kcal_mol": 5.845632971194592,
+      "total_kcal_mol": 5.8455832785571324
+    },
+    {
+      "id": "Venetoclax-40",
+      "model": "omol",
+      "regime": "bf16_raw",
+      "group": "ladder",
+      "N": 231,
+      "full_node_readout_eV": -5.412532676999763e+27,
+      "internal_kcal_mol": -1.2481596868274149e+29,
+      "readout_kcal_mol": -7.967407454125757e+25,
+      "total_kcal_mol": -1.2489564275728275e+29
+    },
+    {
+      "id": "Paclitaxel-40",
+      "model": "mp",
+      "regime": "fp32_raw",
+      "group": "ladder",
+      "N": 233,
+      "full_node_readout_eV": -1276.830639636778,
+      "internal_kcal_mol": 0.0005826236078342125,
+      "readout_kcal_mol": 0.04391386029425189,
+      "total_kcal_mol": 0.044496483902086104
+    },
+    {
+      "id": "Paclitaxel-40",
+      "model": "mp",
+      "regime": "bf16_raw",
+      "group": "ladder",
+      "N": 233,
+      "full_node_readout_eV": -1275.575624829792,
+      "internal_kcal_mol": 28.941911608240254,
+      "readout_kcal_mol": 2296.2684591511966,
+      "total_kcal_mol": 2325.210370759437
+    },
+    {
+      "id": "Paclitaxel-40",
+      "model": "off",
+      "regime": "fp32_raw",
+      "group": "ladder",
+      "N": 233,
+      "full_node_readout_eV": -163020.1035841347,
+      "internal_kcal_mol": -0.0013075537566023196,
+      "readout_kcal_mol": -4.09707218486573,
+      "total_kcal_mol": -4.098379738622332
+    },
+    {
+      "id": "Paclitaxel-40",
+      "model": "off",
+      "regime": "bf16_raw",
+      "group": "ladder",
+      "N": 233,
+      "full_node_readout_eV": -163022.6598335148,
+      "internal_kcal_mol": -58.949818650812574,
+      "readout_kcal_mol": 51993.690932543606,
+      "total_kcal_mol": 51934.74111389279
+    },
+    {
+      "id": "Paclitaxel-40",
+      "model": "omol",
+      "regime": "fp32_raw",
+      "group": "ladder",
+      "N": 233,
+      "full_node_readout_eV": -162918.21076673875,
+      "internal_kcal_mol": 0.00024169732138263781,
+      "readout_kcal_mol": 7.742964938790366,
+      "total_kcal_mol": 7.743206636111749
+    },
+    {
+      "id": "Paclitaxel-40",
+      "model": "omol",
+      "regime": "bf16_raw",
+      "group": "ladder",
+      "N": 233,
+      "full_node_readout_eV": -9.245164154294673e+24,
+      "internal_kcal_mol": -2.1319855018203685e+26,
+      "readout_kcal_mol": 1.2821891182490029e+25,
+      "total_kcal_mol": -2.003766589995468e+26
+    },
+    {
+      "id": "Rivaroxaban-80",
+      "model": "mp",
+      "regime": "fp32_raw",
+      "group": "ladder",
+      "N": 287,
+      "full_node_readout_eV": -1433.353908285184,
+      "internal_kcal_mol": 0.0006700878696343224,
+      "readout_kcal_mol": 0.08224517423551407,
+      "total_kcal_mol": 0.0829152621051484
+    },
+    {
+      "id": "Rivaroxaban-80",
+      "model": "mp",
+      "regime": "bf16_raw",
+      "group": "ladder",
+      "N": 287,
+      "full_node_readout_eV": -1430.9365484860373,
+      "internal_kcal_mol": 55.74631135990662,
+      "readout_kcal_mol": 4034.1326436856675,
+      "total_kcal_mol": 4089.8789550455745
+    },
+    {
+      "id": "Rivaroxaban-80",
+      "model": "off",
+      "regime": "fp32_raw",
+      "group": "ladder",
+      "N": 287,
+      "full_node_readout_eV": -224578.79480783106,
+      "internal_kcal_mol": -0.001222243845235826,
+      "readout_kcal_mol": -16.62243880151196,
+      "total_kcal_mol": -16.6236610453572
+    },
+    {
+      "id": "Rivaroxaban-80",
+      "model": "off",
+      "regime": "bf16_raw",
+      "group": "ladder",
+      "N": 287,
+      "full_node_readout_eV": -224578.41952637793,
+      "internal_kcal_mol": 8.652973656063978,
+      "readout_kcal_mol": 54663.17286667146,
+      "total_kcal_mol": 54671.825840327525
+    },
+    {
+      "id": "Rivaroxaban-80",
+      "model": "omol",
+      "regime": "fp32_raw",
+      "group": "ladder",
+      "N": 287,
+      "full_node_readout_eV": -224452.79346950352,
+      "internal_kcal_mol": -0.0001598888009971765,
+      "readout_kcal_mol": 11.812062360743152,
+      "total_kcal_mol": 11.811902471942155
+    },
+    {
+      "id": "Rivaroxaban-80",
+      "model": "omol",
+      "regime": "bf16_raw",
+      "group": "ladder",
+      "N": 287,
+      "full_node_readout_eV": -2.0124140655367926e+24,
+      "internal_kcal_mol": -4.6407370813321706e+25,
+      "readout_kcal_mol": 2.336189569043961e+23,
+      "total_kcal_mol": -4.617375185641731e+25
+    },
+    {
+      "id": "Lorlatinib-80",
+      "model": "mp",
+      "regime": "fp32_raw",
+      "group": "ladder",
+      "N": 289,
+      "full_node_readout_eV": -1457.5147585087584,
+      "internal_kcal_mol": 0.0007628100904708806,
+      "readout_kcal_mol": 0.08980356020247074,
+      "total_kcal_mol": 0.09056637029294162
+    },
+    {
+      "id": "Lorlatinib-80",
+      "model": "mp",
+      "regime": "bf16_raw",
+      "group": "ladder",
+      "N": 289,
+      "full_node_readout_eV": -1455.834301982181,
+      "internal_kcal_mol": 38.7530109185062,
+      "readout_kcal_mol": 4239.319713768546,
+      "total_kcal_mol": 4278.072724687052
+    },
+    {
+      "id": "Lorlatinib-80",
+      "model": "off",
+      "regime": "fp32_raw",
+      "group": "ladder",
+      "N": 289,
+      "full_node_readout_eV": -204355.3137848417,
+      "internal_kcal_mol": -0.0014626773906519536,
+      "readout_kcal_mol": -12.221286881308059,
+      "total_kcal_mol": -12.22274955869871
+    },
+    {
+      "id": "Lorlatinib-80",
+      "model": "off",
+      "regime": "bf16_raw",
+      "group": "ladder",
+      "N": 289,
+      "full_node_readout_eV": -204355.37679458063,
+      "internal_kcal_mol": -1.454501775598998,
+      "readout_kcal_mol": 60588.748240485176,
+      "total_kcal_mol": 60587.29373870957
+    },
+    {
+      "id": "Lorlatinib-80",
+      "model": "omol",
+      "regime": "fp32_raw",
+      "group": "ladder",
+      "N": 289,
+      "full_node_readout_eV": -204230.84420979954,
+      "internal_kcal_mol": -0.00028974899642154477,
+      "readout_kcal_mol": 10.45991396510363,
+      "total_kcal_mol": 10.459624216107207
+    },
+    {
+      "id": "Lorlatinib-80",
+      "model": "omol",
+      "regime": "bf16_raw",
+      "group": "ladder",
+      "N": 289,
+      "full_node_readout_eV": 3.705927026478186e+25,
+      "internal_kcal_mol": 8.546070745088396e+26,
+      "readout_kcal_mol": 9.626167784857912e+24,
+      "total_kcal_mol": 8.642332422936975e+26
+    },
+    {
+      "id": "Finasteride-80",
+      "model": "mp",
+      "regime": "fp32_raw",
+      "group": "ladder",
+      "N": 303,
+      "full_node_readout_eV": -1506.4737903552495,
+      "internal_kcal_mol": 0.0007611271916447921,
+      "readout_kcal_mol": 0.09652829535478294,
+      "total_kcal_mol": 0.09728942254642772
+    },
+    {
+      "id": "Finasteride-80",
+      "model": "mp",
+      "regime": "bf16_raw",
+      "group": "ladder",
+      "N": 303,
+      "full_node_readout_eV": -1504.3271705659472,
+      "internal_kcal_mol": 49.50298945255181,
+      "readout_kcal_mol": 4619.6542986086015,
+      "total_kcal_mol": 4669.157288061154
+    },
+    {
+      "id": "Finasteride-80",
+      "model": "off",
+      "regime": "fp32_raw",
+      "group": "ladder",
+      "N": 303,
+      "full_node_readout_eV": -198029.9882299365,
+      "internal_kcal_mol": -0.0014826139095500868,
+      "readout_kcal_mol": -10.720734847768641,
+      "total_kcal_mol": -10.722217461678191
+    },
+    {
+      "id": "Finasteride-80",
+      "model": "off",
+      "regime": "bf16_raw",
+      "group": "ladder",
+      "N": 303,
+      "full_node_readout_eV": -198030.11901945487,
+      "internal_kcal_mol": -3.0175605577091678,
+      "readout_kcal_mol": 56408.844647525926,
+      "total_kcal_mol": 56405.82708696822
+    },
+    {
+      "id": "Finasteride-80",
+      "model": "omol",
+      "regime": "fp32_raw",
+      "group": "ladder",
+      "N": 303,
+      "full_node_readout_eV": -197906.16772826854,
+      "internal_kcal_mol": -0.00025637806248271397,
+      "readout_kcal_mol": 11.074326956314215,
+      "total_kcal_mol": 11.074070578251732
+    },
+    {
+      "id": "Finasteride-80",
+      "model": "omol",
+      "regime": "bf16_raw",
+      "group": "ladder",
+      "N": 303,
+      "full_node_readout_eV": -1.8370166432961746e+27,
+      "internal_kcal_mol": -4.236261016837465e+28,
+      "readout_kcal_mol": 4.333586712868731e+26,
+      "total_kcal_mol": -4.192925149708778e+28
+    },
+    {
+      "id": "Lopinavir-80",
+      "model": "mp",
+      "regime": "fp32_raw",
+      "group": "ladder",
+      "N": 334,
+      "full_node_readout_eV": -1710.967826970599,
+      "internal_kcal_mol": 0.0005709019053731945,
+      "readout_kcal_mol": 0.15324494971417615,
+      "total_kcal_mol": 0.15381585161954933
+    },
+    {
+      "id": "Lopinavir-80",
+      "model": "mp",
+      "regime": "bf16_raw",
+      "group": "ladder",
+      "N": 334,
+      "full_node_readout_eV": -1709.1101156777956,
+      "internal_kcal_mol": 42.8404110250767,
+      "readout_kcal_mol": 6205.826694291226,
+      "total_kcal_mol": 6248.667105316303
+    },
+    {
+      "id": "Lopinavir-80",
+      "model": "off",
+      "regime": "fp32_raw",
+      "group": "ladder",
+      "N": 334,
+      "full_node_readout_eV": -221879.74725640792,
+      "internal_kcal_mol": -0.0016740226120295699,
+      "readout_kcal_mol": -14.476111130486972,
+      "total_kcal_mol": -14.477785153099003
+    },
+    {
+      "id": "Lopinavir-80",
+      "model": "off",
+      "regime": "bf16_raw",
+      "group": "ladder",
+      "N": 334,
+      "full_node_readout_eV": -221880.47403467674,
+      "internal_kcal_mol": -16.761579052853776,
+      "readout_kcal_mol": 63289.074746554856,
+      "total_kcal_mol": 63272.313167502
+    },
+    {
+      "id": "Lopinavir-80",
+      "model": "omol",
+      "regime": "fp32_raw",
+      "group": "ladder",
+      "N": 334,
+      "full_node_readout_eV": -221740.5214711991,
+      "internal_kcal_mol": -9.513823598336807e-05,
+      "readout_kcal_mol": 10.944448349895522,
+      "total_kcal_mol": 10.944353211659537
+    },
+    {
+      "id": "Lopinavir-80",
+      "model": "omol",
+      "regime": "bf16_raw",
+      "group": "ladder",
+      "N": 334,
+      "full_node_readout_eV": -5.54323628967232e+25,
+      "internal_kcal_mol": -1.278300655944117e+27,
+      "readout_kcal_mol": -4.109961652982583e+24,
+      "total_kcal_mol": -1.2824106175970995e+27
+    },
+    {
+      "id": "Venetoclax-80",
+      "model": "mp",
+      "regime": "fp32_raw",
+      "group": "ladder",
+      "N": 351,
+      "full_node_readout_eV": -1827.0119619521129,
+      "internal_kcal_mol": 0.0008770764500903468,
+      "readout_kcal_mol": 0.1885839121631569,
+      "total_kcal_mol": 0.18946098861324726
+    },
+    {
+      "id": "Venetoclax-80",
+      "model": "mp",
+      "regime": "bf16_raw",
+      "group": "ladder",
+      "N": 351,
+      "full_node_readout_eV": -1824.9283271807062,
+      "internal_kcal_mol": 48.050636384014105,
+      "readout_kcal_mol": 7031.814273861324,
+      "total_kcal_mol": 7079.864910245338
+    },
+    {
+      "id": "Venetoclax-80",
+      "model": "off",
+      "regime": "fp32_raw",
+      "group": "ladder",
+      "N": 351,
+      "full_node_readout_eV": -262138.9322592083,
+      "internal_kcal_mol": -0.001753433112484951,
+      "readout_kcal_mol": -24.983008657787067,
+      "total_kcal_mol": -24.98476209089955
+    },
+    {
+      "id": "Venetoclax-80",
+      "model": "off",
+      "regime": "bf16_raw",
+      "group": "ladder",
+      "N": 351,
+      "full_node_readout_eV": -262139.67211056384,
+      "internal_kcal_mol": -17.063131005383234,
+      "readout_kcal_mol": 70742.19943431352,
+      "total_kcal_mol": 70725.13630330813
+    },
+    {
+      "id": "Venetoclax-80",
+      "model": "omol",
+      "regime": "fp32_raw",
+      "group": "ladder",
+      "N": 351,
+      "full_node_readout_eV": -261986.54391191248,
+      "internal_kcal_mol": -0.00027685619965220847,
+      "readout_kcal_mol": 15.785796212034873,
+      "total_kcal_mol": 15.78551935583522
+    },
+    {
+      "id": "Venetoclax-80",
+      "model": "omol",
+      "regime": "bf16_raw",
+      "group": "ladder",
+      "N": 351,
+      "full_node_readout_eV": -3.197550465608485e+28,
+      "internal_kcal_mol": -7.373726545298261e+29,
+      "readout_kcal_mol": -1.295861206103214e+27,
+      "total_kcal_mol": -7.386685157359294e+29
+    },
+    {
+      "id": "Paclitaxel-80",
+      "model": "mp",
+      "regime": "fp32_raw",
+      "group": "ladder",
+      "N": 353,
+      "full_node_readout_eV": -1844.0547773358173,
+      "internal_kcal_mol": 0.0009452784211198365,
+      "readout_kcal_mol": 0.19067721792956982,
+      "total_kcal_mol": 0.19162249635068968
+    },
+    {
+      "id": "Paclitaxel-80",
+      "model": "mp",
+      "regime": "bf16_raw",
+      "group": "ladder",
+      "N": 353,
+      "full_node_readout_eV": -1841.7045939382858,
+      "internal_kcal_mol": 54.19746192792323,
+      "readout_kcal_mol": 7603.168558488665,
+      "total_kcal_mol": 7657.366020416588
+    },
+    {
+      "id": "Paclitaxel-80",
+      "model": "off",
+      "regime": "fp32_raw",
+      "group": "ladder",
+      "N": 353,
+      "full_node_readout_eV": -246266.63984403064,
+      "internal_kcal_mol": -0.001730309300934159,
+      "readout_kcal_mol": -19.11502575359042,
+      "total_kcal_mol": -19.116756062891355
+    },
+    {
+      "id": "Paclitaxel-80",
+      "model": "off",
+      "regime": "bf16_raw",
+      "group": "ladder",
+      "N": 353,
+      "full_node_readout_eV": -246267.5772381728,
+      "internal_kcal_mol": -21.61855276051337,
+      "readout_kcal_mol": 58933.011135724846,
+      "total_kcal_mol": 58911.392582964334
+    },
+    {
+      "id": "Paclitaxel-80",
+      "model": "omol",
+      "regime": "fp32_raw",
+      "group": "ladder",
+      "N": 353,
+      "full_node_readout_eV": -246114.96723918524,
+      "internal_kcal_mol": 0.00022575683121769732,
+      "readout_kcal_mol": 14.738323237870983,
+      "total_kcal_mol": 14.738548994702201
+    },
+    {
+      "id": "Paclitaxel-80",
+      "model": "omol",
+      "regime": "bf16_raw",
+      "group": "ladder",
+      "N": 353,
+      "full_node_readout_eV": -1.4779394025422243e+25,
+      "internal_kcal_mol": -3.4082092283081476e+26,
+      "readout_kcal_mol": 2.794211127231433e+24,
+      "total_kcal_mol": -3.380267117035833e+26
+    },
+    {
+      "id": "Rivaroxaban-149",
+      "model": "mp",
+      "regime": "fp32_raw",
+      "group": "ladder",
+      "N": 494,
+      "full_node_readout_eV": -2412.648209803604,
+      "internal_kcal_mol": 0.0011792088087628637,
+      "readout_kcal_mol": 0.09045947789284607,
+      "total_kcal_mol": 0.09163868670160893
+    },
+    {
+      "id": "Rivaroxaban-149",
+      "model": "mp",
+      "regime": "bf16_raw",
+      "group": "ladder",
+      "N": 494,
+      "full_node_readout_eV": -2407.844701350533,
+      "internal_kcal_mol": 110.77271564563809,
+      "readout_kcal_mol": 14570.68495701716,
+      "total_kcal_mol": 14681.457672662798
+    },
+    {
+      "id": "Rivaroxaban-149",
+      "model": "off",
+      "regime": "fp32_raw",
+      "group": "ladder",
+      "N": 494,
+      "full_node_readout_eV": -368178.9528892901,
+      "internal_kcal_mol": -0.001898676072196315,
+      "readout_kcal_mol": -3.9689672574786963,
+      "total_kcal_mol": -3.9708659335508925
+    },
+    {
+      "id": "Rivaroxaban-149",
+      "model": "off",
+      "regime": "bf16_raw",
+      "group": "ladder",
+      "N": 494,
+      "full_node_readout_eV": -368176.603611913,
+      "internal_kcal_mol": 54.17372464659313,
+      "readout_kcal_mol": 83769.82934219885,
+      "total_kcal_mol": 83824.00306684544
+    },
+    {
+      "id": "Rivaroxaban-149",
+      "model": "omol",
+      "regime": "fp32_raw",
+      "group": "ladder",
+      "N": 494,
+      "full_node_readout_eV": -367966.5379618695,
+      "internal_kcal_mol": -0.0005634226014730145,
+      "readout_kcal_mol": 10.243769063546765,
+      "total_kcal_mol": 10.243205640945291
+    },
+    {
+      "id": "Rivaroxaban-149",
+      "model": "omol",
+      "regime": "bf16_raw",
+      "group": "ladder",
+      "N": 494,
+      "full_node_readout_eV": -9.634239037020046e+25,
+      "internal_kcal_mol": -2.2217083012481778e+27,
+      "readout_kcal_mol": 5.368212140147093e+24,
+      "total_kcal_mol": -2.216340089108031e+27
+    },
+    {
+      "id": "Lorlatinib-149",
+      "model": "mp",
+      "regime": "fp32_raw",
+      "group": "ladder",
+      "N": 496,
+      "full_node_readout_eV": -2436.0315485273563,
+      "internal_kcal_mol": 0.001427979833815458,
+      "readout_kcal_mol": 0.09133445278266657,
+      "total_kcal_mol": 0.09276243261648202
+    },
+    {
+      "id": "Lorlatinib-149",
+      "model": "mp",
+      "regime": "bf16_raw",
+      "group": "ladder",
+      "N": 496,
+      "full_node_readout_eV": -2431.8020251591765,
+      "internal_kcal_mol": 97.53655391246495,
+      "readout_kcal_mol": 14754.18520331011,
+      "total_kcal_mol": 14851.721757222575
+    },
+    {
+      "id": "Lorlatinib-149",
+      "model": "off",
+      "regime": "fp32_raw",
+      "group": "ladder",
+      "N": 496,
+      "full_node_readout_eV": -347955.1766061098,
+      "internal_kcal_mol": -0.0022224403068200204,
+      "readout_kcal_mol": -8.898924513117052,
+      "total_kcal_mol": -8.901146953423872
+    },
+    {
+      "id": "Lorlatinib-149",
+      "model": "off",
+      "regime": "bf16_raw",
+      "group": "ladder",
+      "N": 496,
+      "full_node_readout_eV": -347954.38900511566,
+      "internal_kcal_mol": 18.160287955812407,
+      "readout_kcal_mol": 89714.50173218413,
+      "total_kcal_mol": 89732.66202013995
+    },
+    {
+      "id": "Lorlatinib-149",
+      "model": "omol",
+      "regime": "fp32_raw",
+      "group": "ladder",
+      "N": 496,
+      "full_node_readout_eV": -347743.33072638325,
+      "internal_kcal_mol": -0.0005114876509469976,
+      "readout_kcal_mol": 11.950584298116008,
+      "total_kcal_mol": 11.95007281046506
+    },
+    {
+      "id": "Lorlatinib-149",
+      "model": "omol",
+      "regime": "bf16_raw",
+      "group": "ladder",
+      "N": 496,
+      "full_node_readout_eV": -5.943517694944899e+26,
+      "internal_kcal_mol": -1.370607740864074e+28,
+      "readout_kcal_mol": 4.5616482062940005e+25,
+      "total_kcal_mol": -1.3660460926577799e+28
+    },
+    {
+      "id": "Finasteride-151",
+      "model": "mp",
+      "regime": "fp32_raw",
+      "group": "ladder",
+      "N": 516,
+      "full_node_readout_eV": -2514.994252424057,
+      "internal_kcal_mol": 0.0012897761603490466,
+      "readout_kcal_mol": 0.0645083296606137,
+      "total_kcal_mol": 0.06579810582096277
+    },
+    {
+      "id": "Finasteride-151",
+      "model": "mp",
+      "regime": "bf16_raw",
+      "group": "ladder",
+      "N": 516,
+      "full_node_readout_eV": -2510.151903721805,
+      "internal_kcal_mol": 111.66850363697652,
+      "readout_kcal_mol": 15638.554412202035,
+      "total_kcal_mol": 15750.222915839011
+    },
+    {
+      "id": "Finasteride-151",
+      "model": "off",
+      "regime": "fp32_raw",
+      "group": "ladder",
+      "N": 516,
+      "full_node_readout_eV": -345794.046610635,
+      "internal_kcal_mol": -0.002331337123426574,
+      "readout_kcal_mol": -8.293480778199136,
+      "total_kcal_mol": -8.295812115322564
+    },
+    {
+      "id": "Finasteride-151",
+      "model": "off",
+      "regime": "bf16_raw",
+      "group": "ladder",
+      "N": 516,
+      "full_node_readout_eV": -345792.3958502228,
+      "internal_kcal_mol": 38.06510810568033,
+      "readout_kcal_mol": 87085.75713141388,
+      "total_kcal_mol": 87123.82223951956
+    },
+    {
+      "id": "Finasteride-151",
+      "model": "omol",
+      "regime": "fp32_raw",
+      "group": "ladder",
+      "N": 516,
+      "full_node_readout_eV": -345581.10230389424,
+      "internal_kcal_mol": -0.00030210889987308554,
+      "readout_kcal_mol": 10.28624716307893,
+      "total_kcal_mol": 10.285945054179056
+    },
+    {
+      "id": "Finasteride-151",
+      "model": "omol",
+      "regime": "bf16_raw",
+      "group": "ladder",
+      "N": 516,
+      "full_node_readout_eV": -7.103554709497001e+26,
+      "internal_kcal_mol": -1.6381186314577466e+28,
+      "readout_kcal_mol": -1.1366797315893615e+25,
+      "total_kcal_mol": -1.639255311189336e+28
+    },
+    {
+      "id": "Lopinavir-149",
+      "model": "mp",
+      "regime": "fp32_raw",
+      "group": "ladder",
+      "N": 541,
+      "full_node_readout_eV": -2688.6880227717775,
+      "internal_kcal_mol": 0.0012191130445601617,
+      "readout_kcal_mol": 0.01768542013902518,
+      "total_kcal_mol": 0.018904533183585343
+    },
+    {
+      "id": "Lopinavir-149",
+      "model": "mp",
+      "regime": "bf16_raw",
+      "group": "ladder",
+      "N": 541,
+      "full_node_readout_eV": -2684.8903388547915,
+      "internal_kcal_mol": 87.57789072627257,
+      "readout_kcal_mol": 15793.946417889794,
+      "total_kcal_mol": 15881.524308616066
+    },
+    {
+      "id": "Lopinavir-149",
+      "model": "off",
+      "regime": "fp32_raw",
+      "group": "ladder",
+      "N": 541,
+      "full_node_readout_eV": -365478.17742353363,
+      "internal_kcal_mol": -0.0024809942384920207,
+      "readout_kcal_mol": -4.556221552831317,
+      "total_kcal_mol": -4.558702547069809
+    },
+    {
+      "id": "Lopinavir-149",
+      "model": "off",
+      "regime": "bf16_raw",
+      "group": "ladder",
+      "N": 541,
+      "full_node_readout_eV": -365477.4393702118,
+      "internal_kcal_mol": 17.017432935562706,
+      "readout_kcal_mol": 115981.62715796757,
+      "total_kcal_mol": 115998.64459090313
+    },
+    {
+      "id": "Lopinavir-149",
+      "model": "omol",
+      "regime": "fp32_raw",
+      "group": "ladder",
+      "N": 541,
+      "full_node_readout_eV": -365251.95926394593,
+      "internal_kcal_mol": -0.0003483793420839957,
+      "readout_kcal_mol": 9.870236072283975,
+      "total_kcal_mol": 9.86988769294189
+    },
+    {
+      "id": "Lopinavir-149",
+      "model": "omol",
+      "regime": "bf16_raw",
+      "group": "ladder",
+      "N": 541,
+      "full_node_readout_eV": -9.857942368314331e+26,
+      "internal_kcal_mol": -2.2732955149599845e+28,
+      "readout_kcal_mol": 9.561989984234924e+25,
+      "total_kcal_mol": -2.26373352497575e+28
+    },
+    {
+      "id": "Venetoclax-149",
+      "model": "mp",
+      "regime": "fp32_raw",
+      "group": "ladder",
+      "N": 558,
+      "full_node_readout_eV": -2807.3698736293936,
+      "internal_kcal_mol": 0.001598902576030062,
+      "readout_kcal_mol": -0.02250663304225807,
+      "total_kcal_mol": -0.020907730466228007
+    },
+    {
+      "id": "Venetoclax-149",
+      "model": "mp",
+      "regime": "bf16_raw",
+      "group": "ladder",
+      "N": 558,
+      "full_node_readout_eV": -2802.959038638952,
+      "internal_kcal_mol": 101.71787017262717,
+      "readout_kcal_mol": 18701.159699206375,
+      "total_kcal_mol": 18802.877569379
+    },
+    {
+      "id": "Venetoclax-149",
+      "model": "off",
+      "regime": "fp32_raw",
+      "group": "ladder",
+      "N": 558,
+      "full_node_readout_eV": -405740.5272859865,
+      "internal_kcal_mol": -0.0024814465937769,
+      "readout_kcal_mol": 2.791156156410906,
+      "total_kcal_mol": 2.788674709817129
+    },
+    {
+      "id": "Venetoclax-149",
+      "model": "off",
+      "regime": "bf16_raw",
+      "group": "ladder",
+      "N": 558,
+      "full_node_readout_eV": -405740.0827585989,
+      "internal_kcal_mol": 10.248563637614726,
+      "readout_kcal_mol": 99900.20166087002,
+      "total_kcal_mol": 99910.45022450764
+    },
+    {
+      "id": "Venetoclax-149",
+      "model": "omol",
+      "regime": "fp32_raw",
+      "group": "ladder",
+      "N": 558,
+      "full_node_readout_eV": -405502.0676329215,
+      "internal_kcal_mol": 2.8293010963463917e-05,
+      "readout_kcal_mol": 9.486715538082436,
+      "total_kcal_mol": 9.4867438310934
+    },
+    {
+      "id": "Venetoclax-149",
+      "model": "omol",
+      "regime": "bf16_raw",
+      "group": "ladder",
+      "N": 558,
+      "full_node_readout_eV": -1.1033315631561179e+29,
+      "internal_kcal_mol": -2.5443430285193315e+30,
+      "readout_kcal_mol": 3.6088101426084793e+27,
+      "total_kcal_mol": -2.5407342183767233e+30
+    },
+    {
+      "id": "Paclitaxel-149",
+      "model": "mp",
+      "regime": "fp32_raw",
+      "group": "ladder",
+      "N": 560,
+      "full_node_readout_eV": -2823.586672907387,
+      "internal_kcal_mol": 0.0014681210380931998,
+      "readout_kcal_mol": -0.028081235262105674,
+      "total_kcal_mol": -0.026613114224012475
+    },
+    {
+      "id": "Paclitaxel-149",
+      "model": "mp",
+      "regime": "bf16_raw",
+      "group": "ladder",
+      "N": 560,
+      "full_node_readout_eV": -2818.8222194590317,
+      "internal_kcal_mol": 109.8723747535909,
+      "readout_kcal_mol": 19066.97333925358,
+      "total_kcal_mol": 19176.845714007173
+    },
+    {
+      "id": "Paclitaxel-149",
+      "model": "off",
+      "regime": "fp32_raw",
+      "group": "ladder",
+      "N": 560,
+      "full_node_readout_eV": -389866.9120538409,
+      "internal_kcal_mol": -0.0022010990703977737,
+      "readout_kcal_mol": -2.028086609017606,
+      "total_kcal_mol": -2.0302877080880037
+    },
+    {
+      "id": "Paclitaxel-149",
+      "model": "off",
+      "regime": "bf16_raw",
+      "group": "ladder",
+      "N": 560,
+      "full_node_readout_eV": -389866.6519487078,
+      "internal_kcal_mol": 5.99596576277179,
+      "readout_kcal_mol": 111674.2068902171,
+      "total_kcal_mol": 111680.20285597986
+    },
+    {
+      "id": "Paclitaxel-149",
+      "model": "omol",
+      "regime": "fp32_raw",
+      "group": "ladder",
+      "N": 560,
+      "full_node_readout_eV": -389628.78341896785,
+      "internal_kcal_mol": -0.00024600610614365496,
+      "readout_kcal_mol": 11.580291502255097,
+      "total_kcal_mol": 11.580045496148953
+    },
+    {
+      "id": "Paclitaxel-149",
+      "model": "omol",
+      "regime": "bf16_raw",
+      "group": "ladder",
+      "N": 560,
+      "full_node_readout_eV": -5.755195022408522e+26,
+      "internal_kcal_mol": -1.327179500887923e+28,
+      "readout_kcal_mol": 1.6329659179372442e+24,
+      "total_kcal_mol": -1.3270162042961292e+28
+    },
+    {
+      "id": "Rivaroxaban-299",
+      "model": "mp",
+      "regime": "fp32_raw",
+      "group": "ladder",
+      "N": 944,
+      "full_node_readout_eV": -4543.8857836263105,
+      "internal_kcal_mol": 0.002028166358952313,
+      "readout_kcal_mol": -0.16794489513441796,
+      "total_kcal_mol": -0.16591672877546565
+    },
+    {
+      "id": "Rivaroxaban-299",
+      "model": "mp",
+      "regime": "bf16_raw",
+      "group": "ladder",
+      "N": 944,
+      "full_node_readout_eV": -4532.441250546448,
+      "internal_kcal_mol": 263.91923065363204,
+      "readout_kcal_mol": 59875.35764761865,
+      "total_kcal_mol": 60139.27687827228
+    },
+    {
+      "id": "Rivaroxaban-299",
+      "model": "off",
+      "regime": "fp32_raw",
+      "group": "ladder",
+      "N": 944,
+      "full_node_readout_eV": -680355.4254221823,
+      "internal_kcal_mol": -0.0036287081880671877,
+      "readout_kcal_mol": 48.72514304745838,
+      "total_kcal_mol": 48.721514339270314
+    },
+    {
+      "id": "Rivaroxaban-299",
+      "model": "off",
+      "regime": "bf16_raw",
+      "group": "ladder",
+      "N": 944,
+      "full_node_readout_eV": -680347.6220043804,
+      "internal_kcal_mol": 179.94746075383915,
+      "readout_kcal_mol": 3598820.377660341,
+      "total_kcal_mol": 3599000.325121095
+    },
+    {
+      "id": "Rivaroxaban-299",
+      "model": "omol",
+      "regime": "fp32_raw",
+      "group": "ladder",
+      "N": 944,
+      "full_node_readout_eV": -679954.4442661055,
+      "internal_kcal_mol": -0.001301644949587367,
+      "readout_kcal_mol": 44.83584152217288,
+      "total_kcal_mol": 44.83453987722329
+    },
+    {
+      "id": "Rivaroxaban-299",
+      "model": "omol",
+      "regime": "bf16_raw",
+      "group": "ladder",
+      "N": 944,
+      "full_node_readout_eV": -1.4724713862286321e+26,
+      "internal_kcal_mol": -3.3955996831343277e+27,
+      "readout_kcal_mol": 5.018068070711147e+25,
+      "total_kcal_mol": -3.345419002427216e+27
+    },
+    {
+      "id": "Lorlatinib-299",
+      "model": "mp",
+      "regime": "fp32_raw",
+      "group": "ladder",
+      "N": 946,
+      "full_node_readout_eV": -4567.6443446381345,
+      "internal_kcal_mol": 0.0020802275696236825,
+      "readout_kcal_mol": -0.16194383553603336,
+      "total_kcal_mol": -0.1598636079664097
+    },
+    {
+      "id": "Lorlatinib-299",
+      "model": "mp",
+      "regime": "bf16_raw",
+      "group": "ladder",
+      "N": 946,
+      "full_node_readout_eV": -4557.030410292591,
+      "internal_kcal_mol": 244.76522087402293,
+      "readout_kcal_mol": 60257.912759414365,
+      "total_kcal_mol": 60502.67798028839
+    },
+    {
+      "id": "Lorlatinib-299",
+      "model": "off",
+      "regime": "fp32_raw",
+      "group": "ladder",
+      "N": 946,
+      "full_node_readout_eV": -660133.4279375821,
+      "internal_kcal_mol": -0.0033725408667706043,
+      "readout_kcal_mol": 44.459296827276795,
+      "total_kcal_mol": 44.455924286410024
+    },
+    {
+      "id": "Lorlatinib-299",
+      "model": "off",
+      "regime": "bf16_raw",
+      "group": "ladder",
+      "N": 946,
+      "full_node_readout_eV": -660128.5636475831,
+      "internal_kcal_mol": 112.16981964326312,
+      "readout_kcal_mol": 3132557.8153333394,
+      "total_kcal_mol": 3132669.9851529826
+    },
+    {
+      "id": "Lorlatinib-299",
+      "model": "omol",
+      "regime": "fp32_raw",
+      "group": "ladder",
+      "N": 946,
+      "full_node_readout_eV": -659733.3365014936,
+      "internal_kcal_mol": -0.001156010709266085,
+      "readout_kcal_mol": 39.46816205497815,
+      "total_kcal_mol": 39.467006044268885
+    },
+    {
+      "id": "Lorlatinib-299",
+      "model": "omol",
+      "regime": "bf16_raw",
+      "group": "ladder",
+      "N": 946,
+      "full_node_readout_eV": -3.7437865292262573e+27,
+      "internal_kcal_mol": -8.633376832484931e+28,
+      "readout_kcal_mol": 2.4498599572228218e+26,
+      "total_kcal_mol": -8.608878232912703e+28
+    },
+    {
+      "id": "Finasteride-301",
+      "model": "mp",
+      "regime": "fp32_raw",
+      "group": "ladder",
+      "N": 966,
+      "full_node_readout_eV": -4645.187305853749,
+      "internal_kcal_mol": 0.0016246177931704402,
+      "readout_kcal_mol": -0.13959751634263057,
+      "total_kcal_mol": -0.13797289854946013
+    },
+    {
+      "id": "Finasteride-301",
+      "model": "mp",
+      "regime": "bf16_raw",
+      "group": "ladder",
+      "N": 966,
+      "full_node_readout_eV": -4632.99698807397,
+      "internal_kcal_mol": 281.1170308488424,
+      "readout_kcal_mol": 62009.74365987029,
+      "total_kcal_mol": 62290.860690719135
+    },
+    {
+      "id": "Finasteride-301",
+      "model": "off",
+      "regime": "fp32_raw",
+      "group": "ladder",
+      "N": 966,
+      "full_node_readout_eV": -657970.3264090474,
+      "internal_kcal_mol": -0.004118986148045701,
+      "readout_kcal_mol": 45.00056167358845,
+      "total_kcal_mol": 44.9964426874404
+    },
+    {
+      "id": "Finasteride-301",
+      "model": "off",
+      "regime": "bf16_raw",
+      "group": "ladder",
+      "N": 966,
+      "full_node_readout_eV": -657964.1486176903,
+      "internal_kcal_mol": 142.45913409046707,
+      "readout_kcal_mol": 3082645.219011185,
+      "total_kcal_mol": 3082787.678145276
+    },
+    {
+      "id": "Finasteride-301",
+      "model": "omol",
+      "regime": "fp32_raw",
+      "group": "ladder",
+      "N": 966,
+      "full_node_readout_eV": -657568.4228452258,
+      "internal_kcal_mol": -0.0008904419149270832,
+      "readout_kcal_mol": 40.018011581763794,
+      "total_kcal_mol": 40.01712113984887
+    },
+    {
+      "id": "Finasteride-301",
+      "model": "omol",
+      "regime": "bf16_raw",
+      "group": "ladder",
+      "N": 966,
+      "full_node_readout_eV": 7.879211618743075e+29,
+      "internal_kcal_mol": 1.8169893640159387e+31,
+      "readout_kcal_mol": -1.363563018639884e+28,
+      "total_kcal_mol": 1.815625800997299e+31
+    },
+    {
+      "id": "Lopinavir-299",
+      "model": "mp",
+      "regime": "fp32_raw",
+      "group": "ladder",
+      "N": 991,
+      "full_node_readout_eV": -4818.197388760418,
+      "internal_kcal_mol": 0.0016778469311597714,
+      "readout_kcal_mol": -0.06472062852361077,
+      "total_kcal_mol": -0.063042781592451
+    },
+    {
+      "id": "Lopinavir-299",
+      "model": "mp",
+      "regime": "bf16_raw",
+      "group": "ladder",
+      "N": 991,
+      "full_node_readout_eV": -4807.208567738206,
+      "internal_kcal_mol": 253.40991063177452,
+      "readout_kcal_mol": 66027.1581253651,
+      "total_kcal_mol": 66280.56803599687
+    },
+    {
+      "id": "Lopinavir-299",
+      "model": "off",
+      "regime": "fp32_raw",
+      "group": "ladder",
+      "N": 991,
+      "full_node_readout_eV": -677653.2895195095,
+      "internal_kcal_mol": -0.0036347941787545556,
+      "readout_kcal_mol": 45.59115296166241,
+      "total_kcal_mol": 45.58751816748366
+    },
+    {
+      "id": "Lopinavir-299",
+      "model": "off",
+      "regime": "bf16_raw",
+      "group": "ladder",
+      "N": 991,
+      "full_node_readout_eV": -677648.4733876793,
+      "internal_kcal_mol": 111.05900363507149,
+      "readout_kcal_mol": 3536576.5318829557,
+      "total_kcal_mol": 3536687.5908865905
+    },
+    {
+      "id": "Lopinavir-299",
+      "model": "omol",
+      "regime": "fp32_raw",
+      "group": "ladder",
+      "N": 991,
+      "full_node_readout_eV": -677237.8924766011,
+      "internal_kcal_mol": -0.0016425409661128983,
+      "readout_kcal_mol": 46.5241156559099,
+      "total_kcal_mol": 46.522473114943786
+    },
+    {
+      "id": "Lopinavir-299",
+      "model": "omol",
+      "regime": "bf16_raw",
+      "group": "ladder",
+      "N": 991,
+      "full_node_readout_eV": -1.4888880342567833e+27,
+      "internal_kcal_mol": -3.4334573728414893e+28,
+      "readout_kcal_mol": -1.172802983785813e+25,
+      "total_kcal_mol": -3.4346301758252753e+28
+    },
+    {
+      "id": "Venetoclax-299",
+      "model": "mp",
+      "regime": "fp32_raw",
+      "group": "ladder",
+      "N": 1008,
+      "full_node_readout_eV": -4937.797842777522,
+      "internal_kcal_mol": 0.0017803001598234306,
+      "readout_kcal_mol": 0.01105744672472316,
+      "total_kcal_mol": 0.012837746884546591
+    },
+    {
+      "id": "Venetoclax-299",
+      "model": "mp",
+      "regime": "bf16_raw",
+      "group": "ladder",
+      "N": 1008,
+      "full_node_readout_eV": -4926.278244084867,
+      "internal_kcal_mol": 265.6500369416799,
+      "readout_kcal_mol": 68588.48570928865,
+      "total_kcal_mol": 68854.13574623033
+    },
+    {
+      "id": "Venetoclax-299",
+      "model": "off",
+      "regime": "fp32_raw",
+      "group": "ladder",
+      "N": 1008,
+      "full_node_readout_eV": -717917.4923108392,
+      "internal_kcal_mol": -0.004104097350360592,
+      "readout_kcal_mol": 51.70891635939817,
+      "total_kcal_mol": 51.70481226204781
+    },
+    {
+      "id": "Venetoclax-299",
+      "model": "off",
+      "regime": "bf16_raw",
+      "group": "ladder",
+      "N": 1008,
+      "full_node_readout_eV": -717913.0074010664,
+      "internal_kcal_mol": 103.42037223599645,
+      "readout_kcal_mol": 4465098.744376254,
+      "total_kcal_mol": 4465202.164748491
+    },
+    {
+      "id": "Venetoclax-299",
+      "model": "omol",
+      "regime": "fp32_raw",
+      "group": "ladder",
+      "N": 1008,
+      "full_node_readout_eV": -717489.8138720188,
+      "internal_kcal_mol": -0.0007093521479149892,
+      "readout_kcal_mol": 57.683009082377964,
+      "total_kcal_mol": 57.68229973023005
+    },
+    {
+      "id": "Venetoclax-299",
+      "model": "omol",
+      "regime": "bf16_raw",
+      "group": "ladder",
+      "N": 1008,
+      "full_node_readout_eV": -7.2514491281663485e+28,
+      "internal_kcal_mol": -1.6722238946138074e+30,
+      "readout_kcal_mol": -1.2083059141548417e+28,
+      "total_kcal_mol": -1.6843069537553557e+30
+    },
+    {
+      "id": "Paclitaxel-299",
+      "model": "mp",
+      "regime": "fp32_raw",
+      "group": "ladder",
+      "N": 1010,
+      "full_node_readout_eV": -4954.545287627164,
+      "internal_kcal_mol": 0.0015497246583972616,
+      "readout_kcal_mol": 0.00843444526783286,
+      "total_kcal_mol": 0.009984169926230123
+    },
+    {
+      "id": "Paclitaxel-299",
+      "model": "mp",
+      "regime": "bf16_raw",
+      "group": "ladder",
+      "N": 1010,
+      "full_node_readout_eV": -4943.741522561196,
+      "internal_kcal_mol": 249.14229077918526,
+      "readout_kcal_mol": 69175.6828605164,
+      "total_kcal_mol": 69424.82515129559
+    },
+    {
+      "id": "Paclitaxel-299",
+      "model": "off",
+      "regime": "fp32_raw",
+      "group": "ladder",
+      "N": 1010,
+      "full_node_readout_eV": -702044.1650208647,
+      "internal_kcal_mol": -0.003832788878875762,
+      "readout_kcal_mol": 49.92656720446552,
+      "total_kcal_mol": 49.922734415586646
+    },
+    {
+      "id": "Paclitaxel-299",
+      "model": "off",
+      "regime": "bf16_raw",
+      "group": "ladder",
+      "N": 1010,
+      "full_node_readout_eV": -702040.5453411753,
+      "internal_kcal_mol": 83.46796382021952,
+      "readout_kcal_mol": 4099071.07385445,
+      "total_kcal_mol": 4099154.5418182705
+    },
+    {
+      "id": "Paclitaxel-299",
+      "model": "omol",
+      "regime": "fp32_raw",
+      "group": "ladder",
+      "N": 1010,
+      "full_node_readout_eV": -701616.8500699573,
+      "internal_kcal_mol": -0.0016530780254194355,
+      "readout_kcal_mol": 52.75261641665685,
+      "total_kcal_mol": 52.750963338631436
+    },
+    {
+      "id": "Paclitaxel-299",
+      "model": "omol",
+      "regime": "bf16_raw",
+      "group": "ladder",
+      "N": 1010,
+      "full_node_readout_eV": -9.338693789407621e+25,
+      "internal_kcal_mol": -2.1535539480613932e+27,
+      "readout_kcal_mol": 6.2667071544382975e+25,
+      "total_kcal_mol": -2.09088687651701e+27
+    },
+    {
+      "id": "Rivaroxaban-499",
+      "model": "mp",
+      "regime": "fp32_raw",
+      "group": "ladder",
+      "N": 1544,
+      "full_node_readout_eV": -7381.708485889763,
+      "internal_kcal_mol": 0.003194512845362983,
+      "readout_kcal_mol": 1.1257680025191386,
+      "total_kcal_mol": 1.1289625153645015
+    },
+    {
+      "id": "Rivaroxaban-499",
+      "model": "mp",
+      "regime": "bf16_raw",
+      "group": "ladder",
+      "N": 1544,
+      "full_node_readout_eV": -7359.827795307667,
+      "internal_kcal_mol": 504.5839062482588,
+      "readout_kcal_mol": 126552.31535989302,
+      "total_kcal_mol": 127056.89926614128
+    },
+    {
+      "id": "Rivaroxaban-499",
+      "model": "off",
+      "regime": "fp32_raw",
+      "group": "ladder",
+      "N": 1544,
+      "full_node_readout_eV": -1096588.4745863902,
+      "internal_kcal_mol": -0.005705002838056908,
+      "readout_kcal_mol": 88.7735710791155,
+      "total_kcal_mol": 88.76786607627744
+    },
+    {
+      "id": "Rivaroxaban-499",
+      "model": "off",
+      "regime": "bf16_raw",
+      "group": "ladder",
+      "N": 1544,
+      "full_node_readout_eV": -1096575.2715276706,
+      "internal_kcal_mol": 304.46406211177674,
+      "readout_kcal_mol": 13197257.997918306,
+      "total_kcal_mol": 13197562.46198042
+    },
+    {
+      "id": "Rivaroxaban-499",
+      "model": "omol",
+      "regime": "fp32_raw",
+      "group": "ladder",
+      "N": 1544,
+      "full_node_readout_eV": -1095936.728284561,
+      "internal_kcal_mol": -0.003585843162348084,
+      "readout_kcal_mol": 126.33224315041804,
+      "total_kcal_mol": 126.3286573072557
+    },
+    {
+      "id": "Rivaroxaban-499",
+      "model": "omol",
+      "regime": "bf16_raw",
+      "group": "ladder",
+      "N": 1544,
+      "full_node_readout_eV": -9.470958952620607e+29,
+      "internal_kcal_mol": -2.18405501928737e+31,
+      "readout_kcal_mol": 1.4439282246572757e+29,
+      "total_kcal_mol": -2.1696157370407975e+31
+    },
+    {
+      "id": "Lorlatinib-499",
+      "model": "mp",
+      "regime": "fp32_raw",
+      "group": "ladder",
+      "N": 1546,
+      "full_node_readout_eV": -7410.743526965384,
+      "internal_kcal_mol": 0.002920346427249161,
+      "readout_kcal_mol": 1.1343720513623483,
+      "total_kcal_mol": 1.1372923977895975
+    },
+    {
+      "id": "Lorlatinib-499",
+      "model": "mp",
+      "regime": "bf16_raw",
+      "group": "ladder",
+      "N": 1546,
+      "full_node_readout_eV": -7390.233361303811,
+      "internal_kcal_mol": 472.97857659906083,
+      "readout_kcal_mol": 126884.51560357424,
+      "total_kcal_mol": 127357.49418017331
+    },
+    {
+      "id": "Lorlatinib-499",
+      "model": "off",
+      "regime": "fp32_raw",
+      "group": "ladder",
+      "N": 1546,
+      "full_node_readout_eV": -1076371.1987973324,
+      "internal_kcal_mol": -0.005934450324632991,
+      "readout_kcal_mol": 105.47427215034756,
+      "total_kcal_mol": 105.46833770002291
+    },
+    {
+      "id": "Lorlatinib-499",
+      "model": "off",
+      "regime": "bf16_raw",
+      "group": "ladder",
+      "N": 1546,
+      "full_node_readout_eV": -1076361.4631708732,
+      "internal_kcal_mol": 224.5029451712916,
+      "readout_kcal_mol": 12731116.503467415,
+      "total_kcal_mol": 12731341.006412586
+    },
+    {
+      "id": "Lorlatinib-499",
+      "model": "omol",
+      "regime": "fp32_raw",
+      "group": "ladder",
+      "N": 1546,
+      "full_node_readout_eV": -1075719.6056990465,
+      "internal_kcal_mol": -0.0035747450214122308,
+      "readout_kcal_mol": 140.8007649015225,
+      "total_kcal_mol": 140.7971901565011
+    },
+    {
+      "id": "Lorlatinib-499",
+      "model": "omol",
+      "regime": "bf16_raw",
+      "group": "ladder",
+      "N": 1546,
+      "full_node_readout_eV": -2.407687112524989e+27,
+      "internal_kcal_mol": -5.552258381954753e+28,
+      "readout_kcal_mol": 2.1165631275088565e+26,
+      "total_kcal_mol": -5.531092750679664e+28
+    },
+    {
+      "id": "Finasteride-501",
+      "model": "mp",
+      "regime": "fp32_raw",
+      "group": "ladder",
+      "N": 1566,
+      "full_node_readout_eV": -7488.80480971748,
+      "internal_kcal_mol": 0.002410527444645092,
+      "readout_kcal_mol": 1.1626018134385638,
+      "total_kcal_mol": 1.165012340883209
+    },
+    {
+      "id": "Finasteride-501",
+      "model": "mp",
+      "regime": "bf16_raw",
+      "group": "ladder",
+      "N": 1566,
+      "full_node_readout_eV": -7466.609607053939,
+      "internal_kcal_mol": 511.83594316031105,
+      "readout_kcal_mol": 128645.79367181819,
+      "total_kcal_mol": 129157.62961497849
+    },
+    {
+      "id": "Finasteride-501",
+      "model": "off",
+      "regime": "fp32_raw",
+      "group": "ladder",
+      "N": 1566,
+      "full_node_readout_eV": -1074208.4655360952,
+      "internal_kcal_mol": -0.006274809420939081,
+      "readout_kcal_mol": 97.21257175510598,
+      "total_kcal_mol": 97.20629694568504
+    },
+    {
+      "id": "Finasteride-501",
+      "model": "off",
+      "regime": "bf16_raw",
+      "group": "ladder",
+      "N": 1566,
+      "full_node_readout_eV": -1074194.5012659803,
+      "internal_kcal_mol": 322.017444094884,
+      "readout_kcal_mol": 12681145.174812503,
+      "total_kcal_mol": 12681467.192256598
+    },
+    {
+      "id": "Finasteride-501",
+      "model": "omol",
+      "regime": "fp32_raw",
+      "group": "ladder",
+      "N": 1566,
+      "full_node_readout_eV": -1073555.9178968193,
+      "internal_kcal_mol": -0.002812119649324267,
+      "readout_kcal_mol": 142.2350796158125,
+      "total_kcal_mol": 142.2322674961632
+    },
+    {
+      "id": "Finasteride-501",
+      "model": "omol",
+      "regime": "bf16_raw",
+      "group": "ladder",
+      "N": 1566,
+      "full_node_readout_eV": 4.176984465454008e+27,
+      "internal_kcal_mol": 9.632355005335482e+28,
+      "readout_kcal_mol": -4.8820973203442305e+27,
+      "total_kcal_mol": 9.144145273301058e+28
+    },
+    {
+      "id": "Lopinavir-499",
+      "model": "mp",
+      "regime": "fp32_raw",
+      "group": "ladder",
+      "N": 1591,
+      "full_node_readout_eV": -7655.04190414829,
+      "internal_kcal_mol": 0.0028106355263333256,
+      "readout_kcal_mol": 1.2478334439553807,
+      "total_kcal_mol": 1.250644079481714
+    },
+    {
+      "id": "Lopinavir-499",
+      "model": "mp",
+      "regime": "bf16_raw",
+      "group": "ladder",
+      "N": 1591,
+      "full_node_readout_eV": -7633.658589061925,
+      "internal_kcal_mol": 493.11377096183804,
+      "readout_kcal_mol": 129546.28458915034,
+      "total_kcal_mol": 130039.39836011217
+    },
+    {
+      "id": "Lopinavir-499",
+      "model": "off",
+      "regime": "fp32_raw",
+      "group": "ladder",
+      "N": 1591,
+      "full_node_readout_eV": -1093883.2371509003,
+      "internal_kcal_mol": -0.005951578079633171,
+      "readout_kcal_mol": 86.18074708657981,
+      "total_kcal_mol": 86.17479550850018
+    },
+    {
+      "id": "Lopinavir-499",
+      "model": "off",
+      "regime": "bf16_raw",
+      "group": "ladder",
+      "N": 1591,
+      "full_node_readout_eV": -1093871.4822859692,
+      "internal_kcal_mol": 271.06767340816964,
+      "readout_kcal_mol": 13134907.136786139,
+      "total_kcal_mol": 13135178.204459548
+    },
+    {
+      "id": "Lopinavir-499",
+      "model": "omol",
+      "regime": "fp32_raw",
+      "group": "ladder",
+      "N": 1591,
+      "full_node_readout_eV": -1093217.8285609614,
+      "internal_kcal_mol": -0.0028024550853743223,
+      "readout_kcal_mol": 134.40980883428344,
+      "total_kcal_mol": 134.40700637919807
+    },
+    {
+      "id": "Lopinavir-499",
+      "model": "omol",
+      "regime": "bf16_raw",
+      "group": "ladder",
+      "N": 1591,
+      "full_node_readout_eV": -2.1489584418752906e+27,
+      "internal_kcal_mol": -4.955615893487768e+28,
+      "readout_kcal_mol": -1.7907023454026537e+26,
+      "total_kcal_mol": -4.973522916941795e+28
+    },
+    {
+      "id": "Venetoclax-499",
+      "model": "mp",
+      "regime": "fp32_raw",
+      "group": "ladder",
+      "N": 1608,
+      "full_node_readout_eV": -7779.321191106151,
+      "internal_kcal_mol": 0.0028390687867306725,
+      "readout_kcal_mol": 1.270124815530517,
+      "total_kcal_mol": 1.2729638843172475
+    },
+    {
+      "id": "Venetoclax-499",
+      "model": "mp",
+      "regime": "bf16_raw",
+      "group": "ladder",
+      "N": 1608,
+      "full_node_readout_eV": -7757.825921658586,
+      "internal_kcal_mol": 495.6955282964051,
+      "readout_kcal_mol": 129457.90117917677,
+      "total_kcal_mol": 129953.59670747317
+    },
+    {
+      "id": "Venetoclax-499",
+      "model": "off",
+      "regime": "fp32_raw",
+      "group": "ladder",
+      "N": 1608,
+      "full_node_readout_eV": -1134152.4172540798,
+      "internal_kcal_mol": -0.005870401111655828,
+      "readout_kcal_mol": 61.50834028437414,
+      "total_kcal_mol": 61.502469883262485
+    },
+    {
+      "id": "Venetoclax-499",
+      "model": "off",
+      "regime": "bf16_raw",
+      "group": "ladder",
+      "N": 1608,
+      "full_node_readout_eV": -1134139.9694243565,
+      "internal_kcal_mol": 287.0479023217903,
+      "readout_kcal_mol": 14063520.510507585,
+      "total_kcal_mol": 14063807.558409909
+    },
+    {
+      "id": "Venetoclax-499",
+      "model": "omol",
+      "regime": "fp32_raw",
+      "group": "ladder",
+      "N": 1608,
+      "full_node_readout_eV": -1133473.7017936194,
+      "internal_kcal_mol": -0.003153461309631935,
+      "readout_kcal_mol": 117.07364208708289,
+      "total_kcal_mol": 117.07048862577325
+    },
+    {
+      "id": "Venetoclax-499",
+      "model": "omol",
+      "regime": "bf16_raw",
+      "group": "ladder",
+      "N": 1608,
+      "full_node_readout_eV": -7.330593974444998e+28,
+      "internal_kcal_mol": -1.6904751297453653e+30,
+      "readout_kcal_mol": -8.105611753679943e+27,
+      "total_kcal_mol": -1.6985807414990453e+30
+    },
+    {
+      "id": "Paclitaxel-499",
+      "model": "mp",
+      "regime": "fp32_raw",
+      "group": "ladder",
+      "N": 1610,
+      "full_node_readout_eV": -7796.533258952541,
+      "internal_kcal_mol": 0.0025496483183683983,
+      "readout_kcal_mol": 1.2736711562768341,
+      "total_kcal_mol": 1.2762208045952026
+    },
+    {
+      "id": "Paclitaxel-499",
+      "model": "mp",
+      "regime": "bf16_raw",
+      "group": "ladder",
+      "N": 1610,
+      "full_node_readout_eV": -7775.5811923224155,
+      "internal_kcal_mol": 483.16868432263385,
+      "readout_kcal_mol": 135770.8476922041,
+      "total_kcal_mol": 136254.0163765267
+    },
+    {
+      "id": "Paclitaxel-499",
+      "model": "off",
+      "regime": "fp32_raw",
+      "group": "ladder",
+      "N": 1610,
+      "full_node_readout_eV": -1118281.0440704362,
+      "internal_kcal_mol": -0.005897880688486838,
+      "readout_kcal_mol": 78.84563732917465,
+      "total_kcal_mol": 78.83973944848617
+    },
+    {
+      "id": "Paclitaxel-499",
+      "model": "off",
+      "regime": "bf16_raw",
+      "group": "ladder",
+      "N": 1610,
+      "full_node_readout_eV": -1118268.5542394654,
+      "internal_kcal_mol": 288.0164466169653,
+      "readout_kcal_mol": 13697516.981496792,
+      "total_kcal_mol": 13697804.997943409
+    },
+    {
+      "id": "Paclitaxel-499",
+      "model": "omol",
+      "regime": "fp32_raw",
+      "group": "ladder",
+      "N": 1610,
+      "full_node_readout_eV": -1117603.2391584548,
+      "internal_kcal_mol": -0.0028645338011461354,
+      "readout_kcal_mol": 120.81786413949463,
+      "total_kcal_mol": 120.81499960569349
+    },
+    {
+      "id": "Paclitaxel-499",
+      "model": "omol",
+      "regime": "bf16_raw",
+      "group": "ladder",
+      "N": 1610,
+      "full_node_readout_eV": -5.991248387096603e+26,
+      "internal_kcal_mol": -1.3816146999576034e+28,
+      "readout_kcal_mol": -1.7885582724448805e+26,
+      "total_kcal_mol": -1.3995002826820522e+28
+    },
+    {
+      "id": "Rivaroxaban-700",
+      "model": "mp",
+      "regime": "fp32_raw",
+      "group": "ladder",
+      "N": 2147,
+      "full_node_readout_eV": -10239.348635145898,
+      "internal_kcal_mol": 0.004598905910265781,
+      "readout_kcal_mol": 4.211306196468168,
+      "total_kcal_mol": 4.215905102378435
+    },
+    {
+      "id": "Rivaroxaban-700",
+      "model": "mp",
+      "regime": "bf16_raw",
+      "group": "ladder",
+      "N": 2147,
+      "full_node_readout_eV": -10205.864036464567,
+      "internal_kcal_mol": 772.1777883858193,
+      "readout_kcal_mol": 193105.8921399917,
+      "total_kcal_mol": 193878.0699283775
+    },
+    {
+      "id": "Rivaroxaban-700",
+      "model": "off",
+      "regime": "fp32_raw",
+      "group": "ladder",
+      "N": 2147,
+      "full_node_readout_eV": -1514906.3563186117,
+      "internal_kcal_mol": -0.008735536263447738,
+      "readout_kcal_mol": -127.26381611795395,
+      "total_kcal_mol": -127.2725516542174
+    },
+    {
+      "id": "Rivaroxaban-700",
+      "model": "off",
+      "regime": "bf16_raw",
+      "group": "ladder",
+      "N": 2147,
+      "full_node_readout_eV": -1514885.1392985769,
+      "internal_kcal_mol": 489.26736979921446,
+      "readout_kcal_mol": 22843712.711669214,
+      "total_kcal_mol": 22844201.979039013
+    },
+    {
+      "id": "Rivaroxaban-700",
+      "model": "omol",
+      "regime": "fp32_raw",
+      "group": "ladder",
+      "N": 2147,
+      "full_node_readout_eV": -1514003.4105867622,
+      "internal_kcal_mol": -0.0033324544031871103,
+      "readout_kcal_mol": -42.41787694959173,
+      "total_kcal_mol": -42.421209403994915
+    },
+    {
+      "id": "Rivaroxaban-700",
+      "model": "omol",
+      "regime": "bf16_raw",
+      "group": "ladder",
+      "N": 2147,
+      "full_node_readout_eV": -2.9914486539277997e+29,
+      "internal_kcal_mol": -6.898444476674294e+30,
+      "readout_kcal_mol": 1.8478784215975978e+28,
+      "total_kcal_mol": -6.879965692458317e+30
+    },
+    {
+      "id": "Lorlatinib-700",
+      "model": "mp",
+      "regime": "fp32_raw",
+      "group": "ladder",
+      "N": 2149,
+      "full_node_readout_eV": -10265.76184639141,
+      "internal_kcal_mol": 0.0040570189690600994,
+      "readout_kcal_mol": 4.236715934108102,
+      "total_kcal_mol": 4.240772953077163
+    },
+    {
+      "id": "Lorlatinib-700",
+      "model": "mp",
+      "regime": "bf16_raw",
+      "group": "ladder",
+      "N": 2149,
+      "full_node_readout_eV": -10235.493723554462,
+      "internal_kcal_mol": 698.0035514434477,
+      "readout_kcal_mol": 188439.12185963086,
+      "total_kcal_mol": 189137.12541107432
+    },
+    {
+      "id": "Lorlatinib-700",
+      "model": "off",
+      "regime": "fp32_raw",
+      "group": "ladder",
+      "N": 2149,
+      "full_node_readout_eV": -1494686.7047427725,
+      "internal_kcal_mol": -0.008683739569878227,
+      "readout_kcal_mol": -116.346395612432,
+      "total_kcal_mol": -116.3550793520019
+    },
+    {
+      "id": "Lorlatinib-700",
+      "model": "off",
+      "regime": "bf16_raw",
+      "group": "ladder",
+      "N": 2149,
+      "full_node_readout_eV": -1494670.2840667795,
+      "internal_kcal_mol": 378.66110040731326,
+      "readout_kcal_mol": 22377547.075707313,
+      "total_kcal_mol": 22377925.73680772
+    },
+    {
+      "id": "Lorlatinib-700",
+      "model": "omol",
+      "regime": "fp32_raw",
+      "group": "ladder",
+      "N": 2149,
+      "full_node_readout_eV": -1493783.1678218935,
+      "internal_kcal_mol": -0.003142148400608305,
+      "readout_kcal_mol": -33.60332542340055,
+      "total_kcal_mol": -33.606467571801154
+    },
+    {
+      "id": "Lorlatinib-700",
+      "model": "omol",
+      "regime": "bf16_raw",
+      "group": "ladder",
+      "N": 2149,
+      "full_node_readout_eV": -1.2107971914190056e+28,
+      "internal_kcal_mol": -2.7921646545897164e+29,
+      "readout_kcal_mol": 8.776044570272385e+26,
+      "total_kcal_mol": -2.783388610019444e+29
+    },
+    {
+      "id": "Finasteride-700",
+      "model": "mp",
+      "regime": "fp32_raw",
+      "group": "ladder",
+      "N": 2163,
+      "full_node_readout_eV": -10317.45708790612,
+      "internal_kcal_mol": 0.003550940663483297,
+      "readout_kcal_mol": 4.302639173150188,
+      "total_kcal_mol": 4.3061901138136705
+    },
+    {
+      "id": "Finasteride-700",
+      "model": "mp",
+      "regime": "bf16_raw",
+      "group": "ladder",
+      "N": 2163,
+      "full_node_readout_eV": -10284.416767919478,
+      "internal_kcal_mol": 761.9314303315655,
+      "readout_kcal_mol": 194732.87677828848,
+      "total_kcal_mol": 195494.80820862003
+    },
+    {
+      "id": "Finasteride-700",
+      "model": "off",
+      "regime": "fp32_raw",
+      "group": "ladder",
+      "N": 2163,
+      "full_node_readout_eV": -1488363.8150425407,
+      "internal_kcal_mol": -0.009001644662607278,
+      "readout_kcal_mol": -116.68539101191875,
+      "total_kcal_mol": -116.69439265658136
+    },
+    {
+      "id": "Finasteride-700",
+      "model": "off",
+      "regime": "bf16_raw",
+      "group": "ladder",
+      "N": 2163,
+      "full_node_readout_eV": -1488342.0575416537,
+      "internal_kcal_mol": 501.73088823282546,
+      "readout_kcal_mol": 22231614.705241658,
+      "total_kcal_mol": 22232116.43612989
+    },
+    {
+      "id": "Finasteride-700",
+      "model": "omol",
+      "regime": "fp32_raw",
+      "group": "ladder",
+      "N": 2163,
+      "full_node_readout_eV": -1487461.5012925589,
+      "internal_kcal_mol": -0.0024626221708832848,
+      "readout_kcal_mol": -28.795877673029903,
+      "total_kcal_mol": -28.798340295200784
+    },
+    {
+      "id": "Finasteride-700",
+      "model": "omol",
+      "regime": "bf16_raw",
+      "group": "ladder",
+      "N": 2163,
+      "full_node_readout_eV": -1.4672411409377154e+28,
+      "internal_kcal_mol": -3.383538450964622e+29,
+      "readout_kcal_mol": -4.2170607520847306e+27,
+      "total_kcal_mol": -3.4257090584854694e+29
+    },
+    {
+      "id": "Lopinavir-700",
+      "model": "mp",
+      "regime": "fp32_raw",
+      "group": "ladder",
+      "N": 2194,
+      "full_node_readout_eV": -10511.21869304267,
+      "internal_kcal_mol": 0.003909972964136824,
+      "readout_kcal_mol": 4.502699780948057,
+      "total_kcal_mol": 4.506609753912194
+    },
+    {
+      "id": "Lopinavir-700",
+      "model": "mp",
+      "regime": "bf16_raw",
+      "group": "ladder",
+      "N": 2194,
+      "full_node_readout_eV": -10478.079107562577,
+      "internal_kcal_mol": 764.2209060235587,
+      "readout_kcal_mol": 198091.93012874803,
+      "total_kcal_mol": 198856.15103477158
+    },
+    {
+      "id": "Lopinavir-700",
+      "model": "off",
+      "regime": "fp32_raw",
+      "group": "ladder",
+      "N": 2194,
+      "full_node_readout_eV": -1512200.6662351976,
+      "internal_kcal_mol": -0.008620227277120505,
+      "readout_kcal_mol": -128.76467530140295,
+      "total_kcal_mol": -128.77329552868008
+    },
+    {
+      "id": "Lopinavir-700",
+      "model": "off",
+      "regime": "bf16_raw",
+      "group": "ladder",
+      "N": 2194,
+      "full_node_readout_eV": -1512182.2406818757,
+      "internal_kcal_mol": 424.89473345659815,
+      "readout_kcal_mol": 22781382.388837464,
+      "total_kcal_mol": 22781807.28357092
+    },
+    {
+      "id": "Lopinavir-700",
+      "model": "omol",
+      "regime": "fp32_raw",
+      "group": "ladder",
+      "N": 2194,
+      "full_node_readout_eV": -1511283.5160623556,
+      "internal_kcal_mol": -0.005340557500706678,
+      "readout_kcal_mol": -42.86812046281761,
+      "total_kcal_mol": -42.87346102031832
+    },
+    {
+      "id": "Lopinavir-700",
+      "model": "omol",
+      "regime": "bf16_raw",
+      "group": "ladder",
+      "N": 2194,
+      "full_node_readout_eV": -8.279468001583288e+28,
+      "internal_kcal_mol": -1.9092906786259115e+30,
+      "readout_kcal_mol": -3.396879028475551e+27,
+      "total_kcal_mol": -1.9126875576543872e+30
+    },
+    {
+      "id": "Venetoclax-696",
+      "model": "mp",
+      "regime": "fp32_raw",
+      "group": "ladder",
+      "N": 2199,
+      "full_node_readout_eV": -10582.414399473282,
+      "internal_kcal_mol": 0.004085851375109641,
+      "readout_kcal_mol": 4.5568241691406675,
+      "total_kcal_mol": 4.560910020515777
+    },
+    {
+      "id": "Venetoclax-696",
+      "model": "mp",
+      "regime": "bf16_raw",
+      "group": "ladder",
+      "N": 2199,
+      "full_node_readout_eV": -10548.815135045263,
+      "internal_kcal_mol": 774.8215302673359,
+      "readout_kcal_mol": 200461.0792044403,
+      "total_kcal_mol": 201235.90073470763
+    },
+    {
+      "id": "Venetoclax-696",
+      "model": "off",
+      "regime": "fp32_raw",
+      "group": "ladder",
+      "N": 2199,
+      "full_node_readout_eV": -1544148.6654565423,
+      "internal_kcal_mol": -0.008429319923895926,
+      "readout_kcal_mol": -140.31290543424203,
+      "total_kcal_mol": -140.32133475416595
+    },
+    {
+      "id": "Venetoclax-696",
+      "model": "off",
+      "regime": "bf16_raw",
+      "group": "ladder",
+      "N": 2199,
+      "full_node_readout_eV": -1544128.761079797,
+      "internal_kcal_mol": 458.9974026519752,
+      "readout_kcal_mol": 23518086.650495574,
+      "total_kcal_mol": 23518545.647898227
+    },
+    {
+      "id": "Venetoclax-696",
+      "model": "omol",
+      "regime": "fp32_raw",
+      "group": "ladder",
+      "N": 2199,
+      "full_node_readout_eV": -1543222.120020153,
+      "internal_kcal_mol": -0.003240968566996492,
+      "readout_kcal_mol": -57.766207576458314,
+      "total_kcal_mol": -57.769448545025305
+    },
+    {
+      "id": "Venetoclax-696",
+      "model": "omol",
+      "regime": "bf16_raw",
+      "group": "ladder",
+      "N": 2199,
+      "full_node_readout_eV": -8.475692596425663e+28,
+      "internal_kcal_mol": -1.954541145174976e+30,
+      "readout_kcal_mol": -9.677757104795102e+26,
+      "total_kcal_mol": -1.9555089208854554e+30
+    },
+    {
+      "id": "Paclitaxel-695",
+      "model": "mp",
+      "regime": "fp32_raw",
+      "group": "ladder",
+      "N": 2198,
+      "full_node_readout_eV": -10582.377834649342,
+      "internal_kcal_mol": 0.003877614544280561,
+      "readout_kcal_mol": 4.56938181489788,
+      "total_kcal_mol": 4.57325942944216
+    },
+    {
+      "id": "Paclitaxel-695",
+      "model": "mp",
+      "regime": "bf16_raw",
+      "group": "ladder",
+      "N": 2198,
+      "full_node_readout_eV": -10548.98272103216,
+      "internal_kcal_mol": 770.1134924925216,
+      "readout_kcal_mol": 191978.66222743908,
+      "total_kcal_mol": 192748.7757199316
+    },
+    {
+      "id": "Paclitaxel-695",
+      "model": "off",
+      "regime": "fp32_raw",
+      "group": "ladder",
+      "N": 2198,
+      "full_node_readout_eV": -1526193.149459967,
+      "internal_kcal_mol": -0.008066963206199321,
+      "readout_kcal_mol": -117.6212473947353,
+      "total_kcal_mol": -117.62931435794151
+    },
+    {
+      "id": "Paclitaxel-695",
+      "model": "off",
+      "regime": "bf16_raw",
+      "group": "ladder",
+      "N": 2198,
+      "full_node_readout_eV": -1526172.3932722895,
+      "internal_kcal_mol": 478.64099175239954,
+      "readout_kcal_mol": 23104002.97180636,
+      "total_kcal_mol": 23104481.61279811
+    },
+    {
+      "id": "Paclitaxel-695",
+      "model": "omol",
+      "regime": "fp32_raw",
+      "group": "ladder",
+      "N": 2198,
+      "full_node_readout_eV": -1525269.9076981382,
+      "internal_kcal_mol": -0.005042658055354012,
+      "readout_kcal_mol": -51.13219564008216,
+      "total_kcal_mol": -51.13723829813752
+    },
+    {
+      "id": "Paclitaxel-695",
+      "model": "omol",
+      "regime": "bf16_raw",
+      "group": "ladder",
+      "N": 2198,
+      "full_node_readout_eV": -1.25180440432342e+27,
+      "internal_kcal_mol": -2.886729534047979e+28,
+      "readout_kcal_mol": -1.26336013889417e+26,
+      "total_kcal_mol": -2.8993631354369208e+28
+    },
+    {
+      "id": "Rivaroxaban-146",
+      "model": "mp",
+      "regime": "fp32_raw",
+      "group": "bracket",
+      "N": 485,
+      "full_node_readout_eV": -2369.7122714352067,
+      "internal_kcal_mol": 0.0011362536077123744,
+      "readout_kcal_mol": 0.1095815084806922,
+      "total_kcal_mol": 0.11071776208840457
+    },
+    {
+      "id": "Rivaroxaban-146",
+      "model": "mp",
+      "regime": "bf16_raw",
+      "group": "bracket",
+      "N": 485,
+      "full_node_readout_eV": -2365.0831121634897,
+      "internal_kcal_mol": 106.7520850545928,
+      "readout_kcal_mol": 14507.00119748083,
+      "total_kcal_mol": 14613.753282535421
+    },
+    {
+      "id": "Rivaroxaban-146",
+      "model": "off",
+      "regime": "fp32_raw",
+      "group": "bracket",
+      "N": 485,
+      "full_node_readout_eV": -361935.0728199027,
+      "internal_kcal_mol": -0.0019196750219786678,
+      "readout_kcal_mol": -6.247796468047781,
+      "total_kcal_mol": -6.24971614306976
+    },
+    {
+      "id": "Rivaroxaban-146",
+      "model": "off",
+      "regime": "bf16_raw",
+      "group": "bracket",
+      "N": 485,
+      "full_node_readout_eV": -361932.66761906364,
+      "internal_kcal_mol": 55.463329315966384,
+      "readout_kcal_mol": 81465.250599096,
+      "total_kcal_mol": 81520.71392841198
+    },
+    {
+      "id": "Rivaroxaban-146",
+      "model": "omol",
+      "regime": "fp32_raw",
+      "group": "bracket",
+      "N": 485,
+      "full_node_readout_eV": -361726.471505641,
+      "internal_kcal_mol": -0.00050500702389834,
+      "readout_kcal_mol": 9.43189414741032,
+      "total_kcal_mol": 9.431389140386422
+    },
+    {
+      "id": "Rivaroxaban-146",
+      "model": "omol",
+      "regime": "bf16_raw",
+      "group": "bracket",
+      "N": 485,
+      "full_node_readout_eV": -9.86016661073592e+25,
+      "internal_kcal_mol": -2.273808437447484e+27,
+      "readout_kcal_mol": -1.222788087778041e+25,
+      "total_kcal_mol": -2.2860363183252645e+27
+    },
+    {
+      "id": "Rivaroxaban-151",
+      "model": "mp",
+      "regime": "fp32_raw",
+      "group": "bracket",
+      "N": 500,
+      "full_node_readout_eV": -2440.910460497016,
+      "internal_kcal_mol": 0.0011194876236834887,
+      "readout_kcal_mol": 0.08583633471175099,
+      "total_kcal_mol": 0.08695582233543447
+    },
+    {
+      "id": "Rivaroxaban-151",
+      "model": "mp",
+      "regime": "bf16_raw",
+      "group": "bracket",
+      "N": 500,
+      "full_node_readout_eV": -2435.972219141895,
+      "internal_kcal_mol": 113.87967045653556,
+      "readout_kcal_mol": 15034.836543756503,
+      "total_kcal_mol": 15148.716214213038
+    },
+    {
+      "id": "Rivaroxaban-151",
+      "model": "off",
+      "regime": "fp32_raw",
+      "group": "bracket",
+      "N": 500,
+      "full_node_readout_eV": -372341.0146173387,
+      "internal_kcal_mol": -0.0018586862542523206,
+      "readout_kcal_mol": -3.266126759862644,
+      "total_kcal_mol": -3.2679854461168962
+    },
+    {
+      "id": "Rivaroxaban-151",
+      "model": "off",
+      "regime": "bf16_raw",
+      "group": "bracket",
+      "N": 500,
+      "full_node_readout_eV": -372338.57135714585,
+      "internal_kcal_mol": 56.34105985409708,
+      "readout_kcal_mol": 85291.08168641935,
+      "total_kcal_mol": 85347.42274627344
+    },
+    {
+      "id": "Rivaroxaban-151",
+      "model": "omol",
+      "regime": "fp32_raw",
+      "group": "bracket",
+      "N": 500,
+      "full_node_readout_eV": -372126.1426808378,
+      "internal_kcal_mol": -0.0005443713297866854,
+      "readout_kcal_mol": 9.776077361333742,
+      "total_kcal_mol": 9.775532990003954
+    },
+    {
+      "id": "Rivaroxaban-151",
+      "model": "omol",
+      "regime": "bf16_raw",
+      "group": "bracket",
+      "N": 500,
+      "full_node_readout_eV": -9.951538529256395e+25,
+      "internal_kcal_mol": -2.2948793024216526e+27,
+      "readout_kcal_mol": -1.903550759050542e+25,
+      "total_kcal_mol": -2.313914810012158e+27
+    },
+    {
+      "id": "Lorlatinib-156",
+      "model": "mp",
+      "regime": "fp32_raw",
+      "group": "bracket",
+      "N": 517,
+      "full_node_readout_eV": -2535.5527635700278,
+      "internal_kcal_mol": 0.0014838213718138937,
+      "readout_kcal_mol": 0.05697341893627022,
+      "total_kcal_mol": 0.058457240308084114
+    },
+    {
+      "id": "Lorlatinib-156",
+      "model": "mp",
+      "regime": "bf16_raw",
+      "group": "bracket",
+      "N": 517,
+      "full_node_readout_eV": -2531.0559546164445,
+      "internal_kcal_mol": 103.70036178063404,
+      "readout_kcal_mol": 15936.128895066611,
+      "total_kcal_mol": 16039.829256847246
+    },
+    {
+      "id": "Lorlatinib-156",
+      "model": "off",
+      "regime": "fp32_raw",
+      "group": "bracket",
+      "N": 517,
+      "full_node_readout_eV": -362523.67729632073,
+      "internal_kcal_mol": -0.0023270914267913413,
+      "readout_kcal_mol": -4.559155152022591,
+      "total_kcal_mol": -4.561482243449381
+    },
+    {
+      "id": "Lorlatinib-156",
+      "model": "off",
+      "regime": "bf16_raw",
+      "group": "bracket",
+      "N": 517,
+      "full_node_readout_eV": -362523.1823634308,
+      "internal_kcal_mol": 11.411096489943136,
+      "readout_kcal_mol": 95082.84410626066,
+      "total_kcal_mol": 95094.2552027506
+    },
+    {
+      "id": "Lorlatinib-156",
+      "model": "omol",
+      "regime": "fp32_raw",
+      "group": "bracket",
+      "N": 517,
+      "full_node_readout_eV": -362303.0027882918,
+      "internal_kcal_mol": -0.0005374584819613776,
+      "readout_kcal_mol": 8.712004972404007,
+      "total_kcal_mol": 8.711467513922045
+    },
+    {
+      "id": "Lorlatinib-156",
+      "model": "omol",
+      "regime": "bf16_raw",
+      "group": "bracket",
+      "N": 517,
+      "full_node_readout_eV": -5.26464405341771e+26,
+      "internal_kcal_mol": -1.2140557600502315e+28,
+      "readout_kcal_mol": 4.129220839054849e+25,
+      "total_kcal_mol": -1.2099265392111766e+28
+    },
+    {
+      "id": "Lorlatinib-158",
+      "model": "mp",
+      "regime": "fp32_raw",
+      "group": "bracket",
+      "N": 523,
+      "full_node_readout_eV": -2563.8293196538575,
+      "internal_kcal_mol": 0.0014291494599825514,
+      "readout_kcal_mol": 0.050069438662988124,
+      "total_kcal_mol": 0.05149858812297067
+    },
+    {
+      "id": "Lorlatinib-158",
+      "model": "mp",
+      "regime": "bf16_raw",
+      "group": "bracket",
+      "N": 523,
+      "full_node_readout_eV": -2559.3187263140567,
+      "internal_kcal_mol": 104.01818260640876,
+      "readout_kcal_mol": 16218.915128335359,
+      "total_kcal_mol": 16322.933310941768
+    },
+    {
+      "id": "Lorlatinib-158",
+      "model": "off",
+      "regime": "fp32_raw",
+      "group": "bracket",
+      "N": 523,
+      "full_node_readout_eV": -366685.8965361997,
+      "internal_kcal_mol": -0.0023418567328259794,
+      "readout_kcal_mol": -5.268500393801257,
+      "total_kcal_mol": -5.270842250534083
+    },
+    {
+      "id": "Lorlatinib-158",
+      "model": "off",
+      "regime": "bf16_raw",
+      "group": "bracket",
+      "N": 523,
+      "full_node_readout_eV": -366684.6969836637,
+      "internal_kcal_mol": 27.65999677528325,
+      "readout_kcal_mol": 96593.64713974674,
+      "total_kcal_mol": 96621.30713652202
+    },
+    {
+      "id": "Lorlatinib-158",
+      "model": "omol",
+      "regime": "fp32_raw",
+      "group": "bracket",
+      "N": 523,
+      "full_node_readout_eV": -366462.8069342803,
+      "internal_kcal_mol": -0.0005108487158858624,
+      "readout_kcal_mol": 11.401925370440164,
+      "total_kcal_mol": 11.401414521724279
+    },
+    {
+      "id": "Lorlatinib-158",
+      "model": "omol",
+      "regime": "bf16_raw",
+      "group": "bracket",
+      "N": 523,
+      "full_node_readout_eV": -5.380074305474652e+26,
+      "internal_kcal_mol": -1.2406746085368266e+28,
+      "readout_kcal_mol": 2.869577638756622e+25,
+      "total_kcal_mol": -1.23780503089807e+28
+    },
+    {
+      "id": "Finasteride-2",
+      "model": "mp",
+      "regime": "fp32_raw",
+      "group": "bracket",
+      "N": 69,
+      "full_node_readout_eV": -400.12567947669055,
+      "internal_kcal_mol": 0.00014783753491298798,
+      "readout_kcal_mol": -0.007554713588645691,
+      "total_kcal_mol": -0.007406876053732703
+    },
+    {
+      "id": "Finasteride-2",
+      "model": "mp",
+      "regime": "bf16_raw",
+      "group": "bracket",
+      "N": 69,
+      "full_node_readout_eV": -399.9770235778215,
+      "internal_kcal_mol": 3.4282343037080203,
+      "readout_kcal_mol": -185.01423152757573,
+      "total_kcal_mol": -181.58599722386774
+    },
+    {
+      "id": "Finasteride-2",
+      "model": "off",
+      "regime": "fp32_raw",
+      "group": "bracket",
+      "N": 69,
+      "full_node_readout_eV": -35698.74323378174,
+      "internal_kcal_mol": -0.0003187925211792466,
+      "readout_kcal_mol": 0.47452915486217867,
+      "total_kcal_mol": 0.4742103623409994
+    },
+    {
+      "id": "Finasteride-2",
+      "model": "off",
+      "regime": "bf16_raw",
+      "group": "bracket",
+      "N": 69,
+      "full_node_readout_eV": -35699.34570537178,
+      "internal_kcal_mol": -13.893643711276454,
+      "readout_kcal_mol": 14466.935645059351,
+      "total_kcal_mol": 14453.042001348074
+    },
+    {
+      "id": "Finasteride-2",
+      "model": "omol",
+      "regime": "fp32_raw",
+      "group": "bracket",
+      "N": 69,
+      "full_node_readout_eV": -35672.48513524979,
+      "internal_kcal_mol": 0.00030238272918500065,
+      "readout_kcal_mol": -0.3427892831265168,
+      "total_kcal_mol": -0.3424869003973318
+    },
+    {
+      "id": "Finasteride-2",
+      "model": "omol",
+      "regime": "bf16_raw",
+      "group": "bracket",
+      "N": 69,
+      "full_node_readout_eV": 5.71621304408433e+22,
+      "internal_kcal_mol": 1.318190043131151e+24,
+      "readout_kcal_mol": 2.2267994609713626e+21,
+      "total_kcal_mol": 1.3204168425921222e+24
+    },
+    {
+      "id": "Finasteride-3",
+      "model": "mp",
+      "regime": "fp32_raw",
+      "group": "bracket",
+      "N": 72,
+      "full_node_readout_eV": -414.32498863291545,
+      "internal_kcal_mol": 0.00010551947176147352,
+      "readout_kcal_mol": -0.0047661444451458255,
+      "total_kcal_mol": -0.004660624973384352
+    },
+    {
+      "id": "Finasteride-3",
+      "model": "mp",
+      "regime": "bf16_raw",
+      "group": "bracket",
+      "N": 72,
+      "full_node_readout_eV": -414.2258410672526,
+      "internal_kcal_mol": 2.2865026997296054,
+      "readout_kcal_mol": -179.27636391145586,
+      "total_kcal_mol": -176.98986121172626
+    },
+    {
+      "id": "Finasteride-3",
+      "model": "off",
+      "regime": "fp32_raw",
+      "group": "bracket",
+      "N": 72,
+      "full_node_readout_eV": -37779.98477823123,
+      "internal_kcal_mol": -0.00021932536592663237,
+      "readout_kcal_mol": 0.5497803228029869,
+      "total_kcal_mol": 0.5495609974370603
+    },
+    {
+      "id": "Finasteride-3",
+      "model": "off",
+      "regime": "bf16_raw",
+      "group": "bracket",
+      "N": 72,
+      "full_node_readout_eV": -37780.48582798823,
+      "internal_kcal_mol": -11.554701212271734,
+      "readout_kcal_mol": 15231.165027768635,
+      "total_kcal_mol": 15219.610326556363
+    },
+    {
+      "id": "Finasteride-3",
+      "model": "omol",
+      "regime": "fp32_raw",
+      "group": "bracket",
+      "N": 72,
+      "full_node_readout_eV": -37752.484989550896,
+      "internal_kcal_mol": 0.00029479235515778517,
+      "readout_kcal_mol": -0.3461491795221196,
+      "total_kcal_mol": -0.34585438716696176
+    },
+    {
+      "id": "Finasteride-3",
+      "model": "omol",
+      "regime": "bf16_raw",
+      "group": "bracket",
+      "N": 72,
+      "full_node_readout_eV": 5.48973875828203e+22,
+      "internal_kcal_mol": 1.2659638321296588e+24,
+      "readout_kcal_mol": 2.831386499851707e+18,
+      "total_kcal_mol": 1.2659666635161586e+24
+    },
+    {
+      "id": "Finasteride-159",
+      "model": "mp",
+      "regime": "fp32_raw",
+      "group": "bracket",
+      "N": 540,
+      "full_node_readout_eV": -2628.7685888063925,
+      "internal_kcal_mol": 0.0013602950207758486,
+      "readout_kcal_mol": 0.02330686659262133,
+      "total_kcal_mol": 0.02466716161339718
+    },
+    {
+      "id": "Finasteride-159",
+      "model": "mp",
+      "regime": "bf16_raw",
+      "group": "bracket",
+      "N": 540,
+      "full_node_readout_eV": -2623.4275998872536,
+      "internal_kcal_mol": 123.1674907276298,
+      "readout_kcal_mol": 16774.87896051241,
+      "total_kcal_mol": 16898.046451240043
+    },
+    {
+      "id": "Finasteride-159",
+      "model": "off",
+      "regime": "fp32_raw",
+      "group": "bracket",
+      "N": 540,
+      "full_node_readout_eV": -362443.6732528158,
+      "internal_kcal_mol": -0.0022803726561971974,
+      "readout_kcal_mol": -6.093684830623855,
+      "total_kcal_mol": -6.095965203280051
+    },
+    {
+      "id": "Finasteride-159",
+      "model": "off",
+      "regime": "bf16_raw",
+      "group": "bracket",
+      "N": 540,
+      "full_node_readout_eV": -362441.5793311544,
+      "internal_kcal_mol": 48.28470025309629,
+      "readout_kcal_mol": 93201.03347732757,
+      "total_kcal_mol": 93249.31817758066
+    },
+    {
+      "id": "Finasteride-159",
+      "model": "omol",
+      "regime": "fp32_raw",
+      "group": "bracket",
+      "N": 540,
+      "full_node_readout_eV": -362220.6252885824,
+      "internal_kcal_mol": -0.0002748870447474072,
+      "readout_kcal_mol": 10.816286664000941,
+      "total_kcal_mol": 10.816011776956193
+    },
+    {
+      "id": "Finasteride-159",
+      "model": "omol",
+      "regime": "bf16_raw",
+      "group": "bracket",
+      "N": 540,
+      "full_node_readout_eV": -8.673583503479399e+27,
+      "internal_kcal_mol": -2.0001758724485484e+29,
+      "readout_kcal_mol": -2.491776368739304e+27,
+      "total_kcal_mol": -2.0250936361359415e+29
+    },
+    {
+      "id": "Finasteride-161",
+      "model": "mp",
+      "regime": "fp32_raw",
+      "group": "bracket",
+      "N": 546,
+      "full_node_readout_eV": -2657.2665037110187,
+      "internal_kcal_mol": 0.0014121116496058506,
+      "readout_kcal_mol": 0.020263557475697306,
+      "total_kcal_mol": 0.02167566912530316
+    },
+    {
+      "id": "Finasteride-161",
+      "model": "mp",
+      "regime": "bf16_raw",
+      "group": "bracket",
+      "N": 546,
+      "full_node_readout_eV": -2651.895937991116,
+      "internal_kcal_mol": 123.84959977294449,
+      "readout_kcal_mol": 17062.405667724866,
+      "total_kcal_mol": 17186.25526749781
+    },
+    {
+      "id": "Finasteride-161",
+      "model": "off",
+      "regime": "fp32_raw",
+      "group": "bracket",
+      "N": 546,
+      "full_node_readout_eV": -366606.1605109405,
+      "internal_kcal_mol": -0.002603852323104599,
+      "readout_kcal_mol": -4.946235216268822,
+      "total_kcal_mol": -4.948839068591926
+    },
+    {
+      "id": "Finasteride-161",
+      "model": "off",
+      "regime": "bf16_raw",
+      "group": "bracket",
+      "N": 546,
+      "full_node_readout_eV": -366604.45332638733,
+      "internal_kcal_mol": 39.366007191202556,
+      "readout_kcal_mol": 94743.1844430209,
+      "total_kcal_mol": 94782.5504502121
+    },
+    {
+      "id": "Finasteride-161",
+      "model": "omol",
+      "regime": "fp32_raw",
+      "group": "bracket",
+      "N": 546,
+      "full_node_readout_eV": -366380.5937613705,
+      "internal_kcal_mol": -0.00030181359375239274,
+      "readout_kcal_mol": 10.089251886254191,
+      "total_kcal_mol": 10.08895007266044
+    },
+    {
+      "id": "Finasteride-161",
+      "model": "omol",
+      "regime": "bf16_raw",
+      "group": "bracket",
+      "N": 546,
+      "full_node_readout_eV": -7.972843079064555e+27,
+      "internal_kcal_mol": -1.8385812917078806e+29,
+      "readout_kcal_mol": -1.7011114971748715e+27,
+      "total_kcal_mol": -1.8555924066796294e+29
+    },
+    {
+      "id": "Lopinavir-148",
+      "model": "mp",
+      "regime": "fp32_raw",
+      "group": "bracket",
+      "N": 538,
+      "full_node_readout_eV": -2674.50481211485,
+      "internal_kcal_mol": 0.001221628295567061,
+      "readout_kcal_mol": 0.015259723146145859,
+      "total_kcal_mol": 0.01648135144171292
+    },
+    {
+      "id": "Lopinavir-148",
+      "model": "mp",
+      "regime": "bf16_raw",
+      "group": "bracket",
+      "N": 538,
+      "full_node_readout_eV": -2670.74699011536,
+      "internal_kcal_mol": 86.65865558649317,
+      "readout_kcal_mol": 17128.152491603578,
+      "total_kcal_mol": 17214.81114719007
+    },
+    {
+      "id": "Lopinavir-148",
+      "model": "off",
+      "regime": "fp32_raw",
+      "group": "bracket",
+      "N": 538,
+      "full_node_readout_eV": -363396.9628041711,
+      "internal_kcal_mol": -0.002564867888271508,
+      "readout_kcal_mol": -8.064177388929247,
+      "total_kcal_mol": -8.066742256817518
+    },
+    {
+      "id": "Lopinavir-148",
+      "model": "off",
+      "regime": "bf16_raw",
+      "group": "bracket",
+      "N": 538,
+      "full_node_readout_eV": -363396.6117475953,
+      "internal_kcal_mol": 8.092992089027828,
+      "readout_kcal_mol": 115224.60419645451,
+      "total_kcal_mol": 115232.69718854353
+    },
+    {
+      "id": "Lopinavir-148",
+      "model": "omol",
+      "regime": "fp32_raw",
+      "group": "bracket",
+      "N": 538,
+      "full_node_readout_eV": -363171.9921009941,
+      "internal_kcal_mol": -0.0003018216475556844,
+      "readout_kcal_mol": 9.186192152878958,
+      "total_kcal_mol": 9.185890331231402
+    },
+    {
+      "id": "Lopinavir-148",
+      "model": "omol",
+      "regime": "bf16_raw",
+      "group": "bracket",
+      "N": 538,
+      "full_node_readout_eV": -1.0249778248735258e+27,
+      "internal_kcal_mol": -2.36365501558198e+28,
+      "readout_kcal_mol": -1.1592476141343903e+26,
+      "total_kcal_mol": -2.3752474917233236e+28
+    },
+    {
+      "id": "Lopinavir-151",
+      "model": "mp",
+      "regime": "fp32_raw",
+      "group": "bracket",
+      "N": 547,
+      "full_node_readout_eV": -2716.8459009563658,
+      "internal_kcal_mol": 0.0013122235153436807,
+      "readout_kcal_mol": -0.001067916887535234,
+      "total_kcal_mol": 0.0002443066278084465
+    },
+    {
+      "id": "Lopinavir-151",
+      "model": "mp",
+      "regime": "bf16_raw",
+      "group": "bracket",
+      "N": 547,
+      "full_node_readout_eV": -2712.9651222711536,
+      "internal_kcal_mol": 89.49419471389662,
+      "readout_kcal_mol": 17732.756982211748,
+      "total_kcal_mol": 17822.251176925645
+    },
+    {
+      "id": "Lopinavir-151",
+      "model": "off",
+      "regime": "fp32_raw",
+      "group": "bracket",
+      "N": 547,
+      "full_node_readout_eV": -369640.23490808916,
+      "internal_kcal_mol": -0.002571869327933024,
+      "readout_kcal_mol": -6.113164689479248,
+      "total_kcal_mol": -6.115736558807182
+    },
+    {
+      "id": "Lopinavir-151",
+      "model": "off",
+      "regime": "bf16_raw",
+      "group": "bracket",
+      "N": 547,
+      "full_node_readout_eV": -369640.00086544466,
+      "internal_kcal_mol": 5.394579728585772,
+      "readout_kcal_mol": 117516.57170246249,
+      "total_kcal_mol": 117521.96628219108
+    },
+    {
+      "id": "Lopinavir-151",
+      "model": "omol",
+      "regime": "fp32_raw",
+      "group": "bracket",
+      "N": 547,
+      "full_node_readout_eV": -369411.48093554983,
+      "internal_kcal_mol": -0.0003054579397418512,
+      "readout_kcal_mol": 8.208068771452917,
+      "total_kcal_mol": 8.207763313513174
+    },
+    {
+      "id": "Lopinavir-151",
+      "model": "omol",
+      "regime": "bf16_raw",
+      "group": "bracket",
+      "N": 547,
+      "full_node_readout_eV": -1.0901329604433944e+28,
+      "internal_kcal_mol": -2.5139063276039218e+29,
+      "readout_kcal_mol": -1.8487622213446517e+26,
+      "total_kcal_mol": -2.5157550898252666e+29
+    },
+    {
+      "id": "Venetoclax-128",
+      "model": "mp",
+      "regime": "fp32_raw",
+      "group": "bracket",
+      "N": 495,
+      "full_node_readout_eV": -2508.037603770972,
+      "internal_kcal_mol": 0.001310391358988621,
+      "readout_kcal_mol": 0.07333122412314477,
+      "total_kcal_mol": 0.0746416154821334
+    },
+    {
+      "id": "Venetoclax-128",
+      "model": "mp",
+      "regime": "bf16_raw",
+      "group": "bracket",
+      "N": 495,
+      "full_node_readout_eV": -2504.239730735899,
+      "internal_kcal_mol": 87.58234317128463,
+      "readout_kcal_mol": 15502.216464277652,
+      "total_kcal_mol": 15589.798807448935
+    },
+    {
+      "id": "Venetoclax-128",
+      "model": "off",
+      "regime": "fp32_raw",
+      "group": "bracket",
+      "N": 495,
+      "full_node_readout_eV": -362034.6033570429,
+      "internal_kcal_mol": -0.002402350191649892,
+      "readout_kcal_mol": -8.426161764534374,
+      "total_kcal_mol": -8.428564114726024
+    },
+    {
+      "id": "Venetoclax-128",
+      "model": "off",
+      "regime": "bf16_raw",
+      "group": "bracket",
+      "N": 495,
+      "full_node_readout_eV": -362034.85112115345,
+      "internal_kcal_mol": -5.715978472590892,
+      "readout_kcal_mol": 83821.65813653833,
+      "total_kcal_mol": 83815.94215806574
+    },
+    {
+      "id": "Venetoclax-128",
+      "model": "omol",
+      "regime": "fp32_raw",
+      "group": "bracket",
+      "N": 495,
+      "full_node_readout_eV": -361822.59508602927,
+      "internal_kcal_mol": -0.00011412239264226693,
+      "readout_kcal_mol": 9.399157122959371,
+      "total_kcal_mol": 9.399043000566728
+    },
+    {
+      "id": "Venetoclax-128",
+      "model": "omol",
+      "regime": "bf16_raw",
+      "group": "bracket",
+      "N": 495,
+      "full_node_readout_eV": -1.2431519459945639e+29,
+      "internal_kcal_mol": -2.866776491133476e+30,
+      "readout_kcal_mol": -2.2548453481041476e+27,
+      "total_kcal_mol": -2.8690313364815806e+30
+    },
+    {
+      "id": "Venetoclax-130",
+      "model": "mp",
+      "regime": "fp32_raw",
+      "group": "bracket",
+      "N": 501,
+      "full_node_readout_eV": -2537.0148500125133,
+      "internal_kcal_mol": 0.001332286137086321,
+      "readout_kcal_mol": 0.0665786123981276,
+      "total_kcal_mol": 0.06791089853521391
+    },
+    {
+      "id": "Venetoclax-130",
+      "model": "mp",
+      "regime": "bf16_raw",
+      "group": "bracket",
+      "N": 501,
+      "full_node_readout_eV": -2533.117736808511,
+      "internal_kcal_mol": 89.87089772837095,
+      "readout_kcal_mol": 13585.3777475387,
+      "total_kcal_mol": 13675.24864526707
+    },
+    {
+      "id": "Venetoclax-130",
+      "model": "off",
+      "regime": "fp32_raw",
+      "group": "bracket",
+      "N": 501,
+      "full_node_readout_eV": -366197.55340422626,
+      "internal_kcal_mol": -0.0023224524360953677,
+      "readout_kcal_mol": -4.5336062436550515,
+      "total_kcal_mol": -4.535928696091148
+    },
+    {
+      "id": "Venetoclax-130",
+      "model": "off",
+      "regime": "bf16_raw",
+      "group": "bracket",
+      "N": 501,
+      "full_node_readout_eV": -366197.92824138637,
+      "internal_kcal_mol": -8.646272711857076,
+      "readout_kcal_mol": 85368.49327600976,
+      "total_kcal_mol": 85359.8470032979
+    },
+    {
+      "id": "Venetoclax-130",
+      "model": "omol",
+      "regime": "fp32_raw",
+      "group": "bracket",
+      "N": 501,
+      "full_node_readout_eV": -365982.9760549059,
+      "internal_kcal_mol": -0.00012489972374700418,
+      "readout_kcal_mol": 13.140013286945873,
+      "total_kcal_mol": 13.139888387222127
+    },
+    {
+      "id": "Venetoclax-130",
+      "model": "omol",
+      "regime": "bf16_raw",
+      "group": "bracket",
+      "N": 501,
+      "full_node_readout_eV": -1.2073005031580552e+29,
+      "internal_kcal_mol": -2.784101099900675e+30,
+      "readout_kcal_mol": -1.3561297862458191e+28,
+      "total_kcal_mol": -2.7976623977631334e+30
+    },
+    {
+      "id": "Paclitaxel-135",
+      "model": "mp",
+      "regime": "fp32_raw",
+      "group": "bracket",
+      "N": 518,
+      "full_node_readout_eV": -2623.731091611498,
+      "internal_kcal_mol": 0.0013153038014744806,
+      "readout_kcal_mol": 0.036883593606375574,
+      "total_kcal_mol": 0.038198897407850055
+    },
+    {
+      "id": "Paclitaxel-135",
+      "model": "mp",
+      "regime": "bf16_raw",
+      "group": "bracket",
+      "N": 518,
+      "full_node_readout_eV": -2619.558989450746,
+      "internal_kcal_mol": 96.21227673604781,
+      "readout_kcal_mol": 17608.088597728063,
+      "total_kcal_mol": 17704.30087446411
+    },
+    {
+      "id": "Paclitaxel-135",
+      "model": "off",
+      "regime": "fp32_raw",
+      "group": "bracket",
+      "N": 518,
+      "full_node_readout_eV": -360729.5065436754,
+      "internal_kcal_mol": -0.001973259659878918,
+      "readout_kcal_mol": -7.776162577701471,
+      "total_kcal_mol": -7.77813583736135
+    },
+    {
+      "id": "Paclitaxel-135",
+      "model": "off",
+      "regime": "bf16_raw",
+      "group": "bracket",
+      "N": 518,
+      "full_node_readout_eV": -360729.69023207756,
+      "internal_kcal_mol": -4.237928443967282,
+      "readout_kcal_mol": 100951.93498445819,
+      "total_kcal_mol": 100947.6970560142
+    },
+    {
+      "id": "Paclitaxel-135",
+      "model": "omol",
+      "regime": "fp32_raw",
+      "group": "bracket",
+      "N": 518,
+      "full_node_readout_eV": -360509.1705166553,
+      "internal_kcal_mol": 0.00026867353550792173,
+      "readout_kcal_mol": 12.57991292228427,
+      "total_kcal_mol": 12.580181595819779
+    },
+    {
+      "id": "Paclitaxel-135",
+      "model": "omol",
+      "regime": "bf16_raw",
+      "group": "bracket",
+      "N": 518,
+      "full_node_readout_eV": -2.844549086718173e+25,
+      "internal_kcal_mol": -6.55968602708081e+26,
+      "readout_kcal_mol": -2.66076339477718e+24,
+      "total_kcal_mol": -6.586293661028582e+26
+    },
+    {
+      "id": "Paclitaxel-139",
+      "model": "mp",
+      "regime": "fp32_raw",
+      "group": "bracket",
+      "N": 530,
+      "full_node_readout_eV": -2681.16104888564,
+      "internal_kcal_mol": 0.001418590777053114,
+      "readout_kcal_mol": 0.02058466687054378,
+      "total_kcal_mol": 0.022003257647596895
+    },
+    {
+      "id": "Paclitaxel-139",
+      "model": "mp",
+      "regime": "bf16_raw",
+      "group": "bracket",
+      "N": 530,
+      "full_node_readout_eV": -2676.8198844084704,
+      "internal_kcal_mol": 100.11104965712887,
+      "readout_kcal_mol": 18190.618674144906,
+      "total_kcal_mol": 18290.729723802036
+    },
+    {
+      "id": "Paclitaxel-139",
+      "model": "off",
+      "regime": "fp32_raw",
+      "group": "bracket",
+      "N": 530,
+      "full_node_readout_eV": -369054.8803981701,
+      "internal_kcal_mol": -0.0023426822476633707,
+      "readout_kcal_mol": -3.4787258389480167,
+      "total_kcal_mol": -3.48106852119568
+    },
+    {
+      "id": "Paclitaxel-139",
+      "model": "off",
+      "regime": "bf16_raw",
+      "group": "bracket",
+      "N": 530,
+      "full_node_readout_eV": -369055.23509754334,
+      "internal_kcal_mol": -8.181904544460094,
+      "readout_kcal_mol": 104031.55274206541,
+      "total_kcal_mol": 104023.37083752095
+    },
+    {
+      "id": "Paclitaxel-139",
+      "model": "omol",
+      "regime": "fp32_raw",
+      "group": "bracket",
+      "N": 530,
+      "full_node_readout_eV": -368829.5461854045,
+      "internal_kcal_mol": 0.0002504732823694073,
+      "readout_kcal_mol": 11.874692525795544,
+      "total_kcal_mol": 11.874942999077913
+    },
+    {
+      "id": "Paclitaxel-139",
+      "model": "omol",
+      "regime": "bf16_raw",
+      "group": "bracket",
+      "N": 530,
+      "full_node_readout_eV": -2.6631710575612907e+25,
+      "internal_kcal_mol": -6.1414183554012406e+26,
+      "readout_kcal_mol": 4.299829889329457e+24,
+      "total_kcal_mol": -6.098420056507946e+26
+    },
+    {
+      "id": "Ar-0",
+      "model": "mp",
+      "regime": "fp32_raw",
+      "group": "atomic_control",
+      "N": 1,
+      "full_node_readout_eV": -0.07083443262955613,
+      "internal_kcal_mol": 2.4316658563944516e-07,
+      "readout_kcal_mol": -6.671416885779454e-08,
+      "total_kcal_mol": 1.7645241678165063e-07
+    },
+    {
+      "id": "Ar-0",
+      "model": "mp",
+      "regime": "bf16_raw",
+      "group": "atomic_control",
+      "N": 1,
+      "full_node_readout_eV": -0.07236066916367478,
+      "internal_kcal_mol": -0.035195607429295755,
+      "readout_kcal_mol": 0.002191770482443552,
+      "total_kcal_mol": -0.0330038369468522
+    },
+    {
+      "id": "He-0",
+      "model": "mp",
+      "regime": "fp32_raw",
+      "group": "atomic_control",
+      "N": 1,
+      "full_node_readout_eV": 0.020853234005315358,
+      "internal_kcal_mol": -2.3178045072704114e-07,
+      "readout_kcal_mol": 1.0842101694148698e-06,
+      "total_kcal_mol": 8.524297186878286e-07
+    },
+    {
+      "id": "He-0",
+      "model": "mp",
+      "regime": "bf16_raw",
+      "group": "atomic_control",
+      "N": 1,
+      "full_node_readout_eV": 0.027279687595708424,
+      "internal_kcal_mol": 0.14819730862206199,
+      "readout_kcal_mol": -0.08860295082504524,
+      "total_kcal_mol": 0.05959435779701673
+    },
+    {
+      "id": "H-0",
+      "model": "mp",
+      "regime": "fp32_raw",
+      "group": "atomic_control",
+      "N": 1,
+      "full_node_readout_eV": -1.2135580779690462,
+      "internal_kcal_mol": -4.583077024886895e-06,
+      "readout_kcal_mol": -2.7454144438496147e-06,
+      "total_kcal_mol": -7.32849146873651e-06
+    },
+    {
+      "id": "H-0",
+      "model": "mp",
+      "regime": "bf16_raw",
+      "group": "atomic_control",
+      "N": 1,
+      "full_node_readout_eV": -1.1984180213589388,
+      "internal_kcal_mol": 0.3491334165386371,
+      "readout_kcal_mol": -0.10854550608989343,
+      "total_kcal_mol": 0.2405879104487437
+    },
+    {
+      "id": "H2-0",
+      "model": "mp",
+      "regime": "fp32_raw",
+      "group": "atomic_control",
+      "N": 2,
+      "full_node_readout_eV": -6.556053936795179,
+      "internal_kcal_mol": 1.062624847632049e-06,
+      "readout_kcal_mol": -4.116313125929277e-06,
+      "total_kcal_mol": -3.053688278297228e-06
+    },
+    {
+      "id": "H2-0",
+      "model": "mp",
+      "regime": "bf16_raw",
+      "group": "atomic_control",
+      "N": 2,
+      "full_node_readout_eV": -6.560898542717878,
+      "internal_kcal_mol": -0.11171820397605231,
+      "readout_kcal_mol": -0.03693048225307569,
+      "total_kcal_mol": -0.148648686229128
+    },
+    {
+      "id": "HF-0",
+      "model": "mp",
+      "regime": "fp32_raw",
+      "group": "atomic_control",
+      "N": 2,
+      "full_node_readout_eV": -7.78166424736192,
+      "internal_kcal_mol": 1.3276554712098875e-06,
+      "readout_kcal_mol": -1.3858598645343829e-05,
+      "total_kcal_mol": -1.2530943174133941e-05
+    },
+    {
+      "id": "HF-0",
+      "model": "mp",
+      "regime": "bf16_raw",
+      "group": "atomic_control",
+      "N": 2,
+      "full_node_readout_eV": -7.778502653090261,
+      "internal_kcal_mol": 0.07290942357809434,
+      "readout_kcal_mol": -0.0633553248193496,
+      "total_kcal_mol": 0.009554098758744732
+    }
+  ]
+}
