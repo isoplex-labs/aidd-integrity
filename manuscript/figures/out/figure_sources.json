@@ -1,0 +1,102 @@
+{
+  "fig1_taxonomy": {
+    "evidence/findings_ledger.json": {
+      "fields": "findings/*/{layer,tool,severity,triggered_by_default}",
+      "sha256": "a994810c2b9f69aff9ef9bc152450a4df051a46d5d3353b3baeb77803d390cb3"
+    }
+  },
+  "fig2_compiler_precision": {
+    "evidence/tier1_public/cuda_phase2_boltz2.csv": {
+      "fields": "fixture,mode,samples,error_reference,q1_fit_A,fit_A,q3_fit_A,max_fit_A",
+      "sha256": "b83e046f8ca6dcc9aef1a8e5ac2793fb04d78588b71bb2dad5b1b3c2850d2569"
+    },
+    "evidence/tier1_public/inductor_scatter.json": {
+      "fields": "cases/*/{eager,compiled,guarded}",
+      "sha256": "5971da7fd7518042d13367e4bcadc51e16b6f695a6ab1e7e0e6c0793feca6ef4"
+    },
+    "evidence/tier2_probes/gpu_g1_v2_fused_scatter_and_cueq.json": {
+      "fields": "torch_version, part1_fused_single_slot_scatter/*/{n_corrupted,n_tested,rows}",
+      "sha256": "9b59594fc65f042fc5e26350b6b41225e7066bcb4d2b2106cdfe46135f776585"
+    },
+    "evidence/tier2_probes/gpu_g1b_mace_off23_cuda.json": {
+      "fields": "system, fp32_deltaE_bind_err_kcal_mol",
+      "sha256": "995e62be1b2c7dad676e541cdea4ca63e96339d120afa1747a94fb0837e09848"
+    },
+    "evidence/tier2_probes/gpu_g1b_mace_off23_cueq_compile.json": {
+      "fields": "fp32_{eager,cueq_eager}/deltaE_bind_err_vs_fp64_kcal_mol, fp64_eager/complex_*",
+      "sha256": "97bc3cef2f19843c9f4865431e226e6a3c957689a003dc05a10c157022dd5fcd"
+    },
+    "evidence/tier2_probes/wave3_mace_off23_fp32_mantissa_exhaustion.json": {
+      "fields": "*/{n_waters,n_atoms,fp32_1ulp_kcal_mol,deltaE_err_kcal_mol}",
+      "sha256": "e8a78a088f8f5098c28b0cfbe7ac3659b1012a8fff556b51a3a13ca493b2841c"
+    }
+  },
+  "fig3_stereo_blindspots": {
+    "evidence/tier2_probes/fda_panel_20_crosstool_audit.json": {
+      "fields": "drugs/*/{modality_class,af3_eval_FALSE_PASS_on_wrong_isomer}",
+      "sha256": "ef6c63f86a98c6015482be74d791eb1406bfd3b63883acf2b8674a6e32c25398"
+    },
+    "evidence/tier2_probes/gpu_g2_cofold_fda_audit.json": {
+      "fields": "summary_by_mode, records/*/{model_mode,drug,cif_basename,posebusters_all_pass,stereo_exact_match}",
+      "sha256": "e1b656ef8b50d7404167e04b82cbf140616699fdecab4770ee24c9ef8d3d9f61"
+    },
+    "evidence/tier2_probes/wave1_af3_chiral_eval_bug.json": {
+      "fields": "cases/*/{drug,true_stereoisomers_identical,af3_chiral_match_ON_WRONG_EPIMER}",
+      "sha256": "ccad319b97d0f16cff28987b970fb1d382ed5af4c925ad7cab18742a3446ce20"
+    },
+    "evidence/tier2_probes/wave1_fairchem_charge_parity.json": {
+      "fields": "ionized_drugs/*/{drug,true_formal_charge,uma_assigned_charge,uma_assigned_spin,effective_n_electrons,quantum_parity_impossible}",
+      "sha256": "197d81d948247b3c2cf729b27039353ffcc05711883624c6b793e9d3540513f9"
+    }
+  },
+  "fig4_pipeline_md_data": {
+    "evidence/codex_w2/w2_vs_decision_impact_full.json": {
+      "fields": "within/omp6/b64_w1/summary/{n_pairs,estimates/top10_jaccard},input_checks/unique_inchi_keys",
+      "sha256": "844b05c575e1c3a1adfc850c5f8934c872831e0d24e0c3e246d9330d29ea650f"
+    },
+    "evidence/codex_w4/w4_cycpeptmpdb4d_full_errata.json": {
+      "fields": "entry_results/{entries,counts/heavy_graph,counts/elemental_formula}",
+      "sha256": "0e5c073db01f38e006b2cc550134b02aededc300beb6979a72245abb65afa43d"
+    },
+    "evidence/codex_w4/w4_gromacs_pme.csv": {
+      "fields": "series,variant,launches,launches_with_multiple_endpoints",
+      "sha256": "91be71cd282806d395a5a9828a1d5da4b8ba7b6c5dfcfaec73bc7537efe778e5"
+    },
+    "evidence/decision_impact/tier1_quantitative_summary.json": {
+      "fields": "md_pme_grid_and_cutoff_drift/gromacs_auto_pme",
+      "sha256": "ac3e30aa24dd400fbfbe14be8c412a1675984c9d7783227d6a99e6ffdcb44b48"
+    },
+    "evidence/findings_ledger.json": {
+      "fields": "findings/*/{tool,quantitative_error} (version and BoltzGen desynchronization)",
+      "sha256": "a994810c2b9f69aff9ef9bc152450a4df051a46d5d3353b3baeb77803d390cb3"
+    },
+    "evidence/tier1_public/md_workers.csv": {
+      "fields": "series,variant,rep,mesh_end,cutoff_end_nm",
+      "sha256": "7631327991f520991ab83b627cc00788a763a856efaf8d48c30051a13c662574"
+    },
+    "evidence/tier1_public/summary.csv": {
+      "fields": "md and md_fixed, 1UBQ/gromacs_w4, n, rate, rate_q1, rate_q3",
+      "sha256": "cc0887c2360709be087a3ce062ea05fe0b2b3651ac3f0421550178ed4bbd31fd"
+    },
+    "evidence/tier2_probes/wave2_unidock_vs_decision_impact.json": {
+      "fields": "comparisons/*/b64_*, fixed_omp1_cross_batch_and_mps/*/{topk,pose_flip_gt2A_frac,n_common}",
+      "sha256": "3ac096378cb8ae07bf34eae5941a4a33a654ecaa4707d0d8dc22049b592c74a9"
+    }
+  },
+  "fig5_pareto_frontier": {
+    "evidence/certificates/pareto_frontier_summary.json": {
+      "fields": "certificates/*/{tool,mode,speedup_median,speedup_iqr,energy_delta_pct,integrity_pass_rate}",
+      "sha256": "d5561de36d6a42a78d15ea6894f2ae87519ee198242f7fe901b645d02ddcf90c"
+    },
+    "evidence/tier2_probes/gpu_g2_cofold_fda_audit.json": {
+      "fields": "records/*/{model_mode,drug,cif_basename,stereo_exact_match,posebusters_all_pass}, summary_by_mode/*/{elapsed_s,n_predictions} when available",
+      "sha256": "e1b656ef8b50d7404167e04b82cbf140616699fdecab4770ee24c9ef8d3d9f61"
+    }
+  },
+  "fig6_campaign_unified": {
+    "evidence/codex_w5/public_campaign_comparison.json": {
+      "fields": "stacks/*/stages/*,stacks/*/resources/screening_plus_md_* (inline field provenance)",
+      "sha256": "d6966a3a034222ee51e23d20ed6d4263972c715713c7f643506a7e228fc239a9"
+    }
+  }
+}

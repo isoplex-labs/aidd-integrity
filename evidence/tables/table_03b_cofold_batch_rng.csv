@@ -1,0 +1,7 @@
+dir_position,drug,top1_ligand_in_CA_frame_rmsd_A,top1_ligand_self_fit_A,top1_byte_or_bit_equal,delta_confidence_batch_minus_solo,delta_pIC50_batch_minus_solo
+1,Remdesivir,0.0,0.0,True,0.0,0.03613
+2,R_Thalidomide,2.3479,0.8085,False,0.01177,-0.11234
+3,Sofosbuvir,10.3949,3.3027,False,0.02353,-0.00467
+4,S_Ibuprofen,5.6687,1.57,False,-0.00382,-0.00792
+5,Oseltamivir,5.0282,1.81,False,0.02897,0.1165
+6,Z_Tamoxifen,1.0186,0.4906,False,0.00958,-0.02768

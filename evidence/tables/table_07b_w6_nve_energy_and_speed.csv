@@ -1,0 +1,10 @@
+model,variant,total_energy_sd_kcal_mol,endpoint_change_kcal_mol,integer_ulp_steps,n_steps,mean_ms_per_step,speedup_vs_fp64,speedup_ci95_lo,speedup_ci95_hi
+OMOL 0.3.17,FP64 eager,0.21459,-0.46574,0,480,2465.21,1.0,1.0,1.0
+OMOL 0.3.17,FP32 cuEq (raw),0.91728,1.36955,480,480,104.96,23.488,23.033,23.755
+OMOL 0.3.17,cuEq + FP64 readout,0.21459,-0.46341,0,480,103.79,23.751,23.677,23.828
+OMOL 0.3.18,FP64 eager,0.21459,-0.46574,0,480,2466.66,1.0,1.0,1.0
+OMOL 0.3.18,FP32 cuEq (raw),0.459,-0.07534,480,480,104.45,23.616,23.54,23.689
+OMOL 0.3.18,cuEq + FP64 readout,0.21454,-0.46542,0,480,104.44,23.619,23.561,23.678
+AIMNet2 0.2.6,Promoted FP64,0.18317,-0.00382,0,480,50.9,1.0,1.0,1.0
+AIMNet2 0.2.6,Native FP32 (FP64 readout),0.18313,-0.00285,0,480,12.93,3.938,3.762,4.118
+AIMNet2 0.2.6,BF16 autocast,6.15818,-0.01437,0,480,14.24,3.575,3.408,3.749

@@ -1,0 +1,111 @@
+{
+  "model": "MACE-OFF23_small.model",
+  "e0_table_eV": {
+    "1": -13.571964772646918,
+    "6": -1030.5671648271828,
+    "7": -1486.3750255780376,
+    "8": -2043.933693071156,
+    "9": -2715.318528602957,
+    "15": -9287.407133426237,
+    "16": -10834.4844708122,
+    "17": -12522.649269035726,
+    "35": -70045.28385080204,
+    "53": -8102.524593409054
+  },
+  "bf16_status": {
+    "model_to_bf16_ok": true
+  },
+  "drugs": [
+    {
+      "drug": "Ibuprofen",
+      "n_atoms": 33,
+      "e64_eV": -17882.184196,
+      "e32_eV": -17882.189453,
+      "fp32_vs_fp64_meV_per_atom": 0.15931,
+      "fp32_vs_fp64_fmax_meV_A": 0.01016,
+      "e0_exact_eV": -17729.5359,
+      "e0_bf16_per_atom_err_eV": -10.5891,
+      "e0_bf16_total_accum_err_eV": -62.4641,
+      "e0_bf16_total_accum_err_kcal_mol": 1440.46,
+      "e0_bf16_meV_per_atom": 1892.85
+    },
+    {
+      "drug": "Tamoxifen",
+      "n_atoms": 57,
+      "e64_eV": -30992.56796,
+      "e32_eV": -30992.570312,
+      "fp32_vs_fp64_meV_per_atom": 0.04127,
+      "fp32_vs_fp64_fmax_meV_A": 0.01522,
+      "e0_exact_eV": -30718.642,
+      "e0_bf16_per_atom_err_eV": -34.6705,
+      "e0_bf16_total_accum_err_eV": -1.358,
+      "e0_bf16_total_accum_err_kcal_mol": 31.32,
+      "e0_bf16_meV_per_atom": 23.82
+    },
+    {
+      "drug": "Remdesivir",
+      "n_atoms": 77,
+      "e64_eV": -63215.033732,
+      "e32_eV": -63214.960938,
+      "fp32_vs_fp64_meV_per_atom": 0.94538,
+      "fp32_vs_fp64_fmax_meV_A": 0.01422,
+      "e0_exact_eV": -62857.459,
+      "e0_bf16_per_atom_err_eV": -9.2285,
+      "e0_bf16_total_accum_err_eV": -118.541,
+      "e0_bf16_total_accum_err_kcal_mol": 2733.62,
+      "e0_bf16_meV_per_atom": 1539.49
+    },
+    {
+      "drug": "Sofosbuvir",
+      "n_atoms": 65,
+      "e64_eV": -58224.859166,
+      "e32_eV": -58224.800781,
+      "fp32_vs_fp64_meV_per_atom": 0.89822,
+      "fp32_vs_fp64_fmax_meV_A": 0.02272,
+      "e0_exact_eV": -57923.3186,
+      "e0_bf16_per_atom_err_eV": 2.0061,
+      "e0_bf16_total_accum_err_eV": 67.3186,
+      "e0_bf16_total_accum_err_kcal_mol": 1552.4,
+      "e0_bf16_meV_per_atom": 1035.67
+    },
+    {
+      "drug": "Atorvastatin",
+      "n_atoms": 76,
+      "e64_eV": -50760.128379,
+      "e32_eV": -50760.058594,
+      "fp32_vs_fp64_meV_per_atom": 0.91822,
+      "fp32_vs_fp64_fmax_meV_A": 0.0206,
+      "e0_exact_eV": -50391.4723,
+      "e0_bf16_per_atom_err_eV": -35.2152,
+      "e0_bf16_total_accum_err_eV": -40.5277,
+      "e0_bf16_total_accum_err_kcal_mol": 934.59,
+      "e0_bf16_meV_per_atom": 533.26
+    },
+    {
+      "drug": "Sotorasib_ClF",
+      "n_atoms": 71,
+      "e64_eV": -52149.798462,
+      "e32_eV": -52149.738281,
+      "fp32_vs_fp64_meV_per_atom": 0.84762,
+      "fp32_vs_fp64_fmax_meV_A": 0.02271,
+      "e0_exact_eV": -51804.8622,
+      "e0_bf16_per_atom_err_eV": -50.0128,
+      "e0_bf16_total_accum_err_eV": 92.8622,
+      "e0_bf16_total_accum_err_kcal_mol": 2141.45,
+      "e0_bf16_meV_per_atom": 1307.92
+    },
+    {
+      "drug": "Bromocriptine_Br_frag",
+      "n_atoms": 26,
+      "e64_eV": -87239.84261,
+      "e32_eV": -87239.867188,
+      "fp32_vs_fp64_meV_per_atom": 0.9453,
+      "fp32_vs_fp64_fmax_meV_A": 0.01249,
+      "e0_exact_eV": -87108.6854,
+      "e0_bf16_per_atom_err_eV": -114.9396,
+      "e0_bf16_total_accum_err_eV": 68.6854,
+      "e0_bf16_total_accum_err_kcal_mol": 1583.92,
+      "e0_bf16_meV_per_atom": 2641.74
+    }
+  ]
+}

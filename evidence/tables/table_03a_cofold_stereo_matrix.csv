@@ -1,0 +1,7 @@
+config_id,model_config,drug_poses_n,stereo_errors,stereo_error_rate,unassigned_only,top1_drug_errors_of_12,wrong_pass_pb_dock,wrong_pass_af3_eval,wrong_pass_both,d_aa_errors_of_10,sotorasib_axis_opp_of_5,all70_dock_pass,wall_s,energy_kJ
+bdefault,Boltz-2 2.2.1 (default),60,38,0.6333333333333333,0,9,17,10,3,5,0,33,154.65,35.36
+bguard,Boltz-2 2.2.1 (--use_potentials),60,0,0.0,0,0,0,0,0,0,0,63,407.58,94.52
+chai,Chai-1 0.6.1 (default),60,38,0.6333333333333333,0,9,13,6,2,6,3,30,758.63,129.25
+pro_default,Protenix 2.0.0 / v1.0.0 (default),60,42,0.7,12,9,17,20,6,10,5,37,135.14,20.45
+pro_projection,Protenix guided (chiral weight=0.0),60,0,0.0,0,0,0,0,0,0,4,70,555.19,46.88
+pro_guided,Protenix guided (chiral weight=0.25),60,0,0.0,0,0,0,0,0,0,3,70,597.25,49.52

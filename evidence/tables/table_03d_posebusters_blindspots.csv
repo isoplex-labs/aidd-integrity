@@ -1,0 +1,6 @@
+challenge_group,mol_pass_n,mol_pass_denom,dock_pass_n,dock_pass_denom,coord_verified_dock_pass_n,coord_verified_dock_pass_denom,redock_stereo_caught_n,redock_stereo_caught_denom
+Enantiomers (single chiral flip),18,18,11,17,11,17,17,17
+Diastereomers,24,24,4,23,4,21,23,23
+Alkene E/Z isomers,2,2,1,2,1,2,2,2
+Source-specified stereo subset,34,34,9,32,9,30,32,32
+All challenge wrong stereoisomers,44,44,16,42,16,40,42,42

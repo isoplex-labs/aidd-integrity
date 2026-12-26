@@ -1,0 +1,6 @@
+placement,n_inputs,exit_zero,converged_within_1e9_Eh,failed_scf_no_exception,exceptions,returned_gradients,max_grad_err_vs_cpu_Eh_bohr
+Default stream throughout,26,26,26,0,0,26,5.253766915402913e-06
+Nonblocking stream throughout,26,14,0,14,12,0,
+Nonblocking + call-boundary fences,26,15,0,15,11,0,
+Nonblocking + CUDA_LAUNCH_BLOCKING=1,26,26,26,0,0,26,5.253766568347196e-06
+Default SCF -> first gradient nonblocking,26,2,26,0,24,2,81843.83077421937

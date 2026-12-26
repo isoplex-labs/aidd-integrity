@@ -1,0 +1,46 @@
+[
+  {
+    "n_waters": 0,
+    "n_atoms": 77,
+    "e64_eV": -63214.8321,
+    "fp32_1ulp_eV": -0.00390625,
+    "fp32_1ulp_kcal_mol": -0.0901,
+    "abs_err_kcal_mol": 1.6241,
+    "true_deltaE_kcal_mol": 0.0,
+    "fp32_deltaE_kcal_mol": 0.0,
+    "deltaE_err_kcal_mol": 0.0
+  },
+  {
+    "n_waters": 50,
+    "n_atoms": 227,
+    "e64_eV": -167267.9913,
+    "fp32_1ulp_eV": -0.015625,
+    "fp32_1ulp_kcal_mol": -0.3603,
+    "abs_err_kcal_mol": 5.2448,
+    "true_deltaE_kcal_mol": 1.24214,
+    "fp32_deltaE_kcal_mol": 1.44128,
+    "deltaE_err_kcal_mol": 0.19914
+  },
+  {
+    "n_waters": 150,
+    "n_atoms": 527,
+    "e64_eV": -375394.5421,
+    "fp32_1ulp_eV": -0.03125,
+    "fp32_1ulp_kcal_mol": -0.7206,
+    "abs_err_kcal_mol": 3.3539,
+    "true_deltaE_kcal_mol": 1.0889,
+    "fp32_deltaE_kcal_mol": 0.72064,
+    "deltaE_err_kcal_mol": 0.36826
+  },
+  {
+    "n_waters": 300,
+    "n_atoms": 977,
+    "e64_eV": -687589.3532,
+    "fp32_1ulp_eV": -0.0625,
+    "fp32_1ulp_kcal_mol": -1.4413,
+    "abs_err_kcal_mol": 48.5007,
+    "true_deltaE_kcal_mol": 1.05971,
+    "fp32_deltaE_kcal_mol": 1.44128,
+    "deltaE_err_kcal_mol": 0.38158
+  }
+]

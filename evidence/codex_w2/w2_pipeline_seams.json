@@ -1,0 +1,845 @@
+{
+  "LigandMPNN": {
+    "commit": "26ec57ac976ade5379920dbd43c7f97a91cf82de",
+    "source": "data_utils.py:781-789,833-851,899-955",
+    "pdb": "3HTB",
+    "pdb_sha256": "69c7b4776c588526160c587e14a36289f5f74b265cb0736fcbed47c4335adfa7",
+    "prody": "2.6.1",
+    "torch": "2.9.1+cpu",
+    "design": "All protein ATOM records and JZ4 only unless labeled unfiltered or full. Match JZ4 positions within 0.001 A. Warning counts cover parse_PDB after import. No model inference.",
+    "controls": {
+      "unfiltered_deposition": {
+        "chains": [],
+        "Y_shape": [
+          24,
+          3
+        ],
+        "Y_m": [
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1
+        ],
+        "Y_t": [
+          15,
+          8,
+          8,
+          8,
+          8,
+          15,
+          8,
+          8,
+          8,
+          8,
+          6,
+          6,
+          6,
+          6,
+          6,
+          6,
+          6,
+          6,
+          6,
+          8,
+          6,
+          6,
+          8,
+          16
+        ],
+        "valid_context_atoms": 24,
+        "JZ4_heavy_retained": 10,
+        "JZ4_loss_fraction": 0.0,
+        "n_other_before_element_filter": 24,
+        "warnings": 0,
+        "stderr_chars": 0,
+        "stdout_chars": 0,
+        "complete_backbone_positions": 163,
+        "featurize": {
+          "completed": true,
+          "active_context": 2608,
+          "positions_within_cutoff": 52
+        }
+      },
+      "native_A": {
+        "chains": [],
+        "Y_shape": [
+          10,
+          3
+        ],
+        "Y_m": [
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1
+        ],
+        "Y_t": [
+          6,
+          6,
+          6,
+          6,
+          6,
+          6,
+          6,
+          6,
+          6,
+          8
+        ],
+        "valid_context_atoms": 10,
+        "JZ4_heavy_retained": 10,
+        "JZ4_loss_fraction": 0.0,
+        "n_other_before_element_filter": 10,
+        "warnings": 0,
+        "stderr_chars": 0,
+        "stdout_chars": 0,
+        "complete_backbone_positions": 163,
+        "featurize": {
+          "completed": true,
+          "active_context": 1630,
+          "positions_within_cutoff": 24
+        }
+      },
+      "blank_ligand_elements": {
+        "chains": [],
+        "Y_shape": [
+          0,
+          3
+        ],
+        "Y_m": [],
+        "Y_t": [],
+        "valid_context_atoms": 0,
+        "JZ4_heavy_retained": 0,
+        "JZ4_loss_fraction": 1.0,
+        "n_other_before_element_filter": 10,
+        "warnings": 0,
+        "stderr_chars": 0,
+        "stdout_chars": 0,
+        "complete_backbone_positions": 163,
+        "featurize": {
+          "completed": false,
+          "exception": "IndexError",
+          "message": "index 0 is out of bounds for dimension 1 with size 0"
+        }
+      },
+      "blank_all_elements": {
+        "chains": [],
+        "Y_shape": [
+          0,
+          3
+        ],
+        "Y_m": [],
+        "Y_t": [],
+        "valid_context_atoms": 0,
+        "JZ4_heavy_retained": 0,
+        "JZ4_loss_fraction": 1.0,
+        "n_other_before_element_filter": 10,
+        "warnings": 0,
+        "stderr_chars": 0,
+        "stdout_chars": 0,
+        "complete_backbone_positions": 163,
+        "featurize": {
+          "completed": false,
+          "exception": "IndexError",
+          "message": "index 0 is out of bounds for dimension 1 with size 0"
+        }
+      },
+      "ligand_B": {
+        "chains": [],
+        "Y_shape": [
+          10,
+          3
+        ],
+        "Y_m": [
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1
+        ],
+        "Y_t": [
+          6,
+          6,
+          6,
+          6,
+          6,
+          6,
+          6,
+          6,
+          6,
+          8
+        ],
+        "valid_context_atoms": 10,
+        "JZ4_heavy_retained": 10,
+        "JZ4_loss_fraction": 0.0,
+        "n_other_before_element_filter": 10,
+        "warnings": 0,
+        "stderr_chars": 0,
+        "stdout_chars": 0,
+        "complete_backbone_positions": 163,
+        "featurize": {
+          "completed": true,
+          "active_context": 1630,
+          "positions_within_cutoff": 24
+        }
+      },
+      "A_only": {
+        "chains": [
+          "A"
+        ],
+        "Y_shape": [
+          1,
+          3
+        ],
+        "Y_m": [
+          0
+        ],
+        "Y_t": [
+          0
+        ],
+        "valid_context_atoms": 0,
+        "JZ4_heavy_retained": 0,
+        "JZ4_loss_fraction": 1.0,
+        "n_other_before_element_filter": 0,
+        "warnings": 0,
+        "stderr_chars": 0,
+        "stdout_chars": 0,
+        "complete_backbone_positions": 163,
+        "featurize": {
+          "completed": true,
+          "active_context": 0,
+          "positions_within_cutoff": 0
+        }
+      },
+      "A_and_B": {
+        "chains": [
+          "A",
+          "B"
+        ],
+        "Y_shape": [
+          10,
+          3
+        ],
+        "Y_m": [
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1
+        ],
+        "Y_t": [
+          6,
+          6,
+          6,
+          6,
+          6,
+          6,
+          6,
+          6,
+          6,
+          8
+        ],
+        "valid_context_atoms": 10,
+        "JZ4_heavy_retained": 10,
+        "JZ4_loss_fraction": 0.0,
+        "n_other_before_element_filter": 10,
+        "warnings": 0,
+        "stderr_chars": 0,
+        "stdout_chars": 0,
+        "complete_backbone_positions": 163,
+        "featurize": {
+          "completed": true,
+          "active_context": 1630,
+          "positions_within_cutoff": 24
+        }
+      },
+      "full_blank_JZ4": {
+        "chains": [],
+        "Y_shape": [
+          14,
+          3
+        ],
+        "Y_m": [
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1
+        ],
+        "Y_t": [
+          15,
+          8,
+          8,
+          8,
+          8,
+          15,
+          8,
+          8,
+          8,
+          8,
+          6,
+          6,
+          8,
+          16
+        ],
+        "valid_context_atoms": 14,
+        "JZ4_heavy_retained": 0,
+        "JZ4_loss_fraction": 1.0,
+        "n_other_before_element_filter": 24,
+        "warnings": 0,
+        "stderr_chars": 0,
+        "stdout_chars": 0,
+        "complete_backbone_positions": 163,
+        "featurize": {
+          "completed": true,
+          "active_context": 2282,
+          "positions_within_cutoff": 31
+        }
+      },
+      "full_A_only": {
+        "chains": [
+          "A"
+        ],
+        "Y_shape": [
+          14,
+          3
+        ],
+        "Y_m": [
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1
+        ],
+        "Y_t": [
+          15,
+          8,
+          8,
+          8,
+          8,
+          15,
+          8,
+          8,
+          8,
+          8,
+          6,
+          6,
+          8,
+          16
+        ],
+        "valid_context_atoms": 14,
+        "JZ4_heavy_retained": 0,
+        "JZ4_loss_fraction": 1.0,
+        "n_other_before_element_filter": 14,
+        "warnings": 0,
+        "stderr_chars": 0,
+        "stdout_chars": 0,
+        "complete_backbone_positions": 163,
+        "featurize": {
+          "completed": true,
+          "active_context": 2282,
+          "positions_within_cutoff": 31
+        }
+      },
+      "full_A_and_B": {
+        "chains": [
+          "A",
+          "B"
+        ],
+        "Y_shape": [
+          24,
+          3
+        ],
+        "Y_m": [
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1
+        ],
+        "Y_t": [
+          15,
+          8,
+          8,
+          8,
+          8,
+          15,
+          8,
+          8,
+          8,
+          8,
+          6,
+          6,
+          6,
+          6,
+          6,
+          6,
+          6,
+          6,
+          6,
+          8,
+          6,
+          6,
+          8,
+          16
+        ],
+        "valid_context_atoms": 24,
+        "JZ4_heavy_retained": 10,
+        "JZ4_loss_fraction": 0.0,
+        "n_other_before_element_filter": 24,
+        "warnings": 0,
+        "stderr_chars": 0,
+        "stdout_chars": 0,
+        "complete_backbone_positions": 163,
+        "featurize": {
+          "completed": true,
+          "active_context": 2608,
+          "positions_within_cutoff": 52
+        }
+      }
+    },
+    "cli_static": {
+      "run.py": {
+        "verbose_default": 1,
+        "flag_line": 730,
+        "no_ligand_print_lines": [
+          381,
+          386
+        ]
+      },
+      "score.py": {
+        "verbose_default": 1,
+        "flag_line": 380,
+        "no_ligand_print_lines": [
+          251,
+          256
+        ]
+      }
+    },
+    "scope": "parse_PDB gives no diagnostic. Both verbose CLI entry points print an empty-context notice by default. Blank elements subsequently fail featurization on this isolated fixture."
+  },
+  "BindCraft": {
+    "commit": "7713aa0d0d351e4117a8befeb8541f3a8ebd3368",
+    "sources": [
+      "bindcraft.py:131",
+      "functions/pyrosetta_utils.py:20-30,151-170",
+      "functions/colabdesign_utils.py:108,345-366"
+    ],
+    "default_binder": "B",
+    "assignment_line": 131,
+    "ss_chain_B_call_lines": [
+      108
+    ],
+    "pdb_hashes": {
+      "1A22": "2badf46c7244ca4edb10d4517701b02544a56ebd8bbc9c8e32593135f0c3d389",
+      "1SVX": "74b49c04a14a29cb76f41ed7f56fdf633e236fefb20843b30b60b86d15c370e9"
+    },
+    "fixture": "1A22 A+B as a heterodimer. Designed off7 from 1SVX A relabeled C, translated 200 A along x as a detached negative control. No binding claim.",
+    "unit_scope": "Execute source-extracted functions with call recorders. Stop score_interface at mover.apply. No PyRosetta energies or learned models. Applies when target chains remain A,B and binder is C.",
+    "heavy_atom_counts": {
+      "A": 1466,
+      "B": 1578,
+      "C": 1187
+    },
+    "intended_interface": "AB_C",
+    "intended_contacts_5A": 0,
+    "calls_by_binder_arg": {
+      "B": {
+        "interface": "A_B",
+        "contacts_5A": 766,
+        "warnings": 0,
+        "source_chain": "A",
+        "target_chain": "A",
+        "chain": "A,B",
+        "fix_pos": "A"
+      },
+      "C": {
+        "interface": "A_B",
+        "contacts_5A": 766,
+        "warnings": 0,
+        "source_chain": "A",
+        "target_chain": "A",
+        "chain": "A,C",
+        "fix_pos": "A"
+      }
+    },
+    "colabdesign_export": {
+      "commit": "8fd167defd1b0f98e29f00584ff4f3987e6935dc",
+      "sources": [
+        "colabdesign/af/prep.py:217-226",
+        "colabdesign/af/utils.py:64-79",
+        "colabdesign/shared/protein.py:73-102"
+      ],
+      "sha256": {
+        "colab_af_prep.py": "b2ebf1ccb2c8f8fd0cb65871fbc307f65fc32d582ffe2547f118c1102de6df38",
+        "colab_af_utils.py": "e82b9e252c62e5711f2091be3816cee9229fe4c256de549dfb58fc237272c6c1",
+        "colab_shared_protein.py": "6f82d6707580395980144dbdc0029ce8c853b2f461b2699d846f11d6892374d1"
+      },
+      "two_segments": {
+        "lengths": [
+          372,
+          157
+        ],
+        "output_chain_by_input": {
+          "A": [
+            "A"
+          ],
+          "B": [
+            "A"
+          ],
+          "C": [
+            "B"
+          ]
+        },
+        "contacts_A_B_5A": 0
+      },
+      "three_segments": {
+        "lengths": [
+          180,
+          192,
+          157
+        ],
+        "output_chain_by_input": {
+          "A": [
+            "A"
+          ],
+          "B": [
+            "B"
+          ],
+          "C": [
+            "C"
+          ]
+        },
+        "contacts_A_B_5A": 766
+      },
+      "scope": "Source-extracted renum_pdb_str. Binder preparation groups target residues into one length. Default renumbering then makes A_B target versus binder in the two-segment export. This is a conditional hazard for retained chain IDs."
+    }
+  },
+  "Protenix": {
+    "commit": "85767b811c40ed46e73a9b39519cf6bfca8701ba",
+    "version": "2.0.0",
+    "biotite": "1.4.0",
+    "gemmi": "0.7.5",
+    "sources": [
+      "protenix/data/utils.py:635-650,746-818,819-873"
+    ],
+    "scope": "Unmodified CIFWriter with five public CCD components. One atom per component, explicit O4-C1 inter-sugar bond. Gemmi parse and parent-link check only, no full dictionary validator.",
+    "reference": "https://mmcif.wwpdb.org/dictionaries/mmcif_pdbx_v50.dic/Items/_atom_site.label_seq_id.html",
+    "issue": "https://github.com/bytedance/Protenix/issues/376",
+    "examples": {
+      "mixed": {
+        "file": {
+          "entities": {
+            "1": "polymer",
+            "2": "non-polymer",
+            "3": "non-polymer",
+            "4": "non-polymer"
+          },
+          "atoms": [
+            {
+              "component": "ASN",
+              "entity": "1",
+              "label_seq_id": "1",
+              "auth_seq_id": "1",
+              "numeric_without_poly_parent": false
+            },
+            {
+              "component": "NAG",
+              "entity": "2",
+              "label_seq_id": "1",
+              "auth_seq_id": "1",
+              "numeric_without_poly_parent": true
+            },
+            {
+              "component": "BMA",
+              "entity": "2",
+              "label_seq_id": "2",
+              "auth_seq_id": "2",
+              "numeric_without_poly_parent": true
+            },
+            {
+              "component": "JZ4",
+              "entity": "3",
+              "label_seq_id": "167",
+              "auth_seq_id": "167",
+              "numeric_without_poly_parent": true
+            },
+            {
+              "component": "HOH",
+              "entity": "4",
+              "label_seq_id": "301",
+              "auth_seq_id": "301",
+              "numeric_without_poly_parent": true
+            }
+          ],
+          "branch_categories": [],
+          "connection_label_ids": [
+            [
+              "1"
+            ],
+            [
+              "2"
+            ]
+          ]
+        },
+        "string": {
+          "entities": {},
+          "atoms": [
+            {
+              "component": "ASN",
+              "entity": "1",
+              "label_seq_id": "1",
+              "auth_seq_id": "1",
+              "numeric_without_poly_parent": false
+            },
+            {
+              "component": "NAG",
+              "entity": "2",
+              "label_seq_id": "1",
+              "auth_seq_id": "1",
+              "numeric_without_poly_parent": true
+            },
+            {
+              "component": "BMA",
+              "entity": "2",
+              "label_seq_id": "2",
+              "auth_seq_id": "2",
+              "numeric_without_poly_parent": true
+            },
+            {
+              "component": "JZ4",
+              "entity": "3",
+              "label_seq_id": "167",
+              "auth_seq_id": "167",
+              "numeric_without_poly_parent": true
+            },
+            {
+              "component": "HOH",
+              "entity": "4",
+              "label_seq_id": "301",
+              "auth_seq_id": "301",
+              "numeric_without_poly_parent": true
+            }
+          ],
+          "branch_categories": [],
+          "connection_label_ids": [
+            [
+              "1"
+            ],
+            [
+              "2"
+            ]
+          ]
+        }
+      },
+      "ligand_only": {
+        "file": {
+          "entities": {},
+          "atoms": [
+            {
+              "component": "JZ4",
+              "entity": "3",
+              "label_seq_id": "167",
+              "auth_seq_id": "167",
+              "numeric_without_poly_parent": true
+            }
+          ],
+          "branch_categories": [],
+          "connection_label_ids": [
+            [],
+            []
+          ]
+        },
+        "string": {
+          "entities": {},
+          "atoms": [
+            {
+              "component": "JZ4",
+              "entity": "3",
+              "label_seq_id": "167",
+              "auth_seq_id": "167",
+              "numeric_without_poly_parent": true
+            }
+          ],
+          "branch_categories": [],
+          "connection_label_ids": [
+            [],
+            []
+          ]
+        }
+      }
+    },
+    "native_JZ4_counts": {
+      "JZ4/./167": 10
+    },
+    "reference_cif_sha256": "0da3347c73f275d48197bda64a43abac3a9e8f40ff142d2f0196ca7d3657e98b",
+    "ccd_subset_sha256": "9e8eb9e6da3a0144f4ee00af53031601ba8ff36424f769c37786f76f60e93a94"
+  },
+  "ipSAE": {
+    "commit": "6174cf9e71cb1bd660cc805856a18c4871a6dec3",
+    "source_sha256": "10cf9b08c68c91e06cb28526cf2026f47a3980c9048fd3226d13e3304eaf1c27",
+    "issue": "https://github.com/DunbrackLab/IPSAE/issues/28",
+    "layout_sources": {
+      "release": "https://pypi.org/project/boltz/2.2.1/",
+      "wheel_sha256": "b8c62bbdede1922931d9203118f62c858f11aa699bf91fd4c05a5ed6a6d8b4fc",
+      "expanded": "https://github.com/jwohlwend/boltz/blob/v2.2.1/src/boltz/data/tokenize/boltz.py#L135-L146",
+      "expanded_sha256": "53c62f3952d95f8d523a258375b0d23431336f0c19db218207ef0c4381f68cd3",
+      "compressed_polymer": "https://github.com/jwohlwend/boltz/blob/v2.2.1/src/boltz/data/tokenize/boltz2.py#L259-L345",
+      "compressed_sha256": "e35aeb4b1c63df7abc402cf71ac3261447fd2374e557ab1aebd57ce4ff054422",
+      "check": "Tokenization source files in wheel and public release tag have equal hashes. Modified polymer residues compress, nonpolymer atoms still expand."
+    },
+    "source": "ipsae.py:343-408,465-486,537-551",
+    "fixture": "DunbrackLab/IPSAE Example, public AURKA/TPX2 AF3 model 0",
+    "inputs": {
+      "fold_aurka_0_tpx2_0_model_0.cif": "65d7aa6d739bad7dda4fa4ed48b2e95c7af2014ed43faa4300342c35725bd6ad",
+      "fold_aurka_0_tpx2_0_full_data_0.json": "419dba4195671c4f710f12441a1bce09211adbb4196ed788c8146c2a6f06ed49"
+    },
+    "scope": "Native AF3 and NPZ layout replays using the same AF3 PAE values. For each TPO keep only its CA token for compression. NPZ pLDDT from corresponding deposited atom. Mask control changes TPO label to THR for the parser only. No Boltz inference. ipTM summaries absent and unused for ipSAE.",
+    "cutoffs_A": [
+      10,
+      10
+    ],
+    "expanded_token_count": 372,
+    "protein_residues": 319,
+    "ligand_and_ion_tokens": 33,
+    "expanded_TPO_counts": {
+      "A160": 11,
+      "A161": 11
+    },
+    "excess_mask_length": 20,
+    "first_misread_residue_1based": 160,
+    "wrong_residue_rows": 160,
+    "row_chain_mismatches": {
+      "A->B": 20,
+      "B->C": 20
+    },
+    "interchain_PAE_entries_changed": 23387,
+    "interchain_PAE_entries": 23736,
+    "interchain_PAE_mean_absolute_delta_A": 5.99762,
+    "score_delta_compressed_minus_aligned": {
+      "A_to_B": 0.054623,
+      "B_to_A": -0.004548
+    },
+    "tests": {
+      "native_AF3": {
+        "rc": 0,
+        "array_tokens": 372,
+        "index_warning": false,
+        "ipSAE": {
+          "A_to_B": 0.448952,
+          "B_to_A": 0.866498
+        }
+      },
+      "expanded_NPZ": {
+        "rc": 0,
+        "array_tokens": 372,
+        "index_warning": false,
+        "ipSAE": {
+          "A_to_B": 0.448952,
+          "B_to_A": 0.866498
+        }
+      },
+      "compressed_NPZ": {
+        "rc": 0,
+        "array_tokens": 352,
+        "index_warning": false,
+        "ipSAE": {
+          "A_to_B": 0.503575,
+          "B_to_A": 0.86195
+        }
+      },
+      "compressed_residue_mask_control": {
+        "rc": 0,
+        "array_tokens": 352,
+        "index_warning": false,
+        "ipSAE": {
+          "A_to_B": 0.448952,
+          "B_to_A": 0.866498
+        }
+      },
+      "compressed_no_ligand": {
+        "rc": 1,
+        "array_tokens": 319,
+        "index_warning": false,
+        "exception": "IndexError: index 319 is out of bounds for axis 0 with size 319"
+      },
+      "compressed_no_ligand_no_plddt": {
+        "rc": 1,
+        "array_tokens": 319,
+        "index_warning": false,
+        "exception": "IndexError: index 319 is out of bounds for axis 0 with size 319"
+      }
+    }
+  }
+}

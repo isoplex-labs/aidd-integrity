@@ -1,0 +1,13 @@
+target,route,route_label,ef1,ef5,bedroc80_5,top10_tp,top25_tp,top100_tp,top100_jaccard
+TP53,template,Template-recovered SDF (ref),0.0,0.322,0.02468,0,1,8,1.0
+TP53,pdbqt,Raw PDBQT (GNINA parser),0.0,0.322,0.02468,0,1,8,1.0
+TP53,pdb,Heavy-atom PDB (no CONECT),0.0,0.322,0.00581,0,0,6,0.8349
+TP53,obabel,External OpenBabel PDBQT->SDF,0.0,0.322,0.0315,0,1,4,0.3986
+MTORC1,template,Template-recovered SDF (ref),0.0,0.4211,0.032,0,1,7,1.0
+MTORC1,pdbqt,Raw PDBQT (GNINA parser),0.0,0.4211,0.032,0,1,7,1.0
+MTORC1,pdb,Heavy-atom PDB (no CONECT),0.0,0.2105,0.02582,0,1,5,0.8182
+MTORC1,obabel,External OpenBabel PDBQT->SDF,1.0144,0.4211,0.04054,0,1,7,0.3423
+PKM2,template,Template-recovered SDF (ref),0.7004,0.811,0.313,3,7,30,1.0
+PKM2,pdbqt,Raw PDBQT (GNINA parser),0.7004,0.811,0.313,3,7,30,1.0
+PKM2,pdb,Heavy-atom PDB (no CONECT),0.8755,0.811,0.33448,2,9,30,0.8519
+PKM2,obabel,External OpenBabel PDBQT->SDF,0.7004,0.7741,0.27573,4,6,30,0.626

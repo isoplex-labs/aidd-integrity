@@ -1,0 +1,17 @@
+{
+  "gpu_name": "NVIDIA RTX PRO 5000 72GB Blackwell",
+  "model": "MACE-OFF23_small.model",
+  "system": "Remdesivir(77) + 150_H2O(450) = 527 atoms",
+  "fp64_deltaE_bind_kcal_mol": 106.0575,
+  "fp32_deltaE_bind_kcal_mol": 116.29362,
+  "fp32_deltaE_bind_err_kcal_mol": 10.23612,
+  "fp32_complex_abs_err_kcal_mol": -3.3539,
+  "fp32_complex_fmax_err_meV_A": 0.0416,
+  "bf16_autocast": {
+    "error": "TypeError: Got unsupported ScalarType BFloat16"
+  },
+  "raw_torch_compile": {
+    "status": "ERROR",
+    "error": "InternalTorchDynamoError: NotImplementedError: \n"
+  }
+}

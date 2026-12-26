@@ -1,0 +1,4 @@
+system,residues,amber_cmap_grids,parmed_cmap_grids,wrong_cmap_terms,total_cmap_terms,parmed_delta_E_kcal_mol,parmed_max_force_err_kJ_mol_nm,parmed_rms_force_err_kJ_mol_nm,restored_delta_E_kcal_mol
+1UBQ,76,13,1,68,74,-8.40955,410.932,49.313,-3.1e-05
+1CRN,46,11,1,39,44,16.14453,221.496,33.866,-2.5e-05
+3HTB,164,14,1,151,162,-8.86297,337.214,47.998,-7.2e-05

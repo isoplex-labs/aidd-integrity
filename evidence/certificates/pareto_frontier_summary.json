@@ -1,0 +1,96 @@
+{
+  "n_certificates": 7,
+  "certificates": [
+    {
+      "certificate_id": "CERT-BOLTZ2-EXACT-GRAPH",
+      "tool": "Boltz-2 v2.2.1",
+      "mode": "exact",
+      "speedup_median": 1.42,
+      "speedup_iqr": [
+        1.372,
+        1.468
+      ],
+      "energy_delta_pct": -18.17,
+      "integrity_pass_rate": 1.0,
+      "approved": true
+    },
+    {
+      "certificate_id": "CERT-BOLTZGEN-EXACT-NATIVE",
+      "tool": "BoltzGen v0.3.2",
+      "mode": "exact",
+      "speedup_median": 1.13,
+      "speedup_iqr": [
+        1.13,
+        1.13
+      ],
+      "energy_delta_pct": -4.92,
+      "integrity_pass_rate": 1.0,
+      "approved": true
+    },
+    {
+      "certificate_id": "CERT-CHAI1-CACHED-LOW-2XMPS",
+      "tool": "Chai-1 v0.6.1",
+      "mode": "bounded",
+      "speedup_median": 1.712,
+      "speedup_iqr": [
+        1.57,
+        1.854
+      ],
+      "energy_delta_pct": -14.04,
+      "integrity_pass_rate": 1.0,
+      "approved": true
+    },
+    {
+      "certificate_id": "CERT-MACE-GUARDED-COMPILE",
+      "tool": "MACE-MP-0 (MACE-Torch 0.3.17/0.3.18)",
+      "mode": "bounded",
+      "speedup_median": 8.729,
+      "speedup_iqr": [
+        5.755,
+        8.932
+      ],
+      "energy_delta_pct": -88.71,
+      "integrity_pass_rate": 1.0,
+      "approved": true
+    },
+    {
+      "certificate_id": "CERT-UNIDOCK-OMP1-4XMPS",
+      "tool": "Uni-Dock v1.2.0",
+      "mode": "exact",
+      "speedup_median": 2.659,
+      "speedup_iqr": [
+        2.659,
+        2.659
+      ],
+      "energy_delta_pct": -57.64,
+      "integrity_pass_rate": 1.0,
+      "approved": true
+    },
+    {
+      "certificate_id": "CERT-GROMACS-FIXED-PME-4XMPS",
+      "tool": "GROMACS 2026.4",
+      "mode": "exact",
+      "speedup_median": 1.68,
+      "speedup_iqr": [
+        1.67,
+        1.689
+      ],
+      "energy_delta_pct": -11.76,
+      "integrity_pass_rate": 1.0,
+      "approved": true
+    },
+    {
+      "certificate_id": "CERT-GPU4PYSCF-FP64-EXACT",
+      "tool": "GPU4PySCF (FP64 DFT)",
+      "mode": "exact",
+      "speedup_median": 10.257,
+      "speedup_iqr": [
+        8.553,
+        10.975
+      ],
+      "energy_delta_pct": null,
+      "integrity_pass_rate": 1.0,
+      "approved": true
+    }
+  ]
+}

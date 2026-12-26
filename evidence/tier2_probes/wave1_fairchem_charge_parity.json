@@ -1,0 +1,66 @@
+{
+  "fairchem_commit": "881a9a2",
+  "ionized_drugs": [
+    {
+      "drug": "Ibuprofen_anion_pH7.4",
+      "sum_Z": 111,
+      "true_formal_charge": -1,
+      "ase_initial_charges_sum": -1.0,
+      "uma_assigned_charge": 0,
+      "uma_assigned_spin": 1,
+      "effective_n_electrons": 111,
+      "quantum_parity_impossible": true
+    },
+    {
+      "drug": "Atorvastatin_anion_pH7.4",
+      "sum_Z": 295,
+      "true_formal_charge": -1,
+      "ase_initial_charges_sum": -1.0,
+      "uma_assigned_charge": 0,
+      "uma_assigned_spin": 1,
+      "effective_n_electrons": 295,
+      "quantum_parity_impossible": true
+    },
+    {
+      "drug": "Oseltamivir_cation_pH7.4",
+      "sum_Z": 171,
+      "true_formal_charge": 1,
+      "ase_initial_charges_sum": 1.0,
+      "uma_assigned_charge": 0,
+      "uma_assigned_spin": 1,
+      "effective_n_electrons": 171,
+      "quantum_parity_impossible": true
+    },
+    {
+      "drug": "Tamoxifen_cation_pH7.4",
+      "sum_Z": 201,
+      "true_formal_charge": 1,
+      "ase_initial_charges_sum": 1.0,
+      "uma_assigned_charge": 0,
+      "uma_assigned_spin": 1,
+      "effective_n_electrons": 201,
+      "quantum_parity_impossible": true
+    },
+    {
+      "drug": "Propranolol_cation_pH7.4",
+      "sum_Z": 141,
+      "true_formal_charge": 1,
+      "ase_initial_charges_sum": 1.0,
+      "uma_assigned_charge": 0,
+      "uma_assigned_spin": 1,
+      "effective_n_electrons": 141,
+      "quantum_parity_impossible": true
+    },
+    {
+      "drug": "Metformin_cation_pH7.4",
+      "sum_Z": 71,
+      "true_formal_charge": 1,
+      "ase_initial_charges_sum": 1.0,
+      "uma_assigned_charge": 0,
+      "uma_assigned_spin": 1,
+      "effective_n_electrons": 71,
+      "quantum_parity_impossible": true
+    }
+  ],
+  "spin0_accepted_in_omol": true
+}

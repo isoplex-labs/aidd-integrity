@@ -1,0 +1,11 @@
+engine_seed,arm,endpoints_correct,s1_poses,s1_in_band,s1_unbonded_gt2p3A,s1_cif_explicit_bonds,s1_supplied_stereo_flips,s1_adjacent_stereo_flips,s2_supplied_stereo_flips,s1_rmsd_median_A
+Boltz-2 (s42),CCD + bond + affinity (default),6/6,30,18,0,0/30,10,5,12,0.514
+Boltz-2 (s42),CCD + bond + potentials + affinity,6/6,30,17,0,0/30,0,0,13,0.456
+Boltz-2 (s2026),CCD + bond + potentials + affinity,6/6,30,15,0,0/30,0,0,10,0.45
+Boltz-2 (s42),"CCD + bond + GDP/Mg (holo, 2 KRAS)",2/2,10,7,0,0/10,6,5,8,0.727
+Boltz-2 (s42),Post-reaction SMILES (stale atom IDs),0/6,10,0,10,0/10,2,0,,1.432
+Boltz-2 (s42),CCD no-bond control,0/6,30,0,30,0/0,5,2,,0.867
+Chai-1 (s42),Native covalent restraints,6/6,30,15,0,0/30,2,2,,0.926
+Chai-1 (s42),"Native + GDP/Mg (holo, 2 KRAS)",2/2,10,2,0,0/10,5,5,,1.065
+Protenix (s42),Native `covalent_bonds`,6/6,30,1,0,30/30,11,8,,13.059
+Protenix (s42),Foreign AF3 `bondedAtomPairs` key,0/6,30,0,30,0/0,8,4,,13.836

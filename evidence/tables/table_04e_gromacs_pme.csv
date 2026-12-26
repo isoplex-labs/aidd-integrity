@@ -1,0 +1,4 @@
+configuration,launches,worker_records,launches_mixed_endpoints,rate_median_ns_day,iqr_ns_day,wh_per_ns
+"Auto-PME, 1 worker",5,5,0,896.5255434593671,10.205367532283276,6.3011524736297035
+"Auto-PME, 4 workers (MPS)",5,20,5,1244.5850086276207,233.45457855287464,6.512048720012718
+"Fixed-PME (72^3, 1.0 nm), 4 workers (MPS)",5,20,0,1490.7687282038337,4.246525297627613,5.559844773638602

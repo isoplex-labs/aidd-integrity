@@ -1,0 +1,29 @@
+{
+  "fp64_eager": {
+    "guest_77_E_eV": -63214.83215,
+    "host_450_E_eV": -312184.309,
+    "complex_527_E_eV": -375394.54206,
+    "deltaE_bind_kcal_mol": 106.0575
+  },
+  "fp32_eager": {
+    "guest_77_E_eV": -63214.82812,
+    "host_450_E_eV": -312184.9375,
+    "complex_527_E_eV": -375394.6875,
+    "deltaE_bind_kcal_mol": 117.10435,
+    "deltaE_bind_err_vs_fp64_kcal_mol": 11.04685,
+    "complex_fmax_err_vs_fp64_meV_A": 0.04186,
+    "complex_abs_err_vs_fp64_kcal_mol": -3.3539
+  },
+  "fp32_cueq_eager": {
+    "guest_77_E_eV": -63214.82812,
+    "host_450_E_eV": -312184.90625,
+    "complex_527_E_eV": -375394.75,
+    "deltaE_bind_kcal_mol": 114.94242,
+    "deltaE_bind_err_vs_fp64_kcal_mol": 8.88492,
+    "complex_fmax_err_vs_fp64_meV_A": 0.04121,
+    "complex_abs_err_vs_fp64_kcal_mol": -4.7952
+  },
+  "fp32_cueq_compile_raw": {
+    "error": "InternalTorchDynamoError: NotImplementedError: \n"
+  }
+}

@@ -1,0 +1,32 @@
+{
+  "certificate_id": "CERT-BOLTZ2-EXACT-GRAPH",
+  "tool": "Boltz-2 v2.2.1",
+  "mode": "exact",
+  "baseline": {
+    "upstream_repo": "https://github.com/jwohlwend/boltz",
+    "version_or_commit": "v2.2.1",
+    "default_mode": "Official PyTorch eager inference (FP32 DiT, no FP8, default CLI)",
+    "hardware": "NVIDIA RTX PRO 5000 72GB Blackwell",
+    "dataset_or_fixture": "Public prot_no_msa (L=117) and PDB 2CBA (L=260)"
+  },
+  "speedup_median": 1.4197411941945108,
+  "speedup_iqr": [
+    1.3716522269908356,
+    1.4678301613981863
+  ],
+  "energy_delta_pct": -18.17,
+  "vram_ratio": 1.144,
+  "integrity_pass_rate": 1.0,
+  "parity_bounds": {
+    "prot_no_msa_vs_eager": 1.5159,
+    "2CBA_vs_eager": 1.3236,
+    "max_all_atom_fit_A": 0.0,
+    "chiral_flips": 0,
+    "new_invalid_bonds": 0,
+    "residue_substitutions": 0
+  },
+  "artifact_sha256": {
+    "evidence/tier1_public/cuda_phase2_boltz2.csv": "b83e046f8ca6dcc9aef1a8e5ac2793fb04d78588b71bb2dad5b1b3c2850d2569"
+  },
+  "approved_for_production": true
+}

@@ -1,0 +1,20 @@
+{
+  "scatter_add_": {
+    "device": "cpu",
+    "n_tested": 10,
+    "n_corrupted": 0,
+    "compile_error": null
+  },
+  "index_add_": {
+    "device": "cpu",
+    "n_tested": 10,
+    "n_corrupted": 0,
+    "compile_error": "InductorError: AssertionError: \n\nSet TORCHDYNAMO_VERBOSE=1 for the internal stack trace (please do this especially if you're reporting a bug to PyTorch). For even more developer context, set TORCH_LOGS=\"+dynamo\"\n"
+  },
+  "scatter_reduce_sum": {
+    "device": "cpu",
+    "n_tested": 10,
+    "n_corrupted": 0,
+    "compile_error": null
+  }
+}

@@ -1,0 +1,33 @@
+{
+  "certificate_id": "CERT-MACE-GUARDED-COMPILE",
+  "tool": "MACE-MP-0 (MACE-Torch 0.3.17/0.3.18)",
+  "mode": "bounded",
+  "baseline": {
+    "upstream_repo": "https://github.com/ACEsuit/mace",
+    "version_or_commit": "0.3.17 / HEAD 79e484a",
+    "default_mode": "Official FP32 e3nn eager evaluator (no cuEq, no torch.compile)",
+    "hardware": "NVIDIA RTX PRO 5000 72GB Blackwell",
+    "dataset_or_fixture": "Hydrated public drug clusters (N=501, 2001, 5001 atoms)"
+  },
+  "speedup_median": 8.729239826294902,
+  "speedup_iqr": [
+    5.754557105391368,
+    8.932479623988353
+  ],
+  "energy_delta_pct": -88.71,
+  "vram_ratio": 0.4375,
+  "integrity_pass_rate": 1.0,
+  "parity_bounds": {
+    "n501_speedup": 2.7799,
+    "n2001_speedup": 9.1357,
+    "n5001_speedup": 8.7292,
+    "worst_dE_meV_atom": 0.000976,
+    "worst_max_dF_meV_A": 0.00724,
+    "redline_dE_meV_atom": 0.01,
+    "redline_dF_meV_A": 0.1
+  },
+  "artifact_sha256": {
+    "evidence/tier1_public/cuda_phase2_mace.csv": "463f583cb14ed48c46bde8bca3b842e2d732bd077aaa7f2afe5f5db7a4c484b1"
+  },
+  "approved_for_production": true
+}

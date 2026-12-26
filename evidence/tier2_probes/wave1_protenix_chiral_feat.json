@@ -1,0 +1,227 @@
+[
+  {
+    "name": "S_Ibuprofen",
+    "true_centers": [
+      [
+        8,
+        "C",
+        "R"
+      ]
+    ],
+    "protenix_n_constraints": 1,
+    "protenix_covered_atoms": [
+      [
+        8,
+        "C"
+      ]
+    ],
+    "protenix_MISSED_centers": []
+  },
+  {
+    "name": "Remdesivir_chiral_P",
+    "true_centers": [
+      [
+        9,
+        "C",
+        "S"
+      ],
+      [
+        12,
+        "P",
+        "S"
+      ],
+      [
+        16,
+        "C",
+        "R"
+      ],
+      [
+        18,
+        "C",
+        "S"
+      ],
+      [
+        31,
+        "C",
+        "R"
+      ],
+      [
+        33,
+        "C",
+        "S"
+      ]
+    ],
+    "protenix_n_constraints": 12,
+    "protenix_covered_atoms": [
+      [
+        9,
+        "C"
+      ],
+      [
+        12,
+        "P"
+      ],
+      [
+        16,
+        "C"
+      ],
+      [
+        18,
+        "C"
+      ],
+      [
+        31,
+        "C"
+      ],
+      [
+        33,
+        "C"
+      ]
+    ],
+    "protenix_MISSED_centers": []
+  },
+  {
+    "name": "Sofosbuvir_chiral_P",
+    "true_centers": [
+      [
+        6,
+        "C",
+        "S"
+      ],
+      [
+        9,
+        "P",
+        "S"
+      ],
+      [
+        13,
+        "C",
+        "R"
+      ],
+      [
+        15,
+        "C",
+        "R"
+      ],
+      [
+        24,
+        "C",
+        "R"
+      ],
+      [
+        27,
+        "C",
+        "R"
+      ]
+    ],
+    "protenix_n_constraints": 12,
+    "protenix_covered_atoms": [
+      [
+        6,
+        "C"
+      ],
+      [
+        9,
+        "P"
+      ],
+      [
+        13,
+        "C"
+      ],
+      [
+        15,
+        "C"
+      ],
+      [
+        24,
+        "C"
+      ],
+      [
+        27,
+        "C"
+      ]
+    ],
+    "protenix_MISSED_centers": []
+  },
+  {
+    "name": "Cyclophosphamide_chiral_P",
+    "true_centers": [
+      [
+        1,
+        "P",
+        "R"
+      ]
+    ],
+    "protenix_n_constraints": 4,
+    "protenix_covered_atoms": [
+      [
+        1,
+        "P"
+      ]
+    ],
+    "protenix_MISSED_centers": []
+  },
+  {
+    "name": "Esomeprazole_chiral_S",
+    "true_centers": [
+      [
+        8,
+        "S",
+        "S"
+      ]
+    ],
+    "protenix_n_constraints": 1,
+    "protenix_covered_atoms": [
+      [
+        8,
+        "S"
+      ]
+    ],
+    "protenix_MISSED_centers": []
+  },
+  {
+    "name": "Cyclic_tetra_LD",
+    "true_centers": [
+      [
+        1,
+        "C",
+        "S"
+      ],
+      [
+        5,
+        "C",
+        "S"
+      ],
+      [
+        16,
+        "C",
+        "R"
+      ],
+      [
+        21,
+        "C",
+        "S"
+      ]
+    ],
+    "protenix_n_constraints": 4,
+    "protenix_covered_atoms": [
+      [
+        1,
+        "C"
+      ],
+      [
+        5,
+        "C"
+      ],
+      [
+        16,
+        "C"
+      ],
+      [
+        21,
+        "C"
+      ]
+    ],
+    "protenix_MISSED_centers": []
+  }
+]

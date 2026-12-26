@@ -1,0 +1,62 @@
+[
+  {
+    "stage": "MACE",
+    "kernel": "triton_poi_fused__to_copy_add_bmm_index_mul_permute_scatter_add_stack_sum_unsqueeze_view_zeros_zeros_like_43",
+    "body_sha256": "8dc4d330146bf711fa005acc4a408bf214be8ca42337ece669853e1f5201a327",
+    "n": 501,
+    "mask": "None",
+    "constant_destination": true,
+    "masked_stores": 1,
+    "operation": "tl.atomic_add(out_ptr1 + (tl.full([XBLOCK], 0, tl.int32).broadcast_to(XBLOCK)), tmp143, None, sem='relaxed')"
+  },
+  {
+    "stage": "synthetic",
+    "kernel": "triton_poi_fused_add_new_zeros_scatter_add_1",
+    "body_sha256": "ba4438bf33ec36b1df77db66bc28e5ad51883c4ed5083c7e9917b5d0bbda24a3",
+    "n": 501,
+    "mask": "None",
+    "constant_destination": true,
+    "masked_stores": 1,
+    "operation": "tl.atomic_add(out_ptr1 + (tl.full([XBLOCK], 0, tl.int32).broadcast_to(XBLOCK)), tmp3, None, sem='relaxed')"
+  },
+  {
+    "stage": "MACE",
+    "kernel": "triton_poi_fused__to_copy_add_index_mul_permute_scatter_add_stack_sum_view_zeros_like_38",
+    "body_sha256": "4ad779e64e4375a881e1984b8ec4b4c7a4a35a0c886ba07920b0e3a14aa67f98",
+    "n": 501,
+    "mask": "xmask",
+    "constant_destination": false,
+    "masked_stores": 1,
+    "operation": "tl.atomic_add(out_ptr1 + (tl.broadcast_to(tmp113, [XBLOCK])), tmp125, xmask, sem='relaxed')"
+  },
+  {
+    "stage": "MACE",
+    "kernel": "triton_poi_fused__to_copy_add_bmm_index_mul_permute_scatter_add_stack_sum_unsqueeze_view_zeros_like_43",
+    "body_sha256": "cd04077e73b2eec0eb8c2fe538fe071ef059fc3698c737f43df85646ef33096f",
+    "n": 501,
+    "mask": "xmask",
+    "constant_destination": false,
+    "masked_stores": 1,
+    "operation": "tl.atomic_add(out_ptr1 + (tl.broadcast_to(tmp131, [XBLOCK])), tmp143, xmask, sem='relaxed')"
+  },
+  {
+    "stage": "MACE",
+    "kernel": "triton_poi_fused__to_copy_add_index_mul_permute_scatter_add_stack_sum_view_zeros_zeros_like_38",
+    "body_sha256": "cfbd7180d1e4bfaaee52a756fd382ed1a0af5374f7c0f773e4f0de603a5c248c",
+    "n": 501,
+    "mask": "None",
+    "constant_destination": true,
+    "masked_stores": 1,
+    "operation": "tl.atomic_add(out_ptr1 + (tl.full([XBLOCK], 0, tl.int32).broadcast_to(XBLOCK)), tmp125, None, sem='relaxed')"
+  },
+  {
+    "stage": "synthetic",
+    "kernel": "triton_poi_fused_add_scatter_add_1",
+    "body_sha256": "adbbcfd879f17863fceeceb24317de6934be126a65d885edc7fb2acaa8940ffd",
+    "n": 501,
+    "mask": "xmask",
+    "constant_destination": false,
+    "masked_stores": 1,
+    "operation": "tl.atomic_add(out_ptr1 + (tl.broadcast_to(tmp4, [XBLOCK])), tmp3, xmask, sem='relaxed')"
+  }
+]

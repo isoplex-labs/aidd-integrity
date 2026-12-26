@@ -1,0 +1,7 @@
+operator,variant,slots,block_width_B,n_pairs,noncancel_count,noncancel_fraction,grad_max_abs_err,all_pair_predictions_match,triton_atomic_mask
+scatter_add_,single,1,128,20,8,0.4,0.0,True,None
+scatter_add_,guarded2,2,,20,0,0.0,0.0,True,xmask
+index_add_,single,1,128,20,8,0.4,0.0,True,None
+index_add_,guarded2,2,,20,0,0.0,0.0,True,xmask
+scatter_reduce_,single,1,128,20,8,0.4,0.0,True,None
+scatter_reduce_,guarded2,2,,20,0,0.0,0.0,True,xmask

@@ -1,0 +1,8 @@
+route_key,route_label,success,attempted,mean_jaccard,precision,recall,lost_any_critical,hbdonor_tp,pistacking_tp
+sdf_explicit,"Template-recovered SDF (explicit H, reference)",47,47,1.0,1.0,1.0,0,11,1
+pdbqt_mda_default,PDBQT -> MDAnalysis -> ProLIF direct,0,47,,,,,,
+pdbqt_naive,PDBQT element+xyz distance-inferred bonds,47,47,0.8382,0.9963,0.8686,1,11,0
+pdb_no_conect,Heavy-atom PDB without CONECT,47,47,0.805,0.9962,0.8413,11,0,0
+pdb_no_conect_H,All-H PDB without CONECT (keep H),46,47,0.8974,0.9962,0.9075,1,10,0
+sdf_heavy,Heavy-atom SDF (default IFP),47,47,0.9053,1.0,0.9279,10,0,1
+sdf_heavy_implicit,Heavy-atom SDF (implicit-H rules),47,47,0.8621,0.9432,0.9311,9,8,1

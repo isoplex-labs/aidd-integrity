@@ -1,0 +1,4 @@
+policy,label,stage1_stereo_err,stage1_n,stage1_dock_pass_inverted,stage2_stereo_err,stage2_n,stage2_dock_pass_inverted,selected_right_to_wrong,selected_stage1_right,stage1_vs_stage2_median_rmsd_A,stage1_vs_stage2_max_rmsd_A,native_pIC50_dir_correct,native_prob_dir_correct,locked_pIC50_dir_correct,locked_prob_dir_correct,native_median_abs_delta
+default,Default (no potentials),68,120,51,76,120,54,3,10,1.874,11.043,6,5,9,8,0.0378
+potentials,All-potentials (Stage-1),0,120,0,72,120,51,15,24,1.726,12.548,6,6,5,5,0.1354
+selective,Selective fallback (Stage-1),0,120,0,72,120,53,17,24,2.24,11.103,8,9,8,8,0.0644

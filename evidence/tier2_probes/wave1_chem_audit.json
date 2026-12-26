@@ -1,0 +1,292 @@
+{
+  "posebusters_0_7_0": [
+    {
+      "name": "S_Ibuprofen",
+      "mol_mode_all_pass_on_wrong_isomer": true,
+      "mol_mode_failed": [],
+      "mol_mode_with_ref_checks": {
+        "sanitization": true,
+        "all_atoms_connected": true,
+        "double_bond_flatness": true
+      },
+      "pdb_roundtrip_all_pass_on_wrong_isomer": true
+    },
+    {
+      "name": "R_Thalidomide",
+      "mol_mode_all_pass_on_wrong_isomer": true,
+      "mol_mode_failed": [],
+      "mol_mode_with_ref_checks": {
+        "sanitization": true,
+        "all_atoms_connected": true,
+        "double_bond_flatness": true
+      },
+      "pdb_roundtrip_all_pass_on_wrong_isomer": true
+    },
+    {
+      "name": "Oseltamivir_diast",
+      "mol_mode_all_pass_on_wrong_isomer": true,
+      "mol_mode_failed": [],
+      "mol_mode_with_ref_checks": {
+        "sanitization": true,
+        "all_atoms_connected": true,
+        "double_bond_flatness": true
+      },
+      "pdb_roundtrip_all_pass_on_wrong_isomer": true
+    },
+    {
+      "name": "Z_Tamoxifen_vs_E",
+      "mol_mode_all_pass_on_wrong_isomer": true,
+      "mol_mode_failed": [],
+      "mol_mode_with_ref_checks": {
+        "sanitization": true,
+        "all_atoms_connected": true,
+        "double_bond_flatness": true
+      },
+      "pdb_roundtrip_all_pass_on_wrong_isomer": true
+    },
+    {
+      "name": "L_Proline_zwit",
+      "mol_mode_all_pass_on_wrong_isomer": true,
+      "mol_mode_failed": [],
+      "mol_mode_with_ref_checks": {
+        "sanitization": true,
+        "all_atoms_connected": true,
+        "double_bond_flatness": true
+      },
+      "pdb_roundtrip_all_pass_on_wrong_isomer": true
+    },
+    {
+      "name": "Sotorasib_chiral",
+      "mol_mode_all_pass_on_wrong_isomer": true,
+      "mol_mode_failed": [],
+      "mol_mode_with_ref_checks": {
+        "sanitization": true,
+        "all_atoms_connected": true,
+        "double_bond_flatness": true
+      },
+      "pdb_roundtrip_all_pass_on_wrong_isomer": true
+    },
+    {
+      "name": "Cyclic_tetra_LD",
+      "mol_mode_all_pass_on_wrong_isomer": true,
+      "mol_mode_failed": [],
+      "mol_mode_with_ref_checks": {
+        "sanitization": true,
+        "all_atoms_connected": true,
+        "double_bond_flatness": true
+      },
+      "pdb_roundtrip_all_pass_on_wrong_isomer": true
+    },
+    {
+      "name": "Bortezomib_boronic",
+      "mol_mode_all_pass_on_wrong_isomer": true,
+      "mol_mode_failed": [],
+      "mol_mode_with_ref_checks": {
+        "sanitization": true,
+        "all_atoms_connected": true,
+        "double_bond_flatness": true
+      },
+      "pdb_roundtrip_all_pass_on_wrong_isomer": true
+    },
+    {
+      "name": "Atorvastatin_diast",
+      "mol_mode_all_pass_on_wrong_isomer": true,
+      "mol_mode_failed": [],
+      "mol_mode_with_ref_checks": {
+        "sanitization": true,
+        "all_atoms_connected": true,
+        "double_bond_flatness": true
+      },
+      "pdb_roundtrip_all_pass_on_wrong_isomer": true
+    }
+  ],
+  "meeko_0_9_0": [
+    {
+      "name": "S_Ibuprofen",
+      "in_smiles": "CC(C)Cc1ccc([C@@H](C)C(=O)O)cc1",
+      "in_charge": 0,
+      "in_chiral": [
+        [
+          8,
+          "R"
+        ]
+      ],
+      "in_ez": [],
+      "status": "OK",
+      "meeko_rt_smiles": "CC(C)Cc1ccc([C@@H](C)C(=O)O)cc1",
+      "meeko_rt_charge": 0,
+      "meeko_exact_match": true,
+      "naive_pdbqt_to_rdkit_smiles": "CC(C)CC1CCC(C(C)C(O)O)CC1",
+      "naive_exact_match": false
+    },
+    {
+      "name": "R_Thalidomide",
+      "in_smiles": "O=C1CC[C@H](N2C(=O)c3ccccc3C2=O)C(=O)N1",
+      "in_charge": 0,
+      "in_chiral": [
+        [
+          4,
+          "S"
+        ]
+      ],
+      "in_ez": [],
+      "status": "OK",
+      "meeko_rt_smiles": "O=C1CC[C@H](N2C(=O)c3ccccc3C2=O)C(=O)N1",
+      "meeko_rt_charge": 0,
+      "meeko_exact_match": true,
+      "naive_pdbqt_to_rdkit_smiles": "OC1CCC(N2C(O)C3CCCCC3C2O)C(O)N1",
+      "naive_exact_match": false
+    },
+    {
+      "name": "Oseltamivir_diast",
+      "in_smiles": "CCOC(=O)C1=C[C@@H](OC(CC)CC)[C@H](NC(C)=O)[C@@H](N)C1",
+      "in_charge": 0,
+      "in_chiral": [
+        [
+          7,
+          "R"
+        ],
+        [
+          14,
+          "R"
+        ],
+        [
+          19,
+          "S"
+        ]
+      ],
+      "in_ez": [],
+      "status": "OK",
+      "meeko_rt_smiles": "CCOC(=O)C1=C[C@@H](OC(CC)CC)[C@H](NC(C)=O)[C@@H](N)C1",
+      "meeko_rt_charge": 0,
+      "meeko_exact_match": true,
+      "naive_pdbqt_to_rdkit_smiles": "CCOC(O)C1CC(N)C(NC(C)O)C(OC(CC)CC)C1",
+      "naive_exact_match": false
+    },
+    {
+      "name": "Z_Tamoxifen_vs_E",
+      "in_smiles": "CC/C(=C(/c1ccccc1)c1ccc(OCCN(C)C)cc1)c1ccccc1",
+      "in_charge": 0,
+      "in_chiral": [],
+      "in_ez": [
+        [
+          2,
+          3,
+          "STEREOE"
+        ]
+      ],
+      "status": "OK",
+      "meeko_rt_smiles": "CC/C(=C(/c1ccccc1)c1ccc(OCCN(C)C)cc1)c1ccccc1",
+      "meeko_rt_charge": 0,
+      "meeko_exact_match": true,
+      "naive_pdbqt_to_rdkit_smiles": "CCC(C1CCCCC1)C(C1CCCCC1)C1CCC(OCCN(C)C)CC1",
+      "naive_exact_match": false
+    },
+    {
+      "name": "L_Proline_zwit",
+      "in_smiles": "O=C([O-])[C@@H]1CCC[NH2+]1",
+      "in_charge": 0,
+      "in_chiral": [
+        [
+          3,
+          "S"
+        ]
+      ],
+      "in_ez": [],
+      "status": "OK",
+      "meeko_rt_smiles": "O=C([O-])[C@@H]1CCC[NH2+]1",
+      "meeko_rt_charge": 0,
+      "meeko_exact_match": true,
+      "naive_pdbqt_to_rdkit_smiles": "OC(O)C1CCC[NH2+]1",
+      "naive_exact_match": false
+    },
+    {
+      "name": "Sotorasib_chiral",
+      "in_smiles": "C=CC(=O)N1CCN(c2nc(=O)n(-c3c(C)ccnc3C(C)C)c3nc(-c4c(O)cccc4F)c(F)cc23)[C@H](C)C1",
+      "in_charge": 0,
+      "in_chiral": [
+        [
+          8,
+          "R"
+        ]
+      ],
+      "in_ez": [],
+      "status": "OK",
+      "meeko_rt_smiles": "C=CC(=O)N1CCN(c2nc(=O)n(-c3c(C)ccnc3C(C)C)c3nc(-c4c(O)cccc4F)c(F)cc23)[C@H](C)C1",
+      "meeko_rt_charge": 0,
+      "meeko_exact_match": true,
+      "naive_pdbqt_to_rdkit_smiles": "CCC(O)N1CCN(C2NC(O)N(C3C(C)CCNC3C(C)C)C3NC(C4C(O)CCCC4F)C(F)CC23)C(C)C1",
+      "naive_exact_match": false
+    },
+    {
+      "name": "Cyclic_tetra_LD",
+      "in_smiles": "CC(C)C[C@@H]1NC(=O)[C@H](C)NC(=O)[C@H](Cc2ccccc2)NC(=O)[C@@H](C)NC1=O",
+      "in_charge": 0,
+      "in_chiral": [
+        [
+          1,
+          "S"
+        ],
+        [
+          5,
+          "S"
+        ],
+        [
+          16,
+          "R"
+        ],
+        [
+          21,
+          "S"
+        ]
+      ],
+      "in_ez": [],
+      "status": "OK",
+      "meeko_rt_smiles": "CC(C)C[C@@H]1NC(=O)[C@H](C)NC(=O)[C@H](Cc2ccccc2)NC(=O)[C@@H](C)NC1=O",
+      "meeko_rt_charge": 0,
+      "meeko_exact_match": true,
+      "naive_pdbqt_to_rdkit_smiles": null,
+      "naive_exact_match": false
+    },
+    {
+      "name": "Bortezomib_boronic",
+      "in_smiles": "CC(C)C[C@H](NC(=O)[C@H](Cc1ccccc1)NC(=O)c1cnccn1)B(O)O",
+      "in_charge": 0,
+      "in_chiral": [
+        [
+          4,
+          "R"
+        ],
+        [
+          8,
+          "S"
+        ]
+      ],
+      "in_ez": [],
+      "status": "EXCEPTION",
+      "error": "KeyError: 'B'"
+    },
+    {
+      "name": "Atorvastatin_diast",
+      "in_smiles": "CC(C)c1c(C(=O)Nc2ccccc2)c(-c2ccccc2)c(-c2ccc(F)cc2)n1CC[C@@H](O)C[C@@H](O)CC(=O)[O-]",
+      "in_charge": -1,
+      "in_chiral": [
+        [
+          32,
+          "R"
+        ],
+        [
+          35,
+          "R"
+        ]
+      ],
+      "in_ez": [],
+      "status": "OK",
+      "meeko_rt_smiles": "CC(C)c1c(C(=O)Nc2ccccc2)c(-c2ccccc2)c(-c2ccc(F)cc2)n1CC[C@@H](O)C[C@@H](O)CC(=O)[O-]",
+      "meeko_rt_charge": -1,
+      "meeko_exact_match": true,
+      "naive_pdbqt_to_rdkit_smiles": "CC(C)C1C(C(O)NC2CCCCC2)C(C2CCCCC2)C(C2CCC(F)CC2)N1CCC(O)CC(O)CC(O)O",
+      "naive_exact_match": false
+    }
+  ]
+}

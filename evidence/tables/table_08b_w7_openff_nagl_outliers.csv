@@ -1,0 +1,5 @@
+drug,argmax_atom_idx,argmax_element,argmax_groups,max_abs_NAGL_minus_ELF_e,n_atoms_gt_0_10_e,atom_rmse_e,dipole_mag_rmse_D
+Tenofovir alafenamide,3,N,aromatic|heterocycle,0.43186747255366925,4,0.06398399865623655,0.8103419688924487
+Omeprazole,17,N,aromatic|heterocycle,0.4314070825789856,4,0.07752275506258405,0.4009390995844967
+Esomeprazole,17,N,aromatic|heterocycle,0.4314070825789856,4,0.07752275506258405,0.4009390995844967
+Famotidine,4,S,aromatic|heterocycle,0.18350209570390835,2,0.044998826110529376,1.3042244735435988

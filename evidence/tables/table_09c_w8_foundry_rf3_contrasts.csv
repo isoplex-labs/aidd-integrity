@@ -1,0 +1,7 @@
+contrast,left,right,exact_coords,n_draws,median_ligand_rmsd_A,max_ligand_rmsd_A,ligand_over_2A,stereo_disagreements,changed_winner
+"RF3 default repeat (same order, seed 42)",plain_a,plain_b,10,30,0.403,6.155,6,5,1
+RF3 deterministic repeat (same order),strict_a,strict_b,30,30,0.0,0.0,0,0,0
+"RF3 deterministic, reversed batch order",strict_a,strict_reverse,0,30,5.644,19.033,29,16,5
+"RF3 per-input RNG reset, reversed batch order",strict_reset_forward,strict_reset_reverse,30,30,0.0,0.0,0,0,0
+RF3 matched reference BF16 vs FP32,reference_bf16,fp32,0,30,2.602,18.056,16,9,5
+RF3 matched fallback eager vs compiled Transition,strict_a,compiled,0,30,1.397,16.501,11,11,1

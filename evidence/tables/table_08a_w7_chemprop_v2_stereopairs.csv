@@ -1,0 +1,8 @@
+control_kind,description,n_pairs,feature_changed,max_abs_delta_MolLogP,max_abs_delta_TPSA_A2
+mirror,Invert all labeled tetrahedral centers (mirror),20,20,1.1182,92.422
+single_C,Invert first labeled C stereocenter,31,31,0.53204,35.959
+single_P,Invert P stereocenter only,3,3,0.35916,15.571
+single_S,Invert S stereocenter only,1,1,0.18705,6.237
+alkene_EZ,Invert single alkene E/Z bond,13,13,1.0579,10.895
+imine_EZ,Invert single imine E/Z bond,2,2,0.50751,36.435
+axial,"Opposite axial stereolabels (Sotorasib, Adagrasib)",2,0,0.0,0.0

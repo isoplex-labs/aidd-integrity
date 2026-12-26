@@ -1,0 +1,33 @@
+{
+  "name": "AIDD integrity and efficiency — public benchmark replay",
+  "kind": "Offline CPU reproducibility capsule",
+  "working_directory": "repository root",
+  "entrypoint": "sh repro/run_all_offline_checks.sh",
+  "make_target": "make -C repro check",
+  "python_selector": "PYTHON",
+  "environment_lock": "repro/environment_lock.json",
+  "requirements": ["Preinstalled locked packages", "C++ compiler for CPU Inductor", "Writable repro/ and manuscript/figures/out/"],
+  "network": false,
+  "accelerators": false,
+  "inputs": [
+    "evidence/tier1_public/SHA256SUMS",
+    "evidence/tier1_public/",
+    "evidence/tier2_probes/",
+    "evidence/decision_impact/",
+    "evidence/findings_ledger.json",
+    "evidence/certificates/",
+    "evidence/codex_w5/public_campaign_comparison.json"
+  ],
+  "optional_figure_inputs": ["evidence/codex_w1/", "evidence/codex_w2/", "evidence/codex_w3/", "evidence/codex_w4/"],
+  "checks": [
+    "CPU unit and integration tests",
+    "Rebuild the ledger, decision summary and certificates in scratch space and compare the archived JSON",
+    "Replay the public campaign and check all numeric source pointers",
+    "Build and validate six vector PDFs and six 600 dpi PNGs",
+    "Tier-1 SHA-256 manifest, repository firewall and five doctor probes"
+  ],
+  "outputs": ["manuscript/figures/out/*.pdf", "manuscript/figures/out/*.png", "manuscript/figures/out/figure_sources.json"],
+  "campaign_refresh": "make -C repro campaign",
+  "scope": "Replays archived measurements. No upstream MREs, molecular simulations, new inference or publication.",
+  "disclosure_policy": "upstream_disclosures/EMBARGOED_UNTIL_PREPRINT.md"
+}

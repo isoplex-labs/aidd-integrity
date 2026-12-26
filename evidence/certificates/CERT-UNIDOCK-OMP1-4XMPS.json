@@ -1,0 +1,36 @@
+{
+  "certificate_id": "CERT-UNIDOCK-OMP1-4XMPS",
+  "tool": "Uni-Dock v1.2.0",
+  "mode": "exact",
+  "baseline": {
+    "upstream_repo": "https://github.com/dptech-corp/Uni-Dock",
+    "version_or_commit": "v1.2.0 (also unfixed in HEAD ebde3b4)",
+    "default_mode": "Deterministic single-worker batch-64 (OMP=1, seed=12011)",
+    "hardware": "NVIDIA RTX PRO 5000 72GB Blackwell",
+    "dataset_or_fixture": "Public PDB 3HTB (256 deduplicated public ligands x 5 reps)"
+  },
+  "speedup_median": 2.6592616076871765,
+  "speedup_iqr": [
+    2.6592616076871765,
+    2.6592616076871765
+  ],
+  "energy_delta_pct": -57.64,
+  "vram_ratio": 3.8442,
+  "integrity_pass_rate": 1.0,
+  "parity_bounds": {
+    "throughput_ligands_per_s": 93.69,
+    "vs_single_batch64_x": 2.6593,
+    "vs_single_batch256_x": 1.2135,
+    "exact_pose_match_rate": 1.0,
+    "top10_jaccard": 1.0,
+    "top50_jaccard": 1.0,
+    "spearman_rho": 1.0,
+    "max_score_err_kcal_mol": 0.0
+  },
+  "artifact_sha256": {
+    "evidence/tier1_public/summary.csv": "cc0887c2360709be087a3ce062ea05fe0b2b3651ac3f0421550178ed4bbd31fd",
+    "evidence/tier1_public/dock_parity.csv": "e3b683356e24eab662e29b6986696ad32abdfb5983663baef9c1cd2141428baa",
+    "evidence/tier2_probes/wave2_unidock_vs_decision_impact.json": "3ac096378cb8ae07bf34eae5941a4a33a654ecaa4707d0d8dc22049b592c74a9"
+  },
+  "approved_for_production": true
+}

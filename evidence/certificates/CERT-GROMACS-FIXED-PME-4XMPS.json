@@ -1,0 +1,35 @@
+{
+  "certificate_id": "CERT-GROMACS-FIXED-PME-4XMPS",
+  "tool": "GROMACS 2026.4",
+  "mode": "exact",
+  "baseline": {
+    "upstream_repo": "https://gitlab.com/gromacs/gromacs",
+    "version_or_commit": "2026.4",
+    "default_mode": "Stock single-worker auto-PME mdrun",
+    "hardware": "NVIDIA RTX PRO 5000 72GB Blackwell",
+    "dataset_or_fixture": "Public PDB 1UBQ explicit-solvent MD ensemble"
+  },
+  "speedup_median": 1.6796494834351303,
+  "speedup_iqr": [
+    1.6701090280080746,
+    1.689189938862186
+  ],
+  "energy_delta_pct": -11.76,
+  "vram_ratio": 3.9619,
+  "integrity_pass_rate": 1.0,
+  "parity_bounds": {
+    "fixed_pme_4xmps_ns_day": 1490.77,
+    "fixed_pme_4xmps_iqr_ns_day": 4.25,
+    "fixed_pme_graph_4xmps_ns_day": 1522.96,
+    "unique_pme_meshes_across_110_replicas": 1,
+    "unique_cutoffs_nm": [
+      1.0
+    ],
+    "lincs_warnings": 0
+  },
+  "artifact_sha256": {
+    "evidence/tier1_public/summary.csv": "cc0887c2360709be087a3ce062ea05fe0b2b3651ac3f0421550178ed4bbd31fd",
+    "evidence/tier1_public/md_workers.csv": "7631327991f520991ab83b627cc00788a763a856efaf8d48c30051a13c662574"
+  },
+  "approved_for_production": true
+}

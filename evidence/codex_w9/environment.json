@@ -1,0 +1,543 @@
+{
+  "boltz": {
+    "python": "3.12.13",
+    "dependencies": {
+      "torch": "2.11.0+cu128",
+      "numpy": "1.26.4",
+      "rdkit": "2026.9.3",
+      "gemmi": "0.6.5",
+      "pyyaml": "6.0.2",
+      "boltz": "2.2.1",
+      "pytorch-lightning": "2.5.0",
+      "fairscale": "0.4.13",
+      "einops": "0.8.0",
+      "modelcif": "1.2",
+      "ihm": "2.13",
+      "cuequivariance-torch": "0.14.1",
+      "chembl-structure-pipeline": "1.2.2",
+      "click": "8.1.7",
+      "biopython": "1.84",
+      "torchmetrics": "1.9.0",
+      "lightning-utilities": "0.15.3"
+    },
+    "source": {
+      "boltz/main.py": {
+        "bytes": 45798,
+        "sha256": "b5ded4dac1552af2e079c335d56e64ea580b4d5ca0202a9542385ce3e318c3b3"
+      },
+      "boltz/data/crop/affinity.py": {
+        "bytes": 5732,
+        "sha256": "36a1adbc8f3788eb561839805704e95f2233c5e4920070dab860ab9b1aafb18b"
+      },
+      "boltz/data/parse/schema.py": {
+        "bytes": 62148,
+        "sha256": "c0dae4c89c4c4a22175a433b5a0c68860329d2a292c76224328bdde19b73b743"
+      },
+      "boltz/data/feature/featurizerv2.py": {
+        "bytes": 91444,
+        "sha256": "af1f9e6ec0c3d7289eb1f7503c3c1c3ee0d9f03436778dd4a7d412b8f7bd9f94"
+      },
+      "boltz/model/models/boltz2.py": {
+        "bytes": 51678,
+        "sha256": "c3f21a4c5e31bdcb81709da131b201944c48d11e00e52aaadd15b3e2512568ab"
+      },
+      "boltz/model/modules/affinity.py": {
+        "bytes": 7041,
+        "sha256": "164b48db0ae40eab2318724ebafcd5ad92bbf0c38f8d4eb940dd25eac07540f4"
+      },
+      "boltz/model/potentials/potentials.py": {
+        "bytes": 28810,
+        "sha256": "1e4a79f1454e5a71ca5a3eb82fca5451a7dc2bed8a45df9f0a814f62a6219f38"
+      },
+      "boltz/data/write/pdb.py": {
+        "bytes": 6278,
+        "sha256": "a7ec3450deaec04fe4c030a99e778df5ed23a6f483b286d10fed00fa22aa6db9"
+      },
+      "boltz/data/write/mmcif.py": {
+        "bytes": 12213,
+        "sha256": "ebf4c5773903bb4f5dbe8121ece2def65855c7f5947157586cca74d26ec3337c"
+      },
+      "boltz/data/write/writer.py": {
+        "bytes": 12997,
+        "sha256": "65b7fd13f6fdd0d06c0f241a9b717529cf1bbe5e2d5fb70e1aa068400ac2f815"
+      }
+    },
+    "assets": {
+      "boltz2_conf.ckpt": {
+        "bytes": 2286561469,
+        "sha256": "090e82ac8c92f5e943fa1b39e7410a44027bea7243c0bbb3caa67a77fc1428e1"
+      },
+      "boltz2_aff.ckpt": {
+        "bytes": 2062139170,
+        "sha256": "dcc5cd3722b1c9eaa34267e4ae32f55cbbf1963f4c19319381ccfa30fdd2ca9e"
+      },
+      "mols.tar": {
+        "bytes": 1855662080,
+        "sha256": "39e076d96dbec6b4e86982bbda16f3a53a2a60c9bdc17828d88f6f9a0c7d1fd7"
+      },
+      "mols/ZN.pkl": {
+        "bytes": 433,
+        "sha256": "a45060ff77217f96de4c6c666333bf3283a4cfc5fc4a2b437bf9c58df7c5af04"
+      },
+      "mols/MG.pkl": {
+        "bytes": 433,
+        "sha256": "fce685cb31077f9a5bfa853cc68c28902a8abdcb71a017c6ee582cff06749c0b"
+      },
+      "mols/HEM.pkl": {
+        "bytes": 78274,
+        "sha256": "889e54f75778fbd934ff347075b71e8fbd1db1d11fbec98d1db3e85142be0f4d"
+      },
+      "mols/GDP.pkl": {
+        "bytes": 38750,
+        "sha256": "1f48793349439b26be7b88f2d55b15adae1b0703a9ff8bbde431d5518a23d04c"
+      },
+      "mols/MOV.pkl": {
+        "bytes": 72005,
+        "sha256": "cf8aa0dd03d061a0de74f64c375cfd3bcbc551bc4875f40c30fc6c63454a81b9"
+      },
+      "mols/M1X.pkl": {
+        "bytes": 78228,
+        "sha256": "0d3ab0f36b7b8f992891c613181fa14ec5a2f9b3bb63d579e2c7482e0f648d0e"
+      },
+      "mols/8E8.pkl": {
+        "bytes": 50174,
+        "sha256": "e5aa4ae5e83ecd4d4d604620af207b635adc4a74ad3dd7740d2a4cda1d97be12"
+      },
+      "mols/YY3.pkl": {
+        "bytes": 59109,
+        "sha256": "a3373f8d64e6c1343f1f433164534fd65a6e8a9b8ed3746967380f4794cc839a"
+      },
+      "mols/0WN.pkl": {
+        "bytes": 52456,
+        "sha256": "4e84bd32967295d39f826a12e2d70a3aa9bdfdfee3a5ec4aef197fd8a89bb7b8"
+      },
+      "mols/BA0.pkl": {
+        "bytes": 55934,
+        "sha256": "532374d4578a250f6d20a0c2cdbe738c0e1225c17f6040d8e7dfc51277662454"
+      }
+    },
+    "interface_reference": {
+      "url": "https://raw.githubusercontent.com/jwohlwend/boltz/v2.2.1/docs/prediction.md",
+      "sha256": "b1c0296954ce2e4f2a7a8c64f02c910c9211f205fab83059ac092d8231dfba24"
+    },
+    "inspected_sections": [
+      {
+        "file": "boltz/data/crop/affinity.py",
+        "first_line": 58,
+        "last_line": 164,
+        "excerpt_sha256": "b3db498d273ce0b814f09ae8f149e57b90d400d199f37d7888adb418b93bf20d",
+        "observation": "Resolves the crop using ligand proximity. Nonpolymer tokens are distinguished from the protein budget. Bonds require both endpoints inside."
+      },
+      {
+        "file": "boltz/model/models/boltz2.py",
+        "first_line": 609,
+        "last_line": 651,
+        "excerpt_sha256": "37c169b83a25f7784a1663c8f377c25351ad2cbd2948369ea5f602ee89859feb",
+        "observation": "The selected pose maximizes second-stage ipTM. The input pair representation for both heads is masked to protein with binder or binder with binder."
+      },
+      {
+        "file": "boltz/model/modules/affinity.py",
+        "first_line": 104,
+        "last_line": 130,
+        "excerpt_sha256": "5616356e35f9fc0145057b088680f686960aee0546d474d2e486797c5f7ec254",
+        "observation": "The head processes representative-atom distances and passes the observed cross-pair mask to its pairformer."
+      },
+      {
+        "file": "boltz/model/modules/affinity.py",
+        "first_line": 186,
+        "last_line": 210,
+        "excerpt_sha256": "4ac180b3e185cd182fbb7fa12b54d5d3da814e4cc87e4d40fbd80316cef149d9",
+        "observation": "The final masked reduction also excludes the diagonal."
+      },
+      {
+        "file": "boltz/main.py",
+        "first_line": 1309,
+        "last_line": 1325,
+        "excerpt_sha256": "b5790ede280489189d5458c86e32cc15d61bb62b19ab77e03f80570e7a00de90",
+        "observation": "First-stage steering parameters depend on use_potentials."
+      },
+      {
+        "file": "boltz/main.py",
+        "first_line": 1386,
+        "last_line": 1402,
+        "excerpt_sha256": "8ddfcf76ec1c75d32df0f59424c4a12062a2df322bc514ef363f0e7dee808ccd",
+        "observation": "Second-stage physical, FK and contact guidance parameters are disabled."
+      },
+      {
+        "file": "boltz/main.py",
+        "first_line": 657,
+        "last_line": 663,
+        "excerpt_sha256": "6b1a989dc3d232b1b288bb1b20d62c3d9750c27f5eae908d842b9889f205dd85",
+        "observation": "Preprocessing errors are printed and the input can be skipped."
+      },
+      {
+        "file": "boltz/data/parse/schema.py",
+        "first_line": 1236,
+        "last_line": 1260,
+        "excerpt_sha256": "1e54efe48b0d3de3c641c0c9a66002b46e4c5eb5b59466c165724bf181af2fe9",
+        "observation": "For the designated affinity ligand, SMILES standardization precedes atom ranking on the explicit-H graph."
+      },
+      {
+        "file": "boltz/data/parse/schema.py",
+        "first_line": 1518,
+        "last_line": 1551,
+        "excerpt_sha256": "c4ac71d98409d340d5e052715a258d2466ab415f0d7ca5ce81676cc1b19c4b19",
+        "observation": "Bond endpoints are requested by chain, residue index and atom identifier."
+      },
+      {
+        "file": "boltz/model/potentials/potentials.py",
+        "first_line": 553,
+        "last_line": 572,
+        "excerpt_sha256": "371ed236018b64583152e164683d00497c3ee1cdc3c4a03f408ac5fb0e88a466",
+        "observation": "ChiralAtomPotential exposes the actual dihedral index and orientation bounds when its arguments are evaluated."
+      },
+      {
+        "file": "boltz/data/write/pdb.py",
+        "first_line": 154,
+        "last_line": 171,
+        "excerpt_sha256": "9161031b5a5ded04cf9d9f800a7b4308f385562345f7ac1c2f86407aeedcc73e",
+        "observation": "The PDB writer emits explicit connectivity."
+      },
+      {
+        "file": "boltz/data/write/mmcif.py",
+        "first_line": 17,
+        "last_line": 306,
+        "excerpt_sha256": "93bbeaabcd2a59fde874abfe74188ed7f471aabafa00a8d2845bd1f4e9bedd38",
+        "observation": "The mmCIF writer does not emit the tested cross-chain bonds in these runs."
+      }
+    ]
+  },
+  "protenix": {
+    "python": "3.12.13",
+    "dependencies": {
+      "torch": "2.11.0+cu128",
+      "numpy": "2.5.5",
+      "rdkit": "2026.9.3",
+      "gemmi": "0.7.5",
+      "pyyaml": "6.0.5",
+      "protenix": "2.0.0",
+      "biotite": "1.4.0",
+      "biotraj": "1.2.2",
+      "ml_collections": "1.1.0",
+      "cuequivariance-torch": "0.14.1"
+    },
+    "source": {
+      "runner/inference.py": {
+        "bytes": 29536,
+        "sha256": "9cf94eb80124056e827ad839fdc78c432955d9108c3ad08dfe813a420fde25e3"
+      },
+      "runner/dumper.py": {
+        "bytes": 10028,
+        "sha256": "c7ba3d2d42c9a700fea5efc1c9636118513a90906fd270204a4c12b72ad656d6"
+      },
+      "protenix/data/inference/json_to_feature.py": {
+        "bytes": 16474,
+        "sha256": "2950c7406dd91902df8bcce305ba0bc79a52d55e80efa6013127aa5bae53214a"
+      },
+      "configs/configs_model_type.py": {
+        "bytes": 10572,
+        "sha256": "b3d3c3ca64e8030e6469143831dd246d26a73c687a998ec3beb5faf98f1fe377"
+      },
+      "configs/configs_base.py": {
+        "bytes": 15851,
+        "sha256": "36c298136de4c72229aa00a13bd31552dd6995ba4a69d8e11c5372410101e566"
+      },
+      "configs/configs_inference.py": {
+        "bytes": 1420,
+        "sha256": "0a1b8f79f6b770af74d3e27f3b60b21f05848aa3477bc33ca9b16abcd7755bab"
+      },
+      "protenix/utils/seed.py": {
+        "bytes": 1496,
+        "sha256": "dfb5611fd421d1316eafde5ecc82879a736682b4613ad9465a3982059148e744"
+      },
+      "protenix/model/sample_confidence.py": {
+        "bytes": 35169,
+        "sha256": "55a027379458f8981b2526c74be9a095587a82ab255a0a45de77db05ab9b33a6"
+      }
+    },
+    "assets": {
+      "common/components.cif": {
+        "bytes": 490777362,
+        "sha256": "bb31ae5cf6c8bc669924313077cb4231ee5ffefd3a20118cd14f3ec89f8bb6a5"
+      },
+      "common/components.cif.rdkit_mol.pkl": {
+        "bytes": 142498117,
+        "sha256": "d1cfb71f5993a3ebea7c47877022d7f597bbfbaf86e28a4770e957da6c50cd35"
+      },
+      "common/clusters-by-entity-40.txt": {
+        "bytes": 21699572,
+        "sha256": "1ab4af905e75b382eda8dec59917dc3608bee0729e36b9e71baf860bbe86850c"
+      },
+      "common/obsolete_release_date.csv": {
+        "bytes": 134716,
+        "sha256": "a4f3f63ac5d7eebd78b07995cc669b9eccd6f5d8813c9492c9df02868893cf33"
+      },
+      "checkpoint/protenix_base_default_v1.0.0.pt": {
+        "bytes": 1475950125,
+        "sha256": "2b7d5a8b30494514fc47fd2271a16260528cdba170ba09cc112fdecd8f85ec04"
+      }
+    },
+    "interface_reference": {
+      "url": "https://raw.githubusercontent.com/bytedance/Protenix/v2.0.0/docs/infer_json_format.md",
+      "sha256": "fa7f48d076136df941d5120f50ff00d688be4510fa73d9a6e75f6e21ea95d556"
+    },
+    "inspected_sections": [
+      {
+        "file": "configs/configs_base.py",
+        "first_line": 49,
+        "last_line": 50,
+        "excerpt_sha256": "cf1b10d70e9bd1cd3e20889698272078262e60c67cce8bd52221f04409f96dc1",
+        "observation": "Default deterministic flags are off."
+      },
+      {
+        "file": "runner/inference.py",
+        "first_line": 545,
+        "last_line": 569,
+        "excerpt_sha256": "5bd69dcfd574eddbabad5ace6b3b29773c4e261379103ef4d5803646102fa3ee",
+        "observation": "The CLI seed is active when no JSON modelSeeds are enabled. The runner passes configs.deterministic to seed_everything."
+      },
+      {
+        "file": "protenix/utils/seed.py",
+        "first_line": 21,
+        "last_line": 34,
+        "excerpt_sha256": "17d74381773c7bdb576e0aa142f7b1af2aefe8be4dfe350a66f4e1287d815011",
+        "observation": "Native deterministic mode sets PyTorch deterministic algorithms, cuDNN controls and the cuBLAS workspace."
+      },
+      {
+        "file": "protenix/model/sample_confidence.py",
+        "first_line": 108,
+        "last_line": 112,
+        "excerpt_sha256": "6538d6f2166c38bb74633ceaaafa0f46efae2d36d35646fd2d1716e785c87cc0",
+        "observation": "The reported pLDDT is the atom mean times 100."
+      },
+      {
+        "file": "protenix/model/sample_confidence.py",
+        "first_line": 171,
+        "last_line": 177,
+        "excerpt_sha256": "0223ad6a9fdf06fc62dcf235421d016c0a5a238a995d157f5c98e297bbd1d38c",
+        "observation": "Ranking combines ipTM and pTM with a clash penalty and a zero disorder contribution."
+      },
+      {
+        "file": "protenix/data/inference/json_to_feature.py",
+        "first_line": 212,
+        "last_line": 240,
+        "excerpt_sha256": "e9cc1489bdd4b01108d08f0222e272b2266cacffe7ae2d90dcb357e6ae553d71",
+        "observation": "The feature constructor checks for covalent_bonds before adding links between entities."
+      }
+    ]
+  },
+  "chai": {
+    "python": "3.12.13",
+    "dependencies": {
+      "torch": "2.11.0+cu128",
+      "numpy": "1.26.4",
+      "rdkit": "2024.9.6",
+      "gemmi": "0.6.7",
+      "chai_lab": "0.6.1",
+      "einops": "0.8.2",
+      "jaxtyping": "0.3.11",
+      "modelcif": "1.8",
+      "ihm": "2.13"
+    },
+    "source": {
+      "chai_lab/chai1.py": {
+        "bytes": 36121,
+        "sha256": "54e9f886a3c7b70540e068b76f185da737da550950d39b0385c75bd107f57e97"
+      },
+      "chai_lab/data/dataset/structure/bond_utils.py": {
+        "bytes": 7888,
+        "sha256": "0747fec96e5f1c71d876d187a57cdf6fe55a94262db7270de6e15b45d4dec522"
+      },
+      "chai_lab/data/dataset/constraints/restraint_context.py": {
+        "bytes": 5279,
+        "sha256": "71a2641af741320e02e8d91964984e7feb1f58d72159f4ac0b7b823aacb5bd7a"
+      },
+      "chai_lab/data/io/cif_utils.py": {
+        "bytes": 9019,
+        "sha256": "b1c0e4fa5fd6776b480de252a161cf4bfc43768440dd05a0d47745cd2598f5a7"
+      },
+      "chai_lab/ranking/rank.py": {
+        "bytes": 4068,
+        "sha256": "297a0fda56937bb0884a99844bdd6d4b66975d47d9c6e4bebd08e5bd8ae13b39"
+      },
+      "chai_lab/data/sources/rdkit.py": {
+        "bytes": 9871,
+        "sha256": "4b524208ce5534fd254b6db98f43639b75ecf001f6a531109eceecec0c62b385"
+      },
+      "chai_lab/data/dataset/structure/all_atom_structure_context.py": {
+        "bytes": 23565,
+        "sha256": "a8c700857e2907e1e227d51f8ffbc2d9b7757e806308062e882d685ee6c38074"
+      },
+      "chai_lab/utils/tensor_utils.py": {
+        "sha256": "fdd7a88ac565fc209de04514b6bce8e678e1a8dda3bef20fcd9f6d539bc60baf",
+        "bytes": 9018
+      }
+    },
+    "assets": {
+      "conformers_v1.apkl": {
+        "bytes": 124726115,
+        "sha256": "f2161256b565bbd84198da8b3e3d3978ae2f179f778d0995cd135c4c0c57c41f"
+      },
+      "models_v2/feature_embedding.pt": {
+        "bytes": 4587962,
+        "sha256": "58600fb282827ee105b4bf33845c2eb2dce2a7d2ba7582951f76c9290c66c019"
+      },
+      "models_v2/bond_loss_input_proj.pt": {
+        "bytes": 5502,
+        "sha256": "98f3b2e415d11e460a684cdbfc213ca80447308022b1953cc5326ad468948851"
+      },
+      "models_v2/token_embedder.pt": {
+        "bytes": 6286772,
+        "sha256": "60cada19fd9c77d8298131a00368d162b6bc7d3c836dd36c715db04d21f7bbde"
+      },
+      "models_v2/trunk.pt": {
+        "bytes": 633042135,
+        "sha256": "b7a08e104455f76491088a5eeaea9bb95a08168c48969b0b892971346e51ccbc"
+      },
+      "models_v2/diffusion_module.pt": {
+        "bytes": 476546304,
+        "sha256": "bd77cf4095ad6b8a4eae7e390d01d24be1ebd819922ca3f28e8744f9945c9cad"
+      },
+      "models_v2/confidence_head.pt": {
+        "bytes": 55259496,
+        "sha256": "82a4ac9f934fdd0e73870150f508cecbe010c1383234bdadcaa70d57323deb6b"
+      },
+      "esm/traced_sdpa_esm2_t36_3B_UR50D_fp16.pt": {
+        "bytes": 5678940466,
+        "sha256": "074673b97e1c1ff9c3cf949294749dd446ad1c83cee50a466b4841bb4d89c27a"
+      }
+    },
+    "interface_reference": {
+      "url": "https://raw.githubusercontent.com/chaidiscovery/chai-lab/v0.6.1/examples/covalent_bonds/8cyo.restraints",
+      "sha256": "e3974ee9383646a6c371a2cdd72b1313260b0598893925b0112d9b32eb10d536"
+    },
+    "inspected_sections": [
+      {
+        "file": "chai_lab/data/sources/rdkit.py",
+        "first_line": 143,
+        "last_line": 169,
+        "excerpt_sha256": "acd15f53ab00c4c20551d88c9e8a31203dba93badd48818a8c6fd8d14c1355fd",
+        "observation": "SMILES conformers use an explicit ETKDGv3 seed and element-wise atom numbering. We inspect the supplied reference positions."
+      },
+      {
+        "file": "chai_lab/data/dataset/structure/all_atom_structure_context.py",
+        "first_line": 40,
+        "last_line": 51,
+        "excerpt_sha256": "6e501a75be13a03b14266d933933afd2d0e4d10e2991fa2b6cdf48108ea69015",
+        "observation": "Reference positions, element numbers, atom names, masks and reference-space IDs belong to the merged structure context."
+      },
+      {
+        "file": "chai_lab/data/io/cif_utils.py",
+        "first_line": 156,
+        "last_line": 235,
+        "excerpt_sha256": "be413b47dc2c7d8da0f1a3285c87821352ddc25e5794accca7dd19a72e4c4103",
+        "observation": "The writer builds the coordinate representation. Explicit covalent links are tested separately in each output."
+      },
+      {
+        "file": "chai_lab/chai1.py",
+        "first_line": 438,
+        "last_line": 461,
+        "excerpt_sha256": "9f357d18971b2dd4647187d19a0c294e0c4bed4c21d8c527837819fc69878a80",
+        "observation": "The parser merges covalent restraint endpoints into the structure context."
+      },
+      {
+        "file": "chai_lab/chai1.py",
+        "first_line": 896,
+        "last_line": 914,
+        "excerpt_sha256": "84020e153adace9a4dc4663de6cc85cdf05c4f11737a7577ffd62705f2b9810c",
+        "observation": "Scores include token-level averages from atom-level pLDDT."
+      },
+      {
+        "file": "chai_lab/chai1.py",
+        "first_line": 983,
+        "last_line": 1009,
+        "excerpt_sha256": "5b677b77ae8e0c9e5e2793bb2788f8664a57b7c13576a1e2f264299fe556e355",
+        "observation": "The output loop writes per-sample coordinates and scores."
+      },
+      {
+        "file": "chai_lab/chai1.py",
+        "first_line": 482,
+        "last_line": 543,
+        "excerpt_sha256": "38040754ee933744d11e12e21d8aecf458ca4207aa9c44324aea0196636ad56d",
+        "observation": "A seed is forwarded with a trunk offset. This run uses a single trunk. The public call here has no deterministic-mode argument."
+      },
+      {
+        "file": "chai_lab/chai1.py",
+        "first_line": 552,
+        "last_line": 572,
+        "excerpt_sha256": "553b9f6f3a3534e2395865dea232caabaa8f54f63fc0d9679482c9c45eb2ffdf",
+        "observation": "A supplied seed triggers set_seed on entry to folding."
+      },
+      {
+        "file": "chai_lab/utils/tensor_utils.py",
+        "first_line": 274,
+        "last_line": 298,
+        "excerpt_sha256": "5422787f4002dbd900fbbdce407eeeff1ef0695f1636812a006519a1d060a0da",
+        "observation": "NumPy, PyTorch and the standard library receive seeds derived from the seed sequence."
+      }
+    ]
+  },
+  "score": {
+    "python": "3.12.13",
+    "dependencies": {
+      "numpy": "2.5.5",
+      "rdkit": "2026.9.3",
+      "gemmi": "0.7.5",
+      "pyyaml": "6.0.5",
+      "posebusters": "0.7.0",
+      "pandas": "3.1.2",
+      "scipy": "1.18.1"
+    },
+    "source": {
+      "posebusters/config/dock.yml": {
+        "bytes": 8800,
+        "sha256": "478a21efca2cd7217d4cd4b1d3a65a1f199603b5379fbbae172f68d2d2857ccf"
+      },
+      "posebusters/posebusters.py": {
+        "bytes": 16665,
+        "sha256": "a09d1c95331c9d67e298da168bd45617acc94c6501104938d1cbb99125e769a2"
+      },
+      "posebusters/modules/energy_ratio.py": {
+        "bytes": 6933,
+        "sha256": "e86c474746135ce8f7933cf12dc76e82877e4effcdb417b15d79664fd96b8734"
+      }
+    },
+    "assets": {}
+  },
+  "shared": {
+    "os": "Ubuntu 22.04 LTS",
+    "architecture": "x86_64",
+    "kernel": "5.15.0-48-generic",
+    "hardware": "NVIDIA RTX PRO 5000 72GB Blackwell",
+    "driver": "580.126.20",
+    "hash_seed": 0,
+    "threads": 2,
+    "ligand_coordinate_units": "angstrom",
+    "primary_seed": 42,
+    "additional_seed": 2026,
+    "msa": "none",
+    "templates": "none",
+    "isolated_process": true,
+    "protenix_model": "protenix_base_default_v1.0.0",
+    "protenix_layernorm": "torch",
+    "protenix_overlay": {
+      "biotite": "1.4.0",
+      "fair-esm": "2.0.0"
+    },
+    "chai_esm": true,
+    "curation": {
+      "python": "3.12.11",
+      "rdkit": "2026.9.3",
+      "gemmi": "0.7.5",
+      "biopython": "1.89",
+      "requests": "2.34.2",
+      "openpyxl": "3.1.5",
+      "PyMuPDF": "2.3",
+      "PyYAML": "6.0.5",
+      "scipy": "1.18.1",
+      "numpy": "2.5.5",
+      "networkx": "3.7"
+    },
+    "software_evidence": "SHA-256 over the installed source files, inference assets and versioned upstream documentation."
+  }
+}

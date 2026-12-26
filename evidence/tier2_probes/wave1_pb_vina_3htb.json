@@ -1,0 +1,76 @@
+{
+  "pb_in_pocket": [
+    {
+      "name": "S_Ibuprofen",
+      "vina_score": -4.068,
+      "pb_dock_all_pass_on_wrong_isomer": true,
+      "pb_dock_failed": [],
+      "pb_redock_failed": [
+        "tetrahedral_chirality",
+        "rmsd_\u2264_2\u00e5"
+      ]
+    },
+    {
+      "name": "R_Thalidomide",
+      "vina_score": -3.488,
+      "pb_dock_all_pass_on_wrong_isomer": true,
+      "pb_dock_failed": [],
+      "pb_redock_failed": [
+        "tetrahedral_chirality",
+        "rmsd_\u2264_2\u00e5"
+      ]
+    },
+    {
+      "name": "Oseltamivir_diast",
+      "vina_score": 7.075,
+      "pb_dock_all_pass_on_wrong_isomer": false,
+      "pb_dock_failed": [
+        "minimum_distance_to_protein",
+        "volume_overlap_with_protein"
+      ],
+      "pb_redock_failed": [
+        "tetrahedral_chirality",
+        "minimum_distance_to_protein",
+        "volume_overlap_with_protein",
+        "rmsd_\u2264_2\u00e5"
+      ]
+    },
+    {
+      "name": "Z_Tamoxifen_vs_E",
+      "vina_score": -0.122,
+      "pb_dock_all_pass_on_wrong_isomer": false,
+      "pb_dock_failed": [
+        "minimum_distance_to_protein"
+      ],
+      "pb_redock_failed": [
+        "double_bond_stereochemistry",
+        "minimum_distance_to_protein",
+        "rmsd_\u2264_2\u00e5"
+      ]
+    }
+  ],
+  "vina_1_2_7_determinism": {
+    "cpu_1": {
+      "scores": [
+        -5.606,
+        -5.606,
+        -5.606,
+        -5.606,
+        -5.606
+      ],
+      "unique_poses": 1,
+      "unique_scores": 1
+    },
+    "cpu_8": {
+      "scores": [
+        -5.606,
+        -5.606,
+        -5.606,
+        -5.606,
+        -5.606
+      ],
+      "unique_poses": 1,
+      "unique_scores": 1
+    }
+  }
+}

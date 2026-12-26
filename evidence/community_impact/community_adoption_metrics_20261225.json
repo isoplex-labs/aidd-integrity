@@ -1,0 +1,1764 @@
+{
+  "schema": "aidd-integrity/community-adoption/v1",
+  "collected_utc": "2026-12-26T01:37:53Z",
+  "sources": {
+    "github": "https://api.github.com/repos/<owner>/<repo>",
+    "pypi": "https://pypistats.org/api/packages/<pkg>/recent",
+    "openalex": "https://api.openalex.org/works/https://doi.org/<doi>",
+    "zenodo": "https://zenodo.org/api/records/21274695"
+  },
+  "scope_note": "All counts are primary API snapshots at collected_utc. PyPI downloads exclude conda-forge, Docker/BioNeMo NIM, and HPC source builds (so GROMACS, Uni-Dock, AF3, OpenMM, OpenFE usage is substantially larger than PyPI alone). OpenAlex citation counts are conservative lower bounds vs Google Scholar.",
+  "totals": {
+    "n_tools_audited": 34,
+    "total_openalex_citations": 152076,
+    "total_github_stars_excl_pytorch": 50913,
+    "pytorch_github_stars": 106366,
+    "total_pypi_monthly_domain_excl_pytorch": 9496241,
+    "pytorch_pypi_monthly": 56162352
+  },
+  "tools": [
+    {
+      "tool_id": "pytorch",
+      "name": "PyTorch / torch.compile (Inductor)",
+      "layer": "L1",
+      "category": "Compiler & DL Runtime",
+      "bug_ids": [
+        "AIDD-BUG-01"
+      ],
+      "github": {
+        "repo": "pytorch/pytorch",
+        "url": "https://github.com/pytorch/pytorch",
+        "stars": 106366,
+        "forks": 30370,
+        "open_issues": 19642,
+        "subscribers": 1834,
+        "license": "NOASSERTION",
+        "created_at": "2016-08-13T05:26:41Z",
+        "pushed_at": "2026-12-26T01:07:37Z",
+        "description": "Tensors and Dynamic neural networks in Python with strong GPU acceleration"
+      },
+      "github_related": null,
+      "pypi": {
+        "torch": {
+          "last_day": 1907886,
+          "last_month": 56162352,
+          "last_week": 13514387
+        }
+      },
+      "papers": [
+        {
+          "doi": "10.1145/3620665.3640366",
+          "title": "PyTorch 2: Faster Machine Learning Through Dynamic Python Bytecode Transformation and Graph Compilation",
+          "year": 2024,
+          "venue": "International Conference on Architectural Support for Programming Languages and Operating Systems (ASPLOS)",
+          "cited_by_count": 2179
+        }
+      ],
+      "zenodo": null,
+      "total_citations_openalex": 2179,
+      "pypi_monthly_primary": 56162352
+    },
+    {
+      "tool_id": "cuequivariance",
+      "name": "NVIDIA cuEquivariance",
+      "layer": "L1",
+      "category": "Equivariant & Triangle CUDA Kernels",
+      "bug_ids": [
+        "AIDD-BUG-02"
+      ],
+      "github": {
+        "repo": "NVIDIA/cuEquivariance",
+        "url": "https://github.com/NVIDIA/cuEquivariance",
+        "stars": 462,
+        "forks": 52,
+        "open_issues": 36,
+        "subscribers": 19,
+        "license": null,
+        "created_at": "2024-10-22T15:36:00Z",
+        "pushed_at": "2026-12-26T00:21:43Z",
+        "description": "cuEquivariance is a math library that is a collective of low-level primitives and tensor ops to accelerate widely-used models, like DiffDock, MACE, Allegro and NEQUIP, based on equivariant neural networks. Also includes kernels for accelerated structure prediction."
+      },
+      "github_related": null,
+      "pypi": {
+        "cuequivariance": {
+          "last_day": 37943,
+          "last_month": 325700,
+          "last_week": 109910
+        }
+      },
+      "papers": [],
+      "zenodo": null,
+      "total_citations_openalex": 0,
+      "pypi_monthly_primary": 325700
+    },
+    {
+      "tool_id": "boltz2",
+      "name": "Boltz-1 / Boltz-2",
+      "layer": "L2-L4",
+      "category": "All-Atom Co-Folding & Affinity",
+      "bug_ids": [
+        "AIDD-BUG-02",
+        "AIDD-BUG-04",
+        "AIDD-BUG-05",
+        "AIDD-BUG-09"
+      ],
+      "github": {
+        "repo": "jwohlwend/boltz",
+        "url": "https://github.com/jwohlwend/boltz",
+        "stars": 4401,
+        "forks": 949,
+        "open_issues": 187,
+        "subscribers": 66,
+        "license": "MIT",
+        "created_at": "2024-11-17T15:10:01Z",
+        "pushed_at": "2026-05-29T08:20:25Z",
+        "description": "Official repository for the Boltz biomolecular interaction models"
+      },
+      "github_related": null,
+      "pypi": {
+        "boltz": {
+          "last_day": 902,
+          "last_month": 32214,
+          "last_week": 7373
+        }
+      },
+      "papers": [
+        {
+          "doi": "10.1101/2024.11.19.624167",
+          "title": "Boltz-1: democratizing biomolecular interaction modeling",
+          "year": 2026,
+          "venue": "Nature Methods",
+          "cited_by_count": 906
+        },
+        {
+          "doi": "10.1101/2025.06.14.659707",
+          "title": "Boltz-2: Towards Accurate and Efficient Binding Affinity Prediction",
+          "year": 2025,
+          "venue": "bioRxiv (Cold Spring Harbor Laboratory)",
+          "cited_by_count": 1593
+        }
+      ],
+      "zenodo": null,
+      "total_citations_openalex": 2499,
+      "pypi_monthly_primary": 32214
+    },
+    {
+      "tool_id": "boltzgen",
+      "name": "BoltzGen",
+      "layer": "L2-L4",
+      "category": "De Novo Binder & Peptide Design",
+      "bug_ids": [
+        "AIDD-BUG-04",
+        "AIDD-BUG-09"
+      ],
+      "github": {
+        "repo": "HannesStark/boltzgen",
+        "url": "https://github.com/HannesStark/boltzgen",
+        "stars": 1129,
+        "forks": 282,
+        "open_issues": 135,
+        "subscribers": 18,
+        "license": "MIT",
+        "created_at": "2025-10-26T20:21:55Z",
+        "pushed_at": "2026-12-13T19:32:16Z",
+        "description": "BoltzGen: Toward Universal Binder Design"
+      },
+      "github_related": null,
+      "pypi": {
+        "boltzgen": {
+          "last_day": 84,
+          "last_month": 3030,
+          "last_week": 593
+        }
+      },
+      "papers": [
+        {
+          "doi": "10.1101/2025.11.20.689494",
+          "title": "BoltzGen: Toward Universal Binder Design",
+          "year": 2025,
+          "venue": "bioRxiv (Cold Spring Harbor Laboratory)",
+          "cited_by_count": 273
+        }
+      ],
+      "zenodo": null,
+      "total_citations_openalex": 273,
+      "pypi_monthly_primary": 3030
+    },
+    {
+      "tool_id": "chai1",
+      "name": "Chai-1",
+      "layer": "L3-L4",
+      "category": "All-Atom Co-Folding",
+      "bug_ids": [
+        "AIDD-BUG-05"
+      ],
+      "github": {
+        "repo": "chaidiscovery/chai-lab",
+        "url": "https://github.com/chaidiscovery/chai-lab",
+        "stars": 2033,
+        "forks": 308,
+        "open_issues": 103,
+        "subscribers": 27,
+        "license": "Apache-2.0",
+        "created_at": "2024-09-09T03:47:13Z",
+        "pushed_at": "2026-11-19T22:56:20Z",
+        "description": "Chai-1, SOTA model for biomolecular structure prediction"
+      },
+      "github_related": null,
+      "pypi": {
+        "chai-lab": {
+          "last_day": 192,
+          "last_month": 6491,
+          "last_week": 1330
+        }
+      },
+      "papers": [
+        {
+          "doi": "10.1101/2024.10.10.615955",
+          "title": "Chai-1: Decoding the molecular interactions of life",
+          "year": 2024,
+          "venue": "bioRxiv (Cold Spring Harbor Laboratory)",
+          "cited_by_count": 896
+        }
+      ],
+      "zenodo": null,
+      "total_citations_openalex": 896,
+      "pypi_monthly_primary": 6491
+    },
+    {
+      "tool_id": "protenix",
+      "name": "Protenix (v1 / v2 runtime)",
+      "layer": "L3-L4",
+      "category": "All-Atom Co-Folding",
+      "bug_ids": [
+        "AIDD-BUG-05",
+        "AIDD-BUG-09"
+      ],
+      "github": {
+        "repo": "bytedance/Protenix",
+        "url": "https://github.com/bytedance/Protenix",
+        "stars": 2147,
+        "forks": 342,
+        "open_issues": 164,
+        "subscribers": 31,
+        "license": "Apache-2.0",
+        "created_at": "2024-11-08T12:12:52Z",
+        "pushed_at": "2026-09-21T07:04:06Z",
+        "description": "Toward High-Accuracy Open-Source Biomolecular Structure Prediction."
+      },
+      "github_related": null,
+      "pypi": {
+        "protenix": {
+          "last_day": 131,
+          "last_month": 4794,
+          "last_week": 972
+        }
+      },
+      "papers": [
+        {
+          "doi": "10.1101/2025.01.08.631967",
+          "title": "Protenix - Advancing Structure Prediction Through a Comprehensive AlphaFold3 Reproduction",
+          "year": 2025,
+          "venue": "bioRxiv (Cold Spring Harbor Laboratory)",
+          "cited_by_count": 357
+        }
+      ],
+      "zenodo": null,
+      "total_citations_openalex": 357,
+      "pypi_monthly_primary": 4794
+    },
+    {
+      "tool_id": "openfold3",
+      "name": "OpenFold / OpenFold3",
+      "layer": "L1-L3",
+      "category": "Open-Training All-Atom Co-Folding",
+      "bug_ids": [
+        "AIDD-BUG-02",
+        "AIDD-BUG-05"
+      ],
+      "github": {
+        "repo": "aqlaboratory/openfold-3",
+        "url": "https://github.com/aqlaboratory/openfold-3",
+        "stars": 951,
+        "forks": 198,
+        "open_issues": 80,
+        "subscribers": 16,
+        "license": "Apache-2.0",
+        "created_at": "2025-10-21T11:40:59Z",
+        "pushed_at": "2026-12-23T14:20:15Z",
+        "description": "A fully open source biomolecular structure prediction model based on AlphaFold3"
+      },
+      "github_related": {
+        "repo": "aqlaboratory/openfold",
+        "stars": 3468,
+        "forks": 707,
+        "open_issues": 251,
+        "license": "Apache-2.0"
+      },
+      "pypi": {
+        "openfold3": {
+          "last_day": 97,
+          "last_month": 3638,
+          "last_week": 808
+        }
+      },
+      "papers": [
+        {
+          "doi": "10.1038/s41592-024-02272-z",
+          "title": "OpenFold: retraining AlphaFold2 yields new insights into its learning mechanisms and capacity for generalization",
+          "year": 2024,
+          "venue": "Nature Methods",
+          "cited_by_count": 651
+        }
+      ],
+      "zenodo": null,
+      "total_citations_openalex": 651,
+      "pypi_monthly_primary": 3638
+    },
+    {
+      "tool_id": "alphafold3",
+      "name": "AlphaFold 3 (Evaluator & Codebase)",
+      "layer": "L3",
+      "category": "All-Atom Co-Folding Reference",
+      "bug_ids": [
+        "AIDD-BUG-05"
+      ],
+      "github": {
+        "repo": "google-deepmind/alphafold3",
+        "url": "https://github.com/google-deepmind/alphafold3",
+        "stars": 8917,
+        "forks": 1439,
+        "open_issues": 50,
+        "subscribers": 87,
+        "license": "Apache-2.0",
+        "created_at": "2024-11-11T10:38:11Z",
+        "pushed_at": "2026-12-21T12:14:01Z",
+        "description": "AlphaFold 3 inference pipeline."
+      },
+      "github_related": null,
+      "pypi": {},
+      "papers": [
+        {
+          "doi": "10.1038/s41586-024-07487-w",
+          "title": "Accurate structure prediction of biomolecular interactions with AlphaFold 3",
+          "year": 2024,
+          "venue": "Nature",
+          "cited_by_count": 21366
+        }
+      ],
+      "zenodo": null,
+      "total_citations_openalex": 21366,
+      "pypi_monthly_primary": null
+    },
+    {
+      "tool_id": "rdkit",
+      "name": "RDKit",
+      "layer": "L3",
+      "category": "Cheminformatics Foundation",
+      "bug_ids": [
+        "AIDD-BUG-06"
+      ],
+      "github": {
+        "repo": "rdkit/rdkit",
+        "url": "https://github.com/rdkit/rdkit",
+        "stars": 3762,
+        "forks": 1142,
+        "open_issues": 176,
+        "subscribers": 81,
+        "license": "BSD-3-Clause",
+        "created_at": "2013-05-12T06:19:15Z",
+        "pushed_at": "2026-12-25T05:05:18Z",
+        "description": "The official sources for the RDKit library"
+      },
+      "github_related": null,
+      "pypi": {
+        "rdkit": {
+          "last_day": 173725,
+          "last_month": 6646611,
+          "last_week": 1417159
+        }
+      },
+      "papers": [],
+      "zenodo": null,
+      "total_citations_openalex": 0,
+      "pypi_monthly_primary": 6646611
+    },
+    {
+      "tool_id": "posebusters",
+      "name": "PoseBusters",
+      "layer": "L3",
+      "category": "Pose Validity QC Standard",
+      "bug_ids": [
+        "AIDD-BUG-06"
+      ],
+      "github": {
+        "repo": "maabuu/posebusters",
+        "url": "https://github.com/maabuu/posebusters",
+        "stars": 430,
+        "forks": 30,
+        "open_issues": 3,
+        "subscribers": 4,
+        "license": "MIT",
+        "created_at": "2023-07-13T12:56:50Z",
+        "pushed_at": "2026-10-03T05:11:35Z",
+        "description": "Plausibility checks for generated molecule poses."
+      },
+      "github_related": null,
+      "pypi": {
+        "posebusters": {
+          "last_day": 858,
+          "last_month": 73694,
+          "last_week": 10182
+        }
+      },
+      "papers": [
+        {
+          "doi": "10.1039/D3SC04185A",
+          "title": "PoseBusters: AI-based docking methods fail to generate physically valid poses or generalise to novel sequences",
+          "year": 2024,
+          "venue": "Chemical Science",
+          "cited_by_count": 802
+        }
+      ],
+      "zenodo": null,
+      "total_citations_openalex": 802,
+      "pypi_monthly_primary": 73694
+    },
+    {
+      "tool_id": "meeko",
+      "name": "Meeko",
+      "layer": "L3",
+      "category": "AutoDock / Uni-Dock Ligand Prep",
+      "bug_ids": [
+        "AIDD-BUG-06"
+      ],
+      "github": {
+        "repo": "forlilab/Meeko",
+        "url": "https://github.com/forlilab/Meeko",
+        "stars": 396,
+        "forks": 89,
+        "open_issues": 63,
+        "subscribers": 13,
+        "license": "LGPL-2.1",
+        "created_at": "2020-11-07T12:05:36Z",
+        "pushed_at": "2026-12-21T16:39:37Z",
+        "description": "Interface for AutoDock, molecule parameterization"
+      },
+      "github_related": null,
+      "pypi": {
+        "meeko": {
+          "last_day": 7719,
+          "last_month": 150841,
+          "last_week": 38292
+        }
+      },
+      "papers": [],
+      "zenodo": null,
+      "total_citations_openalex": 0,
+      "pypi_monthly_primary": 150841
+    },
+    {
+      "tool_id": "vina",
+      "name": "AutoDock Vina",
+      "layer": "L3-L4",
+      "category": "Classical Molecular Docking Baseline",
+      "bug_ids": [
+        "AIDD-BUG-06",
+        "AIDD-BUG-08"
+      ],
+      "github": {
+        "repo": "forlilab/AutoDock-Vina",
+        "url": "https://github.com/forlilab/AutoDock-Vina",
+        "stars": 1131,
+        "forks": 339,
+        "open_issues": 101,
+        "subscribers": 28,
+        "license": "Apache-2.0",
+        "created_at": "2020-04-23T00:42:01Z",
+        "pushed_at": "2026-12-09T02:52:51Z",
+        "description": "AutoDock Vina"
+      },
+      "github_related": null,
+      "pypi": {
+        "vina": {
+          "last_day": 1807,
+          "last_month": 77156,
+          "last_week": 15687
+        }
+      },
+      "papers": [
+        {
+          "doi": "10.1002/jcc.21334",
+          "title": "AutoDock Vina: Improving the speed and accuracy of docking with a new scoring function, efficient optimization, and multithreading",
+          "year": 2009,
+          "venue": "Journal of Computational Chemistry",
+          "cited_by_count": 43875
+        },
+        {
+          "doi": "10.1021/acs.jcim.1c00203",
+          "title": "AutoDock Vina 1.2.0: New Docking Methods, Expanded Force Field, and Python Bindings",
+          "year": 2021,
+          "venue": "Journal of Chemical Information and Modeling",
+          "cited_by_count": 9610
+        }
+      ],
+      "zenodo": null,
+      "total_citations_openalex": 53485,
+      "pypi_monthly_primary": 77156
+    },
+    {
+      "tool_id": "unidock",
+      "name": "Uni-Dock",
+      "layer": "L4",
+      "category": "GPU Ultra-Large Virtual Screening",
+      "bug_ids": [
+        "AIDD-BUG-08",
+        "AIDD-BUG-06"
+      ],
+      "github": {
+        "repo": "dptech-corp/Uni-Dock",
+        "url": "https://github.com/dptech-corp/Uni-Dock",
+        "stars": 325,
+        "forks": 68,
+        "open_issues": 28,
+        "subscribers": 12,
+        "license": "Apache-2.0",
+        "created_at": "2023-05-26T10:45:10Z",
+        "pushed_at": "2026-07-20T09:33:45Z",
+        "description": "Uni-Dock: a GPU-accelerated molecular docking program"
+      },
+      "github_related": null,
+      "pypi": {},
+      "papers": [
+        {
+          "doi": "10.1021/acs.jctc.2c01145",
+          "title": "Uni-Dock: GPU-Accelerated Docking Enables Ultralarge Virtual Screening",
+          "year": 2023,
+          "venue": "Journal of Chemical Theory and Computation",
+          "cited_by_count": 170
+        }
+      ],
+      "zenodo": null,
+      "total_citations_openalex": 170,
+      "pypi_monthly_primary": null
+    },
+    {
+      "tool_id": "ligandmpnn",
+      "name": "LigandMPNN",
+      "layer": "L4",
+      "category": "Ligand-Conditioned Inverse Folding",
+      "bug_ids": [
+        "AIDD-BUG-12"
+      ],
+      "github": {
+        "repo": "dauparas/LigandMPNN",
+        "url": "https://github.com/dauparas/LigandMPNN",
+        "stars": 656,
+        "forks": 156,
+        "open_issues": 71,
+        "subscribers": 18,
+        "license": "MIT",
+        "created_at": "2023-11-28T16:31:29Z",
+        "pushed_at": "2025-02-06T19:50:29Z",
+        "description": null
+      },
+      "github_related": null,
+      "pypi": {},
+      "papers": [
+        {
+          "doi": "10.1038/s41592-025-02626-1",
+          "title": "Atomic context-conditioned protein sequence design using LigandMPNN",
+          "year": 2025,
+          "venue": "Nature Methods",
+          "cited_by_count": 461
+        }
+      ],
+      "zenodo": null,
+      "total_citations_openalex": 461,
+      "pypi_monthly_primary": null
+    },
+    {
+      "tool_id": "bindcraft",
+      "name": "BindCraft",
+      "layer": "L4",
+      "category": "One-Shot De Novo Binder Design",
+      "bug_ids": [
+        "AIDD-BUG-12"
+      ],
+      "github": {
+        "repo": "martinpacesa/BindCraft",
+        "url": "https://github.com/martinpacesa/BindCraft",
+        "stars": 1285,
+        "forks": 285,
+        "open_issues": 19,
+        "subscribers": 23,
+        "license": "MIT",
+        "created_at": "2024-09-18T10:45:09Z",
+        "pushed_at": "2026-09-21T09:13:05Z",
+        "description": "User friendly and accurate binder design pipeline"
+      },
+      "github_related": null,
+      "pypi": {},
+      "papers": [
+        {
+          "doi": "10.1038/s41586-025-09429-6",
+          "title": "One-shot design of functional protein binders with BindCraft",
+          "year": 2025,
+          "venue": "Nature",
+          "cited_by_count": 587
+        }
+      ],
+      "zenodo": null,
+      "total_citations_openalex": 587,
+      "pypi_monthly_primary": null
+    },
+    {
+      "tool_id": "ipsae",
+      "name": "ipSAE",
+      "layer": "L4",
+      "category": "Interface Quality Scoring",
+      "bug_ids": [
+        "AIDD-BUG-09"
+      ],
+      "github": {
+        "repo": "DunbrackLab/IPSAE",
+        "url": "https://github.com/DunbrackLab/IPSAE",
+        "stars": 302,
+        "forks": 46,
+        "open_issues": 6,
+        "subscribers": 7,
+        "license": "MIT",
+        "created_at": "2025-02-08T22:21:12Z",
+        "pushed_at": "2026-01-03T10:34:47Z",
+        "description": "Scoring function for interprotein interactions in AlphaFold2 and AlphaFold3"
+      },
+      "github_related": null,
+      "pypi": {},
+      "papers": [
+        {
+          "doi": "10.1101/2025.02.10.637595",
+          "title": "Rēs ipSAE loquuntur: What’s wrong with AlphaFold’s ipTM score and how to fix it",
+          "year": 2025,
+          "venue": "bioRxiv (Cold Spring Harbor Laboratory)",
+          "cited_by_count": 219
+        }
+      ],
+      "zenodo": null,
+      "total_citations_openalex": 219,
+      "pypi_monthly_primary": null
+    },
+    {
+      "tool_id": "mace",
+      "name": "MACE (MACE-OFF23 / MACE-OMOL-0 + e3nn)",
+      "layer": "L1-L2",
+      "category": "Equivariant Organic & Universal MLIP",
+      "bug_ids": [
+        "AIDD-BUG-01",
+        "AIDD-BUG-03",
+        "AIDD-BUG-11"
+      ],
+      "github": {
+        "repo": "ACEsuit/mace",
+        "url": "https://github.com/ACEsuit/mace",
+        "stars": 1467,
+        "forks": 531,
+        "open_issues": 195,
+        "subscribers": 27,
+        "license": "NOASSERTION",
+        "created_at": "2022-06-21T18:44:34Z",
+        "pushed_at": "2026-12-24T13:16:50Z",
+        "description": "MACE - Fast and accurate machine learning interatomic potentials with higher order equivariant message passing."
+      },
+      "github_related": null,
+      "pypi": {
+        "mace-torch": {
+          "last_day": 6295,
+          "last_month": 171005,
+          "last_week": 36709
+        },
+        "e3nn": {
+          "last_day": 44739,
+          "last_month": 567426,
+          "last_week": 151688
+        }
+      },
+      "papers": [
+        {
+          "doi": "10.1021/jacs.4c07099",
+          "title": "MACE-OFF: Short-Range Transferable Machine Learning Force Fields for Organic Molecules",
+          "year": 2025,
+          "venue": "Journal of the American Chemical Society",
+          "cited_by_count": 662
+        },
+        {
+          "doi": "10.48550/arXiv.2206.07697",
+          "title": "MACE: Higher Order Equivariant Message Passing Neural Networks for Fast and Accurate Force Fields",
+          "year": 2022,
+          "venue": "arXiv",
+          "cited_by_count": 658
+        }
+      ],
+      "zenodo": null,
+      "total_citations_openalex": 1320,
+      "pypi_monthly_primary": 171005
+    },
+    {
+      "tool_id": "aimnet2",
+      "name": "AIMNet2 (aimnetcentral)",
+      "layer": "L2-L3",
+      "category": "Charged & Organic Neural Interatomic Potential",
+      "bug_ids": [
+        "AIDD-BUG-03",
+        "AIDD-BUG-07"
+      ],
+      "github": {
+        "repo": "isayevlab/AIMNet2",
+        "url": "https://github.com/isayevlab/AIMNet2",
+        "stars": 170,
+        "forks": 37,
+        "open_issues": 18,
+        "subscribers": 9,
+        "license": "MIT",
+        "created_at": "2023-10-02T02:15:26Z",
+        "pushed_at": "2026-04-11T22:27:34Z",
+        "description": "DEPRECATED — migrated to isayevlab/aimnetcentral"
+      },
+      "github_related": {
+        "repo": "isayevlab/aimnetcentral",
+        "stars": 130,
+        "forks": 37,
+        "open_issues": 13,
+        "license": "MIT"
+      },
+      "pypi": {
+        "aimnet": {
+          "last_day": 388,
+          "last_month": 10564,
+          "last_week": 2533
+        }
+      },
+      "papers": [
+        {
+          "doi": "10.1039/D4SC08572H",
+          "title": "AIMNet2: a neural network potential to meet your neutral, charged, organic, and elemental-organic needs",
+          "year": 2025,
+          "venue": "Chemical Science",
+          "cited_by_count": 367
+        }
+      ],
+      "zenodo": null,
+      "total_citations_openalex": 367,
+      "pypi_monthly_primary": 10564
+    },
+    {
+      "tool_id": "fairchem_uma",
+      "name": "Meta FairChem UMA / OMol25",
+      "layer": "L3",
+      "category": "Universal Atomistic MLIP & 100M DFT Dataset",
+      "bug_ids": [
+        "AIDD-BUG-07"
+      ],
+      "github": {
+        "repo": "facebookresearch/fairchem",
+        "url": "https://github.com/facebookresearch/fairchem",
+        "stars": 2402,
+        "forks": 537,
+        "open_issues": 51,
+        "subscribers": 37,
+        "license": "NOASSERTION",
+        "created_at": "2019-09-26T04:47:27Z",
+        "pushed_at": "2026-12-23T21:22:23Z",
+        "description": "FAIR Chemistry's library of machine learning methods for chemistry "
+      },
+      "github_related": null,
+      "pypi": {
+        "fairchem-core": {
+          "last_day": 677,
+          "last_month": 67697,
+          "last_week": 10661
+        }
+      },
+      "papers": [
+        {
+          "doi": "10.48550/arXiv.2506.23971",
+          "title": "UMA: A Family of Universal Models for Atoms",
+          "year": 2025,
+          "venue": "neural information processing systems",
+          "cited_by_count": 706
+        },
+        {
+          "doi": "10.48550/arXiv.2505.08762",
+          "title": "The Open Molecules 2025 (OMol25) Dataset, Evaluations, and Models",
+          "year": 2025,
+          "venue": "arXiv",
+          "cited_by_count": 537
+        }
+      ],
+      "zenodo": null,
+      "total_citations_openalex": 1243,
+      "pypi_monthly_primary": 67697
+    },
+    {
+      "tool_id": "gpu4pyscf",
+      "name": "GPU4PySCF",
+      "layer": "L1-L2",
+      "category": "GPU-Accelerated Quantum Chemistry (DFT)",
+      "bug_ids": [
+        "AIDD-BUG-03"
+      ],
+      "github": {
+        "repo": "pyscf/gpu4pyscf",
+        "url": "https://github.com/pyscf/gpu4pyscf",
+        "stars": 377,
+        "forks": 119,
+        "open_issues": 42,
+        "subscribers": 8,
+        "license": "Apache-2.0",
+        "created_at": "2021-09-26T03:04:08Z",
+        "pushed_at": "2026-12-23T23:44:28Z",
+        "description": "A plugin to use Nvidia GPU in PySCF package"
+      },
+      "github_related": null,
+      "pypi": {
+        "gpu4pyscf-cuda12x": {
+          "last_day": 898,
+          "last_month": 23851,
+          "last_week": 6223
+        }
+      },
+      "papers": [
+        {
+          "doi": "10.1002/wcms.70008",
+          "title": "Enhancing GPU ‐Acceleration in the Python‐Based Simulations of Chemistry Frameworks",
+          "year": 2025,
+          "venue": "Wiley Interdisciplinary Reviews Computational Molecular Science",
+          "cited_by_count": 126
+        }
+      ],
+      "zenodo": null,
+      "total_citations_openalex": 126,
+      "pypi_monthly_primary": 23851
+    },
+    {
+      "tool_id": "gromacs",
+      "name": "GROMACS",
+      "layer": "L5",
+      "category": "High-Throughput Explicit-Solvent MD",
+      "bug_ids": [
+        "AIDD-BUG-10"
+      ],
+      "github": {
+        "repo": "gromacs/gromacs",
+        "url": "https://github.com/gromacs/gromacs",
+        "stars": 994,
+        "forks": 432,
+        "open_issues": 0,
+        "subscribers": 68,
+        "license": "LGPL-2.1",
+        "created_at": "2009-06-06T10:38:00Z",
+        "pushed_at": "2026-12-19T23:54:35Z",
+        "description": "Public/backup repository of the GROMACS molecular simulation toolkit. Please do not mine the metadata blindly; we use https://gitlab.com/gromacs/gromacs for code review and issue tracking."
+      },
+      "github_related": null,
+      "pypi": {},
+      "papers": [
+        {
+          "doi": "10.1016/j.softx.2015.06.001",
+          "title": "GROMACS: High performance molecular simulations through multi-level parallelism from laptops to supercomputers",
+          "year": 2015,
+          "venue": "SoftwareX",
+          "cited_by_count": 30082
+        }
+      ],
+      "zenodo": null,
+      "total_citations_openalex": 30082,
+      "pypi_monthly_primary": null
+    },
+    {
+      "tool_id": "openmm",
+      "name": "OpenMM (+ MDTraj)",
+      "layer": "L2-L5",
+      "category": "GPU MD & Alchemical Simulation Engine",
+      "bug_ids": [
+        "AIDD-BUG-10"
+      ],
+      "github": {
+        "repo": "openmm/openmm",
+        "url": "https://github.com/openmm/openmm",
+        "stars": 2082,
+        "forks": 697,
+        "open_issues": 400,
+        "subscribers": 78,
+        "license": null,
+        "created_at": "2013-05-20T17:42:52Z",
+        "pushed_at": "2026-12-24T03:50:19Z",
+        "description": "OpenMM is a toolkit for molecular simulation using high performance GPU code. "
+      },
+      "github_related": null,
+      "pypi": {
+        "openmm": {
+          "last_day": 13204,
+          "last_month": 404930,
+          "last_week": 108341
+        },
+        "mdtraj": {
+          "last_day": 6640,
+          "last_month": 199313,
+          "last_week": 50903
+        }
+      },
+      "papers": [
+        {
+          "doi": "10.1371/journal.pcbi.1005659",
+          "title": "OpenMM 7: Rapid development of high performance algorithms for molecular dynamics",
+          "year": 2017,
+          "venue": "PLoS Computational Biology",
+          "cited_by_count": 3257
+        },
+        {
+          "doi": "10.1021/acs.jpcb.3c06662",
+          "title": "OpenMM 8: Molecular Dynamics Simulation with Machine Learning Potentials",
+          "year": 2023,
+          "venue": "The Journal of Physical Chemistry B",
+          "cited_by_count": 1033
+        }
+      ],
+      "zenodo": null,
+      "total_citations_openalex": 4290,
+      "pypi_monthly_primary": 404930
+    },
+    {
+      "tool_id": "mdanalysis",
+      "name": "MDAnalysis",
+      "layer": "L5",
+      "category": "MD Trajectory & Topology Analysis",
+      "bug_ids": [
+        "AIDD-BUG-10"
+      ],
+      "github": {
+        "repo": "MDAnalysis/mdanalysis",
+        "url": "https://github.com/MDAnalysis/mdanalysis",
+        "stars": 1701,
+        "forks": 955,
+        "open_issues": 600,
+        "subscribers": 41,
+        "license": "NOASSERTION",
+        "created_at": "2015-04-04T00:39:41Z",
+        "pushed_at": "2026-12-24T12:20:11Z",
+        "description": "MDAnalysis is a Python library to analyze molecular dynamics simulations."
+      },
+      "github_related": null,
+      "pypi": {
+        "mdanalysis": {
+          "last_day": 8076,
+          "last_month": 239701,
+          "last_week": 62984
+        }
+      },
+      "papers": [
+        {
+          "doi": "10.1002/jcc.21787",
+          "title": "MDAnalysis: A toolkit for the analysis of molecular dynamics simulations",
+          "year": 2011,
+          "venue": "Journal of Computational Chemistry",
+          "cited_by_count": 5253
+        },
+        {
+          "doi": "10.25080/Majora-629e541a-00e",
+          "title": "MDAnalysis: A Python Package for the Rapid Analysis of Molecular Dynamics Simulations",
+          "year": 2016,
+          "venue": "Proceedings of the Python in Science Conferences",
+          "cited_by_count": 2622
+        }
+      ],
+      "zenodo": null,
+      "total_citations_openalex": 7875,
+      "pypi_monthly_primary": 239701
+    },
+    {
+      "tool_id": "prolif",
+      "name": "ProLIF",
+      "layer": "L3-L5",
+      "category": "Protein-Ligand Interaction Fingerprints",
+      "bug_ids": [
+        "AIDD-BUG-06",
+        "AIDD-BUG-10"
+      ],
+      "github": {
+        "repo": "chemosim-lab/ProLIF",
+        "url": "https://github.com/chemosim-lab/ProLIF",
+        "stars": 563,
+        "forks": 112,
+        "open_issues": 26,
+        "subscribers": 13,
+        "license": "Apache-2.0",
+        "created_at": "2020-01-08T13:04:00Z",
+        "pushed_at": "2026-12-03T23:39:21Z",
+        "description": "Interaction Fingerprints for protein-ligand complexes and more"
+      },
+      "github_related": null,
+      "pypi": {
+        "prolif": {
+          "last_day": 796,
+          "last_month": 41700,
+          "last_week": 10041
+        }
+      },
+      "papers": [
+        {
+          "doi": "10.1186/s13321-021-00548-6",
+          "title": "ProLIF: a library to encode molecular interactions as fingerprints",
+          "year": 2021,
+          "venue": "Journal of Cheminformatics",
+          "cited_by_count": 618
+        }
+      ],
+      "zenodo": null,
+      "total_citations_openalex": 618,
+      "pypi_monthly_primary": 41700
+    },
+    {
+      "tool_id": "openff",
+      "name": "OpenFF Toolkit + NAGL + Interchange (Sage 2.3.0)",
+      "layer": "L3-L5",
+      "category": "SMIRNOFF Force Field, Neural Charges & Cross-Engine Export",
+      "bug_ids": [
+        "AIDD-BUG-06",
+        "AIDD-BUG-12"
+      ],
+      "github": {
+        "repo": "openforcefield/openff-toolkit",
+        "url": "https://github.com/openforcefield/openff-toolkit",
+        "stars": 425,
+        "forks": 115,
+        "open_issues": 265,
+        "subscribers": 30,
+        "license": "MIT",
+        "created_at": "2017-04-01T04:48:05Z",
+        "pushed_at": "2026-12-23T23:22:10Z",
+        "description": "The Open Forcefield Toolkit provides implementations of the SMIRNOFF format, parameterization engine, and other tools. Documentation available at http://open-forcefield-toolkit.readthedocs.io"
+      },
+      "github_related": {
+        "repo": "openforcefield/openff-interchange",
+        "stars": 98,
+        "forks": 34,
+        "open_issues": 111,
+        "license": "MIT"
+      },
+      "pypi": {
+        "openff-toolkit": {
+          "last_day": 406,
+          "last_month": 12721,
+          "last_week": 3499
+        },
+        "openff-nagl": {
+          "last_day": 346,
+          "last_month": 9928,
+          "last_week": 2854
+        },
+        "openff-interchange": {
+          "last_day": 380,
+          "last_month": 11533,
+          "last_week": 3024
+        }
+      },
+      "papers": [
+        {
+          "doi": "10.1021/acs.jctc.3c00039",
+          "title": "Development and Benchmarking of Open Force Field 2.0.0: The Sage Small Molecule Force Field",
+          "year": 2023,
+          "venue": "Journal of Chemical Theory and Computation",
+          "cited_by_count": 319
+        }
+      ],
+      "zenodo": null,
+      "total_citations_openalex": 319,
+      "pypi_monthly_primary": 12721
+    },
+    {
+      "tool_id": "ambertools_parmed",
+      "name": "AmberTools (parmchk2 / GAFF2 / ff19SB) + ParmEd",
+      "layer": "L5",
+      "category": "Biomolecular & Small-Molecule Parameterization & Topology Export",
+      "bug_ids": [
+        "AIDD-BUG-10",
+        "AIDD-BUG-12"
+      ],
+      "github": {
+        "repo": "ParmEd/ParmEd",
+        "url": "https://github.com/ParmEd/ParmEd",
+        "stars": 461,
+        "forks": 178,
+        "open_issues": 216,
+        "subscribers": 30,
+        "license": null,
+        "created_at": "2014-03-01T04:37:42Z",
+        "pushed_at": "2026-12-14T20:11:30Z",
+        "description": "Parameter/topology editor and molecular simulator"
+      },
+      "github_related": null,
+      "pypi": {
+        "parmed": {
+          "last_day": 1236,
+          "last_month": 55422,
+          "last_week": 11918
+        }
+      },
+      "papers": [
+        {
+          "doi": "10.1021/acs.jcim.3c01153",
+          "title": "AmberTools",
+          "year": 2023,
+          "venue": "Journal of Chemical Information and Modeling",
+          "cited_by_count": 2756
+        }
+      ],
+      "zenodo": null,
+      "total_citations_openalex": 2756,
+      "pypi_monthly_primary": 55422
+    },
+    {
+      "tool_id": "openbabel",
+      "name": "Open Babel (3.1 / 3.2)",
+      "layer": "L3",
+      "category": "Legacy Chemical Format Converter & GNINA Parser Backend",
+      "bug_ids": [
+        "AIDD-BUG-06"
+      ],
+      "github": {
+        "repo": "openbabel/openbabel",
+        "url": "https://github.com/openbabel/openbabel",
+        "stars": 1425,
+        "forks": 502,
+        "open_issues": 625,
+        "subscribers": 58,
+        "license": "GPL-2.0",
+        "created_at": "2008-12-26T04:52:22Z",
+        "pushed_at": "2026-09-14T13:06:15Z",
+        "description": "Open Babel is a chemical toolbox designed to speak the many languages of chemical data."
+      },
+      "github_related": null,
+      "pypi": {},
+      "papers": [
+        {
+          "doi": "10.1186/1758-2946-3-33",
+          "title": "Open Babel: An open chemical toolbox",
+          "year": 2011,
+          "venue": "Journal of Cheminformatics",
+          "cited_by_count": 12967
+        }
+      ],
+      "zenodo": null,
+      "total_citations_openalex": 12967,
+      "pypi_monthly_primary": null
+    },
+    {
+      "tool_id": "gnina",
+      "name": "GNINA 1.3 (3D-CNN Docking & Rescoring)",
+      "layer": "L3-L4",
+      "category": "3D-CNN Virtual Screening & Pose Rescoring",
+      "bug_ids": [
+        "AIDD-BUG-06",
+        "AIDD-BUG-08"
+      ],
+      "github": {
+        "repo": "gnina/gnina",
+        "url": "https://github.com/gnina/gnina",
+        "stars": 1048,
+        "forks": 223,
+        "open_issues": 27,
+        "subscribers": 33,
+        "license": "Apache-2.0",
+        "created_at": "2015-11-04T15:29:17Z",
+        "pushed_at": "2026-12-08T23:13:38Z",
+        "description": "A deep learning framework for molecular docking"
+      },
+      "github_related": null,
+      "pypi": {},
+      "papers": [
+        {
+          "doi": "10.1186/s13321-021-00522-2",
+          "title": "GNINA 1.0: molecular docking with deep learning",
+          "year": 2021,
+          "venue": "Journal of Cheminformatics",
+          "cited_by_count": 1250
+        }
+      ],
+      "zenodo": null,
+      "total_citations_openalex": 1250,
+      "pypi_monthly_primary": null
+    },
+    {
+      "tool_id": "tdc",
+      "name": "Therapeutics Data Commons (TDC ADMET Benchmarks)",
+      "layer": "L5",
+      "category": "Public Pharmaceutical ADMET ML Benchmark Suite",
+      "bug_ids": [
+        "AIDD-BUG-10"
+      ],
+      "github": {
+        "repo": "mims-harvard/TDC",
+        "url": "https://github.com/mims-harvard/TDC",
+        "stars": 1312,
+        "forks": 231,
+        "open_issues": 84,
+        "subscribers": 29,
+        "license": "MIT",
+        "created_at": "2020-09-17T21:04:59Z",
+        "pushed_at": "2025-07-13T17:44:10Z",
+        "description": "Therapeutics Commons (TDC): Multimodal Foundation for Therapeutic Science"
+      },
+      "github_related": null,
+      "pypi": {
+        "pytdc": {
+          "last_day": 1470,
+          "last_month": 151855,
+          "last_week": 35980
+        }
+      },
+      "papers": [
+        {
+          "doi": "10.1038/s41589-022-01131-2",
+          "title": "Artificial intelligence foundation for therapeutic science",
+          "year": 2022,
+          "venue": "Nature Chemical Biology",
+          "cited_by_count": 318
+        }
+      ],
+      "zenodo": null,
+      "total_citations_openalex": 318,
+      "pypi_monthly_primary": 151855
+    },
+    {
+      "tool_id": "chemprop",
+      "name": "Chemprop v2",
+      "layer": "L3",
+      "category": "Multi-Task ADMET & Property Prediction MPNN",
+      "bug_ids": [
+        "AIDD-BUG-06"
+      ],
+      "github": {
+        "repo": "chemprop/chemprop",
+        "url": "https://github.com/chemprop/chemprop",
+        "stars": 2555,
+        "forks": 769,
+        "open_issues": 37,
+        "subscribers": 36,
+        "license": "NOASSERTION",
+        "created_at": "2019-01-25T23:33:22Z",
+        "pushed_at": "2026-12-15T04:28:00Z",
+        "description": "Message Passing Neural Networks for Molecule Property Prediction"
+      },
+      "github_related": null,
+      "pypi": {
+        "chemprop": {
+          "last_day": 1803,
+          "last_month": 104395,
+          "last_week": 24064
+        }
+      },
+      "papers": [
+        {
+          "doi": "10.1021/acs.jcim.3c01250",
+          "title": "Chemprop: A Machine Learning Package for Chemical Property Prediction",
+          "year": 2023,
+          "venue": "Journal of Chemical Information and Modeling",
+          "cited_by_count": 965
+        },
+        {
+          "doi": "10.1021/acs.jcim.9b00237",
+          "title": "Analyzing Learned Molecular Representations for Property Prediction",
+          "year": 2019,
+          "venue": "Journal of Chemical Information and Modeling",
+          "cited_by_count": 2776
+        }
+      ],
+      "zenodo": null,
+      "total_citations_openalex": 3741,
+      "pypi_monthly_primary": 104395
+    },
+    {
+      "tool_id": "foundry_rfd3",
+      "name": "RFdiffusion3 / RF3 (RosettaCommons Foundry + AtomWorks)",
+      "layer": "L3-L4",
+      "category": "All-Atom De Novo Design & Structural Foundation",
+      "bug_ids": [
+        "AIDD-BUG-09",
+        "AIDD-BUG-12"
+      ],
+      "github": {
+        "repo": "RosettaCommons/foundry",
+        "url": "https://github.com/RosettaCommons/foundry",
+        "stars": 1070,
+        "forks": 208,
+        "open_issues": 102,
+        "subscribers": 18,
+        "license": "NOASSERTION",
+        "created_at": "2025-08-14T04:31:40Z",
+        "pushed_at": "2026-12-16T19:41:44Z",
+        "description": "Central repository for biomolecular foundation models with shared trainers and pipeline components"
+      },
+      "github_related": {
+        "repo": "RosettaCommons/atomworks",
+        "stars": 479,
+        "forks": 60,
+        "open_issues": 13,
+        "license": "BSD-3-Clause"
+      },
+      "pypi": {
+        "rc-foundry": {
+          "last_day": 123,
+          "last_month": 4241,
+          "last_week": 637
+        },
+        "atomworks": {
+          "last_day": 1165,
+          "last_month": 89483,
+          "last_week": 11639
+        }
+      },
+      "papers": [
+        {
+          "doi": "10.1101/2025.09.18.676967",
+          "title": "De novo Design of All-atom Biomolecular Interactions with RFdiffusion3",
+          "year": 2025,
+          "venue": "bioRxiv (Cold Spring Harbor Laboratory)",
+          "cited_by_count": 193
+        },
+        {
+          "doi": "10.1101/2025.08.14.670328",
+          "title": "Accelerating Biomolecular Modeling with AtomWorks and RF3",
+          "year": 2025,
+          "venue": "bioRxiv (Cold Spring Harbor Laboratory)",
+          "cited_by_count": 101
+        }
+      ],
+      "zenodo": null,
+      "total_citations_openalex": 294,
+      "pypi_monthly_primary": 4241
+    },
+    {
+      "tool_id": "litpcba",
+      "name": "LIT-PCBA (Wet-Lab Virtual Screening Benchmark)",
+      "layer": "L4-L5",
+      "category": "Experimental Bioassay Virtual Screening Benchmark",
+      "bug_ids": [
+        "AIDD-BUG-08"
+      ],
+      "github": null,
+      "github_related": null,
+      "pypi": {},
+      "papers": [
+        {
+          "doi": "10.1021/acs.jcim.0c00155",
+          "title": "LIT-PCBA: An Unbiased Data Set for Machine Learning and Virtual Screening",
+          "year": 2020,
+          "venue": "Journal of Chemical Information and Modeling",
+          "cited_by_count": 373
+        }
+      ],
+      "zenodo": null,
+      "total_citations_openalex": 373,
+      "pypi_monthly_primary": null
+    },
+    {
+      "tool_id": "openfe",
+      "name": "OpenFE (Open Free Energy)",
+      "layer": "L5",
+      "category": "Open-Source Alchemical RBFE/ABFE",
+      "bug_ids": [
+        "AIDD-BUG-12"
+      ],
+      "github": {
+        "repo": "OpenFreeEnergy/openfe",
+        "url": "https://github.com/OpenFreeEnergy/openfe",
+        "stars": 359,
+        "forks": 67,
+        "open_issues": 476,
+        "subscribers": 11,
+        "license": "MIT",
+        "created_at": "2022-01-24T18:18:35Z",
+        "pushed_at": "2026-12-18T22:04:35Z",
+        "description": "The Open Free Energy toolkit"
+      },
+      "github_related": null,
+      "pypi": {
+        "openfe": {
+          "last_day": 406,
+          "last_month": 6307,
+          "last_week": 1960
+        }
+      },
+      "papers": [
+        {
+          "doi": "10.1021/acs.jcim.6c00089",
+          "title": "Large-Scale Collaborative Assessment of Binding Free Energy Calculations for Drug Discovery Using OpenFE",
+          "year": 2026,
+          "venue": "Journal of Chemical Information and Modeling",
+          "cited_by_count": 32
+        }
+      ],
+      "zenodo": null,
+      "total_citations_openalex": 32,
+      "pypi_monthly_primary": 6307
+    },
+    {
+      "tool_id": "cycpeptmpdb4d",
+      "name": "CycPeptMPDB / CycPeptMPDB-4D",
+      "layer": "L5",
+      "category": "Cyclic Peptide 3D/4D Permeability Benchmark",
+      "bug_ids": [
+        "AIDD-BUG-10"
+      ],
+      "github": null,
+      "github_related": null,
+      "pypi": {},
+      "papers": [
+        {
+          "doi": "10.1021/acs.jcim.2c01573",
+          "title": "CycPeptMPDB: A Comprehensive Database of Membrane Permeability of Cyclic Peptides",
+          "year": 2023,
+          "venue": "Journal of Chemical Information and Modeling",
+          "cited_by_count": 157
+        },
+        {
+          "doi": "10.1038/s41597-026-07984-9",
+          "title": "Multi-solvent conformational ensembles for predicting cyclic peptide permeability",
+          "year": 2026,
+          "venue": "Scientific Data",
+          "cited_by_count": 3
+        }
+      ],
+      "zenodo": {
+        "record_id": 21274695,
+        "doi": "10.5281/zenodo.21274695",
+        "views": 2300,
+        "unique_views": 2102,
+        "downloads": 5199,
+        "unique_downloads": 1000
+      },
+      "total_citations_openalex": 160,
+      "pypi_monthly_primary": null
+    }
+  ],
+  "upstream_community_issues": [
+    {
+      "repo": "pytorch/pytorch",
+      "number": 178871,
+      "url": "https://github.com/pytorch/pytorch/issues/178871",
+      "title": "Incorrect output for non-power-of-2-sized fusion of scalar broadcast and scatter-add",
+      "state": "closed",
+      "state_reason": "completed",
+      "comments": 2,
+      "reactions_total": 0,
+      "created_at": "2026-03-31T13:53:09Z",
+      "closed_at": "2026-04-16T22:58:22Z",
+      "labels": [
+        "high priority",
+        "module: correctness (silent)",
+        "module: scatter & gather ops",
+        "oncall: pt2",
+        "module: inductor",
+        "bot-triaged"
+      ],
+      "audit_context": "Inductor scatter_reduce silent non-pow2 phantom shift"
+    },
+    {
+      "repo": "jwohlwend/boltz",
+      "number": 518,
+      "url": "https://github.com/jwohlwend/boltz/issues/518",
+      "title": "Wrong 3D geometry for residue modifications",
+      "state": "open",
+      "state_reason": null,
+      "comments": 6,
+      "reactions_total": 6,
+      "created_at": "2025-07-31T15:14:26Z",
+      "closed_at": null,
+      "labels": [],
+      "audit_context": "Boltz-2 modified peptide geometry & high-confidence distortions"
+    },
+    {
+      "repo": "jwohlwend/boltz",
+      "number": 662,
+      "url": "https://github.com/jwohlwend/boltz/issues/662",
+      "title": "CPU inference produces lower quality predictions due to device-specific autocast bug in boltz2.py",
+      "state": "closed",
+      "state_reason": "completed",
+      "comments": 2,
+      "reactions_total": 0,
+      "created_at": "2026-03-20T15:55:02Z",
+      "closed_at": "2026-05-29T08:18:34Z",
+      "labels": [],
+      "audit_context": "Boltz-2 CPU autocast silent BF16 corruption & 16x slowdown"
+    },
+    {
+      "repo": "jwohlwend/boltz",
+      "number": 704,
+      "url": "https://github.com/jwohlwend/boltz/issues/704",
+      "title": "Non-natural AA peptide (CCD main-chain modifications): distorted covalent bonds, and no configuration gives both correct chemistry and a reliable binding mode",
+      "state": "open",
+      "state_reason": null,
+      "comments": 0,
+      "reactions_total": 0,
+      "created_at": "2026-09-16T03:17:24Z",
+      "closed_at": null,
+      "labels": [],
+      "audit_context": "Boltz-2 modified residue / D-AA chirality & broken bond"
+    },
+    {
+      "repo": "jwohlwend/boltz",
+      "number": 740,
+      "url": "https://github.com/jwohlwend/boltz/issues/740",
+      "title": "Only the first input in a folder matches its solo run at a fixed `--seed`",
+      "state": "open",
+      "state_reason": null,
+      "comments": 2,
+      "reactions_total": 0,
+      "created_at": "2026-12-03T10:50:25Z",
+      "closed_at": null,
+      "labels": [],
+      "audit_context": "Boltz-2 batch directory shared RNG state drift"
+    },
+    {
+      "repo": "bytedance/Protenix",
+      "number": 376,
+      "url": "https://github.com/bytedance/Protenix/issues/376",
+      "title": "[Bug] CIFWriter emits multi-component branched ligands/glycans as non-polymer with integer label_seq_id",
+      "state": "open",
+      "state_reason": null,
+      "comments": 0,
+      "reactions_total": 0,
+      "created_at": "2026-12-08T19:13:01Z",
+      "closed_at": null,
+      "labels": [],
+      "audit_context": "Protenix CIFWriter non-polymer label_seq_id mmCIF violation"
+    },
+    {
+      "repo": "DunbrackLab/IPSAE",
+      "number": 28,
+      "url": "https://github.com/DunbrackLab/IPSAE/issues/28",
+      "title": "IndexError when masking plddt_boltz with token_array (Boltz2 mmCIF)",
+      "state": "open",
+      "state_reason": null,
+      "comments": 1,
+      "reactions_total": 0,
+      "created_at": "2026-05-27T05:50:10Z",
+      "closed_at": null,
+      "labels": [],
+      "audit_context": "ipSAE token-mask misalignment with Boltz-2 compressed tokens"
+    },
+    {
+      "repo": "forlilab/Meeko",
+      "number": 70,
+      "url": "https://github.com/forlilab/Meeko/issues/70",
+      "title": "'G' atom in pdbqt",
+      "state": "closed",
+      "state_reason": "completed",
+      "comments": 7,
+      "reactions_total": 0,
+      "created_at": "2023-09-03T06:22:41Z",
+      "closed_at": "2024-08-02T17:03:54Z",
+      "labels": [],
+      "audit_context": "Meeko macrocycle CGn/Gn glue atom extreme score interaction"
+    },
+    {
+      "repo": "forlilab/Meeko",
+      "number": 67,
+      "url": "https://github.com/forlilab/Meeko/issues/67",
+      "title": "Macrocycles don't close if CG/G distance beyond cutoff (issue in Vina)",
+      "state": "closed",
+      "state_reason": "completed",
+      "comments": 4,
+      "reactions_total": 0,
+      "created_at": "2023-08-29T05:03:21Z",
+      "closed_at": "2024-08-10T00:03:04Z",
+      "labels": [],
+      "audit_context": "Macrocycle glue cutoff (>20 A) permanent ring opening"
+    },
+    {
+      "repo": "dptech-corp/Uni-Dock",
+      "number": 102,
+      "url": "https://github.com/dptech-corp/Uni-Dock/issues/102",
+      "title": "Error in vina score",
+      "state": "closed",
+      "state_reason": "completed",
+      "comments": 6,
+      "reactions_total": 0,
+      "created_at": "2024-03-14T13:45:37Z",
+      "closed_at": "2026-06-11T14:52:35Z",
+      "labels": [
+        "bug",
+        "scoring"
+      ],
+      "audit_context": "Uni-Dock macrocycle glue / grid boundary reporting"
+    },
+    {
+      "repo": "rdkit/rdkit",
+      "number": 8992,
+      "url": "https://github.com/rdkit/rdkit/issues/8992",
+      "title": "Canonical transform inverts stereochemistry",
+      "state": "closed",
+      "state_reason": "completed",
+      "comments": 4,
+      "reactions_total": 0,
+      "created_at": "2025-12-05T03:42:56Z",
+      "closed_at": "2025-12-10T20:47:33Z",
+      "labels": [
+        "bug"
+      ],
+      "audit_context": "RDKit ComputeCanonicalTransform det=-1 reflection chirality flip"
+    },
+    {
+      "repo": "rdkit/rdkit",
+      "number": 10048,
+      "url": "https://github.com/rdkit/rdkit/issues/10048",
+      "title": "Reversed stereochemistry with ring closures on 3-coordinate lone-pair stereocenters (follow-up to #760)",
+      "state": "open",
+      "state_reason": null,
+      "comments": 0,
+      "reactions_total": 0,
+      "created_at": "2026-12-23T16:19:13Z",
+      "closed_at": null,
+      "labels": [
+        "bug"
+      ],
+      "audit_context": "RDKit trivalent lone-pair SMILES CIP inconsistency"
+    },
+    {
+      "repo": "facebookresearch/fairchem",
+      "number": 1388,
+      "url": "https://github.com/facebookresearch/fairchem/issues/1388",
+      "title": "Error calculating the energy of single-atom systems using uma-omol",
+      "state": "closed",
+      "state_reason": "completed",
+      "comments": 2,
+      "reactions_total": 0,
+      "created_at": "2025-07-31T16:53:30Z",
+      "closed_at": "2025-07-31T18:30:40Z",
+      "labels": [
+        "bug"
+      ],
+      "audit_context": "FairChem default charge=0 silent fallback when atoms.info unset"
+    },
+    {
+      "repo": "OpenFreeEnergy/openfe",
+      "number": 1202,
+      "url": "https://github.com/OpenFreeEnergy/openfe/issues/1202",
+      "title": "Trouble shooting crashed simulation",
+      "state": "closed",
+      "state_reason": "completed",
+      "comments": 11,
+      "reactions_total": 0,
+      "created_at": "2025-03-20T12:25:12Z",
+      "closed_at": "2025-04-11T14:08:42Z",
+      "labels": [],
+      "audit_context": "OpenFE stereoisomer mapping discussion"
+    },
+    {
+      "repo": "pyscf/gpu4pyscf",
+      "number": 893,
+      "url": "https://github.com/pyscf/gpu4pyscf/issues/893",
+      "title": "DF-RKS returns wrong energies (+59816 Ha, no exception) when run under a non-blocking CuPy stream — v1.8.1, standalone reproducer",
+      "state": "open",
+      "state_reason": null,
+      "comments": 2,
+      "reactions_total": 0,
+      "created_at": "2026-09-03T02:32:12Z",
+      "closed_at": null,
+      "labels": [],
+      "audit_context": "GPU4PySCF non-blocking CuPy stream +59,816 Ha silent energy corruption"
+    },
+    {
+      "repo": "aqlaboratory/openfold",
+      "number": 532,
+      "url": "https://github.com/aqlaboratory/openfold/issues/532",
+      "title": "Deepspeed evoformer attention bfloat16 consistency issue",
+      "state": "open",
+      "state_reason": null,
+      "comments": 3,
+      "reactions_total": 0,
+      "created_at": "2025-04-25T20:30:49Z",
+      "closed_at": null,
+      "labels": [],
+      "audit_context": "DeepSpeed EvoformerAttention BF16 silent structural collapse past 256 residues"
+    },
+    {
+      "repo": "google-deepmind/alphafold3",
+      "number": 772,
+      "url": "https://github.com/google-deepmind/alphafold3/issues/772",
+      "title": "Large same-seed structural divergence across XLA reduction implementations on A100 (AF3 v3.0.4)",
+      "state": "closed",
+      "state_reason": "completed",
+      "comments": 2,
+      "reactions_total": 0,
+      "created_at": "2026-10-23T17:37:38Z",
+      "closed_at": "2026-11-10T12:05:46Z",
+      "labels": [
+        "question"
+      ],
+      "audit_context": "AlphaFold 3 cross-hardware nondeterminism & Top-1 flips"
+    },
+    {
+      "repo": "MDAnalysis/mdanalysis",
+      "number": 4258,
+      "url": "https://github.com/MDAnalysis/mdanalysis/pull/4258",
+      "title": "Ensure NoJump handles jumps that occur on the second frame in NPT trajectories",
+      "state": "closed",
+      "state_reason": null,
+      "comments": 10,
+      "reactions_total": 0,
+      "created_at": "2023-08-26T09:03:31Z",
+      "closed_at": "2023-09-03T12:42:21Z",
+      "labels": [
+        "enhancement",
+        "maintainability"
+      ],
+      "audit_context": "MDAnalysis NoJump NPT frame-2 PBC jump miss fix"
+    },
+    {
+      "repo": "MDAnalysis/mdanalysis",
+      "number": 5374,
+      "url": "https://github.com/MDAnalysis/mdanalysis/pull/5374",
+      "title": "BUG: use base units for TPR x/v parsing",
+      "state": "closed",
+      "state_reason": null,
+      "comments": 2,
+      "reactions_total": 0,
+      "created_at": "2026-05-03T15:16:37Z",
+      "closed_at": "2026-05-16T19:42:05Z",
+      "labels": [
+        "defect",
+        "Format-Gromacs"
+      ],
+      "audit_context": "MDAnalysis GROMACS TPR unit conversion bug fix"
+    },
+    {
+      "repo": "pyscf/gpu4pyscf",
+      "number": 1065,
+      "url": "https://github.com/pyscf/gpu4pyscf/issues/1065",
+      "title": "get_dweight_dA: 32-bit index overflow in GDFTgrid_weight_derivative_kernel on large batches (illegal address, or wrong values without an error)",
+      "state": "closed",
+      "state_reason": "completed",
+      "comments": 0,
+      "reactions_total": 0,
+      "created_at": "2026-11-21T19:45:12Z",
+      "closed_at": "2026-12-23T23:24:14Z",
+      "labels": [],
+      "audit_context": "GPU4PySCF 32-bit grid weight derivative index overflow"
+    },
+    {
+      "repo": "ACEsuit/mace",
+      "number": 1870,
+      "url": "https://github.com/ACEsuit/mace/issues/1870",
+      "title": "ML-IAP crashes on develop for every model with embedding_specs (MACE-OMOL, charge/spin models) since #1748",
+      "state": "open",
+      "state_reason": null,
+      "comments": 1,
+      "reactions_total": 0,
+      "created_at": "2026-12-08T22:10:54Z",
+      "closed_at": null,
+      "labels": [],
+      "audit_context": "MACE charged-molecule / total_charge interface & multi-graph dimension issue"
+    }
+  ]
+}

@@ -1,0 +1,5 @@
+tool,trigger,measured_distortion,silent_failure_mode
+LigandMPNN (`26ec57a`),Missing PDB element cols 77-78 or ligand on unselected chain B,10/10 -> 0/10 JZ4 atoms kept; full-PDB counterexample bypasses empty check (52 -> 31 protein neighbors),Zero Python warning or stdout in `parse_PDB`; silent inverse folding without drug
+BindCraft (`7713aa0`),Multi-chain target `1A22` (A+B) + binder C (200 A away),`interface='A_B'` measures 766 target-internal contacts vs 0 expected `AB_C` contacts,Depends on ColabDesign export chain collapsing; risk triggers whenever 3 chains persist
+Protenix 2.0.0 (`85767b8`),`CIFWriter` non-polymer & branched sugar export (#376),"4/4 non-polymer rows emit integer `label_seq_id` (1,2,167,301) with no `_entity_poly_seq` parent",Gemmi parses silently; breaks PDBx/mmCIF v5.0 relational validity
+ipSAE v4 (`6174cf9`),Compressed Boltz-2 TPO token layout with expanded AF3 mask (#28),"A->B shifts 0.448952 -> 0.503575; 160 shifted rows from res 160; 23,387/23,736 interchain PAE cells altered (mean |d| 5.998 A)",Exits 0 with zero bounds warning whenever ligand/ion tokens pad array length

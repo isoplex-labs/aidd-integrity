@@ -1,0 +1,29 @@
+{
+  "certificate_id": "CERT-GPU4PYSCF-FP64-EXACT",
+  "tool": "GPU4PySCF (FP64 DFT)",
+  "mode": "exact",
+  "baseline": {
+    "upstream_repo": "https://github.com/pyscf/gpu4pyscf",
+    "version_or_commit": "FP64 exact (B3LYP/def2-SVP)",
+    "default_mode": "Multi-threaded CPU PySCF FP64 reference",
+    "hardware": "NVIDIA RTX PRO 5000 72GB Blackwell",
+    "dataset_or_fixture": "4 public PubChem drug molecules (CID 2244, 39912, 156391, 15725919)"
+  },
+  "speedup_median": 10.257282086140677,
+  "speedup_iqr": [
+    8.552608100036815,
+    10.974839653600187
+  ],
+  "energy_delta_pct": null,
+  "vram_ratio": null,
+  "integrity_pass_rate": 1.0,
+  "parity_bounds": {
+    "max_abs_dE_Eh": 2.0327206584624946e-10,
+    "max_vector_grad_err_Eh_bohr": 5.982075949361791e-07,
+    "all_checks_passed": "12/12"
+  },
+  "artifact_sha256": {
+    "evidence/tier1_public/qm_parity.csv": "e97d0ba845ac235ad320b554bed909cba65eaba3c502d83a2c06b338b5f20fb9"
+  },
+  "approved_for_production": true
+}

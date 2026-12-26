@@ -1,0 +1,31 @@
+{
+  "certificate_id": "CERT-BOLTZGEN-EXACT-NATIVE",
+  "tool": "BoltzGen v0.3.2",
+  "mode": "exact",
+  "baseline": {
+    "upstream_repo": "https://github.com/HannesStark/boltzgen",
+    "version_or_commit": "v0.3.2 (2841956)",
+    "default_mode": "Official 64-design end-to-end CLI pipeline",
+    "hardware": "NVIDIA RTX PRO 5000 72GB Blackwell",
+    "dataset_or_fixture": "Public 64-design de novo peptide/protein CLI benchmark"
+  },
+  "speedup_median": 1.1296620254410088,
+  "speedup_iqr": [
+    1.1296620254410088,
+    1.1296620254410088
+  ],
+  "energy_delta_pct": -4.92,
+  "vram_ratio": 1.0242,
+  "integrity_pass_rate": 1.0,
+  "parity_bounds": {
+    "cifs_byte_equal_official": "576/576",
+    "arrays_exact_vs_fixed": "48000/48000",
+    "different_vs_fixed": 0,
+    "designs_per_hour": 4255.0,
+    "analysis_stage_speedup": 7.19
+  },
+  "artifact_sha256": {
+    "evidence/tier1_public/cuda_phase2_cli64.csv": "9e16c910df7c4b2dd2ba168870fa7a1b72ba23df9cadd39dda13c6b8b8a820bc"
+  },
+  "approved_for_production": true
+}

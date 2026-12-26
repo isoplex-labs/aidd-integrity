@@ -1,0 +1,31 @@
+{
+  "certificate_id": "CERT-CHAI1-CACHED-LOW-2XMPS",
+  "tool": "Chai-1 v0.6.1",
+  "mode": "bounded",
+  "baseline": {
+    "upstream_repo": "https://github.com/chaidiscovery/chai-lab",
+    "version_or_commit": "v0.6.1",
+    "default_mode": "Official single-process stock CLI (5 diffusion samples, FP32/BF16 default)",
+    "hardware": "NVIDIA RTX PRO 5000 72GB Blackwell",
+    "dataset_or_fixture": "Public PDB 3HTB_s5 and PDB 1TIM_s5"
+  },
+  "speedup_median": 1.7118030699316362,
+  "speedup_iqr": [
+    1.5695361023939238,
+    1.8540700374693486
+  ],
+  "energy_delta_pct": -14.04,
+  "vram_ratio": 3.3081,
+  "integrity_pass_rate": 1.0,
+  "parity_bounds": {
+    "3HTB_s5_speedup": 1.9963,
+    "1TIM_s5_speedup": 1.4273,
+    "3HTB_s5_rate_cand_s": 0.1842,
+    "note": "Exact numerical drift bounded by chai_parity.csv; stereochemistry still requires L3 verifier."
+  },
+  "artifact_sha256": {
+    "evidence/tier1_public/summary.csv": "cc0887c2360709be087a3ce062ea05fe0b2b3651ac3f0421550178ed4bbd31fd",
+    "evidence/tier1_public/chai_parity.csv": "8a9ef19f1f51a597b2fb2ae1fc8e05aa2c833f90018073a0ec00df7097fbce21"
+  },
+  "approved_for_production": true
+}

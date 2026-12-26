@@ -1,0 +1,8 @@
+seam_test,observed_count,rate,mechanistic_detail
+RDKit 2026.9.3 default heavy-atom PDB roundtrip,18/50,36.0%,10 new tetra labels + 8/8 E/Z lost; 0 non-isomeric graph changes
+PDB without CONECT (flavor=10),50/50,100.0%,All 50 bond orders altered; 9/32 tetra labels lost/changed
+Naive PDBQT -> RDKit (cols 1-66),50/50,100.0%,"11 unreadable (G0/Cl), remaining 39 all bond-order corrupted"
+Meeko 0.9.0 template + skip_typing + RDKitMolCreate,50/50 restored,100.0%,Exact graph + stereo recovery pre-docking; 3 boronic drugs crash default PDBQTMolecule with KeyError('B')
+Flexible macrocycles G0/CG0 dummy injection,6/6,100.0%,Each injects 2 CG0 + 2 G0 closure dummies (breaks naive PDB parsers)
+Heidenreich trivalent lone-pair SMILES challenge,5/5 challenge pairs,100.0%,Equivalent SMILES yield opposite CIP in RDKit 2026.9.3; controls 0/4 diffs; self-roundtrip 0/18
+pH 7.4 ionization sensitivity (OpenBabel vs Dimorphite-DL),29/50 both charged,58.0%,17/50 same nonzero net Q; 13/50 disagree on net charge

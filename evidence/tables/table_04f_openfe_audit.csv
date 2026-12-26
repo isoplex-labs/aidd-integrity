@@ -1,0 +1,11 @@
+series,edge,delta_Q_e,mapped_heavy,direct_alchemical_waters,direct_net_Q_A_B,planner_alchemical_waters,planner_net_Q_A_B
+CDK2,34 -> 39charg,-1,27,0,+0.0 / -1.0,1,+0.0 / -0.0
+DLK,18 -> 17charg,1,24,0,+0.0 / +1.0,1,+0.0 / +0.0
+EGFR,21 -> 27chargR,1,37,0,+0.0 / +1.0,1,+0.0 / +0.0
+EPHX2,33 -> 47charg,-1,25,0,-0.0 / -1.0,1,-0.0 / -0.0
+IRAK4_S2,14 -> 17charg,1,32,0,-0.0 / +1.0,1,-0.0 / -0.0
+IRAK4_S3,27 -> 19charg,1,29,0,-0.0 / +1.0,1,-0.0 / +0.0
+ITK,17 -> 1charg,1,31,0,-0.0 / +1.0,1,-0.0 / +0.0
+JAK1,17 -> 16charg,1,19,0,-0.0 / +1.0,1,-0.0 / -0.0
+JNK1,6a -> 19b_charg,-1,16,0,+0.0 / -1.0,1,+0.0 / -0.0
+TYK2,jmc_31 -> jmc_32charg,-1,26,0,-0.0 / -1.0,1,-0.0 / +0.0

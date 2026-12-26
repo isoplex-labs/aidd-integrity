@@ -1,0 +1,263 @@
+{
+  "af3_commit": "0b0f0aa",
+  "cases": [
+    {
+      "drug": "Remdesivir_P_epimer",
+      "rdkit_iupac2013_centers_m1": [
+        [
+          9,
+          "S"
+        ],
+        [
+          12,
+          "S"
+        ],
+        [
+          16,
+          "R"
+        ],
+        [
+          18,
+          "S"
+        ],
+        [
+          31,
+          "R"
+        ],
+        [
+          33,
+          "S"
+        ]
+      ],
+      "rdkit_iupac2013_centers_m2": [
+        [
+          9,
+          "S"
+        ],
+        [
+          12,
+          "R"
+        ],
+        [
+          16,
+          "R"
+        ],
+        [
+          18,
+          "S"
+        ],
+        [
+          31,
+          "R"
+        ],
+        [
+          33,
+          "S"
+        ]
+      ],
+      "true_stereoisomers_identical": false,
+      "af3_detected_centers_m1": {
+        "C8": "S",
+        "C11": "R",
+        "C12": "S",
+        "C20": "R",
+        "C21": "S"
+      },
+      "af3_detected_centers_m2": {
+        "C8": "S",
+        "C11": "R",
+        "C12": "S",
+        "C20": "R",
+        "C21": "S"
+      },
+      "af3_chiral_match_ON_WRONG_EPIMER": true
+    },
+    {
+      "drug": "Sofosbuvir_P_epimer",
+      "rdkit_iupac2013_centers_m1": [
+        [
+          6,
+          "S"
+        ],
+        [
+          9,
+          "S"
+        ],
+        [
+          13,
+          "R"
+        ],
+        [
+          15,
+          "R"
+        ],
+        [
+          24,
+          "R"
+        ],
+        [
+          27,
+          "R"
+        ]
+      ],
+      "rdkit_iupac2013_centers_m2": [
+        [
+          6,
+          "S"
+        ],
+        [
+          9,
+          "R"
+        ],
+        [
+          13,
+          "R"
+        ],
+        [
+          15,
+          "R"
+        ],
+        [
+          24,
+          "R"
+        ],
+        [
+          27,
+          "R"
+        ]
+      ],
+      "true_stereoisomers_identical": false,
+      "af3_detected_centers_m1": {
+        "C5": "S",
+        "C8": "R",
+        "C9": "R",
+        "C14": "R",
+        "C16": "R"
+      },
+      "af3_detected_centers_m2": {
+        "C5": "S",
+        "C8": "R",
+        "C9": "R",
+        "C14": "R",
+        "C16": "R"
+      },
+      "af3_chiral_match_ON_WRONG_EPIMER": true
+    },
+    {
+      "drug": "Cyclophosphamide_P_enantiomer",
+      "rdkit_iupac2013_centers_m1": [
+        [
+          1,
+          "R"
+        ]
+      ],
+      "rdkit_iupac2013_centers_m2": [
+        [
+          1,
+          "S"
+        ]
+      ],
+      "true_stereoisomers_identical": false,
+      "af3_detected_centers_m1": {},
+      "af3_detected_centers_m2": {},
+      "af3_chiral_match_ON_WRONG_EPIMER": true
+    },
+    {
+      "drug": "Tenofovir_alafenamide_P_epimer",
+      "rdkit_iupac2013_centers_m1": [
+        [
+          6,
+          "S"
+        ],
+        [
+          9,
+          "S"
+        ],
+        [
+          13,
+          "R"
+        ]
+      ],
+      "rdkit_iupac2013_centers_m2": [
+        [
+          6,
+          "S"
+        ],
+        [
+          9,
+          "R"
+        ],
+        [
+          13,
+          "R"
+        ]
+      ],
+      "true_stereoisomers_identical": false,
+      "af3_detected_centers_m1": {
+        "C5": "S",
+        "C8": "R"
+      },
+      "af3_detected_centers_m2": {
+        "C5": "S",
+        "C8": "R"
+      },
+      "af3_chiral_match_ON_WRONG_EPIMER": true
+    },
+    {
+      "drug": "Esomeprazole_S_sulfoxide",
+      "rdkit_iupac2013_centers_m1": [
+        [
+          8,
+          "S"
+        ]
+      ],
+      "rdkit_iupac2013_centers_m2": [
+        [
+          8,
+          "R"
+        ]
+      ],
+      "true_stereoisomers_identical": false,
+      "af3_detected_centers_m1": {
+        "S1": "R"
+      },
+      "af3_detected_centers_m2": {
+        "S1": "S"
+      },
+      "af3_chiral_match_ON_WRONG_EPIMER": false
+    },
+    {
+      "drug": "Pseudoasymmetric_C_legacy_vs_2013",
+      "rdkit_iupac2013_centers_m1": [
+        [
+          1,
+          "S"
+        ],
+        [
+          5,
+          "S"
+        ]
+      ],
+      "rdkit_iupac2013_centers_m2": [
+        [
+          1,
+          "S"
+        ],
+        [
+          5,
+          "S"
+        ]
+      ],
+      "true_stereoisomers_identical": true,
+      "af3_detected_centers_m1": {
+        "C2": "S",
+        "C4": "S"
+      },
+      "af3_detected_centers_m2": {
+        "C2": "S",
+        "C4": "S"
+      },
+      "af3_chiral_match_ON_WRONG_EPIMER": true
+    }
+  ]
+}

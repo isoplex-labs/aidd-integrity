@@ -1,0 +1,126 @@
+{
+  "torch": "2.11.0+cu128",
+  "device": "NVIDIA RTX PRO 5000 72GB Blackwell",
+  "cases": [
+    {
+      "n": 99,
+      "eager": 99.0,
+      "compiled": 128.0,
+      "guarded": 99.0,
+      "extra_sum": 29.0,
+      "sum_nodes": 99.0,
+      "grad_error": 0.0,
+      "guard_grad_error": 0.0
+    },
+    {
+      "n": 480,
+      "eager": 480.0,
+      "compiled": 512.0,
+      "guarded": 480.0,
+      "extra_sum": 32.0,
+      "sum_nodes": 480.0,
+      "grad_error": 0.0,
+      "guard_grad_error": 0.0
+    },
+    {
+      "n": 496,
+      "eager": 496.0,
+      "compiled": 512.0,
+      "guarded": 496.0,
+      "extra_sum": 16.0,
+      "sum_nodes": 496.0,
+      "grad_error": 0.0,
+      "guard_grad_error": 0.0
+    },
+    {
+      "n": 500,
+      "eager": 500.0,
+      "compiled": 512.0,
+      "guarded": 500.0,
+      "extra_sum": 12.0,
+      "sum_nodes": 500.0,
+      "grad_error": 0.0,
+      "guard_grad_error": 0.0
+    },
+    {
+      "n": 501,
+      "eager": 501.0,
+      "compiled": 512.0,
+      "guarded": 501.0,
+      "extra_sum": 11.0,
+      "sum_nodes": 501.0,
+      "grad_error": 0.0,
+      "guard_grad_error": 0.0
+    },
+    {
+      "n": 504,
+      "eager": 504.0,
+      "compiled": 512.0,
+      "guarded": 504.0,
+      "extra_sum": 8.0,
+      "sum_nodes": 504.0,
+      "grad_error": 0.0,
+      "guard_grad_error": 0.0
+    },
+    {
+      "n": 510,
+      "eager": 510.0,
+      "compiled": 512.0,
+      "guarded": 510.0,
+      "extra_sum": 2.0,
+      "sum_nodes": 510.0,
+      "grad_error": 0.0,
+      "guard_grad_error": 0.0
+    },
+    {
+      "n": 511,
+      "eager": 511.0,
+      "compiled": 512.0,
+      "guarded": 511.0,
+      "extra_sum": 1.0,
+      "sum_nodes": 511.0,
+      "grad_error": 0.0,
+      "guard_grad_error": 0.0
+    },
+    {
+      "n": 512,
+      "eager": 512.0,
+      "compiled": 512.0,
+      "guarded": 512.0,
+      "extra_sum": 0.0,
+      "sum_nodes": 512.0,
+      "grad_error": 0.0,
+      "guard_grad_error": 0.0
+    },
+    {
+      "n": 513,
+      "eager": 513.0,
+      "compiled": 768.0,
+      "guarded": 513.0,
+      "extra_sum": 255.0,
+      "sum_nodes": 513.0,
+      "grad_error": 0.0,
+      "guard_grad_error": 0.0
+    },
+    {
+      "n": 544,
+      "eager": 544.0,
+      "compiled": 768.0,
+      "guarded": 544.0,
+      "extra_sum": 224.0,
+      "sum_nodes": 544.0,
+      "grad_error": 0.0,
+      "guard_grad_error": 0.0
+    },
+    {
+      "n": 1024,
+      "eager": 1024.0,
+      "compiled": 1024.0,
+      "guarded": 1024.0,
+      "extra_sum": 0.0,
+      "sum_nodes": 1024.0,
+      "grad_error": 0.0,
+      "guard_grad_error": 0.0
+    }
+  ]
+}

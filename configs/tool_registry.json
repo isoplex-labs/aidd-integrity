@@ -1,0 +1,147 @@
+{
+  "schema_version": "1.0.0",
+  "target_venue": "Nature Computational Science",
+  "disclosure_policy": "embargoed_until_preprint",
+  "tools": [
+    {
+      "id": "AUDIT-01",
+      "name": "PyTorch Inductor / Triton / cuEquivariance / JAX-XLA",
+      "layer": "L1_COMPILER_KERNEL",
+      "tier": 1,
+      "upstream_repo": "pytorch/pytorch, NVIDIA/cuEquivariance, jax-ml/jax",
+      "pinned_versions": "PyTorch 2.11.0+cu128, Triton 3.6.0, cuEquivariance 0.14.1, JAX 0.12.2",
+      "remote_env": "env_bio_mace / env_bio_jax / env_boltz2",
+      "status": "PARTIAL_VERIFIED_EXPANDING"
+    },
+    {
+      "id": "AUDIT-02",
+      "name": "Boltz-2",
+      "layer": "L3_STEREO_TOPOLOGY",
+      "tier": 1,
+      "upstream_repo": "jwohlwend/boltz",
+      "pinned_versions": "v2.2.1 (MIT)",
+      "remote_env": "env_boltz2",
+      "status": "PARTIAL_VERIFIED_EXPANDING"
+    },
+    {
+      "id": "AUDIT-03",
+      "name": "Chai-1",
+      "layer": "L3_STEREO_TOPOLOGY",
+      "tier": 1,
+      "upstream_repo": "chaidiscovery/chai-lab",
+      "pinned_versions": "0.6.1 (Apache-2.0)",
+      "remote_env": "env_chai1",
+      "status": "PARTIAL_VERIFIED_EXPANDING"
+    },
+    {
+      "id": "AUDIT-04",
+      "name": "Protenix",
+      "layer": "L3_STEREO_TOPOLOGY",
+      "tier": 2,
+      "upstream_repo": "bytedance/Protenix",
+      "pinned_versions": "latest v1 open-weights (Apache-2.0)",
+      "remote_env": "env_protenix",
+      "status": "PLANNED_DEPLOY"
+    },
+    {
+      "id": "AUDIT-05",
+      "name": "OpenFold3",
+      "layer": "L3_STEREO_TOPOLOGY",
+      "tier": 2,
+      "upstream_repo": "aqlaboratory/openfold-3",
+      "pinned_versions": "latest open release (Apache-2.0)",
+      "remote_env": "env_openfold3",
+      "status": "PLANNED_DEPLOY"
+    },
+    {
+      "id": "AUDIT-06",
+      "name": "AlphaFold 3 (Open-Source Pipeline Static Audit)",
+      "layer": "L3_STEREO_TOPOLOGY",
+      "tier": 2,
+      "upstream_repo": "google-deepmind/alphafold3",
+      "pinned_versions": "HEAD static + featurizer unit audit (no gated weights)",
+      "remote_env": "static_repo",
+      "status": "PLANNED_DEPLOY"
+    },
+    {
+      "id": "AUDIT-07",
+      "name": "BoltzGen",
+      "layer": "L4_PIPELINE_CONCURRENCY",
+      "tier": 1,
+      "upstream_repo": "HannesStark/boltzgen",
+      "pinned_versions": "v0.3.2 (commit 2841956, MIT)",
+      "remote_env": "env_boltzgen",
+      "status": "PARTIAL_VERIFIED_EXPANDING"
+    },
+    {
+      "id": "AUDIT-08",
+      "name": "RFdiffusion3 / Foundry + LigandMPNN / BindCraft",
+      "layer": "L4_PIPELINE_CONCURRENCY",
+      "tier": 2,
+      "upstream_repo": "RosettaCommons/foundry, dauparas/LigandMPNN, martinpacesa/BindCraft",
+      "pinned_versions": "latest 2026 release",
+      "remote_env": "env_rfd3",
+      "status": "PLANNED_DEPLOY"
+    },
+    {
+      "id": "AUDIT-09",
+      "name": "Uni-Dock",
+      "layer": "L4_PIPELINE_CONCURRENCY",
+      "tier": 1,
+      "upstream_repo": "dptech-corp/Uni-Dock",
+      "pinned_versions": "1.2.0",
+      "remote_env": "env_bio_dock",
+      "status": "PARTIAL_VERIFIED_EXPANDING"
+    },
+    {
+      "id": "AUDIT-10",
+      "name": "RDKit + Meeko + OpenBabel + AutoDock Vina + GNINA",
+      "layer": "L3_STEREO_TOPOLOGY",
+      "tier": 2,
+      "upstream_repo": "rdkit/rdkit, forlilab/Meeko, ccsb-scripps/AutoDock-Vina, gnina/gnina",
+      "pinned_versions": "latest 2026 release",
+      "remote_env": "env_dock_prep",
+      "status": "PLANNED_DEPLOY"
+    },
+    {
+      "id": "AUDIT-11",
+      "name": "MACE-MP-0 & MACE-OFF23/24",
+      "layer": "L2_PRECISION_DYNAMICS",
+      "tier": 1,
+      "upstream_repo": "ACEsuit/mace",
+      "pinned_versions": "MACE-Torch 0.3.17",
+      "remote_env": "env_bio_mace",
+      "status": "PARTIAL_VERIFIED_EXPANDING"
+    },
+    {
+      "id": "AUDIT-12",
+      "name": "AIMNet2 & FairChem UMA",
+      "layer": "L2_PRECISION_DYNAMICS",
+      "tier": 2,
+      "upstream_repo": "isayevlab/aimnetcentral, facebookresearch/fairchem",
+      "pinned_versions": "latest 2026 release",
+      "remote_env": "env_mlip_organic",
+      "status": "PLANNED_DEPLOY"
+    },
+    {
+      "id": "AUDIT-13",
+      "name": "GPU4PySCF / PySCF",
+      "layer": "L1_COMPILER_KERNEL",
+      "tier": 1,
+      "upstream_repo": "pyscf/gpu4pyscf, pyscf/pyscf",
+      "pinned_versions": "GPU4PySCF 1.9.4, PySCF 2.15.1",
+      "remote_env": "env_bio_qm",
+      "status": "PARTIAL_VERIFIED_EXPANDING"
+    },
+    {
+      "id": "AUDIT-14",
+      "name": "GROMACS 2026.4, OpenMM 8.4, OpenFE & PoseBusters",
+      "layer": "L5_MD_FREE_ENERGY_DATA",
+      "tier": 1,
+      "upstream_repo": "gromacs/gromacs, openmm/openmm, OpenFreeEnergy/openfe, maabuu/posebusters",
+      "pinned_versions": "GROMACS 2026.4, OpenMM 8.4.0.post2, OpenFE + PoseBusters latest",
+      "remote_env": "env_bio_gromacs / env_bio_openmm / env_openfe_pb",
+      "status": "PARTIAL_VERIFIED_EXPANDING"
+    }
+  ]
+}

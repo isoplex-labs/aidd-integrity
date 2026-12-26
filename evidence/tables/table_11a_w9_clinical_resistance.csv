@@ -1,0 +1,9 @@
+target_mutation,index_drug,comparator_drug,exp_fold_loss,exp_delta_pIC50,s42_native_delta,s42_locked_delta,s42_order_alt_minus_idx,s42_order_locked,s42_binary_alt_minus_idx,s2026_native_delta,s2026_order_alt_minus_idx,mut_pLDDT,mut_ipTM,mut_dock_pass_of_5,audit_flag
+EGFR T790M,gefitinib,osimertinib,194.1,2.288,0.8331,0.925,2.6376,2.6244,0.4479,1.111,2.7053,91.05,0.979,5,OK
+ABL1 T315I,imatinib,ponatinib,52.5,1.720,1.2109,1.0365,2.2311,2.0928,0.4818,1.3803,2.4718,93.55,0.979,5,OK
+ABL1 T315I,dasatinib,ponatinib,>3333.3,>3.523,2.3409,2.412,1.7417,1.7261,0.3411,2.3318,1.7455,94.79,0.975,5,OK
+BTK C481S,ibrutinib,pirtobrutinib,254.3,2.405,1.6089,1.7906,-1.0024,-0.8956,-0.1798,1.7574,-0.8182,98.39,0.99,5,ORDER INVERTED
+ALK G1202R,alectinib,lorlatinib,62.0,1.792,0.4111,0.4809,0.43,0.3837,0.3935,0.459,0.4417,94.88,0.982,0,OK
+KRAS Y96D,adagrasib,olomorasib,64.6,1.810,0.3782,0.3076,-0.5038,-0.4655,0.0763,0.3559,-0.5542,95.61,0.969,0,ORDER INVERTED
+KRAS Y96D,sotorasib,olomorasib,>327.9,>2.516,1.6237,1.5545,0.2095,0.2764,0.1607,1.351,0.2483,94.28,0.972,0,OK
+MET D1228V,capmatinib,foretinib,>2500.0,>3.398,0.01,-0.0334,0.6167,0.6837,0.6189,0.0096,0.661,91.8,0.969,5,CLIFF MISSED

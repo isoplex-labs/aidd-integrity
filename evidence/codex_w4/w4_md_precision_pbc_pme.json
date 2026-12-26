@@ -1,0 +1,897 @@
+{
+  "gromacs": {
+    "GROMACS_fixed_endpoints": [
+      {
+        "cutoff_nm": 1.0,
+        "grid_side": 72,
+        "workers": 80
+      }
+    ],
+    "GROMACS_fixed_only": 80,
+    "all_fixed_by_series": {
+      "md_fixed": 50,
+      "md_graph": 30,
+      "openmm": 30
+    },
+    "all_fixed_endpoints": [
+      {
+        "cutoff_nm": null,
+        "grid_side": 72,
+        "workers": 30
+      },
+      {
+        "cutoff_nm": 1.0,
+        "grid_side": 72,
+        "workers": 80
+      }
+    ],
+    "all_fixed_missing_cutoff": 30,
+    "all_fixed_workers": 110,
+    "auto_1": {
+      "IQR_ns_day": 10.205367532283276,
+      "Wh_per_ns": 6.3011524736297035,
+      "joint_endpoints": "[{\"grid_side\":72,\"cutoff_nm\":1.0,\"workers\":5}]",
+      "launches": 5,
+      "launches_with_multiple_endpoints": 0,
+      "ns_per_launch": 0.2,
+      "q1_ns_day": 889.2225276514976,
+      "q3_ns_day": 899.4278951837808,
+      "rate_median_ns_day": 896.5255434593671,
+      "series": "md",
+      "summary_Wh": 1.2602304947259408,
+      "variant": "gromacs_w1",
+      "worker_records": 5,
+      "workers_per_launch": 1
+    },
+    "auto_4": {
+      "IQR_ns_day": 233.45457855287464,
+      "Wh_per_ns": 6.512048720012718,
+      "joint_endpoints": "[{\"grid_side\":52,\"cutoff_nm\":1.31,\"workers\":4},{\"grid_side\":60,\"cutoff_nm\":1.135,\"workers\":2},{\"grid_side\":64,\"cutoff_nm\":1.064,\"workers\":7},{\"grid_side\":72,\"cutoff_nm\":1.0,\"workers\":7}]",
+      "launches": 5,
+      "launches_with_multiple_endpoints": 5,
+      "ns_per_launch": 0.8,
+      "q1_ns_day": 1170.8240139798152,
+      "q3_ns_day": 1404.2785925326898,
+      "rate_median_ns_day": 1244.5850086276207,
+      "series": "md",
+      "summary_Wh": 5.209638976010175,
+      "variant": "gromacs_w4",
+      "worker_records": 20,
+      "workers_per_launch": 4
+    },
+    "auto_changed": 25,
+    "auto_joint_endpoints": [
+      {
+        "cutoff_nm": 1.31,
+        "grid_side": 52,
+        "workers": 6
+      },
+      {
+        "cutoff_nm": 1.135,
+        "grid_side": 60,
+        "workers": 7
+      },
+      {
+        "cutoff_nm": 1.064,
+        "grid_side": 64,
+        "workers": 12
+      },
+      {
+        "cutoff_nm": 1.0,
+        "grid_side": 72,
+        "workers": 25
+      }
+    ],
+    "auto_workers": 50,
+    "case": "1UBQ",
+    "engine": "GROMACS 2026.4",
+    "fixed_4": {
+      "IQR_ns_day": 4.246525297627613,
+      "Wh_per_ns": 5.559844773638602,
+      "joint_endpoints": "[{\"grid_side\":72,\"cutoff_nm\":1.0,\"workers\":20}]",
+      "launches": 5,
+      "launches_with_multiple_endpoints": 0,
+      "ns_per_launch": 0.8,
+      "q1_ns_day": 1489.3151707472537,
+      "q3_ns_day": 1493.5616960448813,
+      "rate_median_ns_day": 1490.7687282038337,
+      "series": "md_fixed",
+      "summary_Wh": 4.447875818910882,
+      "variant": "gromacs_w4",
+      "worker_records": 20,
+      "workers_per_launch": 4
+    },
+    "inputs_sha256": {
+      "md_workers.csv": "7631327991f520991ab83b627cc00788a763a856efaf8d48c30051a13c662574",
+      "paired.csv": "8ce2cc672c1b25380e46813b23cc84eaa50658bc61ad2ea5ce556163d1fcdb18",
+      "summary.csv": "cc0887c2360709be087a3ce062ea05fe0b2b3651ac3f0421550178ed4bbd31fd"
+    },
+    "note": "Paired speedups use launch-level ratios. Energy uses summary Wh divided by simulated ns per launch. This is a ratio of summary energies, not a paired energy statistic.",
+    "observations": "mesh_end is a recorded scalar grid side, reported as cubic by the benchmark. Endpoints do not exclude transient changes or prove an energy bias.",
+    "scope": "Tier-1 reanalysis. Version and MPS designation follow the study protocol. The GROMACS binary version was checked separately. No new GROMACS production run.",
+    "versus_auto_1": {
+      "IQR_ratio_auto_over_fixed4": 2.4032277725943754,
+      "Wh_per_ns_percent_change": -11.764636756426238,
+      "paired_ratios": [
+        1.6764855610901628,
+        1.6203283529799049,
+        1.654780008710274,
+        1.7044068762148408,
+        1.6605685725810189
+      ],
+      "paired_speedup_median": 1.6605685725810189
+    },
+    "versus_auto_4": {
+      "IQR_ratio_auto_over_fixed4": 54.9754357246612,
+      "Wh_per_ns_percent_change": -14.622187076822978,
+      "paired_ratios": [
+        1.2732645644467746,
+        1.0309897936284493,
+        1.0605553475405447,
+        1.3177133026072751,
+        1.2000479562997486
+      ],
+      "paired_speedup_median": 1.2000479562997486
+    }
+  },
+  "openmm_nve": {
+    "HMR": false,
+    "NVE_warmup_steps_reset": 500,
+    "analysis": {
+      "drift": "OLS of total energy against elapsed time in ns, all recorded samples including both endpoints. Signed slopes are per run.",
+      "repeats": "Three NVT velocity and thermostat seeds from a common minimized structure. Each seed supplies one byte-identical pair of input arrays to the three NVE modes. Storage precision can change the represented values. Mode order rotates by replicate.",
+      "rms": "Population RMS about the trajectory mean and about the fitted line, in kJ/mol.",
+      "scope": "Short, correlated trajectories. Medians and ranges describe this configuration. No statistical equivalence or universal precision ranking is assumed.",
+      "trace_sha256": "7ae7845e74f61c3acff49f58978b31f28284cf2180438ec59759ecd1b7d80c35"
+    },
+    "box_nm": [
+      5.675411193413819,
+      5.675411193413819,
+      5.675411193413819
+    ],
+    "clock": "host monotonic with synchronous energies every 100 steps, excludes compilation, warmup and CSV",
+    "comparison": {
+      "mixed_over_double_median_speed": 16.251705331419515,
+      "mixed_over_single_median_speed": 0.883926417388736,
+      "single_over_mixed_median_abs_drift": 126.33640317154156
+    },
+    "constraints": "HBonds, rigid water",
+    "constraints_count": 16640,
+    "counterions": {},
+    "deterministic_forces": true,
+    "dt_ps": 0.001,
+    "equilibration": [
+      {
+        "positions_sha256": "b408051ce4e301765c883bc320148ad6d5982b1498c166d3223fbda0d01325bf",
+        "potential_kJ_mol": -221902.55741307733,
+        "rep": 1,
+        "temperature_K": 298.020366320915,
+        "thermostat_seed": 73591,
+        "velocities_sha256": "3a92243961c296b56b56fdb74a3e0b9de9c21c4b2c06469f6f5e5d2152c2a57f",
+        "velocity_seed": 73592
+      },
+      {
+        "positions_sha256": "3d390cbcf03f49346acf47340a69de5025953c2b0d82b0e9d7e68d87adacd663",
+        "potential_kJ_mol": -220759.14869196236,
+        "rep": 2,
+        "temperature_K": 298.2549759873831,
+        "thermostat_seed": 73691,
+        "velocities_sha256": "0d4d037f7e3ed8437032a3d44515e44839f3f47f222551aeaea884adfe779ffe",
+        "velocity_seed": 73692
+      },
+      {
+        "positions_sha256": "aca95d56bf23e16fb599abbe3e7d212477a1f9f64532cb7a0dc0b7a31699bfcb",
+        "potential_kJ_mol": -221498.42378309392,
+        "rep": 3,
+        "temperature_K": 297.18160008961087,
+        "thermostat_seed": 73791,
+        "velocities_sha256": "15d7711f395fd2fa0ab00629c473f60dd854db77feacb80bcce92a566012bbfa",
+        "velocity_seed": 73792
+      }
+    ],
+    "equilibration_precision": "mixed",
+    "equilibration_ps": 20,
+    "force_field": [
+      "amber14/protein.ff14SB.xml",
+      "amber14/tip3p.xml"
+    ],
+    "histidines": {
+      "68": "HID"
+    },
+    "hydrogen_assignment_pH": 7,
+    "initial_positions_sha256": "bd3e95378c93face1b088a72537e05610b937a5e22caa36b7cbac311609cc1ef",
+    "integrator": "VerletIntegrator",
+    "nonbonded": "PME, 1.0 nm cutoff, Ewald error tolerance 0.0005",
+    "particles": 17242,
+    "pdb": "1UBQ",
+    "pdb_sha256": "d4a6812d8951cf6594e6a0763f089e35f5a80b62acb3c117b2c5565228a7b161",
+    "preparation_versions": {
+      "OpenMM": "8.4.0.post2",
+      "omsf-ambertools": "26.0.0",
+      "openff-toolkit": "0.19.1",
+      "openmmforcefields": "0.15.1",
+      "pdbfixer": "1.12.0",
+      "rdkit": "2025.9.6"
+    },
+    "protein_atoms": 1231,
+    "protein_residues": 76,
+    "random_seed": 73491,
+    "rebuilt_residues": [],
+    "remove_COM_motion": false,
+    "runs": [
+      {
+        "E0_kJ_mol": -178537.07082089293,
+        "PME": {
+          "alpha_per_nm": 2.628260884878466,
+          "grid": [
+            48,
+            48,
+            48
+          ]
+        },
+        "delta_E_kJ_mol": 109.90310668945312,
+        "device": "NVIDIA RTX PRO 5000 72GB Blackwell",
+        "duration_ps": 50.0,
+        "input_v_sha256": "3a92243961c296b56b56fdb74a3e0b9de9c21c4b2c06469f6f5e5d2152c2a57f",
+        "input_x_sha256": "b408051ce4e301765c883bc320148ad6d5982b1498c166d3223fbda0d01325bf",
+        "linear_drift_kJ_mol_ns": 2179.6340631142393,
+        "max_storage_error_nm": 2.3841822383019462e-07,
+        "max_storage_error_nm_ps": 2.2934665899754236e-07,
+        "observations": 501,
+        "precision": "single",
+        "rep": 1,
+        "rms_about_mean_kJ_mol": 31.7272384475378,
+        "rms_detrended_kJ_mol": 3.5927269688502883,
+        "throughput_ns_day": 606.285447547936,
+        "wall_s": 7.125356574979378
+      },
+      {
+        "E0_kJ_mol": -178537.06469544917,
+        "PME": {
+          "alpha_per_nm": 2.628260884878466,
+          "grid": [
+            48,
+            48,
+            48
+          ]
+        },
+        "delta_E_kJ_mol": -2.519744882854866,
+        "device": "NVIDIA RTX PRO 5000 72GB Blackwell",
+        "duration_ps": 50.0,
+        "input_v_sha256": "3a92243961c296b56b56fdb74a3e0b9de9c21c4b2c06469f6f5e5d2152c2a57f",
+        "input_x_sha256": "b408051ce4e301765c883bc320148ad6d5982b1498c166d3223fbda0d01325bf",
+        "linear_drift_kJ_mol_ns": 4.7847832306657665,
+        "max_storage_error_nm": 7.105427357601002e-15,
+        "max_storage_error_nm_ps": 0.0,
+        "observations": 501,
+        "precision": "mixed",
+        "rep": 1,
+        "rms_about_mean_kJ_mol": 3.7273817442122814,
+        "rms_detrended_kJ_mol": 3.7267393219713205,
+        "throughput_ns_day": 536.4897036759038,
+        "wall_s": 8.052344658994116
+      },
+      {
+        "E0_kJ_mol": -178537.02799180875,
+        "PME": {
+          "alpha_per_nm": 2.628260884878466,
+          "grid": [
+            48,
+            48,
+            48
+          ]
+        },
+        "delta_E_kJ_mol": -2.8255644391465466,
+        "device": "NVIDIA RTX PRO 5000 72GB Blackwell",
+        "duration_ps": 50.0,
+        "input_v_sha256": "3a92243961c296b56b56fdb74a3e0b9de9c21c4b2c06469f6f5e5d2152c2a57f",
+        "input_x_sha256": "b408051ce4e301765c883bc320148ad6d5982b1498c166d3223fbda0d01325bf",
+        "linear_drift_kJ_mol_ns": -28.068582214460967,
+        "max_storage_error_nm": 0.0,
+        "max_storage_error_nm_ps": 0.0,
+        "observations": 501,
+        "precision": "double",
+        "rep": 1,
+        "rms_about_mean_kJ_mol": 3.797142034391366,
+        "rms_detrended_kJ_mol": 3.775380332167448,
+        "throughput_ns_day": 33.01375748614457,
+        "wall_s": 130.85453849998885
+      },
+      {
+        "E0_kJ_mol": -177372.4419034322,
+        "PME": {
+          "alpha_per_nm": 2.628260884878466,
+          "grid": [
+            48,
+            48,
+            48
+          ]
+        },
+        "delta_E_kJ_mol": 7.970199298986699,
+        "device": "NVIDIA RTX PRO 5000 72GB Blackwell",
+        "duration_ps": 50.0,
+        "input_v_sha256": "0d4d037f7e3ed8437032a3d44515e44839f3f47f222551aeaea884adfe779ffe",
+        "input_x_sha256": "3d390cbcf03f49346acf47340a69de5025953c2b0d82b0e9d7e68d87adacd663",
+        "linear_drift_kJ_mol_ns": 26.319951394026763,
+        "max_storage_error_nm": 7.105427357601002e-15,
+        "max_storage_error_nm_ps": 0.0,
+        "observations": 501,
+        "precision": "mixed",
+        "rep": 2,
+        "rms_about_mean_kJ_mol": 3.8345343814680595,
+        "rms_detrended_kJ_mol": 3.81559377281848,
+        "throughput_ns_day": 536.8305620903695,
+        "wall_s": 8.047231855016435
+      },
+      {
+        "E0_kJ_mol": -177372.38928009343,
+        "PME": {
+          "alpha_per_nm": 2.628260884878466,
+          "grid": [
+            48,
+            48,
+            48
+          ]
+        },
+        "delta_E_kJ_mol": 3.5898273156490177,
+        "device": "NVIDIA RTX PRO 5000 72GB Blackwell",
+        "duration_ps": 50.0,
+        "input_v_sha256": "0d4d037f7e3ed8437032a3d44515e44839f3f47f222551aeaea884adfe779ffe",
+        "input_x_sha256": "3d390cbcf03f49346acf47340a69de5025953c2b0d82b0e9d7e68d87adacd663",
+        "linear_drift_kJ_mol_ns": 48.29519654872631,
+        "max_storage_error_nm": 0.0,
+        "max_storage_error_nm_ps": 0.0,
+        "observations": 501,
+        "precision": "double",
+        "rep": 2,
+        "rms_about_mean_kJ_mol": 3.6099069735307836,
+        "rms_detrended_kJ_mol": 3.541689227452736,
+        "throughput_ns_day": 33.01128667640221,
+        "wall_s": 130.86433262500213
+      },
+      {
+        "E0_kJ_mol": -177372.45085629332,
+        "PME": {
+          "alpha_per_nm": 2.628260884878466,
+          "grid": [
+            48,
+            48,
+            48
+          ]
+        },
+        "delta_E_kJ_mol": 105.95065307617188,
+        "device": "NVIDIA RTX PRO 5000 72GB Blackwell",
+        "duration_ps": 50.0,
+        "input_v_sha256": "0d4d037f7e3ed8437032a3d44515e44839f3f47f222551aeaea884adfe779ffe",
+        "input_x_sha256": "3d390cbcf03f49346acf47340a69de5025953c2b0d82b0e9d7e68d87adacd663",
+        "linear_drift_kJ_mol_ns": 2148.667836948601,
+        "max_storage_error_nm": 2.383662494054306e-07,
+        "max_storage_error_nm_ps": 2.3329700749030735e-07,
+        "observations": 501,
+        "precision": "single",
+        "rep": 2,
+        "rms_about_mean_kJ_mol": 31.288050114464607,
+        "rms_detrended_kJ_mol": 3.642384075073163,
+        "throughput_ns_day": 606.9393256293693,
+        "wall_s": 7.117680166003993
+      },
+      {
+        "E0_kJ_mol": -178266.03351729206,
+        "PME": {
+          "alpha_per_nm": 2.628260884878466,
+          "grid": [
+            48,
+            48,
+            48
+          ]
+        },
+        "delta_E_kJ_mol": 6.0987535494496115,
+        "device": "NVIDIA RTX PRO 5000 72GB Blackwell",
+        "duration_ps": 50.0,
+        "input_v_sha256": "15d7711f395fd2fa0ab00629c473f60dd854db77feacb80bcce92a566012bbfa",
+        "input_x_sha256": "aca95d56bf23e16fb599abbe3e7d212477a1f9f64532cb7a0dc0b7a31699bfcb",
+        "linear_drift_kJ_mol_ns": -11.976614437522615,
+        "max_storage_error_nm": 0.0,
+        "max_storage_error_nm_ps": 0.0,
+        "observations": 501,
+        "precision": "double",
+        "rep": 3,
+        "rms_about_mean_kJ_mol": 3.7877130882613406,
+        "rms_detrended_kJ_mol": 3.7837504833326263,
+        "throughput_ns_day": 32.9856909760109,
+        "wall_s": 130.96587860299041
+      },
+      {
+        "E0_kJ_mol": -178266.08376034605,
+        "PME": {
+          "alpha_per_nm": 2.628260884878466,
+          "grid": [
+            48,
+            48,
+            48
+          ]
+        },
+        "delta_E_kJ_mol": 112.33599853515625,
+        "device": "NVIDIA RTX PRO 5000 72GB Blackwell",
+        "duration_ps": 50.0,
+        "input_v_sha256": "15d7711f395fd2fa0ab00629c473f60dd854db77feacb80bcce92a566012bbfa",
+        "input_x_sha256": "aca95d56bf23e16fb599abbe3e7d212477a1f9f64532cb7a0dc0b7a31699bfcb",
+        "linear_drift_kJ_mol_ns": 2092.102656080161,
+        "max_storage_error_nm": 2.384052208981302e-07,
+        "max_storage_error_nm_ps": 2.3423352857321333e-07,
+        "observations": 501,
+        "precision": "single",
+        "rep": 3,
+        "rms_about_mean_kJ_mol": 30.505555121206058,
+        "rms_detrended_kJ_mol": 3.884413027894912,
+        "throughput_ns_day": 612.6663648352301,
+        "wall_s": 7.051146020006854
+      },
+      {
+        "E0_kJ_mol": -178266.0876452629,
+        "PME": {
+          "alpha_per_nm": 2.628260884878466,
+          "grid": [
+            48,
+            48,
+            48
+          ]
+        },
+        "delta_E_kJ_mol": 1.9837145783822052,
+        "device": "NVIDIA RTX PRO 5000 72GB Blackwell",
+        "duration_ps": 50.0,
+        "input_v_sha256": "15d7711f395fd2fa0ab00629c473f60dd854db77feacb80bcce92a566012bbfa",
+        "input_x_sha256": "aca95d56bf23e16fb599abbe3e7d212477a1f9f64532cb7a0dc0b7a31699bfcb",
+        "linear_drift_kJ_mol_ns": 17.00751155651555,
+        "max_storage_error_nm": 7.105427357601002e-15,
+        "max_storage_error_nm_ps": 0.0,
+        "observations": 501,
+        "precision": "mixed",
+        "rep": 3,
+        "rms_about_mean_kJ_mol": 3.574984667887036,
+        "rms_detrended_kJ_mol": 3.5665126913376763,
+        "throughput_ns_day": 525.9834146717106,
+        "wall_s": 8.213186726992717
+      }
+    ],
+    "runtime": "8.4.0.post2",
+    "runtime_build": "8.4.0.dev-4768436",
+    "solvent": "Explicit TIP3P, 1.0 nm padding, cubic, neutralized, no added salt",
+    "starts_csv_sha256": "cb1de957e4a094076afa3c3309894f30a094efbc9e4ab05b02a034acecd4da9b",
+    "steps": 50000,
+    "stride": 100,
+    "summary": {
+      "double": {
+        "linear_drift_kJ_mol_ns": {
+          "median": -11.976614437522615,
+          "range": [
+            -28.068582214460967,
+            48.29519654872631
+          ]
+        },
+        "median_abs_drift_kJ_mol_ns": 28.068582214460967,
+        "rms_about_mean_kJ_mol": {
+          "median": 3.7877130882613406,
+          "range": [
+            3.6099069735307836,
+            3.797142034391366
+          ]
+        },
+        "rms_detrended_kJ_mol": {
+          "median": 3.775380332167448,
+          "range": [
+            3.541689227452736,
+            3.7837504833326263
+          ]
+        },
+        "signed_drift_by_rep_kJ_mol_ns": [
+          -28.068582214460967,
+          48.29519654872631,
+          -11.976614437522615
+        ],
+        "throughput_ns_day": {
+          "median": 33.01128667640221,
+          "range": [
+            32.9856909760109,
+            33.01375748614457
+          ]
+        }
+      },
+      "mixed": {
+        "linear_drift_kJ_mol_ns": {
+          "median": 17.00751155651555,
+          "range": [
+            4.7847832306657665,
+            26.319951394026763
+          ]
+        },
+        "median_abs_drift_kJ_mol_ns": 17.00751155651555,
+        "rms_about_mean_kJ_mol": {
+          "median": 3.7273817442122814,
+          "range": [
+            3.574984667887036,
+            3.8345343814680595
+          ]
+        },
+        "rms_detrended_kJ_mol": {
+          "median": 3.7267393219713205,
+          "range": [
+            3.5665126913376763,
+            3.81559377281848
+          ]
+        },
+        "signed_drift_by_rep_kJ_mol_ns": [
+          4.7847832306657665,
+          26.319951394026763,
+          17.00751155651555
+        ],
+        "throughput_ns_day": {
+          "median": 536.4897036759038,
+          "range": [
+            525.9834146717106,
+            536.8305620903695
+          ]
+        }
+      },
+      "single": {
+        "linear_drift_kJ_mol_ns": {
+          "median": 2148.667836948601,
+          "range": [
+            2092.102656080161,
+            2179.6340631142393
+          ]
+        },
+        "median_abs_drift_kJ_mol_ns": 2148.667836948601,
+        "rms_about_mean_kJ_mol": {
+          "median": 31.288050114464607,
+          "range": [
+            30.505555121206058,
+            31.7272384475378
+          ]
+        },
+        "rms_detrended_kJ_mol": {
+          "median": 3.642384075073163,
+          "range": [
+            3.5927269688502883,
+            3.884413027894912
+          ]
+        },
+        "signed_drift_by_rep_kJ_mol_ns": [
+          2179.6340631142393,
+          2148.667836948601,
+          2092.102656080161
+        ],
+        "throughput_ns_day": {
+          "median": 606.9393256293693,
+          "range": [
+            606.285447547936,
+            612.6663648352301
+          ]
+        }
+      }
+    },
+    "system_minimization": "mixed, 10 kJ/mol/nm, 1000 iterations maximum",
+    "system_xml_sha256": "5f52bf0a25eadac4527c9b27d348399f5f5b3d5147886269cfe12812e202cf5e",
+    "thermostat": "LangevinMiddle at 300 K, 1/ps friction, 1 fs step",
+    "tolerance": 1e-06,
+    "total_charge_e": 0.0,
+    "water": 5337
+  },
+  "pbc": {
+    "analysis": {
+      "checks": {
+        "continuous_max_abs_RMSD_error_A": 2.2626542139914108e-08,
+        "coordinate_subset_sha256": "9126697be6d0d15c04bbe102f5f33f29e3b5b1fb54092687f687197239f985ed",
+        "mdtraj": "1.11.2",
+        "periodic_max_abs_distance_error_A": 6.219238182225695e-06
+      },
+      "crystal_CA_count": 163,
+      "cutoff_A": 4.5,
+      "frames": 51,
+      "frames_imaged_below_2A": 51,
+      "frames_raw_above_40A": 11,
+      "ligand_heavy_atoms": 10,
+      "max_abs_difference_from_known_image_rmsd_A": 0.0,
+      "max_imaged_rmsd_A": 1.3015385734738227,
+      "max_raw_rmsd_A": 70.76214352075075,
+      "median_imaged_rmsd_A": 0.6327613483755096,
+      "method": "Reimage whole JZ4 to the nearest pocket centroid before Kabsch fitting observed protein CA atoms to the crystal. Ligand heavy RMSD has no ligand refit. Distances are separate minimum-image atom pairs. The native 4.5 A shell is fixed before MD. Second half starts at floor(n/2).",
+      "native_contacts_A": {
+        "ALA99": 3.397299515791916,
+        "GLN102": 2.6413852426331155,
+        "ILE78": 4.131841841116381,
+        "LEU118": 3.39597688449141,
+        "LEU121": 3.676175322260897,
+        "LEU133": 3.6212403952237135,
+        "LEU84": 3.9160840133990993,
+        "PHE114": 3.6288899129072494,
+        "PHE153": 3.432771620717,
+        "SER117": 3.727225509678748,
+        "TYR88": 3.887665237645855,
+        "VAL103": 3.665156067618404,
+        "VAL111": 3.5486105731680393,
+        "VAL87": 3.956998483699483
+      },
+      "negative_control": {
+        "closest_protein_residues_A": [
+          [
+            "TYR88",
+            3.6801606793003576
+          ],
+          [
+            "ARG96",
+            5.101727413920611
+          ]
+        ],
+        "core_2H_ge50": 1,
+        "core_gate": false,
+        "displacement_A": 17.0,
+        "false_positive_vs_gate": true,
+        "interpretation": "Separate two-frame geometry probe, native then translated crystal ligand. No MD or kinetic inference.",
+        "per_residue_2H": {
+          "ALA99": 0.0,
+          "GLN102": 0.0,
+          "ILE78": 0.0,
+          "LEU118": 0.0,
+          "LEU121": 0.0,
+          "LEU133": 0.0,
+          "LEU84": 0.0,
+          "PHE114": 0.0,
+          "PHE153": 0.0,
+          "SER117": 0.0,
+          "TYR88": 1.0,
+          "VAL103": 0.0,
+          "VAL111": 0.0,
+          "VAL87": 0.0
+        },
+        "peripheral_min_A": {
+          "ALA99": 9.973786143148988,
+          "GLN102": 13.265047617043297,
+          "ILE78": 9.091242823261577,
+          "LEU118": 15.951704352906894,
+          "LEU121": 15.680518863474067,
+          "LEU133": 18.418351066975926,
+          "LEU84": 12.292685274880563,
+          "PHE114": 20.070989016026335,
+          "PHE153": 12.95130725626478,
+          "SER117": 18.886929179437566,
+          "TYR88": 3.6801606793003576,
+          "VAL103": 12.643352716505637,
+          "VAL111": 16.03247904118864,
+          "VAL87": 11.716094565415741
+        },
+        "peripheral_t0_hits": 1,
+        "second_half_n": 1,
+        "synthetic": true,
+        "t0_contacts": 14,
+        "translation_A": [
+          -11.223681659183672,
+          -3.0048479027538715,
+          -12.40966796875
+        ],
+        "union_min_2H": 1.0
+      },
+      "occupancy_periodic": {
+        "core_2H_ge50": 14,
+        "core_gate": true,
+        "false_positive_vs_gate": false,
+        "per_residue_2H": {
+          "ALA99": 1.0,
+          "GLN102": 1.0,
+          "ILE78": 0.9230769230769231,
+          "LEU118": 1.0,
+          "LEU121": 1.0,
+          "LEU133": 0.8461538461538461,
+          "LEU84": 1.0,
+          "PHE114": 0.7692307692307693,
+          "PHE153": 0.8846153846153846,
+          "SER117": 1.0,
+          "TYR88": 0.5769230769230769,
+          "VAL103": 1.0,
+          "VAL111": 1.0,
+          "VAL87": 0.9230769230769231
+        },
+        "second_half_n": 26,
+        "t0_contacts": 14,
+        "union_min_2H": 1.0
+      },
+      "occupancy_raw": {
+        "core_2H_ge50": 13,
+        "core_gate": true,
+        "false_positive_vs_gate": false,
+        "per_residue_2H": {
+          "ALA99": 0.8076923076923077,
+          "GLN102": 0.8076923076923077,
+          "ILE78": 0.7307692307692307,
+          "LEU118": 0.8076923076923077,
+          "LEU121": 0.8076923076923077,
+          "LEU133": 0.6923076923076923,
+          "LEU84": 0.8076923076923077,
+          "PHE114": 0.5769230769230769,
+          "PHE153": 0.7307692307692307,
+          "SER117": 0.8076923076923077,
+          "TYR88": 0.38461538461538464,
+          "VAL103": 0.8076923076923077,
+          "VAL111": 0.8076923076923077,
+          "VAL87": 0.7307692307692307
+        },
+        "second_half_n": 26,
+        "t0_contacts": 0,
+        "union_min_2H": 0.8076923076923077
+      },
+      "peak_raw_frame": {
+        "imaged_ligRMSD_A": 0.2824396537198587,
+        "periodic_min_A": {
+          "ALA99": 3.5265731059134087,
+          "GLN102": 2.843838985934024,
+          "ILE78": 4.123958331172409,
+          "LEU118": 3.7091096493356015,
+          "LEU121": 3.810374945277198,
+          "LEU133": 3.6488030162379315,
+          "LEU84": 3.768315479399506,
+          "PHE114": 3.7716389436493816,
+          "PHE153": 3.6706243077896055,
+          "SER117": 3.7052560415447364,
+          "TYR88": 4.009735188153979,
+          "VAL103": 3.870075394846137,
+          "VAL111": 3.5006774914104373,
+          "VAL87": 3.9400235006906748
+        },
+        "raw_ligRMSD_A": 70.76214352075075,
+        "raw_min_A": {
+          "ALA99": 65.71178409134106,
+          "GLN102": 62.32958049429854,
+          "ILE78": 69.13541590854167,
+          "LEU118": 71.62736817308284,
+          "LEU121": 69.5727124242413,
+          "LEU133": 62.000403637898174,
+          "LEU84": 70.96746814379564,
+          "PHE114": 63.837537248603546,
+          "PHE153": 64.18286027234826,
+          "SER117": 67.83335054468972,
+          "TYR88": 70.91055369209187,
+          "VAL103": 63.48572529647555,
+          "VAL111": 65.43741743028022,
+          "VAL87": 73.43775494144366
+        },
+        "relative_image": [
+          0,
+          1,
+          0
+        ],
+        "time_ps": 0.0
+      },
+      "trace_sha256": "9bae1eff791937d99b2a24d51b0d29fbe3584443059c1db72cb52ac01e52f862"
+    },
+    "trajectory": {
+      "HMR": false,
+      "PME": {
+        "alpha_per_nm": 2.628260884878466,
+        "grid": [
+          60,
+          60,
+          60
+        ]
+      },
+      "box_nm": [
+        7.09334012747487,
+        7.09334012747487,
+        7.09334012747487
+      ],
+      "constraints": "HBonds, rigid water",
+      "constraints_count": 32761,
+      "counterions": {
+        "CL": 6
+      },
+      "dt_ps": 0.001,
+      "duration_ps": 25,
+      "ensemble": "NVT",
+      "force_field": [
+        "amber14/protein.ff14SB.xml",
+        "amber14/tip3p.xml"
+      ],
+      "friction_per_ps": 1,
+      "histidines": {
+        "31": "HID"
+      },
+      "hydrogen_assignment_pH": 7,
+      "imaging": "Observed NVT coordinates were replayed at a single post-hoc cell origin chosen to cross the JZ4 centroid range along the axis of greatest protein-ligand center separation. OpenMM enforcePeriodicBox=True wraps whole molecules. No force, restraint or coordinate perturbation was applied during dynamics. This does not measure spontaneous unbinding.",
+      "initial_positions_sha256": "23ad809e8af1e4556a242ae194c8e68a5882b71b299f6f9dd7b288085de69ec2",
+      "integrator": "LangevinMiddle",
+      "ligand": {
+        "SMILES": "CCCc1ccccc1O",
+        "atom_names": [
+          "C4",
+          "C7",
+          "C8",
+          "C9",
+          "C10",
+          "C11",
+          "C12",
+          "C13",
+          "C14",
+          "OAB",
+          "H1",
+          "H2",
+          "H3",
+          "H4",
+          "H5",
+          "H6",
+          "H7",
+          "H8",
+          "H9",
+          "H10",
+          "H11",
+          "H12"
+        ],
+        "component": "JZ4",
+        "parameters": "GAFF 2.2.20, AM1-BCC using native conformer with RDKit hydrogen placement",
+        "partial_charges_e": [
+          -0.09509995454545456,
+          -0.16499995454545457,
+          -0.09899995454545456,
+          -0.15699995454545457,
+          0.12910004545454543,
+          -0.09099995454545455,
+          -0.15929995454545456,
+          -0.03709995454545456,
+          -0.08339995454545455,
+          -0.5020999545454545,
+          0.03503304545454544,
+          0.03503304545454544,
+          0.03503304545454544,
+          0.13300004545454544,
+          0.13400004545454544,
+          0.14900004545454543,
+          0.13100004545454544,
+          0.04770004545454544,
+          0.04770004545454544,
+          0.04520004545454544,
+          0.04520004545454544,
+          0.42200004545454545
+        ]
+      },
+      "minimization_max_iterations": 1000,
+      "minimization_tolerance_kJ_mol_nm": 10,
+      "nonbonded": "PME, 1.0 nm cutoff, Ewald error tolerance 0.0005",
+      "origin_nm": [
+        -1.3157302128763524,
+        -2.5331186399013212,
+        -4.512407418155429
+      ],
+      "particles": 34086,
+      "pdb": "3HTB",
+      "pdb_sha256": "69c7b4776c588526160c587e14a36289f5f74b265cb0736fcbed47c4335adfa7",
+      "precision": "mixed",
+      "preparation_versions": {
+        "OpenMM": "8.4.0.post2",
+        "omsf-ambertools": "26.0.0",
+        "openff-toolkit": "0.19.1",
+        "openmmforcefields": "0.15.1",
+        "pdbfixer": "1.12.0",
+        "rdkit": "2025.9.6"
+      },
+      "protein_atoms": 2633,
+      "protein_residues": 164,
+      "random_seed": 73491,
+      "rebuilt_residues": [
+        [
+          "LEU"
+        ]
+      ],
+      "relative_image_changes": 11,
+      "remove_COM_motion": false,
+      "restraint": "none",
+      "sampling_ps": 0.5,
+      "solvent": "Explicit TIP3P, 1.0 nm padding, cubic, neutralized, no added salt",
+      "steps": 25000,
+      "system_xml_sha256": "7bf16d6f21c2c0e9c0d53b897cc05a5fc2c44ab58ca41b2d428712647eba2960",
+      "temperature_K": 300,
+      "thermostat_seed": 73500,
+      "total_charge_e": 0.0,
+      "velocity_seed": 73501,
+      "water": 10475,
+      "wrapping_axis": "y"
+    }
+  }
+}

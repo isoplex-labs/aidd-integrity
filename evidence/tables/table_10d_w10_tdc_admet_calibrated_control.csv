@@ -1,0 +1,9 @@
+dataset,records,metric,loose_overlap_groups,strict_overlap_groups,raw_all_mean,purge_all_mean,raw_minus_purge_mean,raw_minus_purge_sd
+caco2_wang,910,RMSE,2,0,0.53898,0.524719,0.014261,0.013637
+lipophilicity_astrazeneca,4200,RMSE,0,0,0.960446,0.960446,0.0,0.0
+solubility_aqsoldb,9982,RMSE,24,1,1.69382,1.703366,-0.009545,0.011203
+ppbr_az,2790,RMSE,0,0,13.582144,13.582144,0.0,0.0
+clearance_hepatocyte_az,1213,RMSE,0,0,45.425659,45.425659,0.0,0.0
+herg,655,AUROC,7,5,0.78539,0.783947,0.001443,0.018163
+ames,7278,AUROC,19,0,0.835406,0.835824,-0.000418,0.001288
+bbb_martins,2030,AUROC,3,0,0.868332,0.865877,0.002455,0.006876

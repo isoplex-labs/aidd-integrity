@@ -1,0 +1,45 @@
+{
+  "threshold": 100,
+  "fallback_map": {
+    "L=64_bf16_d32": true,
+    "L=64_fp32_d32": true,
+    "L=100_bf16_d32": true,
+    "L=100_fp32_d32": true,
+    "L=128_bf16_d32": false,
+    "L=128_fp32_d32": false,
+    "L=200_bf16_d32": false,
+    "L=200_fp32_d32": false,
+    "L=256_bf16_d32": false,
+    "L=256_fp32_d32": false,
+    "L=384_bf16_d32": false,
+    "L=384_fp32_d32": false,
+    "L=512_bf16_d32": false,
+    "L=512_fp32_d32": false
+  },
+  "softmax_no_cast": [
+    {
+      "L": 128,
+      "of3_softmax_no_cast_rowsum_max_err": 0.0020214319229125977,
+      "torch_softmax_bf16_rowsum_max_err": 0.0020214319229125977,
+      "of3_max_abs_vs_fp32": 0.004616051912307739
+    },
+    {
+      "L": 512,
+      "of3_softmax_no_cast_rowsum_max_err": 0.0018748044967651367,
+      "torch_softmax_bf16_rowsum_max_err": 0.0018748044967651367,
+      "of3_max_abs_vs_fp32": 0.0093880295753479
+    },
+    {
+      "L": 1024,
+      "of3_softmax_no_cast_rowsum_max_err": 0.0019304752349853516,
+      "torch_softmax_bf16_rowsum_max_err": 0.0019304752349853516,
+      "of3_max_abs_vs_fp32": 0.008143484592437744
+    },
+    {
+      "L": 2048,
+      "of3_softmax_no_cast_rowsum_max_err": 0.0020008087158203125,
+      "torch_softmax_bf16_rowsum_max_err": 0.0020008087158203125,
+      "of3_max_abs_vs_fp32": 0.007960736751556396
+    }
+  ]
+}

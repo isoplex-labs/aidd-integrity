@@ -1,0 +1,1408 @@
+{
+  "LigandMPNN": {
+    "py_files": [
+      "data_utils.py",
+      "model_utils.py",
+      "openfold/__init__.py",
+      "openfold/config.py",
+      "openfold/data/__init__.py",
+      "openfold/data/data_modules.py",
+      "openfold/data/data_pipeline.py",
+      "openfold/data/data_transforms.py",
+      "openfold/data/errors.py",
+      "openfold/data/feature_pipeline.py",
+      "openfold/data/input_pipeline.py",
+      "openfold/data/mmcif_parsing.py",
+      "openfold/data/parsers.py",
+      "openfold/data/templates.py",
+      "openfold/data/tools/__init__.py",
+      "openfold/data/tools/hhblits.py",
+      "openfold/data/tools/hhsearch.py",
+      "openfold/data/tools/jackhmmer.py",
+      "openfold/data/tools/kalign.py",
+      "openfold/data/tools/utils.py",
+      "openfold/np/__init__.py",
+      "openfold/np/protein.py",
+      "openfold/np/relax/__init__.py",
+      "openfold/np/relax/amber_minimize.py",
+      "openfold/np/relax/cleanup.py",
+      "openfold/np/relax/relax.py",
+      "openfold/np/relax/utils.py",
+      "openfold/np/residue_constants.py",
+      "openfold/resources/__init__.py",
+      "openfold/utils/feats.py"
+    ],
+    "element_lines": [
+      "L81: element_list = [",
+      "L201: element_list = [item.upper() for item in element_list]",
+      "L202: # element_dict = dict(zip(element_list, range(1,len(element_list))))",
+      "L203: element_dict_rev = dict(zip(range(1, len(element_list)), element_list))",
+      "L440: element_name_list = []",
+      "L452: element_name_list += [AA[:1] for AA in list(tmp)]",
+      "L467: protein.setElements(element_name_list)",
+      "L478: other_atoms_g.setElements(other_atoms.getElements())",
+      "L528: element_list = [",
+      "L648: element_list = [item.upper() for item in element_list]",
+      "L649: element_dict = dict(zip(element_list, range(1, len(element_list))))",
+      "L835: Y_t = list(other_atoms.getElements())",
+      "L838: element_dict[y_t.upper()] if y_t.upper() in element_list else 0"
+    ],
+    "hetatm_lines": [
+      "L246: force_hetatm=False,",
+      "L482: if force_hetatm:",
+      "L483: other_atoms_g.setFlags(\"hetatm\", other_atoms.getFlags(\"hetatm\"))"
+    ],
+    "parse_pdb_sig": [
+      "L514: def parse_PDB("
+    ],
+    "altloc_lines": [
+      "L519: parse_atoms_with_zero_occupancy: bool = False",
+      "L526: parse_atoms_with_zero_occupancy: if True atoms with zero occupancy will be parsed",
+      "L779: if not parse_atoms_with_zero_occupancy:",
+      "L780: atoms = atoms.select(\"occupancy > 0\")"
+    ],
+    "element_dict": [
+      "L81: element_list = [",
+      "L201: element_list = [item.upper() for item in element_list]",
+      "L202: # element_dict = dict(zip(element_list, range(1,len(element_list))))",
+      "L528: element_list = [",
+      "L648: element_list = [item.upper() for item in element_list]",
+      "L649: element_dict = dict(zip(element_list, range(1, len(element_list))))"
+    ]
+  },
+  "BindCraft": {
+    "bindcraft.py": [
+      "L131: binder_chain = \"B\"",
+      "L133: # Calculate clashes before and after relaxation",
+      "L134: num_clashes_trajectory = calculate_clash_score(trajectory_pdb)",
+      "L135: num_clashes_relaxed = calculate_clash_score(trajectory_relaxed)",
+      "L138: trajectory_alpha, trajectory_beta, trajectory_loops, trajectory_alpha_interface, trajectory_beta_interface, trajectory_loops_interface, traj",
+      "L141: trajectory_interface_scores, trajectory_interface_AA, trajectory_interface_residues = score_interface(trajectory_relaxed, binder_chain)",
+      "L147: traj_seq_notes = validate_design_sequence(trajectory_sequence, num_clashes_relaxed, advanced_settings)",
+      "L150: trajectory_target_rmsd = target_pdb_rmsd(trajectory_pdb, target_settings[\"starting_pdb\"], target_settings[\"chains\"])",
+      "L155: trajectory_i_plddt, trajectory_ss_plddt, num_clashes_trajectory, num_clashes_relaxed, trajectory_interface_scores['binder_score'],",
+      "L160: trajectory_alpha_interface, trajectory_beta_interface, trajectory_loops_interface, trajectory_alpha, trajectory_beta, trajectory_loops, traj",
+      "L176: mpnn_trajectories = mpnn_gen_sequence(trajectory_pdb, binder_chain, trajectory_interface_residues, advanced_settings)",
+      "L206: complex_prediction_model.prep_inputs(pdb_filename=trajectory_pdb, chain='A', binder_chain='B', binder_len=length, use_binder_template=True, ",
+      "L253: # Calculate clashes before and after relaxation",
+      "L254: num_clashes_mpnn = calculate_clash_score(mpnn_design_pdb)",
+      "L255: num_clashes_mpnn_relaxed = calculate_clash_score(mpnn_design_relaxed)",
+      "L258: mpnn_interface_scores, mpnn_interface_AA, mpnn_interface_residues = score_interface(mpnn_design_relaxed, binder_chain)",
+      "L261: mpnn_alpha, mpnn_beta, mpnn_loops, mpnn_alpha_interface, mpnn_beta_interface, mpnn_loops_interface, mpnn_i_plddt, mpnn_ss_plddt = calc_ss_pe",
+      "L264: rmsd_site = unaligned_rmsd(trajectory_pdb, mpnn_design_pdb, binder_chain, binder_chain)",
+      "L267: target_rmsd = target_pdb_rmsd(mpnn_design_pdb, target_settings[\"starting_pdb\"], target_settings[\"chains\"])",
+      "L273: 'Unrelaxed_Clashes': num_clashes_mpnn,",
+      "L274: 'Relaxed_Clashes': num_clashes_mpnn_relaxed,",
+      "L296: 'Hotspot_RMSD': rmsd_site,",
+      "L297: 'Target_RMSD': target_rmsd",
+      "L309: trajectory_pdb, binder_chain, prediction_models, advanced_settings, design_paths)",
+      "L315: rmsd_binder = None"
+    ],
+    "functions/biopython_utils.py": [
+      "L17: def validate_design_sequence(sequence, num_clashes, advanced_settings):",
+      "L20: # Check if protein contains clashes after relaxation",
+      "L21: if num_clashes > 0:",
+      "L22: note_array.append('Relaxed structure contains clashes.')",
+      "L49: def target_pdb_rmsd(trajectory_pdb, starting_pdb, chain_ids_string):",
+      "L83: rmsd = sup.rms",
+      "L85: return round(rmsd, 2)",
+      "L87: # detect C alpha clashes for deformed trajectories",
+      "L88: def calculate_clash_score(pdb_file, threshold=2.4, only_ca=False):",
+      "L114: # Exclude clashes within the same residue",
+      "L122: # If calculating sidechain clashes, only consider clashes between different chains",
+      "L138: def hotspot_residues(trajectory_pdb, binder_chain=\"B\", atom_distance_cutoff=4.0):",
+      "L144: binder_atoms = Selection.unfold_entities(structure[0][binder_chain], 'A')",
+      "L176: def calc_ss_percentage(pdb_file, advanced_settings, chain_id=\"B\", atom_distance_cutoff=4.0):"
+    ],
+    "functions/colabdesign_utils.py": [
+      "L16: from .biopython_utils import hotspot_residues, calculate_clash_score, calc_ss_percentage, calculate_percentages",
+      "L28: af_model = mk_afdesign_model(protocol=\"binder\", debug=False, data_dir=advanced_settings[\"af_params_dir\"],",
+      "L36: af_model.prep_inputs(pdb_filename=starting_pdb, chain=chain, binder_len=length, hotspot=target_hotspot_residues, seed=seed, rm_aa=advanced_s",
+      "L40: af_model.opt[\"weights\"].update({\"pae\":advanced_settings[\"weights_pae_intra\"],",
+      "L48: af_model.opt[\"con\"].update({\"num\":advanced_settings[\"intra_contact_number\"],\"cutoff\":advanced_settings[\"intra_contact_distance\"],\"binary\":Fa",
+      "L49: af_model.opt[\"i_con\"].update({\"num\":advanced_settings[\"inter_contact_number\"],\"cutoff\":advanced_settings[\"inter_contact_distance\"],\"binary\":",
+      "L55: add_rg_loss(af_model, advanced_settings[\"weights_rg\"])",
+      "L59: add_i_ptm_loss(af_model, advanced_settings[\"weights_iptm\"])",
+      "L63: add_termini_distance_loss(af_model, advanced_settings[\"weights_termini_loss\"])",
+      "L66: add_helix_loss(af_model, helicity_value)",
+      "L74: af_model.design_pssm_semigreedy(soft_iters=advanced_settings[\"soft_iterations\"], hard_iters=advanced_settings[\"greedy_iterations\"], tries=gr",
+      "L79: af_model.design_3stage(soft_iters=advanced_settings[\"soft_iterations\"], temp_iters=advanced_settings[\"temporary_iterations\"], hard_iters=adv",
+      "L84: af_model.design_semigreedy(advanced_settings[\"greedy_iterations\"], tries=greedy_tries, num_models=1, models=design_models,",
+      "L91: af_model._design_mcmc(advanced_settings[\"greedy_iterations\"], half_life=half_life, T_init=t_mcmc, mutation_rate=greedy_tries, num_models=1, ",
+      "L97: af_model.design_logits(iters=50, e_soft=0.9, models=design_models, num_models=1, sample_models=advanced_settings[\"sample_models\"], save_best",
+      "L100: initial_plddt = get_best_plddt(af_model, length)",
+      "L107: af_model.save_pdb(model_pdb_path)",
+      "L108: _, beta, *_ = calc_ss_percentage(model_pdb_path, advanced_settings, 'B')",
+      "L115: af_model.set_opt(num_recycles=advanced_settings[\"optimise_beta_recycles_design\"])",
+      "L122: af_model.clear_best()",
+      "L123: af_model.design_logits(iters=logits_iter, e_soft=1, models=design_models, num_models=1, sample_models=advanced_settings[\"sample_models\"],",
+      "L125: af_model._tmp[\"seq_logits\"] = af_model.aux[\"seq\"][\"logits\"]",
+      "L126: logit_plddt = get_best_plddt(af_model, length)",
+      "L134: af_model.clear_best()",
+      "L135: af_model.design_soft(advanced_settings[\"temporary_iterations\"], e_temp=1e-2, models=design_models, num_models=1,"
+    ],
+    "functions/generic_utils.py": [
+      "L306: relevant_lines = [line for line in f_in if line.startswith(('ATOM', 'HETATM', 'MODEL', 'TER', 'END', 'LINK'))]"
+    ],
+    "functions/pyrosetta_utils.py": [
+      "L20: def score_interface(pdb_file, binder_chain=\"B\"):",
+      "L45: interface_residues_set = hotspot_residues(pdb_file, binder_chain)",
+      "L53: # Append the binder_chain and the PDB residue number to the list",
+      "L54: interface_residues_pdb_ids.append(f\"{binder_chain}{pdb_res_num}\")",
+      "L89: chain_design = ChainSelector(binder_chain)",
+      "L106: binder_pose = {pose.pdb_info().chain(pose.conformation().chain_begin(i)): p for i, p in zip(range(1, pose.num_chains()+1), pose.split_by_cha",
+      "L168: align.target_chain(reference_chain)",
+      "L175: # calculate the rmsd without alignment",
+      "L176: def unaligned_rmsd(reference_pdb, align_pdb, reference_chain_id, align_chain_id):",
+      "L201: rmsd_metric = RMSDMetric()",
+      "L202: rmsd_metric.set_comparison_pose(reference_chain_pose)",
+      "L203: rmsd = rmsd_metric.calculate(align_chain_pose)",
+      "L205: return round(rmsd, 2)",
+      "L233: align.target_chain(0)"
+    ]
+  },
+  "RFdiffusion3": {
+    "matched_files_count": 96,
+    "samples": {
+      "models/mpnn/tests/test_atomworks3_mpnn.py": [
+        "L30: # a resolved backbone. Supply deterministic synthetic coordinates."
+      ],
+      "models/rfd3/src/rfd3/_core/inference_engines/base.py": [
+        "L10: from lightning.fabric import seed_everything",
+        "L50: seed: int | None = None,",
+        "L58: seed: Random seed. If None, uses external RNG state. Defaults to ``None``.",
+        "L97: # Set random seed (only if seed is not None)",
+        "L98: if seed is not None:",
+        "L99: ranked_logger.info(f\"Seeding everything with seed={seed}...\")",
+        "L100: seed_everything(seed, workers=True, verbose=True)",
+        "L102: ranked_logger.info(\"Seed is None - using external RNG state\")",
+        "L103: self.seed = seed",
+        "L110: \"trainer.seed\": seed,"
+      ],
+      "models/rfd3/src/rfd3/_core/trainers/fabric.py": [
+        "L72: precision: str | int | None = \"bf16-mixed\",",
+        "L104: or bfloat16 precision AMP (``\"bf16-mixed\"``). See (2) for details.",
+        "L144: if precision in (\"16-mixed\", \"bf16-mixed\"):",
+        "L146: precision=cast(Literal[\"16-mixed\", \"bf16-mixed\"], precision)"
+      ],
+      "models/rfd3/src/rfd3/_core/utils/logging.py": [
+        "L47: module=\"cuequivariance_ops_torch.triangle_attention\","
+      ],
+      "models/rfd3/src/rfd3/_core/utils/torch.py": [
+        "L8: \"scatter_mean\",",
+        "L226: def scatter_mean(zeros: Tensor, dim: int, index: Tensor, source: Tensor) -> Tensor:",
+        "L231: identical inputs are deterministic without changing global PyTorch settings.",
+        "L232: Half and BF16 inputs accumulate in FP32 and are cast back after division.",
+        "L233: MPS uses a scatter-add fallback because segment_reduce is unavailable there.",
+        "L237: dim: Dimension to scatter along.",
+        "L270: raise IndexError(\"scatter_mean index exceeds destination size\")",
+        "L278: if src.dtype in (torch.float16, torch.bfloat16):",
+        "L281: total = torch.zeros_like(dst, dtype=src.dtype).scatter_add(0, expanded, src)",
+        "L288: if ordered.dtype in (torch.float16, torch.bfloat16):"
+      ],
+      "models/rfd3/src/rfd3/_core/utils/xpu/__init__.py": [
+        "L16: strategy = SingleXPUStrategy(precision_plugin=XPUMixedPrecision(\"bf16-mixed\"))"
+      ],
+      "models/rfd3/src/rfd3/_core/utils/xpu/xpu_precision.py": [
+        "L20: precision: Literal[\"16-mixed\", \"bf16-mixed\"] = \"bf16-mixed\",",
+        "L26: \"bf16-mixed\" uses bfloat16. Defaults to \"bf16-mixed\".",
+        "L29: ValueError: If precision is not \"16-mixed\" or \"bf16-mixed\".",
+        "L34: elif precision == \"bf16-mixed\":",
+        "L35: dtype = torch.bfloat16",
+        "L37: msg = f\"Invalid precision: {precision}. Must be '16-mixed' or 'bf16-mixed'\""
+      ],
+      "models/rfd3/src/rfd3/engine.py": [
+        "L105: seed: Optional[int] = None",
+        "L281: \"triton\",",
+        "L282: \"triton-transition\",",
+        "L285: \"inference_kernel_backend must be auto, torch, triton or triton-transition\"",
+        "L288: inference_kernel_backend in {\"triton\", \"triton-transition\"}",
+        "L335: if backend in {\"triton\", \"triton-transition\"} or cuda_graph:",
+        "L338: if backend in {\"triton\", \"triton-transition\"}:",
+        "L343: import triton  # noqa: F401 \u2014 fail early if the optional runtime is absent",
+        "L352: if backend == \"triton-transition\":",
+        "L353: module_backend = \"triton\" if isinstance(module, Transition) else \"torch\"",
+        "L387: # Triton kernel with pathological compilation on the full model.",
+        "L389: options[\"triton.cudagraphs\"] = self.compile_cuda_graphs",
+        "L516: output_val[\"prediction_metadata\"][idx][\"seed\"] = self.seed",
+        "L649: if net.use_classifier_free_guidance:",
+        "L659: seed = ("
+      ],
+      "models/rfd3/src/rfd3/inference/input_parsing.py": [
+        "L201: # Centering & COM guidance",
+        "L1386: \"\"\"Sort bonds deterministically by atom indices then bond type.\"\"\""
+      ],
+      "models/rfd3/src/rfd3/inference/loading.py": [
+        "L8: from rfd3.model.batched_sampler import stable_seed",
+        "L16: class _SeededExamples(Dataset):",
+        "L17: def __init__(self, dataset, indices, seed, transform_config):",
+        "L20: self.seed = seed",
+        "L45: if self.seed is None:",
+        "L50: seed = stable_seed(",
+        "L51: self.seed, self.dataset.idx_to_id(index), \"preprocess\"",
+        "L53: random.seed(seed)",
+        "L54: np.random.seed(seed % (2**32))",
+        "L55: torch.random.default_generator.manual_seed(seed)",
+        "L65: seed,",
+        "L76: dataset = _SeededExamples(",
+        "L77: dataset, range(rank, len(dataset), world_size), seed, transform_config",
+        "L95: generator=torch.Generator().manual_seed(seed if seed is not None else 0),"
+      ],
+      "models/rfd3/src/rfd3/inference/runtime.py": [
+        "L33: Explicit triton also supports padded compilation, but the matched A4000",
+        "L40: or importlib.util.find_spec(\"triton\") is None",
+        "L49: return \"triton-transition\"",
+        "L51: # The independent BF16 transition requires Ampere or newer.",
+        "L52: return \"triton\" if capability[0] >= 8 else \"torch\"",
+        "L74: # Include the explicitly dispatched Triton kernels as well as Inductor's",
+        "L76: os.environ.setdefault(\"TRITON_CACHE_DIR\", str(path / \"triton\"))"
+      ],
+      "models/rfd3/src/rfd3/metrics/sidechain_metrics.py": [
+        "L206: # (1) Check if there are potential bonds between sidechains from different residues.",
+        "L221: # ... Check if there are potential bonds between sidechains from different residues.",
+        "L231: potential_bonds = (dists[iu, ju] > dist_threshold_min) & (",
+        "L239: bonds_mask = potential_bonds & diff_res_mask"
+      ],
+      "models/rfd3/src/rfd3/model/RFD3.py": [
+        "L65: self.use_classifier_free_guidance = (",
+        "L66: inference_sampler[\"use_classifier_free_guidance\"]",
+        "L103: if self.use_classifier_free_guidance:",
+        "L110: # Eager padded transitions can reuse their BF16 weights for this",
+        "L139: if self.use_classifier_free_guidance:"
+      ],
+      "models/rfd3/src/rfd3/model/batched_sampler.py": [
+        "L9: def stable_seed(seed, *parts):",
+        "L10: payload = repr((seed, *parts)).encode()",
+        "L18: defines a new deterministic seed contract for the opt-in batched path.",
+        "L21: def __init__(self, examples, seed):",
+        "L24: self.seed = seed",
+        "L35: generator = torch.Generator().manual_seed(",
+        "L36: stable_seed(self.seed, name, d, tag)",
+        "L47: # the asynchronous copy completes. Preserve the CPU RNG/seed contract.",
+        "L176: if symmetric and sampler.use_classifier_free_guidance:",
+        "L177: raise ValueError(\"Symmetry and classifier-free guidance cannot be combined\")",
+        "L264: if sampler.use_classifier_free_guidance and sampler.cfg_scale != 1 and use_cfg:"
+      ],
+      "models/rfd3/src/rfd3/model/cfg_utils.py": [
+        "L9: Strips conditioning features from 'f' for classifier-free guidance."
+      ],
+      "models/rfd3/src/rfd3/model/inference_acceleration.py": [
+        "L59: getattr(module, \"inference_kernel_backend\", \"torch\") == \"triton\"",
+        "L142: \"\"\"Index-set attention, with the dense path's bf16 Q/K rounding.",
+        "L147: import triton",
+        "L159: _gather_attn_fwd[(triton.cdiv(length, 16), heads, batch)](",
+        "L187: DPAD=max(16, triton.next_power_of_2(dh)),",
+        "L201: Separate BF16 weights are retained for one rollout, without changing model",
+        "L207: or torch.get_autocast_dtype(\"cuda\") != torch.bfloat16",
+        "L216: layer.weight.to(torch.bfloat16).contiguous()",
+        "L225: layer.weight.to(torch.bfloat16).contiguous()"
+      ],
+      "models/rfd3/src/rfd3/model/inference_sampler.py": [
+        "L50: use_classifier_free_guidance: bool = False",
+        "L278: if self.use_classifier_free_guidance and (",
+        "L527: # NOTE: no classifier-free guidance for symmetry"
+      ],
+      "models/rfd3/src/rfd3/model/kernel_ops.py": [
+        "L21: x, dtype=torch.bfloat16, memory_format=torch.contiguous_format"
+      ],
+      "models/rfd3/src/rfd3/model/kernels/__init__.py": [
+        "L1: \"\"\"Optional inference kernels; Triton is imported only on the CUDA path.\"\"\""
+      ],
+      "models/rfd3/src/rfd3/model/kernels/gather.py": [
+        "L7: import triton",
+        "L8: import triton.language as tl",
+        "L11: @triton.jit"
+      ]
+    }
+  },
+  "OpenFE": {
+    "matched_files_count": 130,
+    "key_files": {
+      "src/openfe/protocols/openmm_afe/__init__.py": [
+        "L4: Run absolute free energy calculations using OpenMM and OpenMMTools."
+      ],
+      "src/openfe/protocols/openmm_afe/abfe_units.py": [
+        "L3: \"\"\"ABFE Protocol Units --- :mod:`openfe.protocols.openmm_afe.abfe_units`",
+        "L21: from openff.units.openmm import to_openmm",
+        "L22: from openmm import System",
+        "L23: from openmm import unit as ommunit",
+        "L24: from openmm.app import Topology as omm_topology",
+        "L25: from openmmtools.states import ThermodynamicState",
+        "L26: from rdkit import Chem",
+        "L28: from openfe.protocols.openmm_afe.equil_afe_settings import (",
+        "L32: from openfe.protocols.openmm_utils import system_validation",
+        "L35: from openfe.protocols.restraint_utils.openmm import omm_restraints",
+        "L36: from openfe.protocols.restraint_utils.openmm.omm_restraints import BoreschRestraint",
+        "L94: * forcefield_settings : OpenMMSystemGeneratorFFSettings"
+      ],
+      "src/openfe/protocols/openmm_afe/afe_protocol_results.py": [
+        "L26: from openmmtools import multistate"
+      ],
+      "src/openfe/protocols/openmm_afe/ahfe_units.py": [
+        "L4: AHFE Protocol Units --- :mod:`openfe.protocols.openmm_afe.ahfe_units`",
+        "L13: from openfe.protocols.openmm_afe.equil_afe_settings import (",
+        "L17: from ..openmm_utils import system_validation",
+        "L72: * forcefield_settings : OpenMMSystemGeneratorFFSettings",
+        "L74: * charge_settings : OpenFFPartialChargeSettings",
+        "L75: * solvation_settings : OpenMMSolvationSettings",
+        "L78: * engine_settings : OpenMMEngineSettings",
+        "L91: settings[\"charge_settings\"] = prot_settings.partial_charge_settings",
+        "L177: * forcefield_settings : OpenMMSystemGeneratorFFSettings",
+        "L179: * charge_settings : OpenFFPartialChargeSettings",
+        "L180: * solvation_settings : OpenMMSolvationSettings",
+        "L183: * engine_settings : OpenMMEngineSettings"
+      ],
+      "src/openfe/protocols/openmm_afe/base_afe_units.py": [
+        "L3: \"\"\"OpenMM AFE Protocol base classes",
+        "L6: Base classes for the OpenMM absolute free energy ProtocolUnits.",
+        "L31: import openmm",
+        "L32: import openmmtools",
+        "L56: from openff.units.openmm import ensure_quantity, from_openmm, to_openmm",
+        "L57: from openmm import app",
+        "L58: from openmm import unit as ommunit",
+        "L59: from openmmforcefields.generators import SystemGenerator",
+        "L60: from openmmtools import multistate",
+        "L61: from openmmtools.alchemy import (",
+        "L66: from openmmtools.states import (",
+        "L72: from rdkit import Chem"
+      ],
+      "src/openfe/protocols/openmm_afe/equil_afe_settings.py": [
+        "L4: \"\"\"Settings class for equilibrium AFE Protocols using OpenMM + OpenMMTools",
+        "L7: energies using OpenMM.",
+        "L11: openfe.protocols.openmm_afe.AbsoluteSolvationProtocol",
+        "L25: OpenMMSystemGeneratorFFSettings,",
+        "L31: from openfe.protocols.openmm_utils.omm_settings import (",
+        "L39: OpenFFPartialChargeSettings,",
+        "L40: OpenMMEngineSettings,",
+        "L41: OpenMMSolvationSettings,",
+        "L233: openfe.protocols.openmm_afe.AbsoluteSolvationProtocol",
+        "L251: solvent_forcefield_settings: OpenMMSystemGeneratorFFSettings",
+        "L252: vacuum_forcefield_settings: OpenMMSystemGeneratorFFSettings",
+        "L253: \"\"\"Parameters to set up the force field with OpenMM Force Fields\"\"\""
+      ],
+      "src/openfe/protocols/openmm_afe/equil_binding_afe_method.py": [
+        "L3: \"\"\"OpenMM Equilibrium Binding AFE Protocol --- :mod:`openfe.protocols.openmm_afe.equil_binding_afe_method`",
+        "L7: absolute binding free energy using OpenMM tools and one of the following",
+        "L16: * Alchemical species with a net charge are not currently supported.",
+        "L45: from openfe.protocols.openmm_afe.equil_afe_settings import (",
+        "L55: OpenFFPartialChargeSettings,",
+        "L56: OpenMMEngineSettings,",
+        "L57: OpenMMSolvationSettings,",
+        "L59: from openfe.protocols.openmm_utils import (",
+        "L77: path=\"openfe.protocols.openmm_afe.equil_binding_afe_method\",",
+        "L83: description=\"OpenMMTools\",",
+        "L84: path=\"openfe.protocols.openmm_afe.equil_binding_afe_method\",",
+        "L90: description=\"OpenMM\","
+      ],
+      "src/openfe/protocols/openmm_afe/equil_solvation_afe_method.py": [
+        "L3: \"\"\"OpenMM Equilibrium Solvation AFE Protocol --- :mod:`openfe.protocols.openmm_afe.equil_solvation_afe_method`",
+        "L7: absolute solvation free energy using OpenMM tools and one of the following",
+        "L16: * Alchemical species with a net charge are not currently supported.",
+        "L27: `espaloma_charge <https://github.com/choderalab/espaloma_charge>`_",
+        "L49: from openfe.protocols.openmm_afe.equil_afe_settings import (",
+        "L58: OpenFFPartialChargeSettings,",
+        "L59: OpenMMEngineSettings,",
+        "L60: OpenMMSolvationSettings,",
+        "L63: from ..openmm_utils import settings_validation, system_validation",
+        "L77: path=\"openfe.protocols.openmm_afe.equil_solvation_afe_method\",",
+        "L83: description=\"EspalomaCharge\",",
+        "L84: path=\"openfe.protocols.openmm_afe.equil_solvation_afe_method\","
+      ],
+      "src/openfe/protocols/openmm_md/__init__.py": [
+        "L4: Run MD simulation using OpenMM and OpenMMTools."
+      ],
+      "src/openfe/protocols/openmm_md/plain_md_methods.py": [
+        "L4: \"\"\"OpenMM MD Protocol --- :mod:`openfe.protocols.openmm_md.plain_md_methods`",
+        "L8: simulation using OpenMM tools.",
+        "L25: import openmm",
+        "L26: import openmm.unit as omm_unit",
+        "L39: from openff.units.openmm import from_openmm, to_openmm",
+        "L40: from openmm import MonteCarloBarostat, MonteCarloMembraneBarostat",
+        "L43: from openfe.protocols.openmm_md.plain_md_settings import (",
+        "L47: OpenFFPartialChargeSettings,",
+        "L48: OpenMMEngineSettings,",
+        "L49: OpenMMSolvationSettings,",
+        "L52: from openfe.protocols.openmm_utils import (",
+        "L53: charge_generation,"
+      ],
+      "src/openfe/protocols/openmm_md/plain_md_settings.py": [
+        "L4: \"\"\"Settings class for plain MD Protocols using OpenMM + OpenMMTools",
+        "L7: :class:`openfe.protocols.openmm_md.plain_md_methods.py`",
+        "L11: from gufe.settings import OpenMMSystemGeneratorFFSettings, SettingsBaseModel",
+        "L14: from openfe.protocols.openmm_utils.omm_settings import (",
+        "L18: OpenFFPartialChargeSettings,",
+        "L19: OpenMMEngineSettings,",
+        "L20: OpenMMSolvationSettings,",
+        "L41: forcefield_settings: OpenMMSystemGeneratorFFSettings",
+        "L42: partial_charge_settings: OpenFFPartialChargeSettings",
+        "L43: solvation_settings: OpenMMSolvationSettings",
+        "L46: engine_settings: OpenMMEngineSettings"
+      ],
+      "src/openfe/protocols/openmm_rfe/_rfe_utils/lambdaprotocol.py": [
+        "L3: # OpenFE note: eventually we aim to move this to openmmtools where possible",
+        "L12: from openmmtools.alchemy import AlchemicalState",
+        "L152: self._check_for_naked_charges()",
+        "L232: def _check_for_naked_charges(self):",
+        "L234: Checks that there are no cases where atoms have charge but no sterics.",
+        "L245: # if charge > 0 and sterics == 0 raise error",
+        "L248: \"where there are atoms with charges but no LJ \""
+      ],
+      "src/openfe/protocols/openmm_rfe/_rfe_utils/multistate.py": [
+        "L16: import openmm",
+        "L17: import openmmtools.states as states",
+        "L18: from openmm import unit",
+        "L19: from openmmtools import cache",
+        "L20: from openmmtools.integrators import FIREMinimizationIntegrator",
+        "L21: from openmmtools.multistate import multistatesampler, replicaexchange, sams",
+        "L22: from openmmtools.states import CompoundThermodynamicState, SamplerState, ThermodynamicState",
+        "L38: hybrid_system: openmm.System | None = None,",
+        "L56: reporter : OpenMM reporter",
+        "L61: temperature : openmm.Quantity",
+        "L135: # Note: remove once  choderalab/openmmtools#672 is completed",
+        "L179: hybrid_system: openmm.System | None = None,"
+      ],
+      "src/openfe/protocols/openmm_rfe/_rfe_utils/relative.py": [
+        "L3: # The eventual goal is to move a version of this towards openmmtools",
+        "L15: import openmm",
+        "L16: from openmm import app, unit",
+        "L18: # OpenMM constant for Coulomb interactions (implicitly in md_unit_system units)",
+        "L19: from openmmtools.constants import ONE_4PI_EPS0",
+        "L52: hybrid_system : openmm.System",
+        "L62: omm_hybrid_topology : openmm.app.Topology",
+        "L63: The OpenMM topology object corresponding to the hybrid system",
+        "L99: old_system : openmm.System",
+        "L100: OpenMM system defining the \"old\" (i.e. starting) state.",
+        "L103: old_topology : openmm.Topology",
+        "L104: OpenMM topology defining the \"old\" state."
+      ],
+      "src/openfe/protocols/openmm_rfe/_rfe_utils/topologyhelpers.py": [
+        "L22: from openmm import NonbondedForce, System, app",
+        "L23: from openmm import unit as omm_unit",
+        "L33: Get NonbondedForce parameters for all atoms in a molecule by creating",
+        "L47: A dictionary keyed by element symbol, with (charge, sigma, epsilon)",
+        "L58: dummy_top = offmol.to_topology().to_openmm()",
+        "L60: nbf = [f for f in dummy_system.getForces() if isinstance(f, NonbondedForce)][0]",
+        "L71: charge_difference: int,",
+        "L75: Get NonbondedForce parameters for the most abundant monovalent ion of",
+        "L76: the appropriate charge sign found in the topology. Falls back to",
+        "L85: charge_difference : int",
+        "L86: The charge difference between state A and state B,",
+        "L87: calculated as stateA_formal_charge - stateB_formal_charge."
+      ],
+      "src/openfe/protocols/openmm_rfe/equil_rfe_methods.py": [
+        "L3: \"\"\"Equilibrium Relative Free Energy Protocol using OpenMM and OpenMMTools in a",
+        "L7: relative free energy of a ligand transformation using OpenMM tools and one of"
+      ],
+      "src/openfe/protocols/openmm_rfe/equil_rfe_settings.py": [
+        "L6: energies using :class:`openfe.protocols.openmm_rfe.equil_rfe_methods.py`",
+        "L15: OpenMMSystemGeneratorFFSettings,",
+        "L24: from openfe.protocols.openmm_utils.omm_settings import (",
+        "L28: OpenFFPartialChargeSettings,",
+        "L29: OpenMMEngineSettings,",
+        "L30: OpenMMSolvationSettings,",
+        "L83: atoms. If False they are present in the nonbonded force. Default True.",
+        "L85: explicit_charge_correction: bool = False",
+        "L87: Whether to explicitly account for a charge difference during the",
+        "L89: of the opposite charge of the formal charge difference.",
+        "L93: Absolute charge changes greater than 1 are",
+        "L98: explicit_charge_correction_cutoff: NanometerQuantity = 0.8 * unit.nanometer"
+      ],
+      "src/openfe/protocols/openmm_rfe/hybridtop_protocol_results.py": [
+        "L5: OpenMM and OpenMMTools in a Perses-like manner.",
+        "L17: from openmmtools import multistate"
+      ],
+      "src/openfe/protocols/openmm_rfe/hybridtop_protocols.py": [
+        "L4: Hybrid Topology Protocols using OpenMM and OpenMMTools in a Perses-like manner.",
+        "L40: from ..openmm_utils import (",
+        "L51: OpenFFPartialChargeSettings,",
+        "L52: OpenMMEngineSettings,",
+        "L53: OpenMMSolvationSettings,",
+        "L69: path=\"openfe.protocols.openmm_rfe.hybridtop_protocols\",",
+        "L75: description=\"OpenMMTools\",",
+        "L76: path=\"openfe.protocols.openmm_rfe.hybridtop_protocols\",",
+        "L82: description=\"OpenMM\",",
+        "L83: path=\"openfe.protocols.openmm_rfe.hybridtop_protocols\",",
+        "L91: using OpenMM and OpenMMTools.",
+        "L98: :class:`openfe.protocols.openmm_rfe.RelativeHybridTopologySettings`"
+      ],
+      "src/openfe/protocols/openmm_rfe/hybridtop_units.py": [
+        "L4: ProtocolUnits for Hybrid Topology methods using OpenMM and OpenMMTools in a",
+        "L26: import openmm",
+        "L27: import openmmtools",
+        "L45: from openff.units.openmm import ensure_quantity, from_openmm, to_openmm",
+        "L46: from openmmforcefields.generators import SystemGenerator",
+        "L47: from openmmtools import multistate",
+        "L50: from openfe.protocols.openmm_utils.offmolecule_utils import assign_offmol_residue_metadata",
+        "L51: from openfe.protocols.openmm_utils.omm_settings import (",
+        "L52: BasePartialChargeSettings,",
+        "L57: from ..openmm_utils import (",
+        "L58: charge_generation,",
+        "L65: from ..openmm_utils.serialization import ("
+      ],
+      "src/openfe/protocols/openmm_septop/__init__.py": [
+        "L4: Run SepTop free energy calculations using OpenMM and OpenMMTools."
+      ],
+      "src/openfe/protocols/openmm_septop/base_units.py": [
+        "L3: \"\"\"OpenMM Equilibrium SepTop Protocol base classes",
+        "L6: Base classes for the equilibrium OpenMM SepTop free energy ProtocolUnits.",
+        "L28: import openmm",
+        "L29: import openmmtools",
+        "L41: from openff.units.openmm import ensure_quantity, from_openmm, to_openmm",
+        "L42: from openmm import unit as omm_unit",
+        "L43: from openmmforcefields.generators import SystemGenerator",
+        "L44: from openmmtools import multistate",
+        "L45: from openmmtools.alchemy import AbsoluteAlchemicalFactory, AlchemicalRegion",
+        "L46: from openmmtools.states import (",
+        "L51: from rdkit import Chem",
+        "L54: from openfe.protocols.openmm_afe.equil_afe_settings import ("
+      ],
+      "src/openfe/protocols/openmm_septop/equil_septop_method.py": [
+        "L3: \"\"\"OpenMM Equilibrium SepTop RBFE Protocol --- :mod:`openfe.protocols.openmm_septop.equil_septop_method`",
+        "L7: Separated Topologies RBFE calculation using OpenMM tools and one of the",
+        "L17: * Transformations that involve net charge changes are currently not supported.",
+        "L18: The ligands must have the same net charge.",
+        "L52: from rdkit import Chem",
+        "L55: from openfe.protocols.openmm_septop.equil_septop_settings import (",
+        "L63: OpenFFPartialChargeSettings,",
+        "L64: OpenMMEngineSettings,",
+        "L65: OpenMMSolvationSettings,",
+        "L71: from ..openmm_utils import settings_validation, system_validation",
+        "L89: path=\"openfe.protocols.openmm_septop.equil_septop_method\",",
+        "L95: description=\"OpenMMTools\","
+      ],
+      "src/openfe/protocols/openmm_septop/equil_septop_settings.py": [
+        "L4: \"\"\"Settings class for equilibrium SepTop Protocols using OpenMM + OpenMMTools",
+        "L7: calculations using OpenMM.",
+        "L11: openfe.protocols.openmm_septop.SepTopProtocol",
+        "L20: OpenMMSystemGeneratorFFSettings,",
+        "L28: from openfe.protocols.openmm_afe.equil_afe_settings import (",
+        "L31: from openfe.protocols.openmm_utils.omm_settings import (",
+        "L38: OpenFFPartialChargeSettings,",
+        "L39: OpenMMEngineSettings,",
+        "L40: OpenMMSolvationSettings,",
+        "L260: openfe.protocols.openmm_septop.SepTopProtocol",
+        "L278: forcefield_settings: OpenMMSystemGeneratorFFSettings",
+        "L279: \"\"\"Parameters to set up the force field with OpenMM Force Fields\"\"\""
+      ],
+      "src/openfe/protocols/openmm_septop/septop_protocol_results.py": [
+        "L3: \"\"\"Result class for the SepTop Protocol :class:`openfe.protocols.openmm_septop.SepTopProtocolResult`",
+        "L7: a :class:`openfe.protocols.openmm_septop.SepTopProtocol` free energy simulation.",
+        "L23: from openmmtools import multistate"
+      ],
+      "src/openfe/protocols/openmm_septop/septop_units.py": [
+        "L3: r\"\"\"OpenMM Equilibrium SepTop RBFE Protocol Units",
+        "L23: import openmm",
+        "L24: import openmm.unit",
+        "L25: import openmm.unit as omm_units",
+        "L46: from openff.units.openmm import from_openmm, to_openmm",
+        "L47: from openmmtools.states import ThermodynamicState",
+        "L48: from rdkit import Chem",
+        "L50: from openfe.protocols.openmm_utils import omm_compute",
+        "L51: from openfe.protocols.openmm_utils.offmolecule_utils import (",
+        "L54: from openfe.protocols.openmm_utils.serialization import serialize",
+        "L57: from openfe.protocols.restraint_utils.openmm import omm_restraints",
+        "L58: from openfe.protocols.restraint_utils.openmm.omm_restraints import ("
+      ],
+      "src/openfe/protocols/openmm_septop/utils.py": [
+        "L1: from openmmtools import states",
+        "L2: from openmmtools.states import GlobalParameterState",
+        "L8: See :class:`openmmtools.states.GlobalParameterState` for more details."
+      ],
+      "src/openfe/protocols/openmm_utils/charge_generation.py": [
+        "L4: Reusable utilities for assigning partial charges to ChemicalComponents.",
+        "L23: RDKitToolkitWrapper,",
+        "L59: from espaloma_charge.openff_wrapper import EspalomaChargeToolkitWrapper",
+        "L61: HAS_ESPALOMA_CHARGE = False",
+        "L63: HAS_ESPALOMA_CHARGE = True",
+        "L71: \"ambertools\": [RDKitToolkitWrapper, AmberToolsToolkitWrapper],",
+        "L73: \"rdkit\": [RDKitToolkitWrapper],",
+        "L75: # If the user wants to use NAGL to assign charges via the force field option",
+        "L80: BACKEND_OPTIONS[\"rdkit\"].append(NAGLToolkitWrapper)",
+        "L83: def assign_offmol_espaloma_charges(offmol: OFFMol, toolkit_registry: ToolkitRegistry) -> None:",
+        "L85: Assign Espaloma charges using the OpenFF toolkit.",
+        "L90: OpenFF molecule to assign NAGL partial charges for."
+      ],
+      "src/openfe/protocols/openmm_utils/mdtraj_utils.py": [
+        "L6: import openmm",
+        "L7: from openmm import unit as omm_unit",
+        "L10: def mdtraj_from_openmm(",
+        "L11: omm_topology: openmm.app.Topology,",
+        "L12: omm_positions: openmm.unit.Quantity,",
+        "L15: Get an mdtraj object from an OpenMM topology and positions.",
+        "L19: omm_topology : openmm.app.Topology",
+        "L20: The OpenMM topology",
+        "L21: omm_positions : openmm.unit.Quantity",
+        "L22: The OpenMM positions",
+        "L28: mdtraj_topology = mdt.Topology.from_openmm(omm_topology)"
+      ],
+      "src/openfe/protocols/openmm_utils/multistate_analysis.py": [
+        "L15: from openff.units.openmm import from_openmm",
+        "L16: from openmm import unit as ommunit",
+        "L17: from openmmtools import multistate",
+        "L24: description=\"OpenMMTools\",",
+        "L25: path=\"openfe.protocols.openmm_utils.multistate_analysis\",",
+        "L33: path=\"openfe.protocols.openmm_utils.multistate_analysis\",",
+        "L41: path=\"openfe.protocols.openmm_utils.multistate_analysis\",",
+        "L49: path=\"openfe.protocols.openmm_utils.multistate_analysis\",",
+        "L57: path=\"openfe.protocols.openmm_utils.multistate_analysis\",",
+        "L65: calculation using a :class:`openmmtools.MultiStateSampler`.",
+        "L76: reporter : openmmtools.MultiStateReporter",
+        "L226: kT : openmm.unit.Quantity"
+      ],
+      "src/openfe/protocols/openmm_utils/omm_compute.py": [
+        "L3: # Adapted Perses' perses.app.setup_relative_calculation.get_openmm_platform",
+        "L12: def get_openmm_platform(",
+        "L18: Return OpenMM's platform object based on given name. Setting to mixed",
+        "L28: GPU device index selection. If ``None`` the default OpenMM",
+        "L30: See the `OpenMM platform properties documentation <http://docs.openmm.org/latest/userguide/library/04_platform_specifics.html>`_",
+        "L40: platform : openmm.Platform",
+        "L41: OpenMM platform object.",
+        "L46: from openmmtools.utils import get_fastest_platform",
+        "L59: from openmm import Platform",
+        "L82: threads = os.getenv(\"OPENMM_CPU_THREADS\", \"1\")"
+      ],
+      "src/openfe/protocols/openmm_utils/omm_settings.py": [
+        "L6: free energy calculations using OpenMM +/- Tools, such",
+        "L7: as :mod:`openfe.protocols.openmm_rfe.equil_rfe_methods.py`",
+        "L8: and :mod`openfe.protocols.openmm_afe.equil_afe_methods.py`",
+        "L14: OpenMMSystemGeneratorFFSettings as OpenMMSystemGeneratorFFSettings,",
+        "L55: class OpenMMSolvationSettings(BaseSolvationSettings):",
+        "L56: \"\"\"Settings for controlling how a system is solvated using OpenMM tooling.",
+        "L71: the exact number of waters added is determined automatically by OpenMM",
+        "L72: through :meth:`openmm.app.Modeller.addSolvent` internal heuristics.",
+        "L88: defined by :meth:`openmm.app.Modeller.addSolvent` internal heuristics,",
+        "L121: :mod:`openmm.app.Modeller`",
+        "L161: `OpenMM reduced form box vectors <http://docs.openmm.org/latest/userguide/theory/05_other_features.html#periodic-boundary-conditions>`.",
+        "L187: errmsg = f\"box_vectors: {v} are not in OpenMM reduced form\""
+      ],
+      "src/openfe/protocols/openmm_utils/serialization.py": [
+        "L9: from openmm import Vec3",
+        "L10: from openmm import unit as ommunit",
+        "L15: Serialize an OpenMM System, State, or Integrator.",
+        "L24: from openmm import XmlSerializer",
+        "L45: Deserialize an OpenMM System, State, or Integrator.",
+        "L54: from openmm import XmlSerializer",
+        "L86: openmm.Vec3"
+      ],
+      "src/openfe/protocols/openmm_utils/settings_validation.py": [
+        "L4: Reusable utility methods to validate input settings to OpenMM-based alchemical",
+        "L12: from openfe.protocols.openmm_utils.omm_settings import OpenMMSolvationSettings",
+        "L20: def validate_openmm_solvation_settings(settings: OpenMMSolvationSettings) -> None:",
+        "L22: Checks that the OpenMMSolvation settings are correct.",
+        "L192: units of time, but OpenMMTools' MultiStateReporter requires them defined",
+        "L249: Internally openmmtools uses various quantities with units of time,",
+        "L254: This function generates suitable inputs for the openmmtools objects"
+      ],
+      "src/openfe/protocols/openmm_utils/system_creation.py": [
+        "L4: Reusable utility methods to create Systems for OpenMM-based alchemical",
+        "L22: from gufe.settings import OpenMMSystemGeneratorFFSettings, ThermoSettings",
+        "L24: from openff.units.openmm import ensure_quantity, to_openmm",
+        "L25: from openmm import MonteCarloBarostat, MonteCarloMembraneBarostat, app",
+        "L26: from openmm import unit as omm_unit",
+        "L27: from openmmforcefields.generators import SystemGenerator",
+        "L29: from openfe.protocols.openmm_utils.omm_settings import (",
+        "L31: OpenMMSolvationSettings,",
+        "L36: forcefield_settings: OpenMMSystemGeneratorFFSettings,",
+        "L47: forcefield_settings : OpenMMSystemGeneratorFFSettings",
+        "L55: Integrator settings, including barostat control variables and COM removal.",
+        "L60: might require a barostat)."
+      ],
+      "src/openfe/protocols/openmm_utils/system_validation.py": [
+        "L4: Reusable utility methods to validate input systems to OpenMM-based alchemical",
+        "L13: import openmm",
+        "L88: def validate_solvent(state: ChemicalSystem, nonbonded_method: str):",
+        "L91: composition for an input nonbonded_methtod.",
+        "L102: nonbonded_method : str",
+        "L103: The nonbonded method to be applied for the simulation.",
+        "L110: * If `nocutoff` is requested with any BaseSolventComponent present.",
+        "L111: * If there is no BaseSolventComponent and the `nonbonded_method` is `pme`.",
+        "L114: nb_method = nonbonded_method.lower()",
+        "L125: # Any BaseSolventComponent present \u2192 nocutoff is invalid",
+        "L126: if base_solv_comps and nb_method == \"nocutoff\":",
+        "L127: raise ValueError(\"nocutoff cannot be used for solvent transformations\")"
+      ],
+      "src/openfe/protocols/restraint_utils/geometry/boresch/geometry.py": [
+        "L17: from rdkit import Chem",
+        "L146: rmsf_cutoff: Quantity = 0.1 * unit.nanometer,",
+        "L161: An RDKit Mol for the guest molecule.",
+        "L183: rmsf_cutoff : openff.units.Quantity",
+        "L184: The cutoff value for atom root mean square fluctuation. Atoms with RMSF",
+        "L185: values above this cutoff will be disregarded.",
+        "L250: rmsf_cutoff=rmsf_cutoff,",
+        "L267: rmsf_cutoff=rmsf_cutoff,"
+      ],
+      "src/openfe/protocols/restraint_utils/geometry/boresch/guest.py": [
+        "L15: from rdkit import Chem",
+        "L35: RDKit Molecule the atoms belong to.",
+        "L71: The RDKit Molecule",
+        "L128: rmsf_cutoff: Quantity,",
+        "L137: The RDKit Molecule to search through",
+        "L140: rmsf_cutoff : openff.units.Quantity",
+        "L141: The rmsf cutoff value for selecting atoms in units compatible with",
+        "L159: if max_rmsf < rmsf_cutoff:",
+        "L166: atom_pool = set(idx for idx in heavy_atoms if rmsf[idx] < rmsf_cutoff)",
+        "L177: rmsf_cutoff: Quantity = 1 * unit.nanometer,",
+        "L188: An RDKit Molecule representing the small molecule ordered in",
+        "L192: rmsf_cutoff : openff.units.Quantity"
+      ],
+      "src/openfe/protocols/restraint_utils/geometry/boresch/host.py": [
+        "L38: rmsf_cutoff: Quantity,",
+        "L52: rmsf_cutoff : Quantity",
+        "L70: filtered_atomgroup = atomgroup.atoms[rmsf < rmsf_cutoff]",
+        "L72: # 2. Search for atoms within the min/max cutoff of the guest anchor",
+        "L90: rmsf_cutoff: Quantity = 0.1 * unit.nanometer,",
+        "L109: rmsf_cutoff : openff.units.Quantity",
+        "L145: rmsf_cutoff=rmsf_cutoff,",
+        "L159: rmsf_cutoff=rmsf_cutoff,",
+        "L177: rmsf_cutoff=rmsf_cutoff,"
+      ],
+      "src/openfe/protocols/restraint_utils/geometry/harmonic.py": [
+        "L14: from rdkit import Chem",
+        "L82: An RDKit Molecule for the first molecule.",
+        "L84: An RDKit Molecule for the second molecule."
+      ],
+      "src/openfe/protocols/restraint_utils/geometry/utils.py": [
+        "L29: from rdkit import Chem",
+        "L78: Get one set of atom indices for each aromatic ring system in an RDKit molecule.",
+        "L84: RDKit Molecule",
+        "L104: in a RDKit Molecule",
+        "L109: RDKit Molecule",
+        "L122: Get idxs of heavy atoms in an RDKit Molecule",
+        "L139: Get the central atom in an rdkit Molecule.",
+        "L144: RDKit Molecule to query",
+        "L157: offmol = OFFMol(rdmol, allow_undefined_stereo=True)",
+        "L311: lower_cutoff: Quantity = -2.618 * unit.radians,",
+        "L312: upper_cutoff: Quantity = 2.618 * unit.radians,",
+        "L316: lower_cutoff and upper_cutoff on a -pi to pi range."
+      ],
+      "src/openfe/protocols/restraint_utils/openmm/omm_forces.py": [
+        "L4: Custom OpenMM Forces",
+        "L12: import openmm",
+        "L79: Return an OpenMM CustomCompoundForce",
+        "L83: Change this to a direct subclass like openmmtools.force.",
+        "L89: return openmm.CustomCompoundBondForce(n_particles, energy_function)",
+        "L93: system: openmm.System,",
+        "L94: force: openmm.Force,",
+        "L101: system : openmm.System",
+        "L103: force : openmm.Force",
+        "L116: we can consider just separating it from NonbondedForce."
+      ],
+      "src/openfe/protocols/restraint_utils/openmm/omm_restraints.py": [
+        "L4: Classes for applying restraints to OpenMM Systems.",
+        "L10: `OpenMMTools <https://github.com/choderalab/openmmtools>`_.",
+        "L21: import openmm",
+        "L24: from openff.units.openmm import from_openmm, to_openmm",
+        "L25: from openmm import unit as omm_unit",
+        "L26: from openmmtools.forces import (",
+        "L32: from openmmtools.states import GlobalParameterState, ThermodynamicState",
+        "L56: Composable state to control `lambda_restraints` OpenMM Force parameters.",
+        "L58: See :class:`openmmtools.states.GlobalParameterState` for more details.",
+        "L186: Helper method to get the relevant OpenMM Force for this",
+        "L277: return from_openmm(dg).to(\"kilojoule_per_mole\")",
+        "L286: in an OpenMM system."
+      ],
+      "src/openfe/protocols/restraint_utils/settings.py": [
+        "L164: rmsf_cutoff: NanometerQuantity = 0.1 * unit.nanometer",
+        "L167: The cutoff value for filtering atoms by their root mean square fluctuation. Atoms with values above this cutoff will be disregarded."
+      ],
+      "src/openfe/setup/atom_mapping/ligandatommapper.py": [
+        "L31: componentA, componentB : rdkit.Mol"
+      ],
+      "src/openfe/tests/protocols/conftest.py": [
+        "L8: import openmm",
+        "L13: from openff.units.openmm import from_openmm",
+        "L14: from openmm import Platform",
+        "L15: from rdkit import Chem",
+        "L16: from rdkit.Geometry import Point3D",
+        "L97: def benzene_charges():",
+        "L99: with resources.as_file(resources.files(\"openfe.tests.data.openmm_rfe\")) as d:",
+        "L100: fn = str(d / \"charged_benzenes.sdf\")",
+        "L108: def benzene_to_benzoic_mapping(benzene_charges):",
+        "L110: molA = benzene_charges[\"benzene\"]",
+        "L111: molB = benzene_charges[\"benzoic_acid\"]",
+        "L116: def benzoic_to_benzene_mapping(benzene_charges):"
+      ],
+      "src/openfe/tests/protocols/openmm_abfe/conftest.py": [
+        "L6: from openfe.protocols import openmm_afe",
+        "L11: s = openmm_afe.AbsoluteBindingProtocol.default_settings()",
+        "L15: protocol = openmm_afe.AbsoluteBindingProtocol("
+      ],
+      "src/openfe/tests/protocols/openmm_abfe/test_abfe_energies.py": [
+        "L9: import openmm",
+        "L11: from openmm import Platform",
+        "L12: from openmm import unit as ommunit",
+        "L13: from openmmtools.alchemy import (",
+        "L19: from openfe.protocols import openmm_afe",
+        "L20: from openfe.protocols.openmm_afe.abfe_units import (",
+        "L23: from openfe.protocols.openmm_utils.omm_settings import OpenMMSolvationSettings",
+        "L24: from openfe.protocols.openmm_utils.serialization import deserialize",
+        "L45: alchemical_system : openmm.AlchemicalSystem",
+        "L49: positions : openmm.unit.Quantity of dimension (natoms, 3)",
+        "L51: platform : openmm.Platform, optional",
+        "L52: The OpenMM platform to use to compute the energy. If None,"
+      ],
+      "src/openfe/tests/protocols/openmm_abfe/test_abfe_protocol.py": [
+        "L9: import openmm",
+        "L13: from openff.units.openmm import from_openmm, to_openmm",
+        "L14: from openmm import (",
+        "L17: CustomNonbondedForce,",
+        "L20: MonteCarloBarostat,",
+        "L21: MonteCarloMembraneBarostat,",
+        "L22: NonbondedForce,",
+        "L25: from openmm import unit as ommunit",
+        "L26: from openmmtools.alchemy import (",
+        "L29: from openmmtools.multistate.multistatesampler import MultiStateSampler",
+        "L30: from openmmtools.tests import test_alchemy",
+        "L31: from openmmtools.tests.test_alchemy import ("
+      ],
+      "src/openfe/tests/protocols/openmm_abfe/test_abfe_protocol_analysis.py": [
+        "L9: from openfe.protocols.openmm_afe.abfe_units import ("
+      ],
+      "src/openfe/tests/protocols/openmm_abfe/test_abfe_protocol_results.py": [
+        "L11: import openmm",
+        "L17: from openfe.protocols import openmm_afe",
+        "L27: \"openfe.protocols.openmm_afe.abfe_units.ABFESolventSetupUnit.run\",",
+        "L39: \"openmm_version\": openmm.__version__,",
+        "L43: \"openfe.protocols.openmm_afe.abfe_units.ABFEComplexSetupUnit.run\",",
+        "L56: \"openfe.protocols.openmm_afe.base_afe_units.np.load\",",
+        "L60: \"openfe.protocols.openmm_afe.base_afe_units.deserialize\",",
+        "L64: \"openfe.protocols.openmm_afe.abfe_units.ABFEComplexSimUnit.run\",",
+        "L71: \"openfe.protocols.openmm_afe.abfe_units.ABFESolventSimUnit.run\",",
+        "L78: \"openfe.protocols.openmm_afe.abfe_units.ABFEComplexAnalysisUnit.run\",",
+        "L82: \"openfe.protocols.openmm_afe.abfe_units.ABFESolventAnalysisUnit.run\",",
+        "L98: protocol = openmm_afe.AbsoluteBindingProtocol("
+      ],
+      "src/openfe/tests/protocols/openmm_abfe/test_abfe_settings.py": [
+        "L6: from openfe.protocols.openmm_afe import (",
+        "L91: # Should use default barostat since no ProteinMembraneComponent",
+        "L92: assert settings.complex_integrator_settings.barostat == \"MonteCarloBarostat\"",
+        "L106: # Barostat should have been updated",
+        "L107: assert settings.complex_integrator_settings.barostat == \"MonteCarloMembraneBarostat\""
+      ],
+      "src/openfe/tests/protocols/openmm_abfe/test_abfe_slow.py": [
+        "L9: from openfe.protocols.openmm_afe import AbsoluteBindingProtocol",
+        "L10: from openfe.protocols.openmm_utils.charge_generation import HAS_NAGL",
+        "L17: def test_openmm_run_engine(",
+        "L26: pytest.skip(f\"OpenMM Platform: {platform} not available\")",
+        "L57: settings.forcefield_settings.nonbonded_cutoff = 0.8 * offunit.nanometer",
+        "L58: settings.partial_charge_settings.partial_charge_method = \"nagl\"",
+        "L59: settings.partial_charge_settings.nagl_model = \"openff-gnn-am1bcc-0.1.0-rc.3.pt\""
+      ],
+      "src/openfe/tests/protocols/openmm_abfe/test_abfe_tokenization.py": [
+        "L8: from openfe.protocols.openmm_afe import ("
+      ],
+      "src/openfe/tests/protocols/openmm_abfe/test_abfe_validation.py": [
+        "L7: from openfe.protocols.openmm_afe import (",
+        "L23: def test_validate_complex_lambda_schedule_naked_charge(val, default_settings):",
+        "L26: \"where there are atoms with charges but no LJ \"",
+        "L47: def test_validate_solvent_lambda_schedule_naked_charge(val, default_settings):",
+        "L50: \"where there are atoms with charges but no LJ \"",
+        "L241: def test_charged_endstate(charged_benzene_modifications, T4_protein_component):",
+        "L244: \"benzene\": charged_benzene_modifications[\"benzoic_acid\"],",
+        "L257: errmsg = \"Charged alchemical molecules are not currently supported\""
+      ],
+      "src/openfe/tests/protocols/openmm_abfe/utils.py": [
+        "L3: from openfe.protocols.openmm_afe.abfe_units import ("
+      ],
+      "src/openfe/tests/protocols/openmm_ahfe/test_ahfe_protocol.py": [
+        "L13: from openff.units.openmm import ensure_quantity, from_openmm",
+        "L14: from openmm import (",
+        "L16: CustomNonbondedForce,",
+        "L19: NonbondedForce,",
+        "L22: from openmmtools.multistate.multistatesampler import MultiStateSampler",
+        "L26: from openfe.protocols import openmm_afe",
+        "L27: from openfe.protocols.openmm_afe import (",
+        "L31: from openfe.protocols.openmm_utils.charge_generation import (",
+        "L32: HAS_ESPALOMA_CHARGE,",
+        "L87: protocol = openmm_afe.AbsoluteSolvationProtocol(",
+        "L88: settings=openmm_afe.AbsoluteSolvationProtocol.default_settings()",
+        "L121: protocol = openmm_afe.AbsoluteSolvationProtocol("
+      ],
+      "src/openfe/tests/protocols/openmm_ahfe/test_ahfe_protocol_results.py": [
+        "L10: import openmm",
+        "L16: from openfe.protocols import openmm_afe",
+        "L23: settings = openmm_afe.AbsoluteSolvationProtocol.default_settings()",
+        "L33: protocol = openmm_afe.AbsoluteSolvationProtocol(settings=protocol_dry_settings)",
+        "L46: \"openfe.protocols.openmm_afe.ahfe_units.AHFESolventSetupUnit.run\",",
+        "L58: \"openmm_version\": openmm.__version__,",
+        "L62: \"openfe.protocols.openmm_afe.ahfe_units.AHFEVacuumSetupUnit.run\",",
+        "L75: \"openfe.protocols.openmm_afe.base_afe_units.np.load\",",
+        "L79: \"openfe.protocols.openmm_afe.base_afe_units.deserialize\",",
+        "L83: \"openfe.protocols.openmm_afe.ahfe_units.AHFESolventSimUnit.run\",",
+        "L90: \"openfe.protocols.openmm_afe.ahfe_units.AHFEVacuumSimUnit.run\",",
+        "L97: \"openfe.protocols.openmm_afe.ahfe_units.AHFESolventAnalysisUnit.run\","
+      ],
+      "src/openfe/tests/protocols/openmm_ahfe/test_ahfe_resume.py": [
+        "L12: import openmm",
+        "L18: from openff.units.openmm import from_openmm",
+        "L19: from openmmtools.multistate import MultiStateReporter, ReplicaExchangeSampler",
+        "L23: from openfe.protocols import openmm_afe",
+        "L31: settings = openmm_afe.AbsoluteSolvationProtocol.default_settings()",
+        "L54: openmm_afe.AHFESolventSimUnit._verify_execution_environment(",
+        "L58: \"openmm_version\": openmm.__version__,",
+        "L66: openmm_afe.AHFESolventSimUnit._verify_execution_environment(",
+        "L70: \"openmm_version\": openmm.__version__,",
+        "L78: openmm_afe.AHFESolventSimUnit._verify_execution_environment(",
+        "L82: \"openmm_version\": openmm.__version__,",
+        "L92: assert openmm_afe.AHFESolventSimUnit._check_restart("
+      ],
+      "src/openfe/tests/protocols/openmm_ahfe/test_ahfe_settings.py": [
+        "L5: from openfe.protocols import openmm_afe",
+        "L6: from openfe.protocols.openmm_afe import (",
+        "L9: from openfe.protocols.openmm_afe.equil_afe_settings import ("
+      ],
+      "src/openfe/tests/protocols/openmm_ahfe/test_ahfe_slow.py": [
+        "L11: from openfe.protocols import openmm_afe",
+        "L20: def test_openmm_run_engine(",
+        "L22: get_available_openmm_platforms,",
+        "L26: if platform not in get_available_openmm_platforms:",
+        "L27: pytest.skip(f\"OpenMM Platform: {platform} not available\")",
+        "L30: s = openmm_afe.AbsoluteSolvationProtocol.default_settings()",
+        "L65: protocol = openmm_afe.AbsoluteSolvationProtocol("
+      ],
+      "src/openfe/tests/protocols/openmm_ahfe/test_ahfe_tokenization.py": [
+        "L9: from openfe.protocols import openmm_afe",
+        "L10: from openfe.protocols.openmm_afe import (",
+        "L24: return openmm_afe.AbsoluteSolvationProtocol(",
+        "L25: openmm_afe.AbsoluteSolvationProtocol.default_settings()",
+        "L78: pr = openmm_afe.AbsoluteSolvationProtocolResult.from_dict(d[\"protocol_result\"])",
+        "L83: cls = openmm_afe.AbsoluteSolvationProtocol",
+        "L153: cls = openmm_afe.AbsoluteSolvationProtocolResult"
+      ],
+      "src/openfe/tests/protocols/openmm_ahfe/test_ahfe_validation.py": [
+        "L7: from gufe.settings import OpenMMSystemGeneratorFFSettings, ThermoSettings",
+        "L11: from openfe.protocols import openmm_afe",
+        "L12: from openfe.protocols.openmm_afe import AbsoluteSolvationProtocol, AbsoluteSolvationSettings",
+        "L13: from openfe.protocols.openmm_afe.equil_afe_settings import (",
+        "L22: OpenFFPartialChargeSettings,",
+        "L23: OpenMMEngineSettings,",
+        "L24: OpenMMSolvationSettings,",
+        "L26: from openfe.protocols.openmm_utils import system_validation",
+        "L52: def test_validate_lambda_schedule_naked_charge(val):",
+        "L55: \"where there are atoms with charges but no LJ \"",
+        "L307: def test_charged_alchem_comp(charged_benzene_modifications):",
+        "L310: \"solute\": charged_benzene_modifications[\"benzoic_acid\"],"
+      ],
+      "src/openfe/tests/protocols/openmm_ahfe/utils.py": [
+        "L3: from openfe.protocols.openmm_afe import ("
+      ],
+      "src/openfe/tests/protocols/openmm_md/test_plain_md_protocol.py": [
+        "L11: import openmm",
+        "L16: from openff.units.openmm import from_openmm, to_openmm",
+        "L17: from openmm import MonteCarloBarostat, NonbondedForce",
+        "L18: from openmm import unit as omm_unit",
+        "L19: from openmmtools.states import ThermodynamicState",
+        "L22: from openfe.protocols import openmm_md",
+        "L23: from openfe.protocols.openmm_md.plain_md_methods import (",
+        "L29: from openfe.protocols.openmm_utils import serialization",
+        "L30: from openfe.protocols.openmm_utils.charge_generation import (",
+        "L31: HAS_ESPALOMA_CHARGE,",
+        "L41: settings.forcefield_settings.nonbonded_method = \"nocutoff\"",
+        "L142: temperature=to_openmm(protocol.settings.thermo_settings.temperature),"
+      ],
+      "src/openfe/tests/protocols/openmm_md/test_plain_md_resume.py": [
+        "L8: import openmm",
+        "L9: import openmm.unit as openmm_unit",
+        "L17: from openfe.protocols.openmm_md.plain_md_methods import (",
+        "L31: settings.forcefield_settings.nonbonded_method = \"nocutoff\"",
+        "L47: \"openmm_version\": openmm.__version__,",
+        "L58: \"openfe_version\": openmm.__version__,",
+        "L59: \"openmm_version\": openmm.__version__,",
+        "L71: \"openmm_version\": openmm.__version__,",
+        "L152: simulation = openmm.app.Simulation(",
+        "L155: openmm.LangevinMiddleIntegrator(",
+        "L156: 298.15 * openmm_unit.kelvin,",
+        "L157: 1.0 / openmm_unit.picosecond,"
+      ],
+      "src/openfe/tests/protocols/openmm_md/test_plain_md_slow.py": [
+        "L10: from openfe.protocols import openmm_md",
+        "L22: pytest.skip(f\"OpenMM Platform: {platform} is not available\")",
+        "L25: settings = openmm_md.PlainMDProtocol.default_settings()",
+        "L30: settings.forcefield_settings.nonbonded_method = \"nocutoff\"",
+        "L33: prot = openmm_md.PlainMDProtocol(settings)",
+        "L94: pytest.skip(f\"OpenMM Platform: {platform} is not available\")",
+        "L97: settings = openmm_md.PlainMDProtocol.default_settings()",
+        "L104: prot = openmm_md.PlainMDProtocol(settings)"
+      ],
+      "src/openfe/tests/protocols/openmm_md/test_plain_md_tokenization.py": [
+        "L9: from openfe.protocols import openmm_md",
+        "L14: return openmm_md.PlainMDProtocol(openmm_md.PlainMDProtocol.default_settings())",
+        "L30: if isinstance(pu, openmm_md.PlainMDSetupUnit):",
+        "L37: if isinstance(pu, openmm_md.PlainMDSimulationUnit):",
+        "L49: cls = openmm_md.PlainMDProtocol",
+        "L66: cls = openmm_md.PlainMDSetupUnit",
+        "L83: cls = openmm_md.PlainMDSimulationUnit",
+        "L97: cls = openmm_md.PlainMDProtocolResult"
+      ],
+      "src/openfe/tests/protocols/openmm_rfe/helpers.py": [
+        "L4: import openmm",
+        "L6: from openff.units.openmm import ensure_quantity, from_openmm, to_openmm",
+        "L7: from openmm import app, unit",
+        "L8: from openmmforcefields.generators import SystemGenerator",
+        "L10: from openfe.protocols.openmm_rfe import _rfe_utils",
+        "L11: from openfe.protocols.openmm_rfe._rfe_utils.relative import HybridTopologyFactory",
+        "L12: from openfe.protocols.openmm_utils import system_creation",
+        "L33: \"nonbondedMethod\": app.PME,",
+        "L34: \"nonbondedCutoff\": 0.9 * unit.nanometers,",
+        "L36: barostat=openmm.MonteCarloBarostat(",
+        "L37: ensure_quantity(settings.thermo_settings.pressure, \"openmm\"),",
+        "L38: ensure_quantity(settings.thermo_settings.temperature, \"openmm\"),"
+      ],
+      "src/openfe/tests/protocols/openmm_rfe/test_hybrid_factory.py": [
+        "L5: import openmm",
+        "L8: from openff.units.openmm import ensure_quantity, from_openmm, to_openmm",
+        "L9: from openmm import app, unit",
+        "L10: from openmmforcefields.generators import SystemGenerator",
+        "L12: from openfe.protocols.openmm_rfe import RelativeHybridTopologyProtocol, _rfe_utils",
+        "L13: from openfe.protocols.openmm_rfe._rfe_utils.relative import HybridTopologyFactory",
+        "L14: from openfe.protocols.openmm_utils import system_creation",
+        "L15: from openfe.tests.protocols.openmm_rfe.helpers import _make_system_with_cmap, make_htf",
+        "L18: def test_cmap_system_no_dummy_pme_energy(htf_cmap_chlorobenzene_to_fluorobenzene):",
+        "L29: assert isinstance(forces[\"CMAPTorsionForce\"], openmm.CMAPTorsionForce)",
+        "L31: integrator = openmm.LangevinIntegrator(",
+        "L34: platform = openmm.Platform.getPlatformByName(\"Reference\")"
+      ],
+      "src/openfe/tests/protocols/openmm_rfe/test_hybrid_top_protocol.py": [
+        "L17: import openmm",
+        "L25: from openff.units.openmm import ensure_quantity, from_openmm, to_openmm",
+        "L26: from openmm import (",
+        "L27: CustomNonbondedForce,",
+        "L28: MonteCarloBarostat,",
+        "L29: MonteCarloMembraneBarostat,",
+        "L30: NonbondedForce,",
+        "L35: from openmm import unit as omm_unit",
+        "L36: from openmmforcefields.generators import SMIRNOFFTemplateGenerator",
+        "L37: from openmmtools.multistate.multistatesampler import MultiStateSampler",
+        "L38: from rdkit import Chem",
+        "L39: from rdkit.Geometry import Point3D"
+      ],
+      "src/openfe/tests/protocols/openmm_rfe/test_hybrid_top_resume.py": [
+        "L10: import openmm",
+        "L18: from openff.units.openmm import from_openmm",
+        "L19: from openmmtools.multistate import MultiStateReporter",
+        "L23: from openfe.protocols import openmm_rfe",
+        "L24: from openfe.protocols.openmm_rfe._rfe_utils.multistate import HybridRepexSampler",
+        "L25: from openfe.protocols.openmm_rfe.hybridtop_units import (",
+        "L37: settings = openmm_rfe.RelativeHybridTopologyProtocol.default_settings()",
+        "L52: openmm_rfe.HybridTopologyMultiStateSimulationUnit._verify_execution_environment(",
+        "L56: \"openmm_version\": openmm.__version__,",
+        "L64: openmm_rfe.HybridTopologyMultiStateSimulationUnit._verify_execution_environment(",
+        "L68: \"openmm_version\": openmm.__version__,",
+        "L76: openmm_rfe.HybridTopologyMultiStateSimulationUnit._verify_execution_environment("
+      ],
+      "src/openfe/tests/protocols/openmm_rfe/test_hybrid_top_slow.py": [
+        "L12: from openfe.protocols import openmm_rfe",
+        "L13: from openfe.protocols.openmm_utils.charge_generation import HAS_NAGL",
+        "L19: def test_openmm_run_engine(",
+        "L22: get_available_openmm_platforms,",
+        "L26: if platform not in get_available_openmm_platforms:",
+        "L27: pytest.skip(f\"OpenMM Platform: {platform} not available\")",
+        "L31: s = openfe.protocols.openmm_rfe.RelativeHybridTopologyProtocol.default_settings()",
+        "L35: s.forcefield_settings.nonbonded_method = \"nocutoff\"",
+        "L41: p = openmm_rfe.RelativeHybridTopologyProtocol(s)",
+        "L46: rdmol = benzene_modifications[\"benzene\"].to_rdkit()",
+        "L47: b_alt = openfe.SmallMoleculeComponent.from_rdkit(rdmol, name=\"alt\")",
+        "L134: s = openfe.protocols.openmm_rfe.RelativeHybridTopologyProtocol.default_settings()"
+      ],
+      "src/openfe/tests/protocols/openmm_rfe/test_hybrid_top_tokenization.py": [
+        "L8: from openfe.protocols import openmm_rfe",
+        "L9: from openfe.protocols.openmm_rfe.hybridtop_units import (",
+        "L25: return openmm_rfe.RelativeHybridTopologyProtocol(",
+        "L26: openmm_rfe.RelativeHybridTopologyProtocol.default_settings()",
+        "L33: new_settings = openmm_rfe.RelativeHybridTopologyProtocol.default_settings()",
+        "L35: return openmm_rfe.RelativeHybridTopologyProtocol(new_settings)",
+        "L71: cls = openmm_rfe.RelativeHybridTopologyProtocolResult",
+        "L81: cls = openmm_rfe.RelativeHybridTopologyProtocol",
+        "L98: cls = openmm_rfe.RelativeHybridTopologyProtocol",
+        "L115: cls = openmm_rfe.HybridTopologySetupUnit",
+        "L135: cls = openmm_rfe.HybridTopologyMultiStateSimulationUnit",
+        "L155: cls = openmm_rfe.HybridTopologyMultiStateAnalysisUnit"
+      ],
+      "src/openfe/tests/protocols/openmm_rfe/test_hybrid_top_validation.py": [
+        "L9: from openfe.protocols import openmm_rfe",
+        "L14: settings = openmm_rfe.RelativeHybridTopologyProtocol.default_settings()",
+        "L15: settings.forcefield_settings.nonbonded_method = \"nocutoff\"",
+        "L23: settings = openmm_rfe.RelativeHybridTopologyProtocol.default_settings()",
+        "L30: settings = openmm_rfe.RelativeHybridTopologyProtocol.default_settings()",
+        "L57: openmm_rfe.RelativeHybridTopologyProtocol._validate_endstates(*args)",
+        "L82: openmm_rfe.RelativeHybridTopologyProtocol._validate_endstates(*args)",
+        "L88: openmm_rfe.RelativeHybridTopologyProtocol._validate_mapping(None, None)",
+        "L94: openmm_rfe.RelativeHybridTopologyProtocol._validate_mapping(",
+        "L109: openmm_rfe.RelativeHybridTopologyProtocol._validate_mapping(",
+        "L115: def test_vaccuum_PME_error(",
+        "L118: p = openmm_rfe.RelativeHybridTopologyProtocol(settings=solv_settings)"
+      ],
+      "src/openfe/tests/protocols/openmm_septop/conftest.py": [
+        "L5: from openfe.protocols.openmm_septop import SepTopProtocol"
+      ],
+      "src/openfe/tests/protocols/openmm_septop/test_septop_protocol.py": [
+        "L10: import openmm",
+        "L11: import openmm.app",
+        "L12: import openmm.unit",
+        "L16: from openff.units.openmm import ensure_quantity, from_openmm, to_openmm",
+        "L17: from openmm import (",
+        "L20: CustomNonbondedForce,",
+        "L23: MonteCarloBarostat,",
+        "L24: MonteCarloMembraneBarostat,",
+        "L25: NonbondedForce,",
+        "L28: from openmmtools.alchemy import AbsoluteAlchemicalFactory, AlchemicalRegion",
+        "L29: from openmmtools.multistate.multistatesampler import MultiStateSampler",
+        "L31: import openfe.protocols.openmm_septop"
+      ],
+      "src/openfe/tests/protocols/openmm_septop/test_septop_protocol_analysis.py": [
+        "L3: from rdkit.Chem import SDMolSupplier",
+        "L5: from openfe.protocols.openmm_septop.septop_units import ("
+      ],
+      "src/openfe/tests/protocols/openmm_septop/test_septop_protocol_results.py": [
+        "L12: import openmm",
+        "L13: import openmm.app",
+        "L14: import openmm.unit",
+        "L18: from openff.units.openmm import ensure_quantity, from_openmm, to_openmm",
+        "L19: from openmm import (",
+        "L22: CustomNonbondedForce,",
+        "L25: MonteCarloBarostat,",
+        "L26: MonteCarloMembraneBarostat,",
+        "L27: NonbondedForce,",
+        "L30: from openmmtools.alchemy import AbsoluteAlchemicalFactory, AlchemicalRegion",
+        "L31: from openmmtools.multistate.multistatesampler import MultiStateSampler",
+        "L34: import openfe.protocols.openmm_septop"
+      ],
+      "src/openfe/tests/protocols/openmm_septop/test_septop_resume.py": [
+        "L12: import openmm",
+        "L18: from openff.units.openmm import from_openmm",
+        "L19: from openmmtools.multistate import MultiStateReporter, ReplicaExchangeSampler",
+        "L23: from openfe.protocols.openmm_septop import (",
+        "L66: \"openmm_version\": openmm.__version__,",
+        "L78: \"openmm_version\": openmm.__version__,",
+        "L90: \"openmm_version\": openmm.__version__,",
+        "L162: return openmm.app.pdbfile.PDBFile(str(setup_results[\"topology\"]))",
+        "L173: assert from_openmm(sampler.mcmc_moves[0].timestep) == 4 * offunit.fs",
+        "L400: def test_resume_differ_barostat(",
+        "L414: Here we check what happens if you have a different barostat",
+        "L427: if isinstance(f, openmm.MonteCarloBarostat):"
+      ],
+      "src/openfe/tests/protocols/openmm_septop/test_septop_settings.py": [
+        "L7: from openfe.protocols.openmm_septop import (",
+        "L10: from openfe.protocols.openmm_septop.equil_septop_settings import SepTopSettings",
+        "L124: # Should use default barostat since no ProteinMembraneComponent",
+        "L125: assert settings.complex_integrator_settings.barostat == \"MonteCarloBarostat\"",
+        "L139: # Barostat should have been updated",
+        "L140: assert settings.complex_integrator_settings.barostat == \"MonteCarloMembraneBarostat\""
+      ],
+      "src/openfe/tests/protocols/openmm_septop/test_septop_slow.py": [
+        "L8: import openmm",
+        "L13: from openff.units.openmm import from_openmm",
+        "L17: from openfe.protocols.openmm_septop import (",
+        "L21: from openfe.protocols.openmm_septop.utils import SepTopParameterState",
+        "L22: from openfe.protocols.openmm_utils.serialization import deserialize",
+        "L35: from openmmtools.alchemy import AbsoluteAlchemicalFactory",
+        "L40: na_A = \"alchemically modified NonbondedForce for non-alchemical/alchemical sterics for region A\"",
+        "L41: na_B = \"alchemically modified NonbondedForce for non-alchemical/alchemical sterics for region B\"",
+        "L42: nonbonded = \"unmodified NonbondedForce\"",
+        "L93: nonbonded,",
+        "L159: pdb = openmm.app.pdbfile.PDBFile(str(topology))",
+        "L168: nonbonded,"
+      ],
+      "src/openfe/tests/protocols/openmm_septop/test_septop_tokenization.py": [
+        "L9: from openfe.protocols import openmm_septop",
+        "L14: return openmm_septop.SepTopProtocol(openmm_septop.SepTopProtocol.default_settings())",
+        "L30: if isinstance(pu, openmm_septop.SepTopSolventSetupUnit):",
+        "L37: if isinstance(pu, openmm_septop.SepTopSolventRunUnit):",
+        "L44: if isinstance(pu, openmm_septop.SepTopSolventAnalysisUnit):",
+        "L51: if isinstance(pu, openmm_septop.SepTopComplexSetupUnit):",
+        "L58: if isinstance(pu, openmm_septop.SepTopComplexRunUnit):",
+        "L65: if isinstance(pu, openmm_septop.SepTopComplexAnalysisUnit):",
+        "L75: pr = openmm_septop.SepTopProtocolResult.from_dict(d[\"protocol_result\"])",
+        "L80: cls = openmm_septop.SepTopProtocol",
+        "L97: cls = openmm_septop.SepTopSolventSetupUnit",
+        "L116: cls = openmm_septop.SepTopSolventRunUnit"
+      ],
+      "src/openfe/tests/protocols/openmm_septop/test_septop_validation.py": [
+        "L7: from openfe.protocols.openmm_septop import (",
+        "L10: from openfe.protocols.openmm_septop.equil_septop_method import (",
+        "L11: _check_alchemical_charge_difference,",
+        "L13: from openfe.protocols.openmm_utils import system_validation",
+        "L91: def test_validate_lambda_schedule_nakedcharge(val, default_settings):",
+        "L103: \"where there are atoms with charges but no LJ \"",
+        "L118: def test_check_alchem_charge_diff(charged_benzene_modifications):",
+        "L119: errmsg = \"A charge difference of 1\"",
+        "L121: _check_alchemical_charge_difference(",
+        "L122: charged_benzene_modifications[\"benzene\"],",
+        "L123: charged_benzene_modifications[\"benzoic_acid\"],",
+        "L127: def test_charge_error_create(charged_benzene_modifications, T4_protein_component, default_settings):"
+      ],
+      "src/openfe/tests/protocols/openmm_septop/utils.py": [
+        "L3: from openfe.protocols.openmm_septop import ("
+      ],
+      "src/openfe/tests/protocols/restraints/test_geometry_boresch.py": [
+        "L8: from rdkit import Chem",
+        "L22: lig = mda.Universe(eg5_ligands[1].to_rdkit())",
+        "L38: guest_rdmol=eg5_ligands[1].to_rdkit(),",
+        "L55: guest_rdmol=eg5_ligands[1].to_rdkit(),",
+        "L71: guest_rdmol=eg5_ligands[1].to_rdkit(),",
+        "L109: guest_rdmol=lig.atoms.convert_to(\"RDKIT\"),",
+        "L127: guest_rdmol=lig.atoms.convert_to(\"RDKIT\", force=True),",
+        "L143: guest_rdmol=eg5_ligands[1].to_rdkit(),",
+        "L164: guest_rdmol=eg5_ligands[1].to_rdkit(),",
+        "L182: guest_rdmol=eg5_ligands[1].to_rdkit(),",
+        "L212: guest_rdmol=eg5_ligands[1].to_rdkit(),"
+      ],
+      "src/openfe/tests/protocols/restraints/test_geometry_boresch_guest.py": [
+        "L35: rd_mol = eg5_ligands[0].to_rdkit()",
+        "L46: rd_mol = eg5_ligands[0].to_rdkit()",
+        "L52: rd_mol = eg5_ligands[0].to_rdkit()",
+        "L55: rdmol=rd_mol, rmsf=rmsf, rmsf_cutoff=0.1 * unit.nanometer",
+        "L67: rd_mol = eg5_ligands[0].to_rdkit()",
+        "L76: rdmol=rd_mol, rmsf=rmsf, rmsf_cutoff=0.1 * unit.nanometer",
+        "L86: rd_mol = eg5_ligands[0].to_rdkit()",
+        "L89: rdmol=rd_mol, rmsf=rmsf, rmsf_cutoff=0.1 * unit.nanometer",
+        "L98: rd_mol = eg5_ligands[0].to_rdkit()",
+        "L114: rdmol=lig.atoms.convert_to(\"RDKIT\"),"
+      ],
+      "src/openfe/tests/protocols/restraints/test_geometry_boresch_host.py": [
+        "L33: lig = mda.Universe(eg5_ligands[1].to_rdkit())",
+        "L42: lig = mda.Universe(eg5_ligands[1].to_rdkit())"
+      ],
+      "src/openfe/tests/protocols/restraints/test_geometry_flatbottom.py": [
+        "L17: lig = mda.Universe(eg5_ligands[1].to_rdkit())"
+      ],
+      "src/openfe/tests/protocols/restraints/test_geometry_harmonic.py": [
+        "L17: lig = mda.Universe(eg5_ligands[1].to_rdkit())",
+        "L74: lig_a_rdmol = ligand_a.to_rdkit()",
+        "L76: lig_b_rdmol = ligand_b.to_rdkit()"
+      ],
+      "src/openfe/tests/protocols/restraints/test_geometry_utils.py": [
+        "L12: from rdkit import Chem",
+        "L45: lig = mda.Universe(eg5_ligands[1].to_rdkit())",
+        "L371: ret = check_dihedral_bounds(dihed, lower_cutoff=lower, upper_cutoff=upper)",
+        "L459: min_cutoff = 1 * unit.nanometer",
+        "L460: max_cutoff = 1.1 * unit.nanometer",
+        "L466: min_search_distance=min_cutoff,",
+        "L467: max_search_distance=max_cutoff,",
+        "L469: atom_finder.min_cutoff == min_cutoff.to(\"angstrom\").m",
+        "L470: atom_finder.max_cutoff == max_cutoff.to(\"angstrom\").m"
+      ],
+      "src/openfe/tests/protocols/restraints/test_omm_restraints.py": [
+        "L6: import openmm",
+        "L10: from openmmtools.states import ThermodynamicState",
+        "L13: from openfe.protocols.restraint_utils.openmm.omm_restraints import (",
+        "L105: return openmm.XmlSerializer.deserialize(xml.read())",
+        "L109: def tyk2_rdkit_ligand(industry_benchmark_files):",
+        "L113: return ligand.to_rdkit()",
+        "L272: def test_add_boresch_force(tyk2_protein_ligand_system, tyk2_rdkit_ligand):",
+        "L276: r_aA0=tyk2_rdkit_ligand.GetDoubleProp(\"r_aA0\") * unit.nanometer,",
+        "L277: theta_A0=tyk2_rdkit_ligand.GetDoubleProp(\"theta_A0\") * unit.radians,",
+        "L278: theta_B0=tyk2_rdkit_ligand.GetDoubleProp(\"theta_B0\") * unit.radians,",
+        "L279: phi_A0=tyk2_rdkit_ligand.GetDoubleProp(\"phi_A0\") * unit.radians,",
+        "L280: phi_B0=tyk2_rdkit_ligand.GetDoubleProp(\"phi_B0\") * unit.radians,"
+      ],
+      "src/openfe/tests/protocols/restraints/test_openmm_forces.py": [
+        "L5: import openmm",
+        "L8: from openfe.protocols.restraint_utils.openmm.omm_forces import (",
+        "L58: assert isinstance(force, openmm.CustomCompoundBondForce)",
+        "L76: system = openmm.System()",
+        "L80: openmm.NonbondedForce(),",
+        "L81: openmm.HarmonicBondForce(),",
+        "L82: openmm.HarmonicAngleForce(),",
+        "L83: openmm.PeriodicTorsionForce(),",
+        "L84: openmm.CMMotionRemover(),",
+        "L101: if isinstance(force, openmm.CustomCompoundBondForce):",
+        "L107: system = openmm.System()",
+        "L111: f = openmm.HarmonicBondForce()"
+      ],
+      "src/openfe/tests/protocols/test_openmm_settings.py": [
+        "L8: from openfe.protocols.openmm_rfe import equil_rfe_settings",
+        "L11: from openfe.protocols.openmm_utils import omm_settings",
+        "L17: s = omm_settings.OpenMMSystemGeneratorFFSettings()",
+        "L19: s.nonbonded_cutoff = \"1.1 nm\"",
+        "L21: assert s.nonbonded_cutoff == 1.1 * unit.nanometer",
+        "L24: s = omm_settings.OpenMMSolvationSettings()",
+        "L45: # todo: nsteps, barostat frequency require IntQuantity",
+        "L64: s.explicit_charge_correction_cutoff = \"0.85 nm\"",
+        "L66: assert s.explicit_charge_correction_cutoff == 0.85 * unit.nanometer",
+        "L69: class TestOpenMMSolvationSettings:",
+        "L71: s = omm_settings.OpenMMSolvationSettings()",
+        "L86: with pytest.raises(ValueError, match=\"not in OpenMM reduced form\"):"
+      ],
+      "src/openfe/tests/protocols/test_openmmutils.py": [
+        "L15: from gufe.settings import OpenMMSystemGeneratorFFSettings, ThermoSettings",
+        "L20: from openff.toolkit.utils.toolkits import RDKitToolkitWrapper",
+        "L22: from openff.units.openmm import ensure_quantity, from_openmm, to_openmm",
+        "L23: from openmm import MonteCarloBarostat, MonteCarloMembraneBarostat, NonbondedForce, app",
+        "L24: from openmm import unit as ommunit",
+        "L25: from openmmtools import multistate",
+        "L30: from openfe.protocols.openmm_rfe.equil_rfe_settings import (",
+        "L32: OpenMMSolvationSettings,",
+        "L34: from openfe.protocols.openmm_utils import (",
+        "L35: charge_generation,",
+        "L42: from openfe.protocols.openmm_utils.charge_generation import (",
+        "L43: HAS_ESPALOMA_CHARGE,"
+      ],
+      "src/openfe/tests/protocols/test_openmmutils_serialization.py": [
+        "L7: from openfe.protocols.openmm_utils.serialization import deserialize, serialize",
+        "L12: with mock.patch(\"openmm.XmlSerializer.serialize\", return_value=\"<xml></xml>\"):",
+        "L21: with mock.patch(\"openmm.XmlSerializer.serialize\", return_value=\"<data>\"):",
+        "L32: with mock.patch(\"openmm.XmlSerializer.serialize\", return_value=expected):",
+        "L44: with mock.patch(\"openmm.XmlSerializer.deserialize\", return_value=\"DESERIALIZED\") as deser:",
+        "L57: with mock.patch(\"openmm.XmlSerializer.deserialize\", return_value=\"FROM_BZ2\") as deser:"
+      ],
+      "src/openfe/tests/setup/atom_mapping/test_atommapper.py": [
+        "L47: def test_alchemical_charge_deprecation_warning(self, simple_mapping):",
+        "L49: ligand_utils.get_alchemical_charge_difference(simple_mapping)"
+      ],
+      "src/openfe/tests/setup/atom_mapping/test_lomap_atommapper.py": [
+        "L5: from rdkit import Chem",
+        "L6: from rdkit.Chem import AllChem",
+        "L42: mol1.to_rdkit()",
+        "L45: .Distance(mol2.to_rdkit().GetConformer().GetAtomPosition(j))"
+      ],
+      "src/openfe/tests/setup/atom_mapping/test_lomap_scorers.py": [
+        "L11: from rdkit import Chem",
+        "L12: from rdkit.Chem.AllChem import Compute2DCoords  # type: ignore[attr-defined]",
+        "L132: return openfe.SmallMoleculeComponent.from_rdkit(m)",
+        "L140: return openfe.SmallMoleculeComponent.from_rdkit(m)",
+        "L217: m1 = openfe.SmallMoleculeComponent.from_rdkit(r1)",
+        "L218: m2 = openfe.SmallMoleculeComponent.from_rdkit(r2)",
+        "L256: lomap_version = getattr(lomap.MCS(molA.to_rdkit(), molB.to_rdkit()), scorename)()"
+      ],
+      "src/openfe/utils/atommapping_network_plotting.py": [
+        "L10: from rdkit import Chem",
+        "L50: molA.to_rdkit(),",
+        "L51: molB.to_rdkit(),"
+      ],
+      "src/openfecli/commands/atommapping.py": [
+        "L77: from rdkit.Chem import Draw",
+        "L93: mapping.componentA.to_rdkit(),",
+        "L94: mapping.componentB.to_rdkit(),"
+      ],
+      "src/openfecli/commands/generate_partial_charges.py": [
+        "L9: Path to a YAML file specifying the method to use to charge the molecules",
+        "L12: Supported partial charge method choices are:",
+        "L16: - ``espaloma`` (must have espaloma_charge installed)",
+        "L24: partial_charge:",
+        "L32: @click.command(\"charge-molecules\", short_help=\"Generate partial charges for a set of molecules.\")",
+        "L36: help=\"The name of the SDF file the charged ligands should be written to.\",",
+        "L42: def charge_molecules(molecules, yaml_settings, output, n_cores, overwrite_charges):",
+        "L44: Generate partial charges for the set of input molecules and write them to file.",
+        "L50: f\"The output file {output} already exists, choose a new file to write the charged ligands to\"",
+        "L53: write(\"SMALL MOLECULE PARTIAL CHARGE GENERATOR\")",
+        "L57: from openfe.protocols.openmm_utils.charge_generation import bulk_assign_partial_charges",
+        "L68: partial_charge = yaml_options.partial_charge"
+      ],
+      "src/openfecli/tests/commands/test_charge_generation.py": [
+        "L11: from rdkit import Chem",
+        "L13: from openfe.protocols.openmm_utils.charge_generation import (",
+        "L16: from openfecli.commands.generate_partial_charges import charge_molecules",
+        "L22: partial_charge:",
+        "L38: def methane_with_charges(methane) -> Molecule:",
+        "L39: methane._partial_charges = [-1.0, 0.25, 0.25, 0.25, 0.25] * unit.elementary_charge",
+        "L54: cli_result = runner.invoke(charge_molecules, [\"-M\", mol_path])",
+        "L59: def test_write_charges_to_input(methane, tmp_path):",
+        "L68: charge_molecules, [\"-M\", mol_path, \"-o\", mol_path], catch_exceptions=False",
+        "L72: def test_charge_molecules_default(methane, tmp_path, caplog):",
+        "L76: output_file = str(tmp_path / \"charged_methane.sdf\")",
+        "L79: # make sure the charges are picked up"
+      ]
+    }
+  }
+}

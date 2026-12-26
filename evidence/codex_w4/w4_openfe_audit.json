@@ -1,0 +1,5001 @@
+{
+  "Kartograf_allow_bond_breaks_default": false,
+  "Lomap_threed_default": true,
+  "bonds": {
+    "Kartograf": {
+      "bond_check": "passed",
+      "heavy_map": [
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          3
+        ],
+        [
+          2,
+          0
+        ],
+        [
+          3,
+          1
+        ],
+        [
+          4,
+          4
+        ],
+        [
+          5,
+          5
+        ],
+        [
+          6,
+          6
+        ],
+        [
+          7,
+          7
+        ],
+        [
+          8,
+          8
+        ],
+        [
+          9,
+          9
+        ],
+        [
+          10,
+          14
+        ],
+        [
+          11,
+          10
+        ],
+        [
+          12,
+          13
+        ],
+        [
+          13,
+          25
+        ],
+        [
+          14,
+          11
+        ],
+        [
+          15,
+          12
+        ],
+        [
+          16,
+          26
+        ],
+        [
+          17,
+          15
+        ],
+        [
+          18,
+          16
+        ],
+        [
+          19,
+          17
+        ],
+        [
+          20,
+          18
+        ],
+        [
+          21,
+          19
+        ],
+        [
+          22,
+          20
+        ],
+        [
+          23,
+          21
+        ],
+        [
+          24,
+          23
+        ],
+        [
+          25,
+          22
+        ],
+        [
+          26,
+          24
+        ]
+      ],
+      "mapped_heavy": 27,
+      "maps": 1,
+      "max_displacement_A": 0.8567789
+    },
+    "Kartograf_allow_breaks": {
+      "bond_check": "Bond 16-27 in componentA is broken in componentB via the provided mapping.",
+      "heavy_map": [
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          3
+        ],
+        [
+          2,
+          0
+        ],
+        [
+          3,
+          1
+        ],
+        [
+          4,
+          4
+        ],
+        [
+          5,
+          5
+        ],
+        [
+          6,
+          6
+        ],
+        [
+          7,
+          7
+        ],
+        [
+          8,
+          8
+        ],
+        [
+          9,
+          9
+        ],
+        [
+          10,
+          14
+        ],
+        [
+          11,
+          10
+        ],
+        [
+          12,
+          13
+        ],
+        [
+          13,
+          25
+        ],
+        [
+          14,
+          11
+        ],
+        [
+          15,
+          12
+        ],
+        [
+          16,
+          26
+        ],
+        [
+          17,
+          15
+        ],
+        [
+          18,
+          16
+        ],
+        [
+          19,
+          17
+        ],
+        [
+          20,
+          18
+        ],
+        [
+          21,
+          19
+        ],
+        [
+          22,
+          20
+        ],
+        [
+          23,
+          21
+        ],
+        [
+          24,
+          23
+        ],
+        [
+          25,
+          22
+        ],
+        [
+          26,
+          24
+        ],
+        [
+          27,
+          28
+        ],
+        [
+          28,
+          27
+        ]
+      ],
+      "mapped_heavy": 29,
+      "maps": 1,
+      "max_displacement_A": 0.8607599
+    },
+    "Lomap": {
+      "bond_check": "passed",
+      "heavy_map": [
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          3
+        ],
+        [
+          2,
+          0
+        ],
+        [
+          3,
+          1
+        ],
+        [
+          4,
+          4
+        ],
+        [
+          5,
+          5
+        ],
+        [
+          6,
+          6
+        ],
+        [
+          7,
+          7
+        ],
+        [
+          8,
+          8
+        ],
+        [
+          9,
+          9
+        ],
+        [
+          10,
+          14
+        ],
+        [
+          17,
+          15
+        ],
+        [
+          18,
+          16
+        ],
+        [
+          19,
+          17
+        ],
+        [
+          20,
+          18
+        ],
+        [
+          21,
+          19
+        ],
+        [
+          22,
+          20
+        ],
+        [
+          23,
+          21
+        ],
+        [
+          24,
+          23
+        ],
+        [
+          25,
+          22
+        ],
+        [
+          26,
+          24
+        ]
+      ],
+      "mapped_heavy": 21,
+      "maps": 1,
+      "max_displacement_A": 0.681898
+    },
+    "pfkfb3_47_to_46_fixture_rejected": "Bond 16-27 in componentA is broken in componentB via the provided mapping."
+  },
+  "charge_pairs": [
+    {
+      "RBFE_planner": {
+        "DAG_units": 9,
+        "charge_correction": true,
+        "hybrid_setup": {
+          "alchemical_waters": 1,
+          "charge_offset_parameters": [
+            "lambda_electrostatics_core",
+            "lambda_electrostatics_delete"
+          ],
+          "net_Q_A_e": 0.0,
+          "net_Q_B_e": -0.0
+        },
+        "lambda_windows": 22,
+        "production_ns": 20.0,
+        "replicas": 22,
+        "warned_no_correction": false
+      },
+      "direct": {
+        "DAG_units": 9,
+        "charge_correction": false,
+        "hybrid_setup": {
+          "alchemical_waters": 0,
+          "charge_offset_parameters": [
+            "lambda_electrostatics_core",
+            "lambda_electrostatics_delete"
+          ],
+          "net_Q_A_e": 0.0,
+          "net_Q_B_e": -1.0
+        },
+        "lambda_windows": 11,
+        "production_ns": 5.0,
+        "replicas": 11,
+        "warned_no_correction": true
+      },
+      "ligand_delta_Q_B_minus_A_e": -1,
+      "manual": {
+        "DAG_units": 9,
+        "charge_correction": true,
+        "lambda_windows": 11,
+        "production_ns": 5.0,
+        "replicas": 11,
+        "warned_no_correction": false
+      },
+      "map_heavy_atoms": 27,
+      "names": [
+        "34",
+        "39charg"
+      ],
+      "openfe_difference_A_minus_B_e": 1,
+      "panel": "cdk2",
+      "smiles": [
+        "NC(=O)c1ccc(Nc2nc(OCC3CCCCC3)c3nc[nH]c3n2)cc1",
+        "O=C([O-])c1ccc(Nc2nc(OCC3CCCCC3)c3nc[nH]c3n2)cc1"
+      ]
+    },
+    {
+      "RBFE_planner": {
+        "DAG_units": 9,
+        "charge_correction": true,
+        "hybrid_setup": {
+          "alchemical_waters": 1,
+          "charge_offset_parameters": [
+            "lambda_electrostatics_core",
+            "lambda_electrostatics_insert"
+          ],
+          "net_Q_A_e": 0.0,
+          "net_Q_B_e": 0.0
+        },
+        "lambda_windows": 22,
+        "production_ns": 20.0,
+        "replicas": 22,
+        "warned_no_correction": false
+      },
+      "direct": {
+        "DAG_units": 9,
+        "charge_correction": false,
+        "hybrid_setup": {
+          "alchemical_waters": 0,
+          "charge_offset_parameters": [
+            "lambda_electrostatics_core",
+            "lambda_electrostatics_insert"
+          ],
+          "net_Q_A_e": 0.0,
+          "net_Q_B_e": 1.0
+        },
+        "lambda_windows": 11,
+        "production_ns": 5.0,
+        "replicas": 11,
+        "warned_no_correction": true
+      },
+      "ligand_delta_Q_B_minus_A_e": 1,
+      "manual": {
+        "DAG_units": 9,
+        "charge_correction": true,
+        "lambda_windows": 11,
+        "production_ns": 5.0,
+        "replicas": 11,
+        "warned_no_correction": false
+      },
+      "map_heavy_atoms": 24,
+      "names": [
+        "18",
+        "17charg"
+      ],
+      "openfe_difference_A_minus_B_e": -1,
+      "panel": "dlk",
+      "smiles": [
+        "N#Cc1ccnc(Nc2cc([C@H]3CCOC3)n(C3CCCC3)n2)c1",
+        "N#Cc1ccnc(Nc2cc([C@H]3CC[N@@H+](C4COC4)C3)n(C3CCCC3)n2)c1"
+      ]
+    },
+    {
+      "RBFE_planner": {
+        "DAG_units": 9,
+        "charge_correction": true,
+        "hybrid_setup": {
+          "alchemical_waters": 1,
+          "charge_offset_parameters": [
+            "lambda_electrostatics_core",
+            "lambda_electrostatics_delete",
+            "lambda_electrostatics_insert"
+          ],
+          "net_Q_A_e": 0.0,
+          "net_Q_B_e": 0.0
+        },
+        "lambda_windows": 22,
+        "production_ns": 20.0,
+        "replicas": 22,
+        "warned_no_correction": false
+      },
+      "direct": {
+        "DAG_units": 9,
+        "charge_correction": false,
+        "hybrid_setup": {
+          "alchemical_waters": 0,
+          "charge_offset_parameters": [
+            "lambda_electrostatics_core",
+            "lambda_electrostatics_delete",
+            "lambda_electrostatics_insert"
+          ],
+          "net_Q_A_e": 0.0,
+          "net_Q_B_e": 1.0
+        },
+        "lambda_windows": 11,
+        "production_ns": 5.0,
+        "replicas": 11,
+        "warned_no_correction": true
+      },
+      "ligand_delta_Q_B_minus_A_e": 1,
+      "manual": {
+        "DAG_units": 9,
+        "charge_correction": true,
+        "lambda_windows": 11,
+        "production_ns": 5.0,
+        "replicas": 11,
+        "warned_no_correction": false
+      },
+      "map_heavy_atoms": 37,
+      "names": [
+        "21",
+        "27chargR"
+      ],
+      "openfe_difference_A_minus_B_e": -1,
+      "panel": "egfr",
+      "smiles": [
+        "O=C(Cc1ccccc1)Nc1cccc(-c2nc3sccn3c2-c2ccnc(Nc3ccc(N4CCOCC4)cc3)n2)c1",
+        "C[N@@H+]1CCc2ccc(Nc3nccc(-c4c(-c5cccc(NC(=O)Cc6ccccc6)c5)nc5sccn45)n3)cc2C1"
+      ]
+    },
+    {
+      "RBFE_planner": {
+        "DAG_units": 9,
+        "charge_correction": true,
+        "hybrid_setup": {
+          "alchemical_waters": 1,
+          "charge_offset_parameters": [
+            "lambda_electrostatics_core",
+            "lambda_electrostatics_delete",
+            "lambda_electrostatics_insert"
+          ],
+          "net_Q_A_e": -0.0,
+          "net_Q_B_e": -0.0
+        },
+        "lambda_windows": 22,
+        "production_ns": 20.0,
+        "replicas": 22,
+        "warned_no_correction": false
+      },
+      "direct": {
+        "DAG_units": 9,
+        "charge_correction": false,
+        "hybrid_setup": {
+          "alchemical_waters": 0,
+          "charge_offset_parameters": [
+            "lambda_electrostatics_core",
+            "lambda_electrostatics_delete",
+            "lambda_electrostatics_insert"
+          ],
+          "net_Q_A_e": -0.0,
+          "net_Q_B_e": -1.0
+        },
+        "lambda_windows": 11,
+        "production_ns": 5.0,
+        "replicas": 11,
+        "warned_no_correction": true
+      },
+      "ligand_delta_Q_B_minus_A_e": -1,
+      "manual": {
+        "DAG_units": 9,
+        "charge_correction": true,
+        "lambda_windows": 11,
+        "production_ns": 5.0,
+        "replicas": 11,
+        "warned_no_correction": false
+      },
+      "map_heavy_atoms": 25,
+      "names": [
+        "33",
+        "47charg"
+      ],
+      "openfe_difference_A_minus_B_e": 1,
+      "panel": "ephx2",
+      "smiles": [
+        "O=C(NCc1ccc(Cl)cc1Cl)N1CCC(Oc2ncccn2)CC1",
+        "O=C([O-])c1ccc(OC2CCN(C(=O)NCc3ccc(Cl)cc3Cl)CC2)cc1"
+      ]
+    },
+    {
+      "RBFE_planner": {
+        "DAG_units": 9,
+        "charge_correction": true,
+        "hybrid_setup": {
+          "alchemical_waters": 1,
+          "charge_offset_parameters": [
+            "lambda_electrostatics_core",
+            "lambda_electrostatics_delete",
+            "lambda_electrostatics_insert"
+          ],
+          "net_Q_A_e": -0.0,
+          "net_Q_B_e": -0.0
+        },
+        "lambda_windows": 22,
+        "production_ns": 20.0,
+        "replicas": 22,
+        "warned_no_correction": false
+      },
+      "direct": {
+        "DAG_units": 9,
+        "charge_correction": false,
+        "hybrid_setup": {
+          "alchemical_waters": 0,
+          "charge_offset_parameters": [
+            "lambda_electrostatics_core",
+            "lambda_electrostatics_delete",
+            "lambda_electrostatics_insert"
+          ],
+          "net_Q_A_e": -0.0,
+          "net_Q_B_e": 1.0
+        },
+        "lambda_windows": 11,
+        "production_ns": 5.0,
+        "replicas": 11,
+        "warned_no_correction": true
+      },
+      "ligand_delta_Q_B_minus_A_e": 1,
+      "manual": {
+        "DAG_units": 9,
+        "charge_correction": true,
+        "lambda_windows": 11,
+        "production_ns": 5.0,
+        "replicas": 11,
+        "warned_no_correction": false
+      },
+      "map_heavy_atoms": 32,
+      "names": [
+        "14",
+        "17charg"
+      ],
+      "openfe_difference_A_minus_B_e": -1,
+      "panel": "irak4_s2",
+      "smiles": [
+        "O=c1[nH]c(N2CCCCC2)nc(N[C@@H]2C[C@H](CO)[C@@H](O)[C@H]2O)c1-c1nc2ccccc2s1",
+        "C[NH+]1CCN(c2nc(N[C@@H]3C[C@H](CO)[C@@H](O)[C@H]3O)c(-c3nc4ccccc4s3)c(=O)[nH]2)CC1"
+      ]
+    },
+    {
+      "RBFE_planner": {
+        "DAG_units": 9,
+        "charge_correction": true,
+        "hybrid_setup": {
+          "alchemical_waters": 1,
+          "charge_offset_parameters": [
+            "lambda_electrostatics_core",
+            "lambda_electrostatics_delete",
+            "lambda_electrostatics_insert"
+          ],
+          "net_Q_A_e": -0.0,
+          "net_Q_B_e": 0.0
+        },
+        "lambda_windows": 22,
+        "production_ns": 20.0,
+        "replicas": 22,
+        "warned_no_correction": false
+      },
+      "direct": {
+        "DAG_units": 9,
+        "charge_correction": false,
+        "hybrid_setup": {
+          "alchemical_waters": 0,
+          "charge_offset_parameters": [
+            "lambda_electrostatics_core",
+            "lambda_electrostatics_delete",
+            "lambda_electrostatics_insert"
+          ],
+          "net_Q_A_e": -0.0,
+          "net_Q_B_e": 1.0
+        },
+        "lambda_windows": 11,
+        "production_ns": 5.0,
+        "replicas": 11,
+        "warned_no_correction": true
+      },
+      "ligand_delta_Q_B_minus_A_e": 1,
+      "manual": {
+        "DAG_units": 9,
+        "charge_correction": true,
+        "lambda_windows": 11,
+        "production_ns": 5.0,
+        "replicas": 11,
+        "warned_no_correction": false
+      },
+      "map_heavy_atoms": 29,
+      "names": [
+        "27",
+        "19charg"
+      ],
+      "openfe_difference_A_minus_B_e": -1,
+      "panel": "irak4_s3",
+      "smiles": [
+        "O=C1CC[C@@H](Nc2nc(N3CCOCC3)[nH]c(=O)c2-c2nc3ccccc3s2)CN1",
+        "O=c1[nH]c(N2CCOCC2)nc(N[C@@H]2CCC[NH2+]C2)c1-c1nc2ccccc2s1"
+      ]
+    },
+    {
+      "RBFE_planner": {
+        "DAG_units": 9,
+        "charge_correction": true,
+        "hybrid_setup": {
+          "alchemical_waters": 1,
+          "charge_offset_parameters": [
+            "lambda_electrostatics_core",
+            "lambda_electrostatics_delete",
+            "lambda_electrostatics_insert"
+          ],
+          "net_Q_A_e": -0.0,
+          "net_Q_B_e": 0.0
+        },
+        "lambda_windows": 22,
+        "production_ns": 20.0,
+        "replicas": 22,
+        "warned_no_correction": false
+      },
+      "direct": {
+        "DAG_units": 9,
+        "charge_correction": false,
+        "hybrid_setup": {
+          "alchemical_waters": 0,
+          "charge_offset_parameters": [
+            "lambda_electrostatics_core",
+            "lambda_electrostatics_delete",
+            "lambda_electrostatics_insert"
+          ],
+          "net_Q_A_e": -0.0,
+          "net_Q_B_e": 1.0
+        },
+        "lambda_windows": 11,
+        "production_ns": 5.0,
+        "replicas": 11,
+        "warned_no_correction": true
+      },
+      "ligand_delta_Q_B_minus_A_e": 1,
+      "manual": {
+        "DAG_units": 9,
+        "charge_correction": true,
+        "lambda_windows": 11,
+        "production_ns": 5.0,
+        "replicas": 11,
+        "warned_no_correction": false
+      },
+      "map_heavy_atoms": 31,
+      "names": [
+        "17",
+        "1charg"
+      ],
+      "openfe_difference_A_minus_B_e": -1,
+      "panel": "itk",
+      "smiles": [
+        "CC1(C)CCc2c(C(=O)Nc3cnn([C@@H](CCS(C)(=O)=O)c4ccccc4)c3)n[nH]c2C1",
+        "C[NH+](C)CC[C@@H](c1ccccc1)n1cc(NC(=O)c2n[nH]c3c2CCC(C)(C)C3)cn1"
+      ]
+    },
+    {
+      "RBFE_planner": {
+        "DAG_units": 9,
+        "charge_correction": true,
+        "hybrid_setup": {
+          "alchemical_waters": 1,
+          "charge_offset_parameters": [
+            "lambda_electrostatics_core",
+            "lambda_electrostatics_delete",
+            "lambda_electrostatics_insert"
+          ],
+          "net_Q_A_e": -0.0,
+          "net_Q_B_e": -0.0
+        },
+        "lambda_windows": 22,
+        "production_ns": 20.0,
+        "replicas": 22,
+        "warned_no_correction": false
+      },
+      "direct": {
+        "DAG_units": 9,
+        "charge_correction": false,
+        "hybrid_setup": {
+          "alchemical_waters": 0,
+          "charge_offset_parameters": [
+            "lambda_electrostatics_core",
+            "lambda_electrostatics_delete",
+            "lambda_electrostatics_insert"
+          ],
+          "net_Q_A_e": -0.0,
+          "net_Q_B_e": 1.0
+        },
+        "lambda_windows": 11,
+        "production_ns": 5.0,
+        "replicas": 11,
+        "warned_no_correction": true
+      },
+      "ligand_delta_Q_B_minus_A_e": 1,
+      "manual": {
+        "DAG_units": 9,
+        "charge_correction": true,
+        "lambda_windows": 11,
+        "production_ns": 5.0,
+        "replicas": 11,
+        "warned_no_correction": false
+      },
+      "map_heavy_atoms": 19,
+      "names": [
+        "17",
+        "16charg"
+      ],
+      "openfe_difference_A_minus_B_e": -1,
+      "panel": "jak1",
+      "smiles": [
+        "O[C@H]1CC[C@H](n2nnc3cnc4[nH]ccc4c32)CC1",
+        "[NH3+][C@H]1CC[C@H](n2nnc3cnc4[nH]ccc4c32)CC1"
+      ]
+    },
+    {
+      "RBFE_planner": {
+        "DAG_units": 9,
+        "charge_correction": true,
+        "hybrid_setup": {
+          "alchemical_waters": 1,
+          "charge_offset_parameters": [
+            "lambda_electrostatics_core",
+            "lambda_electrostatics_delete",
+            "lambda_electrostatics_insert"
+          ],
+          "net_Q_A_e": 0.0,
+          "net_Q_B_e": -0.0
+        },
+        "lambda_windows": 22,
+        "production_ns": 20.0,
+        "replicas": 22,
+        "warned_no_correction": false
+      },
+      "direct": {
+        "DAG_units": 9,
+        "charge_correction": false,
+        "hybrid_setup": {
+          "alchemical_waters": 0,
+          "charge_offset_parameters": [
+            "lambda_electrostatics_core",
+            "lambda_electrostatics_delete",
+            "lambda_electrostatics_insert"
+          ],
+          "net_Q_A_e": 0.0,
+          "net_Q_B_e": -1.0
+        },
+        "lambda_windows": 11,
+        "production_ns": 5.0,
+        "replicas": 11,
+        "warned_no_correction": true
+      },
+      "ligand_delta_Q_B_minus_A_e": -1,
+      "manual": {
+        "DAG_units": 9,
+        "charge_correction": true,
+        "lambda_windows": 11,
+        "production_ns": 5.0,
+        "replicas": 11,
+        "warned_no_correction": false
+      },
+      "map_heavy_atoms": 16,
+      "names": [
+        "6a",
+        "19b_charg"
+      ],
+      "openfe_difference_A_minus_B_e": 1,
+      "panel": "jnk1",
+      "smiles": [
+        "CCOc1nc(NC(C)=O)cc(N)c1C#N",
+        "CC(=O)Nc1cc(N)c(C#N)c(OCCC(=O)[O-])n1"
+      ]
+    },
+    {
+      "RBFE_planner": {
+        "DAG_units": 9,
+        "charge_correction": true,
+        "hybrid_setup": {
+          "alchemical_waters": 1,
+          "charge_offset_parameters": [
+            "lambda_electrostatics_core",
+            "lambda_electrostatics_delete"
+          ],
+          "net_Q_A_e": -0.0,
+          "net_Q_B_e": 0.0
+        },
+        "lambda_windows": 22,
+        "production_ns": 20.0,
+        "replicas": 22,
+        "warned_no_correction": false
+      },
+      "direct": {
+        "DAG_units": 9,
+        "charge_correction": false,
+        "hybrid_setup": {
+          "alchemical_waters": 0,
+          "charge_offset_parameters": [
+            "lambda_electrostatics_core",
+            "lambda_electrostatics_delete"
+          ],
+          "net_Q_A_e": -0.0,
+          "net_Q_B_e": -1.0
+        },
+        "lambda_windows": 11,
+        "production_ns": 5.0,
+        "replicas": 11,
+        "warned_no_correction": true
+      },
+      "ligand_delta_Q_B_minus_A_e": -1,
+      "manual": {
+        "DAG_units": 9,
+        "charge_correction": true,
+        "lambda_windows": 11,
+        "production_ns": 5.0,
+        "replicas": 11,
+        "warned_no_correction": false
+      },
+      "map_heavy_atoms": 26,
+      "names": [
+        "jmc_31",
+        "jmc_32charg"
+      ],
+      "openfe_difference_A_minus_B_e": 1,
+      "panel": "tyk2",
+      "smiles": [
+        "NC(=O)[C@@H]1C[C@@H]1C(=O)Nc1cc(NC(=O)c2c(Cl)cccc2Cl)ccn1",
+        "O=C(Nc1ccnc(NC(=O)[C@H]2C[C@H]2C(=O)[O-])c1)c1c(Cl)cccc1Cl"
+      ]
+    }
+  ],
+  "commit": "d0741e03a97fa49d55bf2d52a3b86a09d507850a",
+  "findings": {
+    "RBFE_planner_neutral_endpoint_charges": 10,
+    "charge_changing_direct_warnings": 10,
+    "direct_nonzero_endpoint_charges": 10,
+    "eligible_benchmark_edges": 24,
+    "fixture_controls": 10,
+    "geometry": "The central-atom helper accepts a stereo-erased CDK8 graph. This does not establish acceptance in every ligand preparation path.",
+    "issue_context": "Issue 1202 discusses possible mapping problems. The reporter also used threed=True. This is not evidence of a confirmed stereo-collapse cause.",
+    "mapping": "No full heavy-neighborhood collapse for the reflected stereocenter with either Lomap setting or Kartograf. Kartograf with allow_bond_breaks=True produced the same broken edge as the public negative control. OpenFE rejected it.",
+    "pairs": 10,
+    "pins": "PEP 440 !=8.3 excludes 8.3.0 but admits 8.3.1, despite the adjacent source comment. No ABI failure reproduced in the tested RDKit 2026.9.3 subset.",
+    "signed_charge_changes": {
+      "-1": 4,
+      "1": 6
+    }
+  },
+  "fixture_charge_controls": [
+    {
+      "RBFE_planner": {
+        "DAG_units": 9,
+        "charge_correction": true,
+        "hybrid_setup": {
+          "alchemical_waters": 1,
+          "charge_offset_parameters": [
+            "lambda_electrostatics_core",
+            "lambda_electrostatics_delete",
+            "lambda_electrostatics_insert"
+          ],
+          "net_Q_A_e": 0.0,
+          "net_Q_B_e": 0.0
+        },
+        "lambda_windows": 22,
+        "production_ns": 20.0,
+        "replicas": 22,
+        "warned_no_correction": false
+      },
+      "direct": {
+        "DAG_units": 9,
+        "charge_correction": false,
+        "hybrid_setup": {
+          "alchemical_waters": 0,
+          "charge_offset_parameters": [
+            "lambda_electrostatics_core",
+            "lambda_electrostatics_delete",
+            "lambda_electrostatics_insert"
+          ],
+          "net_Q_A_e": 0.0,
+          "net_Q_B_e": -1.0
+        },
+        "lambda_windows": 11,
+        "production_ns": 5.0,
+        "replicas": 11,
+        "warned_no_correction": true
+      },
+      "ligand_delta_Q_B_minus_A_e": -1,
+      "manual": {
+        "DAG_units": 9,
+        "charge_correction": true,
+        "lambda_windows": 11,
+        "production_ns": 5.0,
+        "replicas": 11,
+        "warned_no_correction": false
+      },
+      "map_heavy_atoms": 6,
+      "names": [
+        "benzene",
+        "benzoic_acid"
+      ],
+      "openfe_difference_A_minus_B_e": 1,
+      "panel": "phenyl panel",
+      "smiles": [
+        "c1ccccc1",
+        "O=C([O-])c1ccccc1"
+      ]
+    },
+    {
+      "RBFE_planner": {
+        "DAG_units": 9,
+        "charge_correction": true,
+        "hybrid_setup": {
+          "alchemical_waters": 1,
+          "charge_offset_parameters": [
+            "lambda_electrostatics_core",
+            "lambda_electrostatics_delete",
+            "lambda_electrostatics_insert"
+          ],
+          "net_Q_A_e": 0.0,
+          "net_Q_B_e": -0.0
+        },
+        "lambda_windows": 22,
+        "production_ns": 20.0,
+        "replicas": 22,
+        "warned_no_correction": false
+      },
+      "direct": {
+        "DAG_units": 9,
+        "charge_correction": false,
+        "hybrid_setup": {
+          "alchemical_waters": 0,
+          "charge_offset_parameters": [
+            "lambda_electrostatics_core",
+            "lambda_electrostatics_delete",
+            "lambda_electrostatics_insert"
+          ],
+          "net_Q_A_e": 0.0,
+          "net_Q_B_e": 1.0
+        },
+        "lambda_windows": 11,
+        "production_ns": 5.0,
+        "replicas": 11,
+        "warned_no_correction": true
+      },
+      "ligand_delta_Q_B_minus_A_e": 1,
+      "manual": {
+        "DAG_units": 9,
+        "charge_correction": true,
+        "lambda_windows": 11,
+        "production_ns": 5.0,
+        "replicas": 11,
+        "warned_no_correction": false
+      },
+      "map_heavy_atoms": 6,
+      "names": [
+        "benzene",
+        "aniline"
+      ],
+      "openfe_difference_A_minus_B_e": -1,
+      "panel": "phenyl panel",
+      "smiles": [
+        "c1ccccc1",
+        "[NH3+]c1ccccc1"
+      ]
+    },
+    {
+      "RBFE_planner": {
+        "DAG_units": 9,
+        "charge_correction": true,
+        "hybrid_setup": {
+          "alchemical_waters": 1,
+          "charge_offset_parameters": [
+            "lambda_electrostatics_core",
+            "lambda_electrostatics_delete",
+            "lambda_electrostatics_insert"
+          ],
+          "net_Q_A_e": -0.0,
+          "net_Q_B_e": 0.0
+        },
+        "lambda_windows": 22,
+        "production_ns": 20.0,
+        "replicas": 22,
+        "warned_no_correction": false
+      },
+      "direct": {
+        "DAG_units": 9,
+        "charge_correction": false,
+        "hybrid_setup": {
+          "alchemical_waters": 0,
+          "charge_offset_parameters": [
+            "lambda_electrostatics_core",
+            "lambda_electrostatics_delete",
+            "lambda_electrostatics_insert"
+          ],
+          "net_Q_A_e": -0.0,
+          "net_Q_B_e": -1.0
+        },
+        "lambda_windows": 11,
+        "production_ns": 5.0,
+        "replicas": 11,
+        "warned_no_correction": true
+      },
+      "ligand_delta_Q_B_minus_A_e": -1,
+      "manual": {
+        "DAG_units": 9,
+        "charge_correction": true,
+        "lambda_windows": 11,
+        "production_ns": 5.0,
+        "replicas": 11,
+        "warned_no_correction": false
+      },
+      "map_heavy_atoms": 6,
+      "names": [
+        "toluene",
+        "benzoic_acid"
+      ],
+      "openfe_difference_A_minus_B_e": 1,
+      "panel": "phenyl panel",
+      "smiles": [
+        "Cc1ccccc1",
+        "O=C([O-])c1ccccc1"
+      ]
+    },
+    {
+      "RBFE_planner": {
+        "DAG_units": 9,
+        "charge_correction": true,
+        "hybrid_setup": {
+          "alchemical_waters": 1,
+          "charge_offset_parameters": [
+            "lambda_electrostatics_core",
+            "lambda_electrostatics_delete",
+            "lambda_electrostatics_insert"
+          ],
+          "net_Q_A_e": -0.0,
+          "net_Q_B_e": -0.0
+        },
+        "lambda_windows": 22,
+        "production_ns": 20.0,
+        "replicas": 22,
+        "warned_no_correction": false
+      },
+      "direct": {
+        "DAG_units": 9,
+        "charge_correction": false,
+        "hybrid_setup": {
+          "alchemical_waters": 0,
+          "charge_offset_parameters": [
+            "lambda_electrostatics_core",
+            "lambda_electrostatics_delete",
+            "lambda_electrostatics_insert"
+          ],
+          "net_Q_A_e": -0.0,
+          "net_Q_B_e": 1.0
+        },
+        "lambda_windows": 11,
+        "production_ns": 5.0,
+        "replicas": 11,
+        "warned_no_correction": true
+      },
+      "ligand_delta_Q_B_minus_A_e": 1,
+      "manual": {
+        "DAG_units": 9,
+        "charge_correction": true,
+        "lambda_windows": 11,
+        "production_ns": 5.0,
+        "replicas": 11,
+        "warned_no_correction": false
+      },
+      "map_heavy_atoms": 6,
+      "names": [
+        "toluene",
+        "aniline"
+      ],
+      "openfe_difference_A_minus_B_e": -1,
+      "panel": "phenyl panel",
+      "smiles": [
+        "Cc1ccccc1",
+        "[NH3+]c1ccccc1"
+      ]
+    },
+    {
+      "RBFE_planner": {
+        "DAG_units": 9,
+        "charge_correction": true,
+        "hybrid_setup": {
+          "alchemical_waters": 1,
+          "charge_offset_parameters": [
+            "lambda_electrostatics_core",
+            "lambda_electrostatics_delete",
+            "lambda_electrostatics_insert"
+          ],
+          "net_Q_A_e": 0.0,
+          "net_Q_B_e": 0.0
+        },
+        "lambda_windows": 22,
+        "production_ns": 20.0,
+        "replicas": 22,
+        "warned_no_correction": false
+      },
+      "direct": {
+        "DAG_units": 9,
+        "charge_correction": false,
+        "hybrid_setup": {
+          "alchemical_waters": 0,
+          "charge_offset_parameters": [
+            "lambda_electrostatics_core",
+            "lambda_electrostatics_delete",
+            "lambda_electrostatics_insert"
+          ],
+          "net_Q_A_e": 0.0,
+          "net_Q_B_e": -1.0
+        },
+        "lambda_windows": 11,
+        "production_ns": 5.0,
+        "replicas": 11,
+        "warned_no_correction": true
+      },
+      "ligand_delta_Q_B_minus_A_e": -1,
+      "manual": {
+        "DAG_units": 9,
+        "charge_correction": true,
+        "lambda_windows": 11,
+        "production_ns": 5.0,
+        "replicas": 11,
+        "warned_no_correction": false
+      },
+      "map_heavy_atoms": 6,
+      "names": [
+        "phenol",
+        "benzoic_acid"
+      ],
+      "openfe_difference_A_minus_B_e": 1,
+      "panel": "phenyl panel",
+      "smiles": [
+        "Oc1ccccc1",
+        "O=C([O-])c1ccccc1"
+      ]
+    },
+    {
+      "RBFE_planner": {
+        "DAG_units": 9,
+        "charge_correction": true,
+        "hybrid_setup": {
+          "alchemical_waters": 1,
+          "charge_offset_parameters": [
+            "lambda_electrostatics_core",
+            "lambda_electrostatics_delete",
+            "lambda_electrostatics_insert"
+          ],
+          "net_Q_A_e": 0.0,
+          "net_Q_B_e": -0.0
+        },
+        "lambda_windows": 22,
+        "production_ns": 20.0,
+        "replicas": 22,
+        "warned_no_correction": false
+      },
+      "direct": {
+        "DAG_units": 9,
+        "charge_correction": false,
+        "hybrid_setup": {
+          "alchemical_waters": 0,
+          "charge_offset_parameters": [
+            "lambda_electrostatics_core",
+            "lambda_electrostatics_delete",
+            "lambda_electrostatics_insert"
+          ],
+          "net_Q_A_e": 0.0,
+          "net_Q_B_e": 1.0
+        },
+        "lambda_windows": 11,
+        "production_ns": 5.0,
+        "replicas": 11,
+        "warned_no_correction": true
+      },
+      "ligand_delta_Q_B_minus_A_e": 1,
+      "manual": {
+        "DAG_units": 9,
+        "charge_correction": true,
+        "lambda_windows": 11,
+        "production_ns": 5.0,
+        "replicas": 11,
+        "warned_no_correction": false
+      },
+      "map_heavy_atoms": 6,
+      "names": [
+        "phenol",
+        "aniline"
+      ],
+      "openfe_difference_A_minus_B_e": -1,
+      "panel": "phenyl panel",
+      "smiles": [
+        "Oc1ccccc1",
+        "[NH3+]c1ccccc1"
+      ]
+    },
+    {
+      "RBFE_planner": {
+        "DAG_units": 9,
+        "charge_correction": true,
+        "hybrid_setup": {
+          "alchemical_waters": 1,
+          "charge_offset_parameters": [
+            "lambda_electrostatics_core",
+            "lambda_electrostatics_delete",
+            "lambda_electrostatics_insert"
+          ],
+          "net_Q_A_e": -0.0,
+          "net_Q_B_e": 0.0
+        },
+        "lambda_windows": 22,
+        "production_ns": 20.0,
+        "replicas": 22,
+        "warned_no_correction": false
+      },
+      "direct": {
+        "DAG_units": 9,
+        "charge_correction": false,
+        "hybrid_setup": {
+          "alchemical_waters": 0,
+          "charge_offset_parameters": [
+            "lambda_electrostatics_core",
+            "lambda_electrostatics_delete",
+            "lambda_electrostatics_insert"
+          ],
+          "net_Q_A_e": -0.0,
+          "net_Q_B_e": -1.0
+        },
+        "lambda_windows": 11,
+        "production_ns": 5.0,
+        "replicas": 11,
+        "warned_no_correction": true
+      },
+      "ligand_delta_Q_B_minus_A_e": -1,
+      "manual": {
+        "DAG_units": 9,
+        "charge_correction": true,
+        "lambda_windows": 11,
+        "production_ns": 5.0,
+        "replicas": 11,
+        "warned_no_correction": false
+      },
+      "map_heavy_atoms": 6,
+      "names": [
+        "benzaldehyde",
+        "benzoic_acid"
+      ],
+      "openfe_difference_A_minus_B_e": 1,
+      "panel": "phenyl panel",
+      "smiles": [
+        "O=Cc1ccccc1",
+        "O=C([O-])c1ccccc1"
+      ]
+    },
+    {
+      "RBFE_planner": {
+        "DAG_units": 9,
+        "charge_correction": true,
+        "hybrid_setup": {
+          "alchemical_waters": 1,
+          "charge_offset_parameters": [
+            "lambda_electrostatics_core",
+            "lambda_electrostatics_delete",
+            "lambda_electrostatics_insert"
+          ],
+          "net_Q_A_e": -0.0,
+          "net_Q_B_e": -0.0
+        },
+        "lambda_windows": 22,
+        "production_ns": 20.0,
+        "replicas": 22,
+        "warned_no_correction": false
+      },
+      "direct": {
+        "DAG_units": 9,
+        "charge_correction": false,
+        "hybrid_setup": {
+          "alchemical_waters": 0,
+          "charge_offset_parameters": [
+            "lambda_electrostatics_core",
+            "lambda_electrostatics_delete",
+            "lambda_electrostatics_insert"
+          ],
+          "net_Q_A_e": -0.0,
+          "net_Q_B_e": 1.0
+        },
+        "lambda_windows": 11,
+        "production_ns": 5.0,
+        "replicas": 11,
+        "warned_no_correction": true
+      },
+      "ligand_delta_Q_B_minus_A_e": 1,
+      "manual": {
+        "DAG_units": 9,
+        "charge_correction": true,
+        "lambda_windows": 11,
+        "production_ns": 5.0,
+        "replicas": 11,
+        "warned_no_correction": false
+      },
+      "map_heavy_atoms": 6,
+      "names": [
+        "benzaldehyde",
+        "aniline"
+      ],
+      "openfe_difference_A_minus_B_e": -1,
+      "panel": "phenyl panel",
+      "smiles": [
+        "O=Cc1ccccc1",
+        "[NH3+]c1ccccc1"
+      ]
+    },
+    {
+      "RBFE_planner": {
+        "DAG_units": 9,
+        "charge_correction": true,
+        "hybrid_setup": {
+          "alchemical_waters": 1,
+          "charge_offset_parameters": [
+            "lambda_electrostatics_core",
+            "lambda_electrostatics_delete",
+            "lambda_electrostatics_insert"
+          ],
+          "net_Q_A_e": -0.0,
+          "net_Q_B_e": -0.0
+        },
+        "lambda_windows": 22,
+        "production_ns": 20.0,
+        "replicas": 22,
+        "warned_no_correction": false
+      },
+      "direct": {
+        "DAG_units": 9,
+        "charge_correction": false,
+        "hybrid_setup": {
+          "alchemical_waters": 0,
+          "charge_offset_parameters": [
+            "lambda_electrostatics_core",
+            "lambda_electrostatics_delete",
+            "lambda_electrostatics_insert"
+          ],
+          "net_Q_A_e": -0.0,
+          "net_Q_B_e": 1.0
+        },
+        "lambda_windows": 11,
+        "production_ns": 5.0,
+        "replicas": 11,
+        "warned_no_correction": true
+      },
+      "ligand_delta_Q_B_minus_A_e": 1,
+      "manual": {
+        "DAG_units": 9,
+        "charge_correction": true,
+        "lambda_windows": 11,
+        "production_ns": 5.0,
+        "replicas": 11,
+        "warned_no_correction": false
+      },
+      "map_heavy_atoms": 24,
+      "names": [
+        "lig_41",
+        "lig_40"
+      ],
+      "openfe_difference_A_minus_B_e": -1,
+      "panel": "CDK8",
+      "smiles": [
+        "Cn1cc(-c2ccc(Cc3n[nH]c4ccc(C(=O)N5CCCCC5)cc34)cc2)cn1",
+        "Cn1cc(-c2ccc(Cc3n[nH]c4ccc(C(=O)N5CC[NH2+]CC5)cc34)cc2)cn1"
+      ]
+    },
+    {
+      "RBFE_planner": {
+        "DAG_units": 9,
+        "charge_correction": true,
+        "hybrid_setup": {
+          "alchemical_waters": 1,
+          "charge_offset_parameters": [
+            "lambda_electrostatics_core",
+            "lambda_electrostatics_delete",
+            "lambda_electrostatics_insert"
+          ],
+          "net_Q_A_e": -0.0,
+          "net_Q_B_e": -0.0
+        },
+        "lambda_windows": 22,
+        "production_ns": 20.0,
+        "replicas": 22,
+        "warned_no_correction": false
+      },
+      "direct": {
+        "DAG_units": 9,
+        "charge_correction": false,
+        "hybrid_setup": {
+          "alchemical_waters": 0,
+          "charge_offset_parameters": [
+            "lambda_electrostatics_core",
+            "lambda_electrostatics_delete",
+            "lambda_electrostatics_insert"
+          ],
+          "net_Q_A_e": -0.0,
+          "net_Q_B_e": 1.0
+        },
+        "lambda_windows": 11,
+        "production_ns": 5.0,
+        "replicas": 11,
+        "warned_no_correction": true
+      },
+      "ligand_delta_Q_B_minus_A_e": 1,
+      "manual": {
+        "DAG_units": 9,
+        "charge_correction": true,
+        "lambda_windows": 11,
+        "production_ns": 5.0,
+        "replicas": 11,
+        "warned_no_correction": false
+      },
+      "map_heavy_atoms": 24,
+      "names": [
+        "lig_30",
+        "lig_40"
+      ],
+      "openfe_difference_A_minus_B_e": -1,
+      "panel": "CDK8",
+      "smiles": [
+        "Cn1cc(-c2ccc(Cc3n[nH]c4ccc(C(=O)N5CC[C@H](O)C5)cc34)cc2)cn1",
+        "Cn1cc(-c2ccc(Cc3n[nH]c4ccc(C(=O)N5CC[NH2+]CC5)cc34)cc2)cn1"
+      ]
+    }
+  ],
+  "geometry": {
+    "accepted_index": 9,
+    "defined_index": 9,
+    "parent": "Cn1cc(-c2ccc(Cc3n[nH]c4ccc(C(=O)N5CC[C@H](O)C5)cc34)cc2)cn1",
+    "strict_defined_accepts": true,
+    "strict_undefined_error": "UndefinedStereochemistryError",
+    "undefined": "Cn1cc(-c2ccc(Cc3n[nH]c4ccc(C(=O)N5CCC(O)C5)cc34)cc2)cn1",
+    "unspecified_indices": [
+      21
+    ]
+  },
+  "industry_networks": {
+    "selection": "For each prepared series, keep edges with one neutral and one singly charged ligand. Maximize the number of heavy-heavy matches. Break ties by signed charged state then neutral and charged names. Orient from neutral to charged. Use the published mapping, inverted when needed.",
+    "series": {
+      "cdk2": {
+        "atom_map": [
+          [
+            0,
+            0
+          ],
+          [
+            1,
+            1
+          ],
+          [
+            2,
+            2
+          ],
+          [
+            3,
+            3
+          ],
+          [
+            4,
+            4
+          ],
+          [
+            5,
+            5
+          ],
+          [
+            6,
+            6
+          ],
+          [
+            7,
+            7
+          ],
+          [
+            8,
+            8
+          ],
+          [
+            9,
+            9
+          ],
+          [
+            10,
+            10
+          ],
+          [
+            11,
+            11
+          ],
+          [
+            12,
+            12
+          ],
+          [
+            13,
+            13
+          ],
+          [
+            14,
+            14
+          ],
+          [
+            15,
+            15
+          ],
+          [
+            16,
+            16
+          ],
+          [
+            17,
+            17
+          ],
+          [
+            18,
+            18
+          ],
+          [
+            19,
+            19
+          ],
+          [
+            20,
+            20
+          ],
+          [
+            21,
+            21
+          ],
+          [
+            22,
+            22
+          ],
+          [
+            23,
+            23
+          ],
+          [
+            24,
+            24
+          ],
+          [
+            25,
+            25
+          ],
+          [
+            26,
+            26
+          ],
+          [
+            27,
+            27
+          ],
+          [
+            28,
+            28
+          ],
+          [
+            29,
+            29
+          ],
+          [
+            30,
+            30
+          ],
+          [
+            31,
+            31
+          ],
+          [
+            32,
+            32
+          ],
+          [
+            33,
+            33
+          ],
+          [
+            34,
+            34
+          ],
+          [
+            35,
+            35
+          ],
+          [
+            36,
+            36
+          ],
+          [
+            37,
+            37
+          ],
+          [
+            38,
+            38
+          ],
+          [
+            39,
+            39
+          ],
+          [
+            40,
+            40
+          ],
+          [
+            41,
+            41
+          ],
+          [
+            42,
+            42
+          ],
+          [
+            45,
+            43
+          ],
+          [
+            46,
+            44
+          ],
+          [
+            47,
+            45
+          ],
+          [
+            48,
+            46
+          ]
+        ],
+        "edges": 3,
+        "eligible_edges": 2,
+        "inverted_direction": true,
+        "mapped_heavy": 27,
+        "selected": [
+          "34",
+          "39charg"
+        ],
+        "sha256": {
+          "ligand_network.graphml": "7a20fb27e7b3d5ddbad6032027925138ebbdc6d5077d3dd2ae9007865a99b9a4",
+          "ligands.sdf": "4c02e70a334e85765ca87d4985a2b7c989613e7f36651ef1bc59ddf2f7a4e5f4"
+        }
+      },
+      "dlk": {
+        "atom_map": [
+          [
+            0,
+            0
+          ],
+          [
+            1,
+            1
+          ],
+          [
+            2,
+            2
+          ],
+          [
+            3,
+            3
+          ],
+          [
+            4,
+            4
+          ],
+          [
+            5,
+            5
+          ],
+          [
+            6,
+            6
+          ],
+          [
+            7,
+            7
+          ],
+          [
+            8,
+            8
+          ],
+          [
+            9,
+            9
+          ],
+          [
+            10,
+            10
+          ],
+          [
+            11,
+            11
+          ],
+          [
+            12,
+            12
+          ],
+          [
+            13,
+            13
+          ],
+          [
+            14,
+            14
+          ],
+          [
+            15,
+            15
+          ],
+          [
+            16,
+            16
+          ],
+          [
+            17,
+            17
+          ],
+          [
+            18,
+            18
+          ],
+          [
+            19,
+            19
+          ],
+          [
+            20,
+            20
+          ],
+          [
+            21,
+            21
+          ],
+          [
+            22,
+            22
+          ],
+          [
+            23,
+            23
+          ],
+          [
+            24,
+            24
+          ],
+          [
+            25,
+            25
+          ],
+          [
+            26,
+            26
+          ],
+          [
+            27,
+            27
+          ],
+          [
+            28,
+            28
+          ],
+          [
+            29,
+            29
+          ],
+          [
+            30,
+            30
+          ],
+          [
+            31,
+            31
+          ],
+          [
+            32,
+            32
+          ],
+          [
+            33,
+            33
+          ],
+          [
+            34,
+            34
+          ],
+          [
+            35,
+            35
+          ],
+          [
+            36,
+            36
+          ],
+          [
+            37,
+            37
+          ],
+          [
+            38,
+            38
+          ],
+          [
+            39,
+            39
+          ],
+          [
+            40,
+            40
+          ],
+          [
+            41,
+            42
+          ],
+          [
+            42,
+            43
+          ],
+          [
+            43,
+            44
+          ],
+          [
+            44,
+            41
+          ]
+        ],
+        "edges": 6,
+        "eligible_edges": 3,
+        "inverted_direction": true,
+        "mapped_heavy": 24,
+        "selected": [
+          "18",
+          "17charg"
+        ],
+        "sha256": {
+          "ligand_network.graphml": "4b22a7df235a01db361ce58dd5fe09ea580c9e9d690cca2d9a75896d004cee8b",
+          "ligands.sdf": "9c75d4459f048a386c8cc7298da0eef1d62514f1f118340ad544c4d73f120ed8"
+        }
+      },
+      "egfr": {
+        "atom_map": [
+          [
+            0,
+            0
+          ],
+          [
+            1,
+            1
+          ],
+          [
+            2,
+            3
+          ],
+          [
+            3,
+            2
+          ],
+          [
+            4,
+            4
+          ],
+          [
+            5,
+            5
+          ],
+          [
+            6,
+            6
+          ],
+          [
+            7,
+            7
+          ],
+          [
+            8,
+            8
+          ],
+          [
+            9,
+            9
+          ],
+          [
+            10,
+            10
+          ],
+          [
+            11,
+            11
+          ],
+          [
+            12,
+            12
+          ],
+          [
+            13,
+            13
+          ],
+          [
+            14,
+            14
+          ],
+          [
+            15,
+            15
+          ],
+          [
+            16,
+            17
+          ],
+          [
+            17,
+            16
+          ],
+          [
+            18,
+            18
+          ],
+          [
+            19,
+            19
+          ],
+          [
+            20,
+            20
+          ],
+          [
+            21,
+            21
+          ],
+          [
+            22,
+            22
+          ],
+          [
+            23,
+            23
+          ],
+          [
+            24,
+            24
+          ],
+          [
+            25,
+            25
+          ],
+          [
+            26,
+            26
+          ],
+          [
+            27,
+            27
+          ],
+          [
+            32,
+            28
+          ],
+          [
+            33,
+            29
+          ],
+          [
+            34,
+            30
+          ],
+          [
+            35,
+            31
+          ],
+          [
+            36,
+            32
+          ],
+          [
+            38,
+            34
+          ],
+          [
+            39,
+            35
+          ],
+          [
+            40,
+            36
+          ],
+          [
+            42,
+            37
+          ],
+          [
+            43,
+            38
+          ],
+          [
+            44,
+            39
+          ],
+          [
+            45,
+            41
+          ],
+          [
+            46,
+            40
+          ],
+          [
+            47,
+            65
+          ],
+          [
+            48,
+            42
+          ],
+          [
+            49,
+            43
+          ],
+          [
+            50,
+            44
+          ],
+          [
+            51,
+            45
+          ],
+          [
+            52,
+            46
+          ],
+          [
+            53,
+            48
+          ],
+          [
+            54,
+            47
+          ],
+          [
+            56,
+            49
+          ],
+          [
+            57,
+            50
+          ],
+          [
+            58,
+            51
+          ],
+          [
+            59,
+            52
+          ],
+          [
+            68,
+            53
+          ],
+          [
+            69,
+            54
+          ],
+          [
+            70,
+            55
+          ],
+          [
+            71,
+            56
+          ]
+        ],
+        "edges": 7,
+        "eligible_edges": 2,
+        "inverted_direction": false,
+        "mapped_heavy": 37,
+        "selected": [
+          "21",
+          "27chargR"
+        ],
+        "sha256": {
+          "ligand_network.graphml": "e4c45d067fa717a7f2478c2d545f69dbad43c945075ae066a66e4254ca28bf9d",
+          "ligands.sdf": "cb72435402b8cba1a7b37f91604bdbb864f2aa87294059e3d8b93937dfca2f01"
+        }
+      },
+      "ephx2": {
+        "atom_map": [
+          [
+            0,
+            0
+          ],
+          [
+            1,
+            1
+          ],
+          [
+            2,
+            2
+          ],
+          [
+            3,
+            3
+          ],
+          [
+            4,
+            4
+          ],
+          [
+            5,
+            5
+          ],
+          [
+            6,
+            6
+          ],
+          [
+            7,
+            7
+          ],
+          [
+            8,
+            8
+          ],
+          [
+            9,
+            9
+          ],
+          [
+            10,
+            10
+          ],
+          [
+            11,
+            11
+          ],
+          [
+            12,
+            12
+          ],
+          [
+            13,
+            13
+          ],
+          [
+            14,
+            14
+          ],
+          [
+            15,
+            15
+          ],
+          [
+            16,
+            16
+          ],
+          [
+            17,
+            17
+          ],
+          [
+            18,
+            18
+          ],
+          [
+            19,
+            19
+          ],
+          [
+            20,
+            20
+          ],
+          [
+            21,
+            21
+          ],
+          [
+            22,
+            22
+          ],
+          [
+            23,
+            23
+          ],
+          [
+            24,
+            24
+          ],
+          [
+            25,
+            25
+          ],
+          [
+            26,
+            26
+          ],
+          [
+            27,
+            27
+          ],
+          [
+            28,
+            28
+          ],
+          [
+            29,
+            29
+          ],
+          [
+            30,
+            30
+          ],
+          [
+            31,
+            31
+          ],
+          [
+            32,
+            32
+          ],
+          [
+            33,
+            33
+          ],
+          [
+            34,
+            34
+          ],
+          [
+            35,
+            35
+          ],
+          [
+            36,
+            36
+          ],
+          [
+            37,
+            37
+          ],
+          [
+            38,
+            38
+          ],
+          [
+            39,
+            39
+          ],
+          [
+            40,
+            44
+          ],
+          [
+            42,
+            41
+          ]
+        ],
+        "edges": 4,
+        "eligible_edges": 2,
+        "inverted_direction": true,
+        "mapped_heavy": 25,
+        "selected": [
+          "33",
+          "47charg"
+        ],
+        "sha256": {
+          "ligand_network.graphml": "91eda5497bd54dcbb2fbc7cf11149b3a602d48f0d4b8ec51f6a79af547c5b414",
+          "ligands.sdf": "e2555a633f3b6dbfa5ad46cbb7ae02ac18cde56c1c10c1228188aadfb24edcaa"
+        }
+      },
+      "irak4_s2": {
+        "atom_map": [
+          [
+            0,
+            0
+          ],
+          [
+            1,
+            1
+          ],
+          [
+            2,
+            2
+          ],
+          [
+            3,
+            3
+          ],
+          [
+            4,
+            4
+          ],
+          [
+            5,
+            5
+          ],
+          [
+            6,
+            6
+          ],
+          [
+            7,
+            7
+          ],
+          [
+            8,
+            8
+          ],
+          [
+            9,
+            9
+          ],
+          [
+            10,
+            10
+          ],
+          [
+            11,
+            11
+          ],
+          [
+            12,
+            12
+          ],
+          [
+            13,
+            13
+          ],
+          [
+            14,
+            14
+          ],
+          [
+            15,
+            15
+          ],
+          [
+            16,
+            16
+          ],
+          [
+            17,
+            17
+          ],
+          [
+            18,
+            18
+          ],
+          [
+            19,
+            19
+          ],
+          [
+            20,
+            20
+          ],
+          [
+            21,
+            21
+          ],
+          [
+            22,
+            22
+          ],
+          [
+            23,
+            23
+          ],
+          [
+            24,
+            24
+          ],
+          [
+            25,
+            25
+          ],
+          [
+            26,
+            26
+          ],
+          [
+            27,
+            27
+          ],
+          [
+            28,
+            28
+          ],
+          [
+            29,
+            29
+          ],
+          [
+            30,
+            30
+          ],
+          [
+            31,
+            31
+          ],
+          [
+            32,
+            32
+          ],
+          [
+            33,
+            33
+          ],
+          [
+            34,
+            34
+          ],
+          [
+            35,
+            35
+          ],
+          [
+            36,
+            36
+          ],
+          [
+            37,
+            37
+          ],
+          [
+            38,
+            38
+          ],
+          [
+            39,
+            39
+          ],
+          [
+            40,
+            40
+          ],
+          [
+            41,
+            41
+          ],
+          [
+            42,
+            42
+          ],
+          [
+            43,
+            43
+          ],
+          [
+            44,
+            44
+          ],
+          [
+            45,
+            45
+          ],
+          [
+            46,
+            46
+          ],
+          [
+            47,
+            47
+          ],
+          [
+            48,
+            48
+          ],
+          [
+            49,
+            49
+          ],
+          [
+            50,
+            50
+          ],
+          [
+            51,
+            51
+          ],
+          [
+            52,
+            52
+          ],
+          [
+            53,
+            53
+          ],
+          [
+            54,
+            54
+          ],
+          [
+            55,
+            55
+          ],
+          [
+            56,
+            56
+          ],
+          [
+            57,
+            57
+          ],
+          [
+            58,
+            58
+          ]
+        ],
+        "edges": 7,
+        "eligible_edges": 3,
+        "inverted_direction": true,
+        "mapped_heavy": 32,
+        "selected": [
+          "14",
+          "17charg"
+        ],
+        "sha256": {
+          "ligand_network.graphml": "72709188f540b3915f486c0244f6b9f913a310cbc7ea5cba7598321d7874c50c",
+          "ligands.sdf": "8cd4590b0d717dd7cc04cd939e1800dea7ce1ad83e5aef5365cdd9a527dfc55c"
+        }
+      },
+      "irak4_s3": {
+        "atom_map": [
+          [
+            0,
+            0
+          ],
+          [
+            1,
+            1
+          ],
+          [
+            2,
+            2
+          ],
+          [
+            3,
+            3
+          ],
+          [
+            4,
+            4
+          ],
+          [
+            5,
+            5
+          ],
+          [
+            6,
+            6
+          ],
+          [
+            7,
+            7
+          ],
+          [
+            8,
+            8
+          ],
+          [
+            9,
+            9
+          ],
+          [
+            10,
+            10
+          ],
+          [
+            11,
+            11
+          ],
+          [
+            12,
+            12
+          ],
+          [
+            13,
+            14
+          ],
+          [
+            14,
+            15
+          ],
+          [
+            15,
+            16
+          ],
+          [
+            16,
+            17
+          ],
+          [
+            17,
+            18
+          ],
+          [
+            18,
+            19
+          ],
+          [
+            19,
+            20
+          ],
+          [
+            20,
+            21
+          ],
+          [
+            21,
+            22
+          ],
+          [
+            22,
+            23
+          ],
+          [
+            23,
+            24
+          ],
+          [
+            24,
+            25
+          ],
+          [
+            25,
+            26
+          ],
+          [
+            26,
+            27
+          ],
+          [
+            27,
+            28
+          ],
+          [
+            28,
+            29
+          ],
+          [
+            29,
+            30
+          ],
+          [
+            30,
+            31
+          ],
+          [
+            31,
+            32
+          ],
+          [
+            32,
+            33
+          ],
+          [
+            33,
+            37
+          ],
+          [
+            34,
+            38
+          ],
+          [
+            35,
+            39
+          ],
+          [
+            36,
+            40
+          ],
+          [
+            37,
+            41
+          ],
+          [
+            38,
+            42
+          ],
+          [
+            39,
+            43
+          ],
+          [
+            40,
+            44
+          ],
+          [
+            41,
+            45
+          ],
+          [
+            42,
+            46
+          ],
+          [
+            43,
+            47
+          ],
+          [
+            44,
+            48
+          ],
+          [
+            45,
+            49
+          ],
+          [
+            46,
+            50
+          ],
+          [
+            47,
+            51
+          ],
+          [
+            48,
+            52
+          ],
+          [
+            49,
+            13
+          ],
+          [
+            51,
+            53
+          ]
+        ],
+        "edges": 4,
+        "eligible_edges": 2,
+        "inverted_direction": true,
+        "mapped_heavy": 29,
+        "selected": [
+          "27",
+          "19charg"
+        ],
+        "sha256": {
+          "ligand_network.graphml": "b7ac7875c2df3bd1fca032db573b1caf3441f6e4b06558e8313ab20f61baddd7",
+          "ligands.sdf": "d53e1fc73d6be425fc5d9de894680bdf03bdb6b38cae30912b6408a8bfed4ab4"
+        }
+      },
+      "itk": {
+        "atom_map": [
+          [
+            0,
+            0
+          ],
+          [
+            1,
+            1
+          ],
+          [
+            2,
+            2
+          ],
+          [
+            3,
+            3
+          ],
+          [
+            4,
+            4
+          ],
+          [
+            5,
+            5
+          ],
+          [
+            6,
+            6
+          ],
+          [
+            7,
+            7
+          ],
+          [
+            8,
+            8
+          ],
+          [
+            9,
+            10
+          ],
+          [
+            10,
+            12
+          ],
+          [
+            11,
+            13
+          ],
+          [
+            12,
+            14
+          ],
+          [
+            13,
+            15
+          ],
+          [
+            14,
+            16
+          ],
+          [
+            15,
+            17
+          ],
+          [
+            16,
+            18
+          ],
+          [
+            17,
+            19
+          ],
+          [
+            18,
+            20
+          ],
+          [
+            19,
+            21
+          ],
+          [
+            20,
+            22
+          ],
+          [
+            21,
+            23
+          ],
+          [
+            22,
+            24
+          ],
+          [
+            23,
+            25
+          ],
+          [
+            24,
+            26
+          ],
+          [
+            25,
+            27
+          ],
+          [
+            26,
+            28
+          ],
+          [
+            27,
+            29
+          ],
+          [
+            28,
+            30
+          ],
+          [
+            29,
+            31
+          ],
+          [
+            30,
+            32
+          ],
+          [
+            31,
+            33
+          ],
+          [
+            32,
+            34
+          ],
+          [
+            33,
+            35
+          ],
+          [
+            34,
+            36
+          ],
+          [
+            35,
+            37
+          ],
+          [
+            36,
+            38
+          ],
+          [
+            37,
+            39
+          ],
+          [
+            38,
+            40
+          ],
+          [
+            39,
+            41
+          ],
+          [
+            40,
+            42
+          ],
+          [
+            41,
+            43
+          ],
+          [
+            42,
+            47
+          ],
+          [
+            43,
+            48
+          ],
+          [
+            44,
+            49
+          ],
+          [
+            45,
+            50
+          ],
+          [
+            46,
+            51
+          ],
+          [
+            47,
+            52
+          ],
+          [
+            48,
+            53
+          ],
+          [
+            49,
+            54
+          ],
+          [
+            50,
+            55
+          ],
+          [
+            51,
+            56
+          ],
+          [
+            52,
+            57
+          ],
+          [
+            53,
+            58
+          ],
+          [
+            54,
+            59
+          ],
+          [
+            55,
+            60
+          ],
+          [
+            56,
+            61
+          ],
+          [
+            57,
+            62
+          ],
+          [
+            58,
+            9
+          ],
+          [
+            59,
+            63
+          ],
+          [
+            60,
+            11
+          ]
+        ],
+        "edges": 5,
+        "eligible_edges": 2,
+        "inverted_direction": false,
+        "mapped_heavy": 31,
+        "selected": [
+          "17",
+          "1charg"
+        ],
+        "sha256": {
+          "ligand_network.graphml": "6b78bce0ca7bba26063b410a0821ca86e0316632fad08aad87c92a5354d412e2",
+          "ligands.sdf": "fa2cf74757eae94de3bd3959a96f10f8a338eddb0544443b58ddc6eaf54af76f"
+        }
+      },
+      "jak1": {
+        "atom_map": [
+          [
+            0,
+            0
+          ],
+          [
+            1,
+            1
+          ],
+          [
+            2,
+            2
+          ],
+          [
+            3,
+            3
+          ],
+          [
+            4,
+            4
+          ],
+          [
+            5,
+            5
+          ],
+          [
+            6,
+            6
+          ],
+          [
+            7,
+            7
+          ],
+          [
+            8,
+            8
+          ],
+          [
+            9,
+            9
+          ],
+          [
+            10,
+            10
+          ],
+          [
+            11,
+            11
+          ],
+          [
+            12,
+            12
+          ],
+          [
+            13,
+            13
+          ],
+          [
+            14,
+            14
+          ],
+          [
+            15,
+            15
+          ],
+          [
+            16,
+            16
+          ],
+          [
+            17,
+            17
+          ],
+          [
+            18,
+            18
+          ],
+          [
+            19,
+            19
+          ],
+          [
+            20,
+            20
+          ],
+          [
+            21,
+            21
+          ],
+          [
+            22,
+            22
+          ],
+          [
+            23,
+            23
+          ],
+          [
+            24,
+            24
+          ],
+          [
+            25,
+            25
+          ],
+          [
+            26,
+            26
+          ],
+          [
+            27,
+            27
+          ],
+          [
+            28,
+            28
+          ],
+          [
+            29,
+            29
+          ],
+          [
+            30,
+            30
+          ],
+          [
+            31,
+            31
+          ],
+          [
+            32,
+            32
+          ],
+          [
+            33,
+            35
+          ]
+        ],
+        "edges": 7,
+        "eligible_edges": 2,
+        "inverted_direction": false,
+        "mapped_heavy": 19,
+        "selected": [
+          "17",
+          "16charg"
+        ],
+        "sha256": {
+          "ligand_network.graphml": "c3b97db95cf420a5c2f1a686c9c34e7a22ba6ea5b3c29773a1a5d0c92cd7beea",
+          "ligands.sdf": "d74381e87c390d90500125b9857d53151c44d1a83c4b15f229459363783c0c98"
+        }
+      },
+      "jnk1": {
+        "atom_map": [
+          [
+            0,
+            0
+          ],
+          [
+            1,
+            1
+          ],
+          [
+            2,
+            2
+          ],
+          [
+            3,
+            3
+          ],
+          [
+            4,
+            4
+          ],
+          [
+            5,
+            5
+          ],
+          [
+            6,
+            6
+          ],
+          [
+            7,
+            7
+          ],
+          [
+            8,
+            8
+          ],
+          [
+            9,
+            9
+          ],
+          [
+            10,
+            10
+          ],
+          [
+            11,
+            11
+          ],
+          [
+            12,
+            12
+          ],
+          [
+            13,
+            13
+          ],
+          [
+            14,
+            14
+          ],
+          [
+            15,
+            15
+          ],
+          [
+            16,
+            27
+          ],
+          [
+            17,
+            16
+          ],
+          [
+            18,
+            17
+          ],
+          [
+            19,
+            18
+          ],
+          [
+            20,
+            19
+          ],
+          [
+            21,
+            20
+          ],
+          [
+            22,
+            21
+          ],
+          [
+            23,
+            22
+          ],
+          [
+            24,
+            23
+          ],
+          [
+            25,
+            24
+          ],
+          [
+            26,
+            25
+          ],
+          [
+            27,
+            26
+          ]
+        ],
+        "edges": 3,
+        "eligible_edges": 2,
+        "inverted_direction": false,
+        "mapped_heavy": 16,
+        "selected": [
+          "6a",
+          "19b_charg"
+        ],
+        "sha256": {
+          "ligand_network.graphml": "402c103445765adc3a9a92a60b027d35414840da4b86ee7d788fb7b977341fac",
+          "ligands.sdf": "fdf8332a2f0547e0f50038dcd152baceeb259392a3ef284c364a72ed79b2f1bc"
+        }
+      },
+      "ptp1b": {
+        "edges": 3,
+        "eligible_edges": 0,
+        "sha256": {
+          "ligand_network.graphml": "a18d928bbe87978cbd22ee6b585fd88d8b5d5310e210ef8761f5811af231812c",
+          "ligands.sdf": "e6a0ce46896e388ab770993cdd6b02be7af65dde4945a6b092c09748eb3a2e0f"
+        }
+      },
+      "thrombin": {
+        "edges": 10,
+        "eligible_edges": 0,
+        "sha256": {
+          "ligand_network.graphml": "64b3e80acbc0090a635cd1beb9c868dbde1ab7b8b55ac0b47fc72bddda62bf15",
+          "ligands.sdf": "39bf9b916c5b0753a3b0d5c41915e537a486a8a9dd22d148810e766e2066f889"
+        }
+      },
+      "tyk2": {
+        "atom_map": [
+          [
+            0,
+            0
+          ],
+          [
+            1,
+            1
+          ],
+          [
+            2,
+            2
+          ],
+          [
+            3,
+            3
+          ],
+          [
+            4,
+            4
+          ],
+          [
+            5,
+            5
+          ],
+          [
+            6,
+            6
+          ],
+          [
+            7,
+            7
+          ],
+          [
+            8,
+            8
+          ],
+          [
+            9,
+            9
+          ],
+          [
+            10,
+            10
+          ],
+          [
+            11,
+            11
+          ],
+          [
+            12,
+            12
+          ],
+          [
+            13,
+            13
+          ],
+          [
+            14,
+            14
+          ],
+          [
+            15,
+            15
+          ],
+          [
+            16,
+            16
+          ],
+          [
+            17,
+            17
+          ],
+          [
+            18,
+            18
+          ],
+          [
+            19,
+            19
+          ],
+          [
+            20,
+            20
+          ],
+          [
+            21,
+            21
+          ],
+          [
+            22,
+            22
+          ],
+          [
+            23,
+            23
+          ],
+          [
+            24,
+            24
+          ],
+          [
+            25,
+            25
+          ],
+          [
+            26,
+            26
+          ],
+          [
+            27,
+            27
+          ],
+          [
+            28,
+            28
+          ],
+          [
+            29,
+            29
+          ],
+          [
+            30,
+            30
+          ],
+          [
+            31,
+            31
+          ],
+          [
+            32,
+            32
+          ],
+          [
+            33,
+            33
+          ],
+          [
+            34,
+            34
+          ],
+          [
+            35,
+            35
+          ],
+          [
+            36,
+            36
+          ],
+          [
+            37,
+            37
+          ]
+        ],
+        "edges": 7,
+        "eligible_edges": 4,
+        "inverted_direction": true,
+        "mapped_heavy": 26,
+        "selected": [
+          "jmc_31",
+          "jmc_32charg"
+        ],
+        "sha256": {
+          "ligand_network.graphml": "2ed33124b9804933078a88173055bced549760249013e7081c7501123a524d44",
+          "ligands.sdf": "00533bf41fa656424c2c23ec65608d772c821727a66e9aa26ef1b1c1e36ff032"
+        }
+      }
+    },
+    "source": "https://github.com/OpenFreeEnergy/IndustryBenchmarks2024/tree/28bc504031c6096d9da99bb2668a5969ed1308d4/industry_benchmarks/input_structures/prepared_structures/charge_annihilation_set"
+  },
+  "input_sha256": {
+    "benzene_modifications.sdf": "0470bb7b20dcd144a93b7c007b2e072d34eabbe3fd861af9be69853d826650f4",
+    "cdk8/cdk8_ligands.sdf": "d60410acf2a36a1fbf941695f8ee6467c3e7a0f18f693f15897ad5b8900a8e42",
+    "openmm_rfe/charged_benzenes.sdf": "665440e8458c1b493a48125773ffd77df80c183b348baeb39fa9c05984d7741e",
+    "pfkfb3_ligands.sdf": "b3c59f0166d1be57aa6f7379a66934909e86022309dbfa3e344ea655746c6a6f"
+  },
+  "locations_under_src_openfe": {
+    "protocols/openmm_rfe/equil_rfe_settings.py": [
+      85
+    ],
+    "protocols/openmm_rfe/hybridtop_protocols.py": [
+      188,
+      198,
+      317,
+      507,
+      544,
+      552,
+      702
+    ],
+    "protocols/openmm_rfe/hybridtop_units.py": [
+      606
+    ],
+    "protocols/restraint_utils/geometry/utils.py": [
+      157
+    ],
+    "setup/alchemical_network_planner/relative_alchemical_network_planner.py": [
+      321,
+      323
+    ]
+  },
+  "openfe_module": "source checkout",
+  "published_partial_charge_control": {
+    "archived_charges_sha256": {
+      "outside_pin": "71295518fb784b269d350a5005b9d2c4c7cddfc925bff9add565894e2356a03c",
+      "supported": "51baf4442d6e57fbb4b0b30ca8bbc382bf9624a194511c74e90030e2ef4526fe"
+    },
+    "corrected_manual": 10,
+    "method": "Set per-atom PartialCharge from the corresponding GraphML node after checking SDF elements, formal charges and connectivity. Retain charges via overwrite=False. Each hash covers the per-atom little-endian float64 vector in input order. Direct, manually enabled and planner paths execute dry hybrid setup.",
+    "pairs": [
+      {
+        "RBFE_planner": {
+          "DAG_units": 9,
+          "charge_correction": true,
+          "hybrid_setup": {
+            "alchemical_waters": 1,
+            "charge_offset_parameters": [
+              "lambda_electrostatics_core",
+              "lambda_electrostatics_delete"
+            ],
+            "net_Q_A_e": 0.0,
+            "net_Q_B_e": -0.0
+          },
+          "lambda_windows": 22,
+          "production_ns": 20.0,
+          "replicas": 22,
+          "warned_no_correction": false
+        },
+        "direct": {
+          "DAG_units": 9,
+          "charge_correction": false,
+          "hybrid_setup": {
+            "alchemical_waters": 0,
+            "charge_offset_parameters": [
+              "lambda_electrostatics_core",
+              "lambda_electrostatics_delete"
+            ],
+            "net_Q_A_e": 0.0,
+            "net_Q_B_e": -1.0
+          },
+          "lambda_windows": 11,
+          "production_ns": 5.0,
+          "replicas": 11,
+          "warned_no_correction": true
+        },
+        "input_partial_charge_sha256_f64le": [
+          "14bd1d4ecebb5c5f957b216014ba465d0b5df227ffd44594811975080e00bf5e",
+          "e777e13a06ffb43d5e0f879b19cb75532f2213cdb9b176df0678a0bf151f4b55"
+        ],
+        "ligand_delta_Q_B_minus_A_e": -1,
+        "manual": {
+          "DAG_units": 9,
+          "charge_correction": true,
+          "hybrid_setup": {
+            "alchemical_waters": 1,
+            "charge_offset_parameters": [
+              "lambda_electrostatics_core",
+              "lambda_electrostatics_delete"
+            ],
+            "net_Q_A_e": 0.0,
+            "net_Q_B_e": -0.0
+          },
+          "lambda_windows": 11,
+          "production_ns": 5.0,
+          "replicas": 11,
+          "warned_no_correction": false
+        },
+        "map_heavy_atoms": 27,
+        "names": [
+          "34",
+          "39charg"
+        ],
+        "openfe_difference_A_minus_B_e": 1,
+        "panel": "cdk2",
+        "smiles": [
+          "NC(=O)c1ccc(Nc2nc(OCC3CCCCC3)c3nc[nH]c3n2)cc1",
+          "O=C([O-])c1ccc(Nc2nc(OCC3CCCCC3)c3nc[nH]c3n2)cc1"
+        ]
+      },
+      {
+        "RBFE_planner": {
+          "DAG_units": 9,
+          "charge_correction": true,
+          "hybrid_setup": {
+            "alchemical_waters": 1,
+            "charge_offset_parameters": [
+              "lambda_electrostatics_core",
+              "lambda_electrostatics_insert"
+            ],
+            "net_Q_A_e": 0.0,
+            "net_Q_B_e": 0.0
+          },
+          "lambda_windows": 22,
+          "production_ns": 20.0,
+          "replicas": 22,
+          "warned_no_correction": false
+        },
+        "direct": {
+          "DAG_units": 9,
+          "charge_correction": false,
+          "hybrid_setup": {
+            "alchemical_waters": 0,
+            "charge_offset_parameters": [
+              "lambda_electrostatics_core",
+              "lambda_electrostatics_insert"
+            ],
+            "net_Q_A_e": 0.0,
+            "net_Q_B_e": 1.0
+          },
+          "lambda_windows": 11,
+          "production_ns": 5.0,
+          "replicas": 11,
+          "warned_no_correction": true
+        },
+        "input_partial_charge_sha256_f64le": [
+          "fb1aa816a76d2991ad18b6d2c4f00a05246b669074bbd0159f5c0b6988e28e2f",
+          "0ee73435dbb58d58eddb91ffd58fed0f1b944ba2a27c6aa0aa76b0c0600a5262"
+        ],
+        "ligand_delta_Q_B_minus_A_e": 1,
+        "manual": {
+          "DAG_units": 9,
+          "charge_correction": true,
+          "hybrid_setup": {
+            "alchemical_waters": 1,
+            "charge_offset_parameters": [
+              "lambda_electrostatics_core",
+              "lambda_electrostatics_insert"
+            ],
+            "net_Q_A_e": 0.0,
+            "net_Q_B_e": 0.0
+          },
+          "lambda_windows": 11,
+          "production_ns": 5.0,
+          "replicas": 11,
+          "warned_no_correction": false
+        },
+        "map_heavy_atoms": 24,
+        "names": [
+          "18",
+          "17charg"
+        ],
+        "openfe_difference_A_minus_B_e": -1,
+        "panel": "dlk",
+        "smiles": [
+          "N#Cc1ccnc(Nc2cc([C@H]3CCOC3)n(C3CCCC3)n2)c1",
+          "N#Cc1ccnc(Nc2cc([C@H]3CC[N@@H+](C4COC4)C3)n(C3CCCC3)n2)c1"
+        ]
+      },
+      {
+        "RBFE_planner": {
+          "DAG_units": 9,
+          "charge_correction": true,
+          "hybrid_setup": {
+            "alchemical_waters": 1,
+            "charge_offset_parameters": [
+              "lambda_electrostatics_core",
+              "lambda_electrostatics_delete",
+              "lambda_electrostatics_insert"
+            ],
+            "net_Q_A_e": 0.0,
+            "net_Q_B_e": 0.0
+          },
+          "lambda_windows": 22,
+          "production_ns": 20.0,
+          "replicas": 22,
+          "warned_no_correction": false
+        },
+        "direct": {
+          "DAG_units": 9,
+          "charge_correction": false,
+          "hybrid_setup": {
+            "alchemical_waters": 0,
+            "charge_offset_parameters": [
+              "lambda_electrostatics_core",
+              "lambda_electrostatics_delete",
+              "lambda_electrostatics_insert"
+            ],
+            "net_Q_A_e": 0.0,
+            "net_Q_B_e": 1.0
+          },
+          "lambda_windows": 11,
+          "production_ns": 5.0,
+          "replicas": 11,
+          "warned_no_correction": true
+        },
+        "input_partial_charge_sha256_f64le": [
+          "253a6f1a04b7d8a1ba35be7119f1f5b99d4a51346cf2ae3233aeee021f1cb7d8",
+          "7a3502ca6530073de937cd6e97e14d5db7822d3fb752a38ad292b9870ffad5c7"
+        ],
+        "ligand_delta_Q_B_minus_A_e": 1,
+        "manual": {
+          "DAG_units": 9,
+          "charge_correction": true,
+          "hybrid_setup": {
+            "alchemical_waters": 1,
+            "charge_offset_parameters": [
+              "lambda_electrostatics_core",
+              "lambda_electrostatics_delete",
+              "lambda_electrostatics_insert"
+            ],
+            "net_Q_A_e": 0.0,
+            "net_Q_B_e": 0.0
+          },
+          "lambda_windows": 11,
+          "production_ns": 5.0,
+          "replicas": 11,
+          "warned_no_correction": false
+        },
+        "map_heavy_atoms": 37,
+        "names": [
+          "21",
+          "27chargR"
+        ],
+        "openfe_difference_A_minus_B_e": -1,
+        "panel": "egfr",
+        "smiles": [
+          "O=C(Cc1ccccc1)Nc1cccc(-c2nc3sccn3c2-c2ccnc(Nc3ccc(N4CCOCC4)cc3)n2)c1",
+          "C[N@@H+]1CCc2ccc(Nc3nccc(-c4c(-c5cccc(NC(=O)Cc6ccccc6)c5)nc5sccn45)n3)cc2C1"
+        ]
+      },
+      {
+        "RBFE_planner": {
+          "DAG_units": 9,
+          "charge_correction": true,
+          "hybrid_setup": {
+            "alchemical_waters": 1,
+            "charge_offset_parameters": [
+              "lambda_electrostatics_core",
+              "lambda_electrostatics_delete",
+              "lambda_electrostatics_insert"
+            ],
+            "net_Q_A_e": -0.0,
+            "net_Q_B_e": -0.0
+          },
+          "lambda_windows": 22,
+          "production_ns": 20.0,
+          "replicas": 22,
+          "warned_no_correction": false
+        },
+        "direct": {
+          "DAG_units": 9,
+          "charge_correction": false,
+          "hybrid_setup": {
+            "alchemical_waters": 0,
+            "charge_offset_parameters": [
+              "lambda_electrostatics_core",
+              "lambda_electrostatics_delete",
+              "lambda_electrostatics_insert"
+            ],
+            "net_Q_A_e": -0.0,
+            "net_Q_B_e": -1.0
+          },
+          "lambda_windows": 11,
+          "production_ns": 5.0,
+          "replicas": 11,
+          "warned_no_correction": true
+        },
+        "input_partial_charge_sha256_f64le": [
+          "e09a160454fa8bcfd15fa3664019dc43e65fc463ab58b1020ddfac6165770d8c",
+          "2c7bb7a5b2cb38b43c74e840f32ec12a74f942bdfe19e4968bebc3a54a6308ec"
+        ],
+        "ligand_delta_Q_B_minus_A_e": -1,
+        "manual": {
+          "DAG_units": 9,
+          "charge_correction": true,
+          "hybrid_setup": {
+            "alchemical_waters": 1,
+            "charge_offset_parameters": [
+              "lambda_electrostatics_core",
+              "lambda_electrostatics_delete",
+              "lambda_electrostatics_insert"
+            ],
+            "net_Q_A_e": -0.0,
+            "net_Q_B_e": -0.0
+          },
+          "lambda_windows": 11,
+          "production_ns": 5.0,
+          "replicas": 11,
+          "warned_no_correction": false
+        },
+        "map_heavy_atoms": 25,
+        "names": [
+          "33",
+          "47charg"
+        ],
+        "openfe_difference_A_minus_B_e": 1,
+        "panel": "ephx2",
+        "smiles": [
+          "O=C(NCc1ccc(Cl)cc1Cl)N1CCC(Oc2ncccn2)CC1",
+          "O=C([O-])c1ccc(OC2CCN(C(=O)NCc3ccc(Cl)cc3Cl)CC2)cc1"
+        ]
+      },
+      {
+        "RBFE_planner": {
+          "DAG_units": 9,
+          "charge_correction": true,
+          "hybrid_setup": {
+            "alchemical_waters": 1,
+            "charge_offset_parameters": [
+              "lambda_electrostatics_core",
+              "lambda_electrostatics_delete",
+              "lambda_electrostatics_insert"
+            ],
+            "net_Q_A_e": -0.0,
+            "net_Q_B_e": -0.0
+          },
+          "lambda_windows": 22,
+          "production_ns": 20.0,
+          "replicas": 22,
+          "warned_no_correction": false
+        },
+        "direct": {
+          "DAG_units": 9,
+          "charge_correction": false,
+          "hybrid_setup": {
+            "alchemical_waters": 0,
+            "charge_offset_parameters": [
+              "lambda_electrostatics_core",
+              "lambda_electrostatics_delete",
+              "lambda_electrostatics_insert"
+            ],
+            "net_Q_A_e": -0.0,
+            "net_Q_B_e": 1.0
+          },
+          "lambda_windows": 11,
+          "production_ns": 5.0,
+          "replicas": 11,
+          "warned_no_correction": true
+        },
+        "input_partial_charge_sha256_f64le": [
+          "8ab708c3a872dabb7e221bc7802c55d48d25e1a158cfb827da868c192ce1228b",
+          "300d5e0b92bdfd2699ec55c6171a04d953f0172655db3c12b081b72fd0870351"
+        ],
+        "ligand_delta_Q_B_minus_A_e": 1,
+        "manual": {
+          "DAG_units": 9,
+          "charge_correction": true,
+          "hybrid_setup": {
+            "alchemical_waters": 1,
+            "charge_offset_parameters": [
+              "lambda_electrostatics_core",
+              "lambda_electrostatics_delete",
+              "lambda_electrostatics_insert"
+            ],
+            "net_Q_A_e": -0.0,
+            "net_Q_B_e": -0.0
+          },
+          "lambda_windows": 11,
+          "production_ns": 5.0,
+          "replicas": 11,
+          "warned_no_correction": false
+        },
+        "map_heavy_atoms": 32,
+        "names": [
+          "14",
+          "17charg"
+        ],
+        "openfe_difference_A_minus_B_e": -1,
+        "panel": "irak4_s2",
+        "smiles": [
+          "O=c1[nH]c(N2CCCCC2)nc(N[C@@H]2C[C@H](CO)[C@@H](O)[C@H]2O)c1-c1nc2ccccc2s1",
+          "C[NH+]1CCN(c2nc(N[C@@H]3C[C@H](CO)[C@@H](O)[C@H]3O)c(-c3nc4ccccc4s3)c(=O)[nH]2)CC1"
+        ]
+      },
+      {
+        "RBFE_planner": {
+          "DAG_units": 9,
+          "charge_correction": true,
+          "hybrid_setup": {
+            "alchemical_waters": 1,
+            "charge_offset_parameters": [
+              "lambda_electrostatics_core",
+              "lambda_electrostatics_delete",
+              "lambda_electrostatics_insert"
+            ],
+            "net_Q_A_e": -0.0,
+            "net_Q_B_e": 0.0
+          },
+          "lambda_windows": 22,
+          "production_ns": 20.0,
+          "replicas": 22,
+          "warned_no_correction": false
+        },
+        "direct": {
+          "DAG_units": 9,
+          "charge_correction": false,
+          "hybrid_setup": {
+            "alchemical_waters": 0,
+            "charge_offset_parameters": [
+              "lambda_electrostatics_core",
+              "lambda_electrostatics_delete",
+              "lambda_electrostatics_insert"
+            ],
+            "net_Q_A_e": -0.0,
+            "net_Q_B_e": 1.0
+          },
+          "lambda_windows": 11,
+          "production_ns": 5.0,
+          "replicas": 11,
+          "warned_no_correction": true
+        },
+        "input_partial_charge_sha256_f64le": [
+          "7633d4c471f2cab95481e3132553637bd945f7f939df478b528c9671aa842799",
+          "915328d1b737659347dc356cf4c9d8bde412f073428bbe4d6b3ede87a7f6c97a"
+        ],
+        "ligand_delta_Q_B_minus_A_e": 1,
+        "manual": {
+          "DAG_units": 9,
+          "charge_correction": true,
+          "hybrid_setup": {
+            "alchemical_waters": 1,
+            "charge_offset_parameters": [
+              "lambda_electrostatics_core",
+              "lambda_electrostatics_delete",
+              "lambda_electrostatics_insert"
+            ],
+            "net_Q_A_e": -0.0,
+            "net_Q_B_e": 0.0
+          },
+          "lambda_windows": 11,
+          "production_ns": 5.0,
+          "replicas": 11,
+          "warned_no_correction": false
+        },
+        "map_heavy_atoms": 29,
+        "names": [
+          "27",
+          "19charg"
+        ],
+        "openfe_difference_A_minus_B_e": -1,
+        "panel": "irak4_s3",
+        "smiles": [
+          "O=C1CC[C@@H](Nc2nc(N3CCOCC3)[nH]c(=O)c2-c2nc3ccccc3s2)CN1",
+          "O=c1[nH]c(N2CCOCC2)nc(N[C@@H]2CCC[NH2+]C2)c1-c1nc2ccccc2s1"
+        ]
+      },
+      {
+        "RBFE_planner": {
+          "DAG_units": 9,
+          "charge_correction": true,
+          "hybrid_setup": {
+            "alchemical_waters": 1,
+            "charge_offset_parameters": [
+              "lambda_electrostatics_core",
+              "lambda_electrostatics_delete",
+              "lambda_electrostatics_insert"
+            ],
+            "net_Q_A_e": -0.0,
+            "net_Q_B_e": 0.0
+          },
+          "lambda_windows": 22,
+          "production_ns": 20.0,
+          "replicas": 22,
+          "warned_no_correction": false
+        },
+        "direct": {
+          "DAG_units": 9,
+          "charge_correction": false,
+          "hybrid_setup": {
+            "alchemical_waters": 0,
+            "charge_offset_parameters": [
+              "lambda_electrostatics_core",
+              "lambda_electrostatics_delete",
+              "lambda_electrostatics_insert"
+            ],
+            "net_Q_A_e": -0.0,
+            "net_Q_B_e": 1.0
+          },
+          "lambda_windows": 11,
+          "production_ns": 5.0,
+          "replicas": 11,
+          "warned_no_correction": true
+        },
+        "input_partial_charge_sha256_f64le": [
+          "8c3b9f99a4f1ab5812f14cc2ab34151a70e08df5eb08d1a78de15127650391df",
+          "d3eddd3f3b716d7b7956d74e027e157e790ef5e875acc55eade747c4a6cc9742"
+        ],
+        "ligand_delta_Q_B_minus_A_e": 1,
+        "manual": {
+          "DAG_units": 9,
+          "charge_correction": true,
+          "hybrid_setup": {
+            "alchemical_waters": 1,
+            "charge_offset_parameters": [
+              "lambda_electrostatics_core",
+              "lambda_electrostatics_delete",
+              "lambda_electrostatics_insert"
+            ],
+            "net_Q_A_e": -0.0,
+            "net_Q_B_e": 0.0
+          },
+          "lambda_windows": 11,
+          "production_ns": 5.0,
+          "replicas": 11,
+          "warned_no_correction": false
+        },
+        "map_heavy_atoms": 31,
+        "names": [
+          "17",
+          "1charg"
+        ],
+        "openfe_difference_A_minus_B_e": -1,
+        "panel": "itk",
+        "smiles": [
+          "CC1(C)CCc2c(C(=O)Nc3cnn([C@@H](CCS(C)(=O)=O)c4ccccc4)c3)n[nH]c2C1",
+          "C[NH+](C)CC[C@@H](c1ccccc1)n1cc(NC(=O)c2n[nH]c3c2CCC(C)(C)C3)cn1"
+        ]
+      },
+      {
+        "RBFE_planner": {
+          "DAG_units": 9,
+          "charge_correction": true,
+          "hybrid_setup": {
+            "alchemical_waters": 1,
+            "charge_offset_parameters": [
+              "lambda_electrostatics_core",
+              "lambda_electrostatics_delete",
+              "lambda_electrostatics_insert"
+            ],
+            "net_Q_A_e": -0.0,
+            "net_Q_B_e": -0.0
+          },
+          "lambda_windows": 22,
+          "production_ns": 20.0,
+          "replicas": 22,
+          "warned_no_correction": false
+        },
+        "direct": {
+          "DAG_units": 9,
+          "charge_correction": false,
+          "hybrid_setup": {
+            "alchemical_waters": 0,
+            "charge_offset_parameters": [
+              "lambda_electrostatics_core",
+              "lambda_electrostatics_delete",
+              "lambda_electrostatics_insert"
+            ],
+            "net_Q_A_e": -0.0,
+            "net_Q_B_e": 1.0
+          },
+          "lambda_windows": 11,
+          "production_ns": 5.0,
+          "replicas": 11,
+          "warned_no_correction": true
+        },
+        "input_partial_charge_sha256_f64le": [
+          "b2deb1d61cf93d8d70c0cd07e89891ea6f3a1036497f9aaec717bee33b72cb08",
+          "cb244e7b4be0a4e6cc6a477579237f9802a69d04052a61cf971443b0461cf890"
+        ],
+        "ligand_delta_Q_B_minus_A_e": 1,
+        "manual": {
+          "DAG_units": 9,
+          "charge_correction": true,
+          "hybrid_setup": {
+            "alchemical_waters": 1,
+            "charge_offset_parameters": [
+              "lambda_electrostatics_core",
+              "lambda_electrostatics_delete",
+              "lambda_electrostatics_insert"
+            ],
+            "net_Q_A_e": -0.0,
+            "net_Q_B_e": -0.0
+          },
+          "lambda_windows": 11,
+          "production_ns": 5.0,
+          "replicas": 11,
+          "warned_no_correction": false
+        },
+        "map_heavy_atoms": 19,
+        "names": [
+          "17",
+          "16charg"
+        ],
+        "openfe_difference_A_minus_B_e": -1,
+        "panel": "jak1",
+        "smiles": [
+          "O[C@H]1CC[C@H](n2nnc3cnc4[nH]ccc4c32)CC1",
+          "[NH3+][C@H]1CC[C@H](n2nnc3cnc4[nH]ccc4c32)CC1"
+        ]
+      },
+      {
+        "RBFE_planner": {
+          "DAG_units": 9,
+          "charge_correction": true,
+          "hybrid_setup": {
+            "alchemical_waters": 1,
+            "charge_offset_parameters": [
+              "lambda_electrostatics_core",
+              "lambda_electrostatics_delete",
+              "lambda_electrostatics_insert"
+            ],
+            "net_Q_A_e": 0.0,
+            "net_Q_B_e": -0.0
+          },
+          "lambda_windows": 22,
+          "production_ns": 20.0,
+          "replicas": 22,
+          "warned_no_correction": false
+        },
+        "direct": {
+          "DAG_units": 9,
+          "charge_correction": false,
+          "hybrid_setup": {
+            "alchemical_waters": 0,
+            "charge_offset_parameters": [
+              "lambda_electrostatics_core",
+              "lambda_electrostatics_delete",
+              "lambda_electrostatics_insert"
+            ],
+            "net_Q_A_e": 0.0,
+            "net_Q_B_e": -1.0
+          },
+          "lambda_windows": 11,
+          "production_ns": 5.0,
+          "replicas": 11,
+          "warned_no_correction": true
+        },
+        "input_partial_charge_sha256_f64le": [
+          "b980f163fcf8b860c237d569e6c8849660ce6675aaa4b4854292f9779cca9e43",
+          "0bac049cd07fbd325673899ed2cfac69000f98a4e8a772b7359ba20ae38db044"
+        ],
+        "ligand_delta_Q_B_minus_A_e": -1,
+        "manual": {
+          "DAG_units": 9,
+          "charge_correction": true,
+          "hybrid_setup": {
+            "alchemical_waters": 1,
+            "charge_offset_parameters": [
+              "lambda_electrostatics_core",
+              "lambda_electrostatics_delete",
+              "lambda_electrostatics_insert"
+            ],
+            "net_Q_A_e": 0.0,
+            "net_Q_B_e": -0.0
+          },
+          "lambda_windows": 11,
+          "production_ns": 5.0,
+          "replicas": 11,
+          "warned_no_correction": false
+        },
+        "map_heavy_atoms": 16,
+        "names": [
+          "6a",
+          "19b_charg"
+        ],
+        "openfe_difference_A_minus_B_e": 1,
+        "panel": "jnk1",
+        "smiles": [
+          "CCOc1nc(NC(C)=O)cc(N)c1C#N",
+          "CC(=O)Nc1cc(N)c(C#N)c(OCCC(=O)[O-])n1"
+        ]
+      },
+      {
+        "RBFE_planner": {
+          "DAG_units": 9,
+          "charge_correction": true,
+          "hybrid_setup": {
+            "alchemical_waters": 1,
+            "charge_offset_parameters": [
+              "lambda_electrostatics_core",
+              "lambda_electrostatics_delete"
+            ],
+            "net_Q_A_e": 0.0,
+            "net_Q_B_e": 0.0
+          },
+          "lambda_windows": 22,
+          "production_ns": 20.0,
+          "replicas": 22,
+          "warned_no_correction": false
+        },
+        "direct": {
+          "DAG_units": 9,
+          "charge_correction": false,
+          "hybrid_setup": {
+            "alchemical_waters": 0,
+            "charge_offset_parameters": [
+              "lambda_electrostatics_core",
+              "lambda_electrostatics_delete"
+            ],
+            "net_Q_A_e": 0.0,
+            "net_Q_B_e": -1.0
+          },
+          "lambda_windows": 11,
+          "production_ns": 5.0,
+          "replicas": 11,
+          "warned_no_correction": true
+        },
+        "input_partial_charge_sha256_f64le": [
+          "f1b0e99358c546f8b8bafda0dae887fbfa8aef1a1029ebad2f111e7d0ce63e0a",
+          "a68c32f837c5c4db80a1e2f094858e8e4736f78f60e1009bd801c6654d698a48"
+        ],
+        "ligand_delta_Q_B_minus_A_e": -1,
+        "manual": {
+          "DAG_units": 9,
+          "charge_correction": true,
+          "hybrid_setup": {
+            "alchemical_waters": 1,
+            "charge_offset_parameters": [
+              "lambda_electrostatics_core",
+              "lambda_electrostatics_delete"
+            ],
+            "net_Q_A_e": 0.0,
+            "net_Q_B_e": 0.0
+          },
+          "lambda_windows": 11,
+          "production_ns": 5.0,
+          "replicas": 11,
+          "warned_no_correction": false
+        },
+        "map_heavy_atoms": 26,
+        "names": [
+          "jmc_31",
+          "jmc_32charg"
+        ],
+        "openfe_difference_A_minus_B_e": 1,
+        "panel": "tyk2",
+        "smiles": [
+          "NC(=O)[C@@H]1C[C@@H]1C(=O)Nc1cc(NC(=O)c2c(Cl)cccc2Cl)ccn1",
+          "O=C(Nc1ccnc(NC(=O)[C@H]2C[C@H]2C(=O)[O-])c1)c1c(Cl)cccc1Cl"
+        ]
+      }
+    ]
+  },
+  "refs": [
+    "https://github.com/OpenFreeEnergy/openfe/tree/d0741e03a97fa49d55bf2d52a3b86a09d507850a",
+    "https://github.com/OpenFreeEnergy/openfe/issues/1202",
+    "https://github.com/OpenFreeEnergy/openfe/issues/2067",
+    "https://github.com/OpenFreeEnergy/openfe/pull/2068",
+    "https://github.com/OpenFreeEnergy/IndustryBenchmarks2024/tree/28bc504031c6096d9da99bb2668a5969ed1308d4/industry_benchmarks/input_structures/prepared_structures/charge_annihilation_set",
+    "https://doi.org/10.1038/s42004-023-01019-9"
+  ],
+  "reproduction": {
+    "comparison": "Read-only source checkout on PYTHONPATH. Same isolated dependency environment with only RDKit overridden for the outside-pin run. Structured probes match exactly apart from the RDKit version field.",
+    "dependencies": {
+      "MDAnalysis": "2.11.0",
+      "gufe": "1.13.2",
+      "kartograf": "2.0.0.post1",
+      "lomap2": "3.3.0.post1",
+      "mdtraj": "1.11.2",
+      "networkx": "3.7",
+      "numpy": "2.5.5",
+      "omsf-ambertools": "26.0.0",
+      "openff-toolkit": "0.19.1",
+      "openff-units": "0.4.0.post1",
+      "openmm": "8.4.0.post2",
+      "openmmforcefields": "0.15.1",
+      "openmmtools": "0.26.1.post1",
+      "packaging": "26.4",
+      "parmed": "4.3.1",
+      "pydantic": "2.13.5",
+      "pytest": "9.1.1",
+      "python": "3.12.13",
+      "rdkit": "2025.9.6",
+      "scipy": "1.18.1",
+      "tinydb": "4.9.0"
+    },
+    "installation": "Explicit openmmforcefields 0.15.1 pin (withdrawn PyPI distribution with incomplete dependency metadata). Extra gaff unavailable in metadata. AmberTools, ParmEd and TinyDB supplied separately.",
+    "probe_sha256": {
+      "outside_pin": "2dc03438655153beaec5e0ffee308424565f466bcc180f3ff948fb20729062cd",
+      "supported": "47ffe13795ac31056e43874508e86cf505fa9c6336bd36441c57d36beb60e6f4"
+    },
+    "pytest_k": "charge_difference or central_atom or broken_bond_mapping or appearing_bond_mapping or single_to_triple_bond_mapping_validation or adaptive_settings or dry_run_alchemwater_solvent",
+    "scope": "CPU, PME, solvent legs. Ten public charge-changing network edges from ten OpenFE benchmark series with native mappings reoriented neutral to charged. Ligands read from the prepared SDF with protocol charge assignment. Eight phenyl and two CDK8 recombinations are separate controls. All three routes create protocol DAGs. Direct and planner routes execute hybrid setup with dry=True. No sampling, free energies or counterion bias estimates.",
+    "supplementary_paths_under_src_openfe_tests": [
+      "setup/atom_mapping",
+      "protocols/restraints/test_geometry_utils.py"
+    ],
+    "supplementary_pytest_k": "central_idx or aromatic_rings or heavy_atoms or lomap or atommapper",
+    "test_paths_under_src_openfe_tests_protocols": [
+      "openmm_rfe/test_hybrid_top_validation.py",
+      "restraints/test_geometry_utils.py",
+      "openmm_rfe/test_hybrid_top_protocol.py"
+    ],
+    "upstream_pytest": {
+      "outside_pin": {
+        "deselected": 228,
+        "mapping_geometry": {
+          "deselected": 62,
+          "passed": 289,
+          "warnings": 14
+        },
+        "passed": 16,
+        "rdkit": {
+          "PEP_440_probes": {
+            "2025.9.6": true,
+            "2026.3": false,
+            "2026.9.3": false
+          },
+          "installed": "2026.9.3",
+          "line": 63,
+          "requirement": "rdkit<2026.3",
+          "version_allowed": false
+        },
+        "total_passed": 305,
+        "warnings": 3
+      },
+      "supported": {
+        "deselected": 228,
+        "mapping_geometry": {
+          "deselected": 62,
+          "passed": 289,
+          "warnings": 14
+        },
+        "passed": 16,
+        "rdkit": {
+          "PEP_440_probes": {
+            "2025.9.6": true,
+            "2026.3": false,
+            "2026.9.3": false
+          },
+          "installed": "2025.9.6",
+          "line": 63,
+          "requirement": "rdkit<2026.3",
+          "version_allowed": true
+        },
+        "total_passed": 305,
+        "warnings": 3
+      }
+    }
+  },
+  "stereo": {
+    "CIP": [
+      "S",
+      "R"
+    ],
+    "center_index": 2,
+    "heavy_atoms": 30,
+    "mapper_results": {
+      "Kartograf_default": {
+        "all_heavy_mapped": false,
+        "bond_check": "passed",
+        "center_mapped_to_same_index": true,
+        "entire_heavy_stereo_neighborhood_identical": false,
+        "heavy_map": [
+          [
+            2,
+            2
+          ],
+          [
+            4,
+            4
+          ],
+          [
+            7,
+            7
+          ],
+          [
+            8,
+            8
+          ],
+          [
+            9,
+            9
+          ],
+          [
+            10,
+            10
+          ],
+          [
+            11,
+            11
+          ],
+          [
+            13,
+            13
+          ],
+          [
+            14,
+            14
+          ],
+          [
+            15,
+            15
+          ],
+          [
+            17,
+            17
+          ],
+          [
+            19,
+            19
+          ],
+          [
+            21,
+            21
+          ],
+          [
+            22,
+            22
+          ],
+          [
+            23,
+            23
+          ],
+          [
+            26,
+            26
+          ],
+          [
+            27,
+            27
+          ],
+          [
+            29,
+            29
+          ],
+          [
+            31,
+            31
+          ],
+          [
+            32,
+            32
+          ],
+          [
+            33,
+            33
+          ],
+          [
+            35,
+            35
+          ],
+          [
+            36,
+            36
+          ],
+          [
+            40,
+            40
+          ],
+          [
+            41,
+            41
+          ],
+          [
+            43,
+            43
+          ],
+          [
+            45,
+            45
+          ],
+          [
+            47,
+            47
+          ],
+          [
+            50,
+            50
+          ]
+        ],
+        "mapped_heavy": 29,
+        "maps": 1,
+        "max_displacement_A": 0.0
+      },
+      "Lomap_3D_1A_no_element_change": {
+        "all_heavy_mapped": false,
+        "bond_check": "passed",
+        "center_mapped_to_same_index": true,
+        "entire_heavy_stereo_neighborhood_identical": false,
+        "heavy_map": [
+          [
+            2,
+            2
+          ],
+          [
+            4,
+            4
+          ],
+          [
+            7,
+            7
+          ],
+          [
+            8,
+            8
+          ],
+          [
+            9,
+            9
+          ],
+          [
+            10,
+            10
+          ],
+          [
+            11,
+            11
+          ],
+          [
+            13,
+            13
+          ],
+          [
+            14,
+            14
+          ],
+          [
+            15,
+            15
+          ],
+          [
+            17,
+            17
+          ],
+          [
+            19,
+            19
+          ],
+          [
+            21,
+            21
+          ],
+          [
+            22,
+            22
+          ],
+          [
+            23,
+            23
+          ],
+          [
+            26,
+            26
+          ],
+          [
+            27,
+            27
+          ],
+          [
+            29,
+            29
+          ],
+          [
+            31,
+            31
+          ],
+          [
+            32,
+            32
+          ],
+          [
+            33,
+            33
+          ],
+          [
+            35,
+            35
+          ],
+          [
+            36,
+            36
+          ],
+          [
+            40,
+            40
+          ],
+          [
+            41,
+            41
+          ],
+          [
+            43,
+            43
+          ],
+          [
+            45,
+            45
+          ],
+          [
+            47,
+            47
+          ],
+          [
+            50,
+            50
+          ]
+        ],
+        "mapped_heavy": 29,
+        "maps": 1,
+        "max_displacement_A": 0.0
+      },
+      "Lomap_default": {
+        "all_heavy_mapped": false,
+        "bond_check": "passed",
+        "center_mapped_to_same_index": true,
+        "entire_heavy_stereo_neighborhood_identical": false,
+        "heavy_map": [
+          [
+            2,
+            2
+          ],
+          [
+            4,
+            4
+          ],
+          [
+            7,
+            7
+          ],
+          [
+            8,
+            8
+          ],
+          [
+            9,
+            9
+          ],
+          [
+            10,
+            10
+          ],
+          [
+            11,
+            11
+          ],
+          [
+            13,
+            13
+          ],
+          [
+            14,
+            14
+          ],
+          [
+            15,
+            15
+          ],
+          [
+            17,
+            17
+          ],
+          [
+            19,
+            19
+          ],
+          [
+            21,
+            21
+          ],
+          [
+            22,
+            22
+          ],
+          [
+            23,
+            23
+          ],
+          [
+            26,
+            26
+          ],
+          [
+            27,
+            27
+          ],
+          [
+            29,
+            29
+          ],
+          [
+            31,
+            31
+          ],
+          [
+            32,
+            32
+          ],
+          [
+            33,
+            33
+          ],
+          [
+            35,
+            35
+          ],
+          [
+            36,
+            36
+          ],
+          [
+            40,
+            40
+          ],
+          [
+            41,
+            41
+          ],
+          [
+            43,
+            43
+          ],
+          [
+            45,
+            45
+          ],
+          [
+            47,
+            47
+          ],
+          [
+            50,
+            50
+          ]
+        ],
+        "mapped_heavy": 29,
+        "maps": 1,
+        "max_displacement_A": 0.0
+      },
+      "Lomap_threed_False": {
+        "all_heavy_mapped": false,
+        "bond_check": "passed",
+        "center_mapped_to_same_index": true,
+        "entire_heavy_stereo_neighborhood_identical": false,
+        "heavy_map": [
+          [
+            2,
+            2
+          ],
+          [
+            4,
+            4
+          ],
+          [
+            7,
+            7
+          ],
+          [
+            8,
+            8
+          ],
+          [
+            9,
+            9
+          ],
+          [
+            10,
+            10
+          ],
+          [
+            11,
+            11
+          ],
+          [
+            13,
+            13
+          ],
+          [
+            14,
+            14
+          ],
+          [
+            15,
+            15
+          ],
+          [
+            17,
+            17
+          ],
+          [
+            19,
+            19
+          ],
+          [
+            21,
+            21
+          ],
+          [
+            22,
+            22
+          ],
+          [
+            23,
+            23
+          ],
+          [
+            26,
+            26
+          ],
+          [
+            27,
+            27
+          ],
+          [
+            29,
+            29
+          ],
+          [
+            31,
+            31
+          ],
+          [
+            32,
+            32
+          ],
+          [
+            33,
+            33
+          ],
+          [
+            35,
+            35
+          ],
+          [
+            36,
+            36
+          ],
+          [
+            40,
+            40
+          ],
+          [
+            41,
+            41
+          ],
+          [
+            43,
+            43
+          ],
+          [
+            45,
+            45
+          ],
+          [
+            47,
+            47
+          ],
+          [
+            50,
+            50
+          ]
+        ],
+        "mapped_heavy": 29,
+        "maps": 1,
+        "max_displacement_A": 0.0
+      }
+    },
+    "moved_indices": [
+      3,
+      1,
+      0
+    ],
+    "probe": "CDK8 lig_30 with local OH/H reflection, constructed control"
+  },
+  "versions": {
+    "gufe": {
+      "PEP_440_probes": {},
+      "installed": "1.13.2",
+      "line": 35,
+      "requirement": "gufe>=1.13.1,<1.14",
+      "version_allowed": true
+    },
+    "kartograf": {
+      "PEP_440_probes": {},
+      "installed": "2.0.0.post1",
+      "line": 36,
+      "requirement": "kartograf~=2.0.0",
+      "version_allowed": true
+    },
+    "lomap2": {
+      "PEP_440_probes": {},
+      "installed": "3.3.0.post1",
+      "line": 38,
+      "requirement": "lomap2~=3.3.0",
+      "version_allowed": true
+    },
+    "openff-toolkit": {
+      "PEP_440_probes": {},
+      "installed": "0.19.1",
+      "line": 47,
+      "requirement": "openff-toolkit>=0.16.2,<0.20",
+      "version_allowed": true
+    },
+    "openmm": {
+      "PEP_440_probes": {
+        "8.1": false,
+        "8.1.1": true,
+        "8.3": false,
+        "8.3.1": true,
+        "8.4.0.post2": true,
+        "8.5": false
+      },
+      "installed": "8.4.0.post2",
+      "line": 49,
+      "requirement": "openmm!=8.1,!=8.3,>=8,<8.5",
+      "version_allowed": true
+    },
+    "openmmforcefields": {
+      "PEP_440_probes": {},
+      "installed": "0.15.1",
+      "line": 50,
+      "requirement": "openmmforcefields[gaff]>=0.15.1",
+      "version_allowed": true
+    },
+    "openmmtools": {
+      "PEP_440_probes": {
+        "0.26.0": true,
+        "0.26.1.post1": true,
+        "0.27.0": false
+      },
+      "installed": "0.26.1.post1",
+      "line": 51,
+      "requirement": "openmmtools~=0.26.0",
+      "version_allowed": true
+    },
+    "rdkit": {
+      "PEP_440_probes": {
+        "2025.9.6": true,
+        "2026.3": false,
+        "2026.9.3": false
+      },
+      "installed": "2025.9.6",
+      "line": 63,
+      "requirement": "rdkit<2026.3",
+      "version_allowed": true
+    }
+  }
+}

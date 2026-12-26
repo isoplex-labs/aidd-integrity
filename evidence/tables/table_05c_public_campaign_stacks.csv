@@ -1,0 +1,4 @@
+stack,stack_name,screening_top10_jaccard,screening_pose_flip_gt2A,stereo_pass_rate,stereo_green_wrong,rescoring_binding_delta_kcal,md_pme_settings_retained,md_ns_day,screening_plus_md_seconds,screening_plus_md_speedup_vs_B,screening_plus_md_Wh_saved_vs_B_pct
+Stack A,Official defaults,0.7425,0.4766,0.3888888888888889,6,10.23612,0.35,1244.5850086276207,62.78,1.248,-7.06
+Stack B,Conservative reference,1.0,0.0,1.0,0,0.0,1.0,972.7773510084869,78.32,1.0,0.0
+Stack C,Certified selective replay,1.0,0.0,1.0,0,0.0,1.0,1490.7687282038337,49.1,1.595,10.0

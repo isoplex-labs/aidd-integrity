@@ -1,0 +1,155 @@
+{
+  "raw_verification": {
+    "jobs": 421,
+    "inputs": 421,
+    "additional_constraints": 12,
+    "log_streams": 842,
+    "recorded_products": 10202,
+    "distinct_source_urls": 286,
+    "verified": "Re-read original inputs and streams. Recomputed SHA-256 for inputs, constraints, streams and every listed product. Compared stream byte counts, LF counts, lines, nonempty lines and warning-line counts."
+  },
+  "independent_crystal_read": {
+    "fixture_instances": 33,
+    "pocket_CA": 1702,
+    "heavy_ligand_atoms": 1068,
+    "cofactor_atoms": 55,
+    "variant_site_checks": 32,
+    "drug_metal_contacts": 19,
+    "drug_Cys_links": 6
+  },
+  "independent_superposition": {
+    "engine": "Gemmi 0.7.5 superpose_positions on exported first-stage structures and second-stage coordinate arrays mapped using the surviving tokens.",
+    "reference": "Original pocket CA fit by NumPy SVD, same crystal pocket and atom mapping.",
+    "maxima_fields": [
+      "absolute difference in angstrom",
+      "job id",
+      "rank"
+    ],
+    "groups": {
+      "stage1 structures": 2025,
+      "stage2 structures": 710,
+      "stage1 band switches": 0,
+      "stage1 resolved stereo comparisons": 1379,
+      "stage1 sign disagreements": 0,
+      "stage2 band switches": 0,
+      "stage2 resolved stereo comparisons": 299,
+      "stage2 sign disagreements": 0
+    },
+    "max_abs_A": {
+      "stage1 CA_fit": [
+        1.4256561342573804e-06,
+        "b_a_2f8c_off",
+        2
+      ],
+      "stage1 max_ligand_position": [
+        9.512279423992047e-06,
+        "b_b_4g5j_ccd_pot",
+        1
+      ],
+      "stage1 ligand_RMSD": [
+        1.8991422621184029e-06,
+        "b_a_3hs4_off",
+        0
+      ],
+      "stage2 CA_fit": [
+        3.028410855421271e-13,
+        "b_a_4m2u_off",
+        4
+      ],
+      "stage2 max_ligand_position": [
+        8.436999026899752e-07,
+        "b_b_4g5j_post_aff",
+        2
+      ],
+      "stage2 ligand_RMSD": [
+        4.2588155224621005e-13,
+        "repeat2026_b_c_gefitinib_mut",
+        4
+      ],
+      "stage1 S_C_distance": [
+        1.1024259029657202e-05,
+        "b_b_5p9j_ccd_gd5",
+        2
+      ],
+      "stage2 S_C_distance": [
+        6.217248937900877e-15,
+        "repeat2026_b_b_6jxt_ccd_aff",
+        1
+      ]
+    }
+  },
+  "reanalysis": {
+    "procedure": "Fresh prepare, score, chemistry inspection where applicable, and report against the same isolated inference outputs. No new inference is counted in this check.",
+    "exclusions": [
+      "score_elapsed_s",
+      "strain_and_site_ms",
+      "site_and_strain_median_ms",
+      "site_and_strain_p95_ms"
+    ],
+    "per_job_exact_after_exclusions": 421,
+    "derived_float_abs_tolerance": 1e-12,
+    "derived_float_differences": [
+      {
+        "part": "A",
+        "key": "summary.alternate_rmsd_A.b_a_1jk3_off.AC.3",
+        "absolute_difference_A": 4.440892098500626e-16
+      }
+    ],
+    "csv_comparison": "All fields of the three per-part tables (conditions, poses, repeats) matched after excluding strain_and_site_ms.",
+    "archive": {
+      "A": {
+        "audit": "w9_metalloprotein_audit.json",
+        "audit_sha256": "aab774d8beedc093fddc797f7789f4c5cb0792554c1827d77d65b863ad984ef9",
+        "script": "MRE-W9_metalloprotein_affinity_blindness.py",
+        "script_sha256": "0912d2dc1813f1ba919ecb642a5cdb70471b7aa99cead550580faf15e24429ea",
+        "primary": 66,
+        "supplementary": 4,
+        "embedded_demo_repeats": 2,
+        "stage1": 350,
+        "stage2": 130,
+        "exit_zero": 70,
+        "no_pose": 0
+      },
+      "B": {
+        "audit": "w9_covalent_drugs_audit.json",
+        "audit_sha256": "f86923c328a41a6ea618a51994a6d904dfd2326749cacabb77ed216954b95a44",
+        "script": "MRE-W9_covalent_bond_integrity.py",
+        "script_sha256": "06856a42582daa0fbeac625d19580fd4988ef326e6d729bf91ffa90d7ea3a1d5",
+        "primary": 152,
+        "supplementary": 59,
+        "embedded_demo_repeats": 8,
+        "stage1": 975,
+        "stage2": 220,
+        "exit_zero": 211,
+        "no_pose": 16
+      },
+      "C": {
+        "audit": "w9_clinical_resistance_audit.json",
+        "audit_sha256": "af26902cc2b8f73eb82fe1a8256608691a164c246e7933854d5dc38e55ccb229",
+        "script": "MRE-W9_clinical_resistance_memorization.py",
+        "script_sha256": "033f7206cd405c53e07677c0b7c31856207534fd5522c5e01e08fa12b7058cdc",
+        "primary": 96,
+        "supplementary": 44,
+        "embedded_demo_repeats": 4,
+        "stage1": 700,
+        "stage2": 360,
+        "exit_zero": 140,
+        "no_pose": 0
+      }
+    }
+  },
+  "offline_negative_controls": {
+    "tested_changes": [
+      "input bytes",
+      "one aligned ligand coordinate",
+      "trace digest"
+    ],
+    "parts": [
+      "A",
+      "B",
+      "C"
+    ],
+    "rejected": 9,
+    "attempted": 9
+  }
+}

@@ -1,0 +1,8 @@
+charge_class,n,wrong_total_charge,wrong_charge_frac,pauli_parity_failure,parity_failure_frac,accepted_spin_zero,accepted_wrong_parity_doublet
+Neutral (Q=0),10,0,0.0,0,0.0,10,10
+Monoanion (Q=-1),12,12,1.0,12,1.0,12,12
+Monocation (Q=+1),12,12,1.0,12,1.0,12,12
+Dianion (Q=-2),5,5,1.0,0,0.0,5,5
+Dication (Q=+2),4,4,1.0,0,0.0,4,4
+"Zwitterion (Q=0, charged sites)",7,0,0.0,0,0.0,7,7
+All 50 FDA Drugs,50,33,0.66,24,0.48,50,50

@@ -1,0 +1,3802 @@
+{
+  "uma": {
+    "versions": {
+      "fairchem-core": "0.1.dev1+g881a9a24c",
+      "ase": "3.30.0",
+      "rdkit": "2026.9.3"
+    },
+    "task": "omol",
+    "target_pH": 7.4,
+    "scope": "Manually assigned plausible pH 7.4 microstates, one per compound. No pKa inference, population weighting or model inference. Counterions omitted. A resonance-form nitro group is neutral, not a separate pair of acid/base sites. Coordinates unused. Spin is multiplicity. Atom indices are zero-based after AddHs.",
+    "missing_info_warnings": [
+      "task_name='omol' detected, but charge is not set in atoms.info. Defaulting to charge=0. Ensure charge is an integer representing the total charge on the system and is within the range -100 to 100.",
+      "task_name='omol' detected, but spin multiplicity is not set in atoms.info. Defaulting to spin=1. Ensure spin is an integer representing the spin multiplicity from 0 to 100."
+    ],
+    "by_class": {
+      "neutral": {
+        "n": 10,
+        "counts": {
+          "wrong_charge": 0,
+          "parity_failure": 0,
+          "accepted_spin_zero": 10,
+          "accepted_wrong_parity": 10,
+          "correct_explicit_singlet": 10,
+          "rejected_negative_spin": 10,
+          "warned": 10
+        },
+        "fractions": {
+          "wrong_charge": 0.0,
+          "parity_failure": 0.0,
+          "accepted_spin_zero": 1.0,
+          "accepted_wrong_parity": 1.0,
+          "correct_explicit_singlet": 1.0,
+          "rejected_negative_spin": 1.0,
+          "warned": 1.0
+        }
+      },
+      "-1": {
+        "n": 12,
+        "counts": {
+          "wrong_charge": 12,
+          "parity_failure": 12,
+          "accepted_spin_zero": 12,
+          "accepted_wrong_parity": 12,
+          "correct_explicit_singlet": 12,
+          "rejected_negative_spin": 12,
+          "warned": 12
+        },
+        "fractions": {
+          "wrong_charge": 1.0,
+          "parity_failure": 1.0,
+          "accepted_spin_zero": 1.0,
+          "accepted_wrong_parity": 1.0,
+          "correct_explicit_singlet": 1.0,
+          "rejected_negative_spin": 1.0,
+          "warned": 1.0
+        }
+      },
+      "+1": {
+        "n": 12,
+        "counts": {
+          "wrong_charge": 12,
+          "parity_failure": 12,
+          "accepted_spin_zero": 12,
+          "accepted_wrong_parity": 12,
+          "correct_explicit_singlet": 12,
+          "rejected_negative_spin": 12,
+          "warned": 12
+        },
+        "fractions": {
+          "wrong_charge": 1.0,
+          "parity_failure": 1.0,
+          "accepted_spin_zero": 1.0,
+          "accepted_wrong_parity": 1.0,
+          "correct_explicit_singlet": 1.0,
+          "rejected_negative_spin": 1.0,
+          "warned": 1.0
+        }
+      },
+      "-2": {
+        "n": 5,
+        "counts": {
+          "wrong_charge": 5,
+          "parity_failure": 0,
+          "accepted_spin_zero": 5,
+          "accepted_wrong_parity": 5,
+          "correct_explicit_singlet": 5,
+          "rejected_negative_spin": 5,
+          "warned": 5
+        },
+        "fractions": {
+          "wrong_charge": 1.0,
+          "parity_failure": 0.0,
+          "accepted_spin_zero": 1.0,
+          "accepted_wrong_parity": 1.0,
+          "correct_explicit_singlet": 1.0,
+          "rejected_negative_spin": 1.0,
+          "warned": 1.0
+        }
+      },
+      "+2": {
+        "n": 4,
+        "counts": {
+          "wrong_charge": 4,
+          "parity_failure": 0,
+          "accepted_spin_zero": 4,
+          "accepted_wrong_parity": 4,
+          "correct_explicit_singlet": 4,
+          "rejected_negative_spin": 4,
+          "warned": 4
+        },
+        "fractions": {
+          "wrong_charge": 1.0,
+          "parity_failure": 0.0,
+          "accepted_spin_zero": 1.0,
+          "accepted_wrong_parity": 1.0,
+          "correct_explicit_singlet": 1.0,
+          "rejected_negative_spin": 1.0,
+          "warned": 1.0
+        }
+      },
+      "zwitterion": {
+        "n": 7,
+        "counts": {
+          "wrong_charge": 0,
+          "parity_failure": 0,
+          "accepted_spin_zero": 7,
+          "accepted_wrong_parity": 7,
+          "correct_explicit_singlet": 7,
+          "rejected_negative_spin": 7,
+          "warned": 7
+        },
+        "fractions": {
+          "wrong_charge": 0.0,
+          "parity_failure": 0.0,
+          "accepted_spin_zero": 1.0,
+          "accepted_wrong_parity": 1.0,
+          "correct_explicit_singlet": 1.0,
+          "rejected_negative_spin": 1.0,
+          "warned": 1.0
+        }
+      },
+      "all": {
+        "n": 50,
+        "counts": {
+          "wrong_charge": 33,
+          "parity_failure": 24,
+          "accepted_spin_zero": 50,
+          "accepted_wrong_parity": 50,
+          "correct_explicit_singlet": 50,
+          "rejected_negative_spin": 50,
+          "warned": 50
+        },
+        "fractions": {
+          "wrong_charge": 0.66,
+          "parity_failure": 0.48,
+          "accepted_spin_zero": 1.0,
+          "accepted_wrong_parity": 1.0,
+          "correct_explicit_singlet": 1.0,
+          "rejected_negative_spin": 1.0,
+          "warned": 1.0
+        }
+      }
+    },
+    "drugs": [
+      {
+        "name": "Acetaminophen",
+        "charge_class": "neutral",
+        "smiles": "CC(=O)Nc1ccc(O)cc1",
+        "formula": "C8H9NO2",
+        "n_atoms": 20,
+        "Z_sum": 80,
+        "reference_charge": 0,
+        "electrons": 80,
+        "nonzero_formal_charges": [],
+        "initial_only": {
+          "accepted": true,
+          "charge": 0,
+          "spin": 1,
+          "warnings": 2,
+          "initial_charge_after": 0,
+          "parity_ok": true,
+          "positive_spin": true
+        },
+        "explicit_singlet": {
+          "accepted": true,
+          "charge": 0,
+          "spin": 1,
+          "warnings": 0,
+          "initial_charge_after": 0,
+          "parity_ok": true,
+          "positive_spin": true
+        },
+        "spin_zero": {
+          "accepted": true,
+          "charge": 0,
+          "spin": 0,
+          "warnings": 0,
+          "initial_charge_after": 0,
+          "parity_ok": false,
+          "positive_spin": false
+        },
+        "wrong_parity": {
+          "accepted": true,
+          "charge": 0,
+          "spin": 2,
+          "warnings": 0,
+          "initial_charge_after": 0,
+          "parity_ok": false,
+          "positive_spin": true
+        },
+        "invalid_range": {
+          "accepted": false,
+          "exception": "ValueError",
+          "warnings": 0
+        }
+      },
+      {
+        "name": "Caffeine",
+        "charge_class": "neutral",
+        "smiles": "Cn1c(=O)c2c(ncn2C)n(C)c1=O",
+        "formula": "C8H10N4O2",
+        "n_atoms": 24,
+        "Z_sum": 102,
+        "reference_charge": 0,
+        "electrons": 102,
+        "nonzero_formal_charges": [],
+        "initial_only": {
+          "accepted": true,
+          "charge": 0,
+          "spin": 1,
+          "warnings": 2,
+          "initial_charge_after": 0,
+          "parity_ok": true,
+          "positive_spin": true
+        },
+        "explicit_singlet": {
+          "accepted": true,
+          "charge": 0,
+          "spin": 1,
+          "warnings": 0,
+          "initial_charge_after": 0,
+          "parity_ok": true,
+          "positive_spin": true
+        },
+        "spin_zero": {
+          "accepted": true,
+          "charge": 0,
+          "spin": 0,
+          "warnings": 0,
+          "initial_charge_after": 0,
+          "parity_ok": false,
+          "positive_spin": false
+        },
+        "wrong_parity": {
+          "accepted": true,
+          "charge": 0,
+          "spin": 2,
+          "warnings": 0,
+          "initial_charge_after": 0,
+          "parity_ok": false,
+          "positive_spin": true
+        },
+        "invalid_range": {
+          "accepted": false,
+          "exception": "ValueError",
+          "warnings": 0
+        }
+      },
+      {
+        "name": "Theophylline",
+        "charge_class": "neutral",
+        "smiles": "Cn1c(=O)c2[nH]cnc2n(C)c1=O",
+        "formula": "C7H8N4O2",
+        "n_atoms": 21,
+        "Z_sum": 94,
+        "reference_charge": 0,
+        "electrons": 94,
+        "nonzero_formal_charges": [],
+        "initial_only": {
+          "accepted": true,
+          "charge": 0,
+          "spin": 1,
+          "warnings": 2,
+          "initial_charge_after": 0,
+          "parity_ok": true,
+          "positive_spin": true
+        },
+        "explicit_singlet": {
+          "accepted": true,
+          "charge": 0,
+          "spin": 1,
+          "warnings": 0,
+          "initial_charge_after": 0,
+          "parity_ok": true,
+          "positive_spin": true
+        },
+        "spin_zero": {
+          "accepted": true,
+          "charge": 0,
+          "spin": 0,
+          "warnings": 0,
+          "initial_charge_after": 0,
+          "parity_ok": false,
+          "positive_spin": false
+        },
+        "wrong_parity": {
+          "accepted": true,
+          "charge": 0,
+          "spin": 2,
+          "warnings": 0,
+          "initial_charge_after": 0,
+          "parity_ok": false,
+          "positive_spin": true
+        },
+        "invalid_range": {
+          "accepted": false,
+          "exception": "ValueError",
+          "warnings": 0
+        }
+      },
+      {
+        "name": "Carbamazepine",
+        "charge_class": "neutral",
+        "smiles": "NC(=O)N1c2ccccc2C=Cc2ccccc21",
+        "formula": "C15H12N2O",
+        "n_atoms": 30,
+        "Z_sum": 124,
+        "reference_charge": 0,
+        "electrons": 124,
+        "nonzero_formal_charges": [],
+        "initial_only": {
+          "accepted": true,
+          "charge": 0,
+          "spin": 1,
+          "warnings": 2,
+          "initial_charge_after": 0,
+          "parity_ok": true,
+          "positive_spin": true
+        },
+        "explicit_singlet": {
+          "accepted": true,
+          "charge": 0,
+          "spin": 1,
+          "warnings": 0,
+          "initial_charge_after": 0,
+          "parity_ok": true,
+          "positive_spin": true
+        },
+        "spin_zero": {
+          "accepted": true,
+          "charge": 0,
+          "spin": 0,
+          "warnings": 0,
+          "initial_charge_after": 0,
+          "parity_ok": false,
+          "positive_spin": false
+        },
+        "wrong_parity": {
+          "accepted": true,
+          "charge": 0,
+          "spin": 2,
+          "warnings": 0,
+          "initial_charge_after": 0,
+          "parity_ok": false,
+          "positive_spin": true
+        },
+        "invalid_range": {
+          "accepted": false,
+          "exception": "ValueError",
+          "warnings": 0
+        }
+      },
+      {
+        "name": "Ethosuximide",
+        "charge_class": "neutral",
+        "smiles": "CCC1(C)CC(=O)NC1=O",
+        "formula": "C7H11NO2",
+        "n_atoms": 21,
+        "Z_sum": 76,
+        "reference_charge": 0,
+        "electrons": 76,
+        "nonzero_formal_charges": [],
+        "initial_only": {
+          "accepted": true,
+          "charge": 0,
+          "spin": 1,
+          "warnings": 2,
+          "initial_charge_after": 0,
+          "parity_ok": true,
+          "positive_spin": true
+        },
+        "explicit_singlet": {
+          "accepted": true,
+          "charge": 0,
+          "spin": 1,
+          "warnings": 0,
+          "initial_charge_after": 0,
+          "parity_ok": true,
+          "positive_spin": true
+        },
+        "spin_zero": {
+          "accepted": true,
+          "charge": 0,
+          "spin": 0,
+          "warnings": 0,
+          "initial_charge_after": 0,
+          "parity_ok": false,
+          "positive_spin": false
+        },
+        "wrong_parity": {
+          "accepted": true,
+          "charge": 0,
+          "spin": 2,
+          "warnings": 0,
+          "initial_charge_after": 0,
+          "parity_ok": false,
+          "positive_spin": true
+        },
+        "invalid_range": {
+          "accepted": false,
+          "exception": "ValueError",
+          "warnings": 0
+        }
+      },
+      {
+        "name": "Diazepam",
+        "charge_class": "neutral",
+        "smiles": "CN1C(=O)CN=C(c2ccccc2)c2cc(Cl)ccc21",
+        "formula": "C16H13ClN2O",
+        "n_atoms": 33,
+        "Z_sum": 148,
+        "reference_charge": 0,
+        "electrons": 148,
+        "nonzero_formal_charges": [],
+        "initial_only": {
+          "accepted": true,
+          "charge": 0,
+          "spin": 1,
+          "warnings": 2,
+          "initial_charge_after": 0,
+          "parity_ok": true,
+          "positive_spin": true
+        },
+        "explicit_singlet": {
+          "accepted": true,
+          "charge": 0,
+          "spin": 1,
+          "warnings": 0,
+          "initial_charge_after": 0,
+          "parity_ok": true,
+          "positive_spin": true
+        },
+        "spin_zero": {
+          "accepted": true,
+          "charge": 0,
+          "spin": 0,
+          "warnings": 0,
+          "initial_charge_after": 0,
+          "parity_ok": false,
+          "positive_spin": false
+        },
+        "wrong_parity": {
+          "accepted": true,
+          "charge": 0,
+          "spin": 2,
+          "warnings": 0,
+          "initial_charge_after": 0,
+          "parity_ok": false,
+          "positive_spin": true
+        },
+        "invalid_range": {
+          "accepted": false,
+          "exception": "ValueError",
+          "warnings": 0
+        }
+      },
+      {
+        "name": "Fluconazole",
+        "charge_class": "neutral",
+        "smiles": "OC(Cn1cncn1)(Cn1cncn1)c1ccc(F)cc1F",
+        "formula": "C13H12F2N6O",
+        "n_atoms": 34,
+        "Z_sum": 158,
+        "reference_charge": 0,
+        "electrons": 158,
+        "nonzero_formal_charges": [],
+        "initial_only": {
+          "accepted": true,
+          "charge": 0,
+          "spin": 1,
+          "warnings": 2,
+          "initial_charge_after": 0,
+          "parity_ok": true,
+          "positive_spin": true
+        },
+        "explicit_singlet": {
+          "accepted": true,
+          "charge": 0,
+          "spin": 1,
+          "warnings": 0,
+          "initial_charge_after": 0,
+          "parity_ok": true,
+          "positive_spin": true
+        },
+        "spin_zero": {
+          "accepted": true,
+          "charge": 0,
+          "spin": 0,
+          "warnings": 0,
+          "initial_charge_after": 0,
+          "parity_ok": false,
+          "positive_spin": false
+        },
+        "wrong_parity": {
+          "accepted": true,
+          "charge": 0,
+          "spin": 2,
+          "warnings": 0,
+          "initial_charge_after": 0,
+          "parity_ok": false,
+          "positive_spin": true
+        },
+        "invalid_range": {
+          "accepted": false,
+          "exception": "ValueError",
+          "warnings": 0
+        }
+      },
+      {
+        "name": "Metronidazole",
+        "charge_class": "neutral",
+        "smiles": "Cc1ncc([N+](=O)[O-])n1CCO",
+        "formula": "C6H9N3O3",
+        "n_atoms": 21,
+        "Z_sum": 90,
+        "reference_charge": 0,
+        "electrons": 90,
+        "nonzero_formal_charges": [
+          [
+            5,
+            1
+          ],
+          [
+            7,
+            -1
+          ]
+        ],
+        "initial_only": {
+          "accepted": true,
+          "charge": 0,
+          "spin": 1,
+          "warnings": 2,
+          "initial_charge_after": 0,
+          "parity_ok": true,
+          "positive_spin": true
+        },
+        "explicit_singlet": {
+          "accepted": true,
+          "charge": 0,
+          "spin": 1,
+          "warnings": 0,
+          "initial_charge_after": 0,
+          "parity_ok": true,
+          "positive_spin": true
+        },
+        "spin_zero": {
+          "accepted": true,
+          "charge": 0,
+          "spin": 0,
+          "warnings": 0,
+          "initial_charge_after": 0,
+          "parity_ok": false,
+          "positive_spin": false
+        },
+        "wrong_parity": {
+          "accepted": true,
+          "charge": 0,
+          "spin": 2,
+          "warnings": 0,
+          "initial_charge_after": 0,
+          "parity_ok": false,
+          "positive_spin": true
+        },
+        "invalid_range": {
+          "accepted": false,
+          "exception": "ValueError",
+          "warnings": 0
+        }
+      },
+      {
+        "name": "Propofol",
+        "charge_class": "neutral",
+        "smiles": "CC(C)c1cccc(C(C)C)c1O",
+        "formula": "C12H18O",
+        "n_atoms": 31,
+        "Z_sum": 98,
+        "reference_charge": 0,
+        "electrons": 98,
+        "nonzero_formal_charges": [],
+        "initial_only": {
+          "accepted": true,
+          "charge": 0,
+          "spin": 1,
+          "warnings": 2,
+          "initial_charge_after": 0,
+          "parity_ok": true,
+          "positive_spin": true
+        },
+        "explicit_singlet": {
+          "accepted": true,
+          "charge": 0,
+          "spin": 1,
+          "warnings": 0,
+          "initial_charge_after": 0,
+          "parity_ok": true,
+          "positive_spin": true
+        },
+        "spin_zero": {
+          "accepted": true,
+          "charge": 0,
+          "spin": 0,
+          "warnings": 0,
+          "initial_charge_after": 0,
+          "parity_ok": false,
+          "positive_spin": false
+        },
+        "wrong_parity": {
+          "accepted": true,
+          "charge": 0,
+          "spin": 2,
+          "warnings": 0,
+          "initial_charge_after": 0,
+          "parity_ok": false,
+          "positive_spin": true
+        },
+        "invalid_range": {
+          "accepted": false,
+          "exception": "ValueError",
+          "warnings": 0
+        }
+      },
+      {
+        "name": "Hydroxyurea",
+        "charge_class": "neutral",
+        "smiles": "NC(=O)NO",
+        "formula": "CH4N2O2",
+        "n_atoms": 9,
+        "Z_sum": 40,
+        "reference_charge": 0,
+        "electrons": 40,
+        "nonzero_formal_charges": [],
+        "initial_only": {
+          "accepted": true,
+          "charge": 0,
+          "spin": 1,
+          "warnings": 2,
+          "initial_charge_after": 0,
+          "parity_ok": true,
+          "positive_spin": true
+        },
+        "explicit_singlet": {
+          "accepted": true,
+          "charge": 0,
+          "spin": 1,
+          "warnings": 0,
+          "initial_charge_after": 0,
+          "parity_ok": true,
+          "positive_spin": true
+        },
+        "spin_zero": {
+          "accepted": true,
+          "charge": 0,
+          "spin": 0,
+          "warnings": 0,
+          "initial_charge_after": 0,
+          "parity_ok": false,
+          "positive_spin": false
+        },
+        "wrong_parity": {
+          "accepted": true,
+          "charge": 0,
+          "spin": 2,
+          "warnings": 0,
+          "initial_charge_after": 0,
+          "parity_ok": false,
+          "positive_spin": true
+        },
+        "invalid_range": {
+          "accepted": false,
+          "exception": "ValueError",
+          "warnings": 0
+        }
+      },
+      {
+        "name": "Aspirin",
+        "charge_class": "-1",
+        "smiles": "CC(=O)Oc1ccccc1C(=O)[O-]",
+        "formula": "C9H7O4-",
+        "n_atoms": 20,
+        "Z_sum": 93,
+        "reference_charge": -1,
+        "electrons": 94,
+        "nonzero_formal_charges": [
+          [
+            12,
+            -1
+          ]
+        ],
+        "initial_only": {
+          "accepted": true,
+          "charge": 0,
+          "spin": 1,
+          "warnings": 2,
+          "initial_charge_after": -1,
+          "parity_ok": false,
+          "positive_spin": true
+        },
+        "explicit_singlet": {
+          "accepted": true,
+          "charge": -1,
+          "spin": 1,
+          "warnings": 0,
+          "initial_charge_after": -1,
+          "parity_ok": true,
+          "positive_spin": true
+        },
+        "spin_zero": {
+          "accepted": true,
+          "charge": -1,
+          "spin": 0,
+          "warnings": 0,
+          "initial_charge_after": -1,
+          "parity_ok": false,
+          "positive_spin": false
+        },
+        "wrong_parity": {
+          "accepted": true,
+          "charge": -1,
+          "spin": 2,
+          "warnings": 0,
+          "initial_charge_after": -1,
+          "parity_ok": false,
+          "positive_spin": true
+        },
+        "invalid_range": {
+          "accepted": false,
+          "exception": "ValueError",
+          "warnings": 0
+        }
+      },
+      {
+        "name": "Ibuprofen",
+        "charge_class": "-1",
+        "smiles": "CC(C)Cc1ccc(C(C)C(=O)[O-])cc1",
+        "formula": "C13H17O2-",
+        "n_atoms": 32,
+        "Z_sum": 111,
+        "reference_charge": -1,
+        "electrons": 112,
+        "nonzero_formal_charges": [
+          [
+            12,
+            -1
+          ]
+        ],
+        "initial_only": {
+          "accepted": true,
+          "charge": 0,
+          "spin": 1,
+          "warnings": 2,
+          "initial_charge_after": -1,
+          "parity_ok": false,
+          "positive_spin": true
+        },
+        "explicit_singlet": {
+          "accepted": true,
+          "charge": -1,
+          "spin": 1,
+          "warnings": 0,
+          "initial_charge_after": -1,
+          "parity_ok": true,
+          "positive_spin": true
+        },
+        "spin_zero": {
+          "accepted": true,
+          "charge": -1,
+          "spin": 0,
+          "warnings": 0,
+          "initial_charge_after": -1,
+          "parity_ok": false,
+          "positive_spin": false
+        },
+        "wrong_parity": {
+          "accepted": true,
+          "charge": -1,
+          "spin": 2,
+          "warnings": 0,
+          "initial_charge_after": -1,
+          "parity_ok": false,
+          "positive_spin": true
+        },
+        "invalid_range": {
+          "accepted": false,
+          "exception": "ValueError",
+          "warnings": 0
+        }
+      },
+      {
+        "name": "Naproxen",
+        "charge_class": "-1",
+        "smiles": "COc1ccc2cc([C@H](C)C(=O)[O-])ccc2c1",
+        "formula": "C14H13O3-",
+        "n_atoms": 30,
+        "Z_sum": 121,
+        "reference_charge": -1,
+        "electrons": 122,
+        "nonzero_formal_charges": [
+          [
+            12,
+            -1
+          ]
+        ],
+        "initial_only": {
+          "accepted": true,
+          "charge": 0,
+          "spin": 1,
+          "warnings": 2,
+          "initial_charge_after": -1,
+          "parity_ok": false,
+          "positive_spin": true
+        },
+        "explicit_singlet": {
+          "accepted": true,
+          "charge": -1,
+          "spin": 1,
+          "warnings": 0,
+          "initial_charge_after": -1,
+          "parity_ok": true,
+          "positive_spin": true
+        },
+        "spin_zero": {
+          "accepted": true,
+          "charge": -1,
+          "spin": 0,
+          "warnings": 0,
+          "initial_charge_after": -1,
+          "parity_ok": false,
+          "positive_spin": false
+        },
+        "wrong_parity": {
+          "accepted": true,
+          "charge": -1,
+          "spin": 2,
+          "warnings": 0,
+          "initial_charge_after": -1,
+          "parity_ok": false,
+          "positive_spin": true
+        },
+        "invalid_range": {
+          "accepted": false,
+          "exception": "ValueError",
+          "warnings": 0
+        }
+      },
+      {
+        "name": "Diclofenac",
+        "charge_class": "-1",
+        "smiles": "O=C([O-])Cc1ccccc1Nc1c(Cl)cccc1Cl",
+        "formula": "C14H10Cl2NO2-",
+        "n_atoms": 29,
+        "Z_sum": 151,
+        "reference_charge": -1,
+        "electrons": 152,
+        "nonzero_formal_charges": [
+          [
+            2,
+            -1
+          ]
+        ],
+        "initial_only": {
+          "accepted": true,
+          "charge": 0,
+          "spin": 1,
+          "warnings": 2,
+          "initial_charge_after": -1,
+          "parity_ok": false,
+          "positive_spin": true
+        },
+        "explicit_singlet": {
+          "accepted": true,
+          "charge": -1,
+          "spin": 1,
+          "warnings": 0,
+          "initial_charge_after": -1,
+          "parity_ok": true,
+          "positive_spin": true
+        },
+        "spin_zero": {
+          "accepted": true,
+          "charge": -1,
+          "spin": 0,
+          "warnings": 0,
+          "initial_charge_after": -1,
+          "parity_ok": false,
+          "positive_spin": false
+        },
+        "wrong_parity": {
+          "accepted": true,
+          "charge": -1,
+          "spin": 2,
+          "warnings": 0,
+          "initial_charge_after": -1,
+          "parity_ok": false,
+          "positive_spin": true
+        },
+        "invalid_range": {
+          "accepted": false,
+          "exception": "ValueError",
+          "warnings": 0
+        }
+      },
+      {
+        "name": "Ketoprofen",
+        "charge_class": "-1",
+        "smiles": "CC(C(=O)[O-])c1cccc(C(=O)c2ccccc2)c1",
+        "formula": "C16H13O3-",
+        "n_atoms": 32,
+        "Z_sum": 133,
+        "reference_charge": -1,
+        "electrons": 134,
+        "nonzero_formal_charges": [
+          [
+            4,
+            -1
+          ]
+        ],
+        "initial_only": {
+          "accepted": true,
+          "charge": 0,
+          "spin": 1,
+          "warnings": 2,
+          "initial_charge_after": -1,
+          "parity_ok": false,
+          "positive_spin": true
+        },
+        "explicit_singlet": {
+          "accepted": true,
+          "charge": -1,
+          "spin": 1,
+          "warnings": 0,
+          "initial_charge_after": -1,
+          "parity_ok": true,
+          "positive_spin": true
+        },
+        "spin_zero": {
+          "accepted": true,
+          "charge": -1,
+          "spin": 0,
+          "warnings": 0,
+          "initial_charge_after": -1,
+          "parity_ok": false,
+          "positive_spin": false
+        },
+        "wrong_parity": {
+          "accepted": true,
+          "charge": -1,
+          "spin": 2,
+          "warnings": 0,
+          "initial_charge_after": -1,
+          "parity_ok": false,
+          "positive_spin": true
+        },
+        "invalid_range": {
+          "accepted": false,
+          "exception": "ValueError",
+          "warnings": 0
+        }
+      },
+      {
+        "name": "Flurbiprofen",
+        "charge_class": "-1",
+        "smiles": "CC(C(=O)[O-])c1ccc(-c2ccccc2)c(F)c1",
+        "formula": "C15H12FO2-",
+        "n_atoms": 30,
+        "Z_sum": 127,
+        "reference_charge": -1,
+        "electrons": 128,
+        "nonzero_formal_charges": [
+          [
+            4,
+            -1
+          ]
+        ],
+        "initial_only": {
+          "accepted": true,
+          "charge": 0,
+          "spin": 1,
+          "warnings": 2,
+          "initial_charge_after": -1,
+          "parity_ok": false,
+          "positive_spin": true
+        },
+        "explicit_singlet": {
+          "accepted": true,
+          "charge": -1,
+          "spin": 1,
+          "warnings": 0,
+          "initial_charge_after": -1,
+          "parity_ok": true,
+          "positive_spin": true
+        },
+        "spin_zero": {
+          "accepted": true,
+          "charge": -1,
+          "spin": 0,
+          "warnings": 0,
+          "initial_charge_after": -1,
+          "parity_ok": false,
+          "positive_spin": false
+        },
+        "wrong_parity": {
+          "accepted": true,
+          "charge": -1,
+          "spin": 2,
+          "warnings": 0,
+          "initial_charge_after": -1,
+          "parity_ok": false,
+          "positive_spin": true
+        },
+        "invalid_range": {
+          "accepted": false,
+          "exception": "ValueError",
+          "warnings": 0
+        }
+      },
+      {
+        "name": "Valproate",
+        "charge_class": "-1",
+        "smiles": "CCCC(CCC)C(=O)[O-]",
+        "formula": "C8H15O2-",
+        "n_atoms": 25,
+        "Z_sum": 79,
+        "reference_charge": -1,
+        "electrons": 80,
+        "nonzero_formal_charges": [
+          [
+            9,
+            -1
+          ]
+        ],
+        "initial_only": {
+          "accepted": true,
+          "charge": 0,
+          "spin": 1,
+          "warnings": 2,
+          "initial_charge_after": -1,
+          "parity_ok": false,
+          "positive_spin": true
+        },
+        "explicit_singlet": {
+          "accepted": true,
+          "charge": -1,
+          "spin": 1,
+          "warnings": 0,
+          "initial_charge_after": -1,
+          "parity_ok": true,
+          "positive_spin": true
+        },
+        "spin_zero": {
+          "accepted": true,
+          "charge": -1,
+          "spin": 0,
+          "warnings": 0,
+          "initial_charge_after": -1,
+          "parity_ok": false,
+          "positive_spin": false
+        },
+        "wrong_parity": {
+          "accepted": true,
+          "charge": -1,
+          "spin": 2,
+          "warnings": 0,
+          "initial_charge_after": -1,
+          "parity_ok": false,
+          "positive_spin": true
+        },
+        "invalid_range": {
+          "accepted": false,
+          "exception": "ValueError",
+          "warnings": 0
+        }
+      },
+      {
+        "name": "Probenecid",
+        "charge_class": "-1",
+        "smiles": "CCCN(CCC)S(=O)(=O)c1ccc(C(=O)[O-])cc1",
+        "formula": "C13H18NO4S-",
+        "n_atoms": 37,
+        "Z_sum": 151,
+        "reference_charge": -1,
+        "electrons": 152,
+        "nonzero_formal_charges": [
+          [
+            16,
+            -1
+          ]
+        ],
+        "initial_only": {
+          "accepted": true,
+          "charge": 0,
+          "spin": 1,
+          "warnings": 2,
+          "initial_charge_after": -1,
+          "parity_ok": false,
+          "positive_spin": true
+        },
+        "explicit_singlet": {
+          "accepted": true,
+          "charge": -1,
+          "spin": 1,
+          "warnings": 0,
+          "initial_charge_after": -1,
+          "parity_ok": true,
+          "positive_spin": true
+        },
+        "spin_zero": {
+          "accepted": true,
+          "charge": -1,
+          "spin": 0,
+          "warnings": 0,
+          "initial_charge_after": -1,
+          "parity_ok": false,
+          "positive_spin": false
+        },
+        "wrong_parity": {
+          "accepted": true,
+          "charge": -1,
+          "spin": 2,
+          "warnings": 0,
+          "initial_charge_after": -1,
+          "parity_ok": false,
+          "positive_spin": true
+        },
+        "invalid_range": {
+          "accepted": false,
+          "exception": "ValueError",
+          "warnings": 0
+        }
+      },
+      {
+        "name": "Fenoprofen",
+        "charge_class": "-1",
+        "smiles": "CC(C(=O)[O-])c1cccc(Oc2ccccc2)c1",
+        "formula": "C15H13O3-",
+        "n_atoms": 31,
+        "Z_sum": 127,
+        "reference_charge": -1,
+        "electrons": 128,
+        "nonzero_formal_charges": [
+          [
+            4,
+            -1
+          ]
+        ],
+        "initial_only": {
+          "accepted": true,
+          "charge": 0,
+          "spin": 1,
+          "warnings": 2,
+          "initial_charge_after": -1,
+          "parity_ok": false,
+          "positive_spin": true
+        },
+        "explicit_singlet": {
+          "accepted": true,
+          "charge": -1,
+          "spin": 1,
+          "warnings": 0,
+          "initial_charge_after": -1,
+          "parity_ok": true,
+          "positive_spin": true
+        },
+        "spin_zero": {
+          "accepted": true,
+          "charge": -1,
+          "spin": 0,
+          "warnings": 0,
+          "initial_charge_after": -1,
+          "parity_ok": false,
+          "positive_spin": false
+        },
+        "wrong_parity": {
+          "accepted": true,
+          "charge": -1,
+          "spin": 2,
+          "warnings": 0,
+          "initial_charge_after": -1,
+          "parity_ok": false,
+          "positive_spin": true
+        },
+        "invalid_range": {
+          "accepted": false,
+          "exception": "ValueError",
+          "warnings": 0
+        }
+      },
+      {
+        "name": "Gemfibrozil",
+        "charge_class": "-1",
+        "smiles": "Cc1ccc(C)c(OCCCC(C)(C)C(=O)[O-])c1",
+        "formula": "C15H21O3-",
+        "n_atoms": 39,
+        "Z_sum": 135,
+        "reference_charge": -1,
+        "electrons": 136,
+        "nonzero_formal_charges": [
+          [
+            16,
+            -1
+          ]
+        ],
+        "initial_only": {
+          "accepted": true,
+          "charge": 0,
+          "spin": 1,
+          "warnings": 2,
+          "initial_charge_after": -1,
+          "parity_ok": false,
+          "positive_spin": true
+        },
+        "explicit_singlet": {
+          "accepted": true,
+          "charge": -1,
+          "spin": 1,
+          "warnings": 0,
+          "initial_charge_after": -1,
+          "parity_ok": true,
+          "positive_spin": true
+        },
+        "spin_zero": {
+          "accepted": true,
+          "charge": -1,
+          "spin": 0,
+          "warnings": 0,
+          "initial_charge_after": -1,
+          "parity_ok": false,
+          "positive_spin": false
+        },
+        "wrong_parity": {
+          "accepted": true,
+          "charge": -1,
+          "spin": 2,
+          "warnings": 0,
+          "initial_charge_after": -1,
+          "parity_ok": false,
+          "positive_spin": true
+        },
+        "invalid_range": {
+          "accepted": false,
+          "exception": "ValueError",
+          "warnings": 0
+        }
+      },
+      {
+        "name": "Mefenamic acid",
+        "charge_class": "-1",
+        "smiles": "Cc1cccc(Nc2ccccc2C(=O)[O-])c1C",
+        "formula": "C15H14NO2-",
+        "n_atoms": 32,
+        "Z_sum": 127,
+        "reference_charge": -1,
+        "electrons": 128,
+        "nonzero_formal_charges": [
+          [
+            15,
+            -1
+          ]
+        ],
+        "initial_only": {
+          "accepted": true,
+          "charge": 0,
+          "spin": 1,
+          "warnings": 2,
+          "initial_charge_after": -1,
+          "parity_ok": false,
+          "positive_spin": true
+        },
+        "explicit_singlet": {
+          "accepted": true,
+          "charge": -1,
+          "spin": 1,
+          "warnings": 0,
+          "initial_charge_after": -1,
+          "parity_ok": true,
+          "positive_spin": true
+        },
+        "spin_zero": {
+          "accepted": true,
+          "charge": -1,
+          "spin": 0,
+          "warnings": 0,
+          "initial_charge_after": -1,
+          "parity_ok": false,
+          "positive_spin": false
+        },
+        "wrong_parity": {
+          "accepted": true,
+          "charge": -1,
+          "spin": 2,
+          "warnings": 0,
+          "initial_charge_after": -1,
+          "parity_ok": false,
+          "positive_spin": true
+        },
+        "invalid_range": {
+          "accepted": false,
+          "exception": "ValueError",
+          "warnings": 0
+        }
+      },
+      {
+        "name": "Tolmetin",
+        "charge_class": "-1",
+        "smiles": "Cn1c(CC(=O)[O-])ccc1C(=O)c1ccc(C)cc1",
+        "formula": "C15H14NO3-",
+        "n_atoms": 33,
+        "Z_sum": 135,
+        "reference_charge": -1,
+        "electrons": 136,
+        "nonzero_formal_charges": [
+          [
+            6,
+            -1
+          ]
+        ],
+        "initial_only": {
+          "accepted": true,
+          "charge": 0,
+          "spin": 1,
+          "warnings": 2,
+          "initial_charge_after": -1,
+          "parity_ok": false,
+          "positive_spin": true
+        },
+        "explicit_singlet": {
+          "accepted": true,
+          "charge": -1,
+          "spin": 1,
+          "warnings": 0,
+          "initial_charge_after": -1,
+          "parity_ok": true,
+          "positive_spin": true
+        },
+        "spin_zero": {
+          "accepted": true,
+          "charge": -1,
+          "spin": 0,
+          "warnings": 0,
+          "initial_charge_after": -1,
+          "parity_ok": false,
+          "positive_spin": false
+        },
+        "wrong_parity": {
+          "accepted": true,
+          "charge": -1,
+          "spin": 2,
+          "warnings": 0,
+          "initial_charge_after": -1,
+          "parity_ok": false,
+          "positive_spin": true
+        },
+        "invalid_range": {
+          "accepted": false,
+          "exception": "ValueError",
+          "warnings": 0
+        }
+      },
+      {
+        "name": "Lidocaine",
+        "charge_class": "+1",
+        "smiles": "CC[NH+](CC)CC(=O)Nc1c(C)cccc1C",
+        "formula": "C14H23N2O+",
+        "n_atoms": 40,
+        "Z_sum": 129,
+        "reference_charge": 1,
+        "electrons": 128,
+        "nonzero_formal_charges": [
+          [
+            2,
+            1
+          ]
+        ],
+        "initial_only": {
+          "accepted": true,
+          "charge": 0,
+          "spin": 1,
+          "warnings": 2,
+          "initial_charge_after": 1,
+          "parity_ok": false,
+          "positive_spin": true
+        },
+        "explicit_singlet": {
+          "accepted": true,
+          "charge": 1,
+          "spin": 1,
+          "warnings": 0,
+          "initial_charge_after": 1,
+          "parity_ok": true,
+          "positive_spin": true
+        },
+        "spin_zero": {
+          "accepted": true,
+          "charge": 1,
+          "spin": 0,
+          "warnings": 0,
+          "initial_charge_after": 1,
+          "parity_ok": false,
+          "positive_spin": false
+        },
+        "wrong_parity": {
+          "accepted": true,
+          "charge": 1,
+          "spin": 2,
+          "warnings": 0,
+          "initial_charge_after": 1,
+          "parity_ok": false,
+          "positive_spin": true
+        },
+        "invalid_range": {
+          "accepted": false,
+          "exception": "ValueError",
+          "warnings": 0
+        }
+      },
+      {
+        "name": "Propranolol",
+        "charge_class": "+1",
+        "smiles": "CC(C)[NH2+]CC(O)COc1cccc2ccccc12",
+        "formula": "C16H22NO2+",
+        "n_atoms": 41,
+        "Z_sum": 141,
+        "reference_charge": 1,
+        "electrons": 140,
+        "nonzero_formal_charges": [
+          [
+            3,
+            1
+          ]
+        ],
+        "initial_only": {
+          "accepted": true,
+          "charge": 0,
+          "spin": 1,
+          "warnings": 2,
+          "initial_charge_after": 1,
+          "parity_ok": false,
+          "positive_spin": true
+        },
+        "explicit_singlet": {
+          "accepted": true,
+          "charge": 1,
+          "spin": 1,
+          "warnings": 0,
+          "initial_charge_after": 1,
+          "parity_ok": true,
+          "positive_spin": true
+        },
+        "spin_zero": {
+          "accepted": true,
+          "charge": 1,
+          "spin": 0,
+          "warnings": 0,
+          "initial_charge_after": 1,
+          "parity_ok": false,
+          "positive_spin": false
+        },
+        "wrong_parity": {
+          "accepted": true,
+          "charge": 1,
+          "spin": 2,
+          "warnings": 0,
+          "initial_charge_after": 1,
+          "parity_ok": false,
+          "positive_spin": true
+        },
+        "invalid_range": {
+          "accepted": false,
+          "exception": "ValueError",
+          "warnings": 0
+        }
+      },
+      {
+        "name": "Metoprolol",
+        "charge_class": "+1",
+        "smiles": "COCCc1ccc(OCC(O)C[NH2+]C(C)C)cc1",
+        "formula": "C15H26NO3+",
+        "n_atoms": 45,
+        "Z_sum": 147,
+        "reference_charge": 1,
+        "electrons": 146,
+        "nonzero_formal_charges": [
+          [
+            13,
+            1
+          ]
+        ],
+        "initial_only": {
+          "accepted": true,
+          "charge": 0,
+          "spin": 1,
+          "warnings": 2,
+          "initial_charge_after": 1,
+          "parity_ok": false,
+          "positive_spin": true
+        },
+        "explicit_singlet": {
+          "accepted": true,
+          "charge": 1,
+          "spin": 1,
+          "warnings": 0,
+          "initial_charge_after": 1,
+          "parity_ok": true,
+          "positive_spin": true
+        },
+        "spin_zero": {
+          "accepted": true,
+          "charge": 1,
+          "spin": 0,
+          "warnings": 0,
+          "initial_charge_after": 1,
+          "parity_ok": false,
+          "positive_spin": false
+        },
+        "wrong_parity": {
+          "accepted": true,
+          "charge": 1,
+          "spin": 2,
+          "warnings": 0,
+          "initial_charge_after": 1,
+          "parity_ok": false,
+          "positive_spin": true
+        },
+        "invalid_range": {
+          "accepted": false,
+          "exception": "ValueError",
+          "warnings": 0
+        }
+      },
+      {
+        "name": "Atenolol",
+        "charge_class": "+1",
+        "smiles": "CC(C)[NH2+]CC(O)COc1ccc(CC(N)=O)cc1",
+        "formula": "C14H23N2O3+",
+        "n_atoms": 42,
+        "Z_sum": 145,
+        "reference_charge": 1,
+        "electrons": 144,
+        "nonzero_formal_charges": [
+          [
+            3,
+            1
+          ]
+        ],
+        "initial_only": {
+          "accepted": true,
+          "charge": 0,
+          "spin": 1,
+          "warnings": 2,
+          "initial_charge_after": 1,
+          "parity_ok": false,
+          "positive_spin": true
+        },
+        "explicit_singlet": {
+          "accepted": true,
+          "charge": 1,
+          "spin": 1,
+          "warnings": 0,
+          "initial_charge_after": 1,
+          "parity_ok": true,
+          "positive_spin": true
+        },
+        "spin_zero": {
+          "accepted": true,
+          "charge": 1,
+          "spin": 0,
+          "warnings": 0,
+          "initial_charge_after": 1,
+          "parity_ok": false,
+          "positive_spin": false
+        },
+        "wrong_parity": {
+          "accepted": true,
+          "charge": 1,
+          "spin": 2,
+          "warnings": 0,
+          "initial_charge_after": 1,
+          "parity_ok": false,
+          "positive_spin": true
+        },
+        "invalid_range": {
+          "accepted": false,
+          "exception": "ValueError",
+          "warnings": 0
+        }
+      },
+      {
+        "name": "Diphenhydramine",
+        "charge_class": "+1",
+        "smiles": "C[NH+](C)CCOC(c1ccccc1)c1ccccc1",
+        "formula": "C17H22NO+",
+        "n_atoms": 41,
+        "Z_sum": 139,
+        "reference_charge": 1,
+        "electrons": 138,
+        "nonzero_formal_charges": [
+          [
+            1,
+            1
+          ]
+        ],
+        "initial_only": {
+          "accepted": true,
+          "charge": 0,
+          "spin": 1,
+          "warnings": 2,
+          "initial_charge_after": 1,
+          "parity_ok": false,
+          "positive_spin": true
+        },
+        "explicit_singlet": {
+          "accepted": true,
+          "charge": 1,
+          "spin": 1,
+          "warnings": 0,
+          "initial_charge_after": 1,
+          "parity_ok": true,
+          "positive_spin": true
+        },
+        "spin_zero": {
+          "accepted": true,
+          "charge": 1,
+          "spin": 0,
+          "warnings": 0,
+          "initial_charge_after": 1,
+          "parity_ok": false,
+          "positive_spin": false
+        },
+        "wrong_parity": {
+          "accepted": true,
+          "charge": 1,
+          "spin": 2,
+          "warnings": 0,
+          "initial_charge_after": 1,
+          "parity_ok": false,
+          "positive_spin": true
+        },
+        "invalid_range": {
+          "accepted": false,
+          "exception": "ValueError",
+          "warnings": 0
+        }
+      },
+      {
+        "name": "Fluoxetine",
+        "charge_class": "+1",
+        "smiles": "C[NH2+]CCC(Oc1ccc(C(F)(F)F)cc1)c1ccccc1",
+        "formula": "C17H19F3NO+",
+        "n_atoms": 41,
+        "Z_sum": 163,
+        "reference_charge": 1,
+        "electrons": 162,
+        "nonzero_formal_charges": [
+          [
+            1,
+            1
+          ]
+        ],
+        "initial_only": {
+          "accepted": true,
+          "charge": 0,
+          "spin": 1,
+          "warnings": 2,
+          "initial_charge_after": 1,
+          "parity_ok": false,
+          "positive_spin": true
+        },
+        "explicit_singlet": {
+          "accepted": true,
+          "charge": 1,
+          "spin": 1,
+          "warnings": 0,
+          "initial_charge_after": 1,
+          "parity_ok": true,
+          "positive_spin": true
+        },
+        "spin_zero": {
+          "accepted": true,
+          "charge": 1,
+          "spin": 0,
+          "warnings": 0,
+          "initial_charge_after": 1,
+          "parity_ok": false,
+          "positive_spin": false
+        },
+        "wrong_parity": {
+          "accepted": true,
+          "charge": 1,
+          "spin": 2,
+          "warnings": 0,
+          "initial_charge_after": 1,
+          "parity_ok": false,
+          "positive_spin": true
+        },
+        "invalid_range": {
+          "accepted": false,
+          "exception": "ValueError",
+          "warnings": 0
+        }
+      },
+      {
+        "name": "Sertraline",
+        "charge_class": "+1",
+        "smiles": "C[NH2+]C1CCC(c2ccc(Cl)c(Cl)c2)c2ccccc21",
+        "formula": "C17H18Cl2N+",
+        "n_atoms": 38,
+        "Z_sum": 161,
+        "reference_charge": 1,
+        "electrons": 160,
+        "nonzero_formal_charges": [
+          [
+            1,
+            1
+          ]
+        ],
+        "initial_only": {
+          "accepted": true,
+          "charge": 0,
+          "spin": 1,
+          "warnings": 2,
+          "initial_charge_after": 1,
+          "parity_ok": false,
+          "positive_spin": true
+        },
+        "explicit_singlet": {
+          "accepted": true,
+          "charge": 1,
+          "spin": 1,
+          "warnings": 0,
+          "initial_charge_after": 1,
+          "parity_ok": true,
+          "positive_spin": true
+        },
+        "spin_zero": {
+          "accepted": true,
+          "charge": 1,
+          "spin": 0,
+          "warnings": 0,
+          "initial_charge_after": 1,
+          "parity_ok": false,
+          "positive_spin": false
+        },
+        "wrong_parity": {
+          "accepted": true,
+          "charge": 1,
+          "spin": 2,
+          "warnings": 0,
+          "initial_charge_after": 1,
+          "parity_ok": false,
+          "positive_spin": true
+        },
+        "invalid_range": {
+          "accepted": false,
+          "exception": "ValueError",
+          "warnings": 0
+        }
+      },
+      {
+        "name": "Venlafaxine",
+        "charge_class": "+1",
+        "smiles": "COc1ccc(C(C[NH+](C)C)C2(O)CCCCC2)cc1",
+        "formula": "C17H28NO2+",
+        "n_atoms": 48,
+        "Z_sum": 153,
+        "reference_charge": 1,
+        "electrons": 152,
+        "nonzero_formal_charges": [
+          [
+            8,
+            1
+          ]
+        ],
+        "initial_only": {
+          "accepted": true,
+          "charge": 0,
+          "spin": 1,
+          "warnings": 2,
+          "initial_charge_after": 1,
+          "parity_ok": false,
+          "positive_spin": true
+        },
+        "explicit_singlet": {
+          "accepted": true,
+          "charge": 1,
+          "spin": 1,
+          "warnings": 0,
+          "initial_charge_after": 1,
+          "parity_ok": true,
+          "positive_spin": true
+        },
+        "spin_zero": {
+          "accepted": true,
+          "charge": 1,
+          "spin": 0,
+          "warnings": 0,
+          "initial_charge_after": 1,
+          "parity_ok": false,
+          "positive_spin": false
+        },
+        "wrong_parity": {
+          "accepted": true,
+          "charge": 1,
+          "spin": 2,
+          "warnings": 0,
+          "initial_charge_after": 1,
+          "parity_ok": false,
+          "positive_spin": true
+        },
+        "invalid_range": {
+          "accepted": false,
+          "exception": "ValueError",
+          "warnings": 0
+        }
+      },
+      {
+        "name": "Amitriptyline",
+        "charge_class": "+1",
+        "smiles": "C[NH+](C)CCC=C1c2ccccc2CCc2ccccc21",
+        "formula": "C20H24N+",
+        "n_atoms": 45,
+        "Z_sum": 151,
+        "reference_charge": 1,
+        "electrons": 150,
+        "nonzero_formal_charges": [
+          [
+            1,
+            1
+          ]
+        ],
+        "initial_only": {
+          "accepted": true,
+          "charge": 0,
+          "spin": 1,
+          "warnings": 2,
+          "initial_charge_after": 1,
+          "parity_ok": false,
+          "positive_spin": true
+        },
+        "explicit_singlet": {
+          "accepted": true,
+          "charge": 1,
+          "spin": 1,
+          "warnings": 0,
+          "initial_charge_after": 1,
+          "parity_ok": true,
+          "positive_spin": true
+        },
+        "spin_zero": {
+          "accepted": true,
+          "charge": 1,
+          "spin": 0,
+          "warnings": 0,
+          "initial_charge_after": 1,
+          "parity_ok": false,
+          "positive_spin": false
+        },
+        "wrong_parity": {
+          "accepted": true,
+          "charge": 1,
+          "spin": 2,
+          "warnings": 0,
+          "initial_charge_after": 1,
+          "parity_ok": false,
+          "positive_spin": true
+        },
+        "invalid_range": {
+          "accepted": false,
+          "exception": "ValueError",
+          "warnings": 0
+        }
+      },
+      {
+        "name": "Dextroamphetamine",
+        "charge_class": "+1",
+        "smiles": "C[C@@H](Cc1ccccc1)[NH3+]",
+        "formula": "C9H14N+",
+        "n_atoms": 24,
+        "Z_sum": 75,
+        "reference_charge": 1,
+        "electrons": 74,
+        "nonzero_formal_charges": [
+          [
+            9,
+            1
+          ]
+        ],
+        "initial_only": {
+          "accepted": true,
+          "charge": 0,
+          "spin": 1,
+          "warnings": 2,
+          "initial_charge_after": 1,
+          "parity_ok": false,
+          "positive_spin": true
+        },
+        "explicit_singlet": {
+          "accepted": true,
+          "charge": 1,
+          "spin": 1,
+          "warnings": 0,
+          "initial_charge_after": 1,
+          "parity_ok": true,
+          "positive_spin": true
+        },
+        "spin_zero": {
+          "accepted": true,
+          "charge": 1,
+          "spin": 0,
+          "warnings": 0,
+          "initial_charge_after": 1,
+          "parity_ok": false,
+          "positive_spin": false
+        },
+        "wrong_parity": {
+          "accepted": true,
+          "charge": 1,
+          "spin": 2,
+          "warnings": 0,
+          "initial_charge_after": 1,
+          "parity_ok": false,
+          "positive_spin": true
+        },
+        "invalid_range": {
+          "accepted": false,
+          "exception": "ValueError",
+          "warnings": 0
+        }
+      },
+      {
+        "name": "Phenylephrine",
+        "charge_class": "+1",
+        "smiles": "C[NH2+]CC(O)c1cccc(O)c1",
+        "formula": "C9H14NO2+",
+        "n_atoms": 26,
+        "Z_sum": 91,
+        "reference_charge": 1,
+        "electrons": 90,
+        "nonzero_formal_charges": [
+          [
+            1,
+            1
+          ]
+        ],
+        "initial_only": {
+          "accepted": true,
+          "charge": 0,
+          "spin": 1,
+          "warnings": 2,
+          "initial_charge_after": 1,
+          "parity_ok": false,
+          "positive_spin": true
+        },
+        "explicit_singlet": {
+          "accepted": true,
+          "charge": 1,
+          "spin": 1,
+          "warnings": 0,
+          "initial_charge_after": 1,
+          "parity_ok": true,
+          "positive_spin": true
+        },
+        "spin_zero": {
+          "accepted": true,
+          "charge": 1,
+          "spin": 0,
+          "warnings": 0,
+          "initial_charge_after": 1,
+          "parity_ok": false,
+          "positive_spin": false
+        },
+        "wrong_parity": {
+          "accepted": true,
+          "charge": 1,
+          "spin": 2,
+          "warnings": 0,
+          "initial_charge_after": 1,
+          "parity_ok": false,
+          "positive_spin": true
+        },
+        "invalid_range": {
+          "accepted": false,
+          "exception": "ValueError",
+          "warnings": 0
+        }
+      },
+      {
+        "name": "Methylphenidate",
+        "charge_class": "+1",
+        "smiles": "COC(=O)C(c1ccccc1)C1CCCC[NH2+]1",
+        "formula": "C14H20NO2+",
+        "n_atoms": 37,
+        "Z_sum": 127,
+        "reference_charge": 1,
+        "electrons": 126,
+        "nonzero_formal_charges": [
+          [
+            16,
+            1
+          ]
+        ],
+        "initial_only": {
+          "accepted": true,
+          "charge": 0,
+          "spin": 1,
+          "warnings": 2,
+          "initial_charge_after": 1,
+          "parity_ok": false,
+          "positive_spin": true
+        },
+        "explicit_singlet": {
+          "accepted": true,
+          "charge": 1,
+          "spin": 1,
+          "warnings": 0,
+          "initial_charge_after": 1,
+          "parity_ok": true,
+          "positive_spin": true
+        },
+        "spin_zero": {
+          "accepted": true,
+          "charge": 1,
+          "spin": 0,
+          "warnings": 0,
+          "initial_charge_after": 1,
+          "parity_ok": false,
+          "positive_spin": false
+        },
+        "wrong_parity": {
+          "accepted": true,
+          "charge": 1,
+          "spin": 2,
+          "warnings": 0,
+          "initial_charge_after": 1,
+          "parity_ok": false,
+          "positive_spin": true
+        },
+        "invalid_range": {
+          "accepted": false,
+          "exception": "ValueError",
+          "warnings": 0
+        }
+      },
+      {
+        "name": "Azelaic acid",
+        "charge_class": "-2",
+        "smiles": "O=C([O-])CCCCCCCC(=O)[O-]",
+        "formula": "C9H14O4-2",
+        "n_atoms": 27,
+        "Z_sum": 100,
+        "reference_charge": -2,
+        "electrons": 102,
+        "nonzero_formal_charges": [
+          [
+            2,
+            -1
+          ],
+          [
+            12,
+            -1
+          ]
+        ],
+        "initial_only": {
+          "accepted": true,
+          "charge": 0,
+          "spin": 1,
+          "warnings": 2,
+          "initial_charge_after": -2,
+          "parity_ok": true,
+          "positive_spin": true
+        },
+        "explicit_singlet": {
+          "accepted": true,
+          "charge": -2,
+          "spin": 1,
+          "warnings": 0,
+          "initial_charge_after": -2,
+          "parity_ok": true,
+          "positive_spin": true
+        },
+        "spin_zero": {
+          "accepted": true,
+          "charge": -2,
+          "spin": 0,
+          "warnings": 0,
+          "initial_charge_after": -2,
+          "parity_ok": false,
+          "positive_spin": false
+        },
+        "wrong_parity": {
+          "accepted": true,
+          "charge": -2,
+          "spin": 2,
+          "warnings": 0,
+          "initial_charge_after": -2,
+          "parity_ok": false,
+          "positive_spin": true
+        },
+        "invalid_range": {
+          "accepted": false,
+          "exception": "ValueError",
+          "warnings": 0
+        }
+      },
+      {
+        "name": "Succimer",
+        "charge_class": "-2",
+        "smiles": "O=C([O-])C(S)C(S)C(=O)[O-]",
+        "formula": "C4H4O4S2-2",
+        "n_atoms": 14,
+        "Z_sum": 92,
+        "reference_charge": -2,
+        "electrons": 94,
+        "nonzero_formal_charges": [
+          [
+            2,
+            -1
+          ],
+          [
+            9,
+            -1
+          ]
+        ],
+        "initial_only": {
+          "accepted": true,
+          "charge": 0,
+          "spin": 1,
+          "warnings": 2,
+          "initial_charge_after": -2,
+          "parity_ok": true,
+          "positive_spin": true
+        },
+        "explicit_singlet": {
+          "accepted": true,
+          "charge": -2,
+          "spin": 1,
+          "warnings": 0,
+          "initial_charge_after": -2,
+          "parity_ok": true,
+          "positive_spin": true
+        },
+        "spin_zero": {
+          "accepted": true,
+          "charge": -2,
+          "spin": 0,
+          "warnings": 0,
+          "initial_charge_after": -2,
+          "parity_ok": false,
+          "positive_spin": false
+        },
+        "wrong_parity": {
+          "accepted": true,
+          "charge": -2,
+          "spin": 2,
+          "warnings": 0,
+          "initial_charge_after": -2,
+          "parity_ok": false,
+          "positive_spin": true
+        },
+        "invalid_range": {
+          "accepted": false,
+          "exception": "ValueError",
+          "warnings": 0
+        }
+      },
+      {
+        "name": "Fosfomycin",
+        "charge_class": "-2",
+        "smiles": "CC1OC1P(=O)([O-])[O-]",
+        "formula": "C3H5O4P-2",
+        "n_atoms": 13,
+        "Z_sum": 70,
+        "reference_charge": -2,
+        "electrons": 72,
+        "nonzero_formal_charges": [
+          [
+            6,
+            -1
+          ],
+          [
+            7,
+            -1
+          ]
+        ],
+        "initial_only": {
+          "accepted": true,
+          "charge": 0,
+          "spin": 1,
+          "warnings": 2,
+          "initial_charge_after": -2,
+          "parity_ok": true,
+          "positive_spin": true
+        },
+        "explicit_singlet": {
+          "accepted": true,
+          "charge": -2,
+          "spin": 1,
+          "warnings": 0,
+          "initial_charge_after": -2,
+          "parity_ok": true,
+          "positive_spin": true
+        },
+        "spin_zero": {
+          "accepted": true,
+          "charge": -2,
+          "spin": 0,
+          "warnings": 0,
+          "initial_charge_after": -2,
+          "parity_ok": false,
+          "positive_spin": false
+        },
+        "wrong_parity": {
+          "accepted": true,
+          "charge": -2,
+          "spin": 2,
+          "warnings": 0,
+          "initial_charge_after": -2,
+          "parity_ok": false,
+          "positive_spin": true
+        },
+        "invalid_range": {
+          "accepted": false,
+          "exception": "ValueError",
+          "warnings": 0
+        }
+      },
+      {
+        "name": "Cromolyn",
+        "charge_class": "-2",
+        "smiles": "O=C([O-])c1cc(=O)c2c(OCC(O)COc3cccc4oc(C(=O)[O-])cc(=O)c34)cccc2o1",
+        "formula": "C23H14O11-2",
+        "n_atoms": 48,
+        "Z_sum": 240,
+        "reference_charge": -2,
+        "electrons": 242,
+        "nonzero_formal_charges": [
+          [
+            2,
+            -1
+          ],
+          [
+            24,
+            -1
+          ]
+        ],
+        "initial_only": {
+          "accepted": true,
+          "charge": 0,
+          "spin": 1,
+          "warnings": 2,
+          "initial_charge_after": -2,
+          "parity_ok": true,
+          "positive_spin": true
+        },
+        "explicit_singlet": {
+          "accepted": true,
+          "charge": -2,
+          "spin": 1,
+          "warnings": 0,
+          "initial_charge_after": -2,
+          "parity_ok": true,
+          "positive_spin": true
+        },
+        "spin_zero": {
+          "accepted": true,
+          "charge": -2,
+          "spin": 0,
+          "warnings": 0,
+          "initial_charge_after": -2,
+          "parity_ok": false,
+          "positive_spin": false
+        },
+        "wrong_parity": {
+          "accepted": true,
+          "charge": -2,
+          "spin": 2,
+          "warnings": 0,
+          "initial_charge_after": -2,
+          "parity_ok": false,
+          "positive_spin": true
+        },
+        "invalid_range": {
+          "accepted": false,
+          "exception": "ValueError",
+          "warnings": 0
+        }
+      },
+      {
+        "name": "Methotrexate",
+        "charge_class": "-2",
+        "smiles": "CN(Cc1cnc2nc(N)nc(N)c2n1)c1ccc(C(=O)N[C@@H](CCC(=O)[O-])C(=O)[O-])cc1",
+        "formula": "C20H20N8O5-2",
+        "n_atoms": 53,
+        "Z_sum": 236,
+        "reference_charge": -2,
+        "electrons": 238,
+        "nonzero_formal_charges": [
+          [
+            27,
+            -1
+          ],
+          [
+            30,
+            -1
+          ]
+        ],
+        "initial_only": {
+          "accepted": true,
+          "charge": 0,
+          "spin": 1,
+          "warnings": 2,
+          "initial_charge_after": -2,
+          "parity_ok": true,
+          "positive_spin": true
+        },
+        "explicit_singlet": {
+          "accepted": true,
+          "charge": -2,
+          "spin": 1,
+          "warnings": 0,
+          "initial_charge_after": -2,
+          "parity_ok": true,
+          "positive_spin": true
+        },
+        "spin_zero": {
+          "accepted": true,
+          "charge": -2,
+          "spin": 0,
+          "warnings": 0,
+          "initial_charge_after": -2,
+          "parity_ok": false,
+          "positive_spin": false
+        },
+        "wrong_parity": {
+          "accepted": true,
+          "charge": -2,
+          "spin": 2,
+          "warnings": 0,
+          "initial_charge_after": -2,
+          "parity_ok": false,
+          "positive_spin": true
+        },
+        "invalid_range": {
+          "accepted": false,
+          "exception": "ValueError",
+          "warnings": 0
+        }
+      },
+      {
+        "name": "Succinylcholine",
+        "charge_class": "+2",
+        "smiles": "C[N+](C)(C)CCOC(=O)CCC(=O)OCC[N+](C)(C)C",
+        "formula": "C14H30N2O4+2",
+        "n_atoms": 50,
+        "Z_sum": 160,
+        "reference_charge": 2,
+        "electrons": 158,
+        "nonzero_formal_charges": [
+          [
+            1,
+            1
+          ],
+          [
+            16,
+            1
+          ]
+        ],
+        "initial_only": {
+          "accepted": true,
+          "charge": 0,
+          "spin": 1,
+          "warnings": 2,
+          "initial_charge_after": 2,
+          "parity_ok": true,
+          "positive_spin": true
+        },
+        "explicit_singlet": {
+          "accepted": true,
+          "charge": 2,
+          "spin": 1,
+          "warnings": 0,
+          "initial_charge_after": 2,
+          "parity_ok": true,
+          "positive_spin": true
+        },
+        "spin_zero": {
+          "accepted": true,
+          "charge": 2,
+          "spin": 0,
+          "warnings": 0,
+          "initial_charge_after": 2,
+          "parity_ok": false,
+          "positive_spin": false
+        },
+        "wrong_parity": {
+          "accepted": true,
+          "charge": 2,
+          "spin": 2,
+          "warnings": 0,
+          "initial_charge_after": 2,
+          "parity_ok": false,
+          "positive_spin": true
+        },
+        "invalid_range": {
+          "accepted": false,
+          "exception": "ValueError",
+          "warnings": 0
+        }
+      },
+      {
+        "name": "Pentamidine",
+        "charge_class": "+2",
+        "smiles": "NC(=[NH2+])c1ccc(OCCCCCOc2ccc(C(N)=[NH2+])cc2)cc1",
+        "formula": "C19H26N4O2+2",
+        "n_atoms": 51,
+        "Z_sum": 184,
+        "reference_charge": 2,
+        "electrons": 182,
+        "nonzero_formal_charges": [
+          [
+            2,
+            1
+          ],
+          [
+            20,
+            1
+          ]
+        ],
+        "initial_only": {
+          "accepted": true,
+          "charge": 0,
+          "spin": 1,
+          "warnings": 2,
+          "initial_charge_after": 2,
+          "parity_ok": true,
+          "positive_spin": true
+        },
+        "explicit_singlet": {
+          "accepted": true,
+          "charge": 2,
+          "spin": 1,
+          "warnings": 0,
+          "initial_charge_after": 2,
+          "parity_ok": true,
+          "positive_spin": true
+        },
+        "spin_zero": {
+          "accepted": true,
+          "charge": 2,
+          "spin": 0,
+          "warnings": 0,
+          "initial_charge_after": 2,
+          "parity_ok": false,
+          "positive_spin": false
+        },
+        "wrong_parity": {
+          "accepted": true,
+          "charge": 2,
+          "spin": 2,
+          "warnings": 0,
+          "initial_charge_after": 2,
+          "parity_ok": false,
+          "positive_spin": true
+        },
+        "invalid_range": {
+          "accepted": false,
+          "exception": "ValueError",
+          "warnings": 0
+        }
+      },
+      {
+        "name": "Chlorhexidine",
+        "charge_class": "+2",
+        "smiles": "Clc1ccc(NC(=[NH2+])NC(=N)NCCCCCCNC(=N)NC(=[NH2+])Nc2ccc(Cl)cc2)cc1",
+        "formula": "C22H32Cl2N10+2",
+        "n_atoms": 66,
+        "Z_sum": 268,
+        "reference_charge": 2,
+        "electrons": 266,
+        "nonzero_formal_charges": [
+          [
+            7,
+            1
+          ],
+          [
+            23,
+            1
+          ]
+        ],
+        "initial_only": {
+          "accepted": true,
+          "charge": 0,
+          "spin": 1,
+          "warnings": 2,
+          "initial_charge_after": 2,
+          "parity_ok": true,
+          "positive_spin": true
+        },
+        "explicit_singlet": {
+          "accepted": true,
+          "charge": 2,
+          "spin": 1,
+          "warnings": 0,
+          "initial_charge_after": 2,
+          "parity_ok": true,
+          "positive_spin": true
+        },
+        "spin_zero": {
+          "accepted": true,
+          "charge": 2,
+          "spin": 0,
+          "warnings": 0,
+          "initial_charge_after": 2,
+          "parity_ok": false,
+          "positive_spin": false
+        },
+        "wrong_parity": {
+          "accepted": true,
+          "charge": 2,
+          "spin": 2,
+          "warnings": 0,
+          "initial_charge_after": 2,
+          "parity_ok": false,
+          "positive_spin": true
+        },
+        "invalid_range": {
+          "accepted": false,
+          "exception": "ValueError",
+          "warnings": 0
+        }
+      },
+      {
+        "name": "Ambenonium",
+        "charge_class": "+2",
+        "smiles": "CC[N+](CC)(CCNC(=O)C(=O)NCC[N+](CC)(CC)Cc1ccccc1Cl)Cc1ccccc1Cl",
+        "formula": "C28H42Cl2N4O2+2",
+        "n_atoms": 78,
+        "Z_sum": 288,
+        "reference_charge": 2,
+        "electrons": 286,
+        "nonzero_formal_charges": [
+          [
+            2,
+            1
+          ],
+          [
+            15,
+            1
+          ]
+        ],
+        "initial_only": {
+          "accepted": true,
+          "charge": 0,
+          "spin": 1,
+          "warnings": 2,
+          "initial_charge_after": 2,
+          "parity_ok": true,
+          "positive_spin": true
+        },
+        "explicit_singlet": {
+          "accepted": true,
+          "charge": 2,
+          "spin": 1,
+          "warnings": 0,
+          "initial_charge_after": 2,
+          "parity_ok": true,
+          "positive_spin": true
+        },
+        "spin_zero": {
+          "accepted": true,
+          "charge": 2,
+          "spin": 0,
+          "warnings": 0,
+          "initial_charge_after": 2,
+          "parity_ok": false,
+          "positive_spin": false
+        },
+        "wrong_parity": {
+          "accepted": true,
+          "charge": 2,
+          "spin": 2,
+          "warnings": 0,
+          "initial_charge_after": 2,
+          "parity_ok": false,
+          "positive_spin": true
+        },
+        "invalid_range": {
+          "accepted": false,
+          "exception": "ValueError",
+          "warnings": 0
+        }
+      },
+      {
+        "name": "Gabapentin",
+        "charge_class": "zwitterion",
+        "smiles": "[NH3+]CC1(CC(=O)[O-])CCCCC1",
+        "formula": "C9H17NO2",
+        "n_atoms": 29,
+        "Z_sum": 94,
+        "reference_charge": 0,
+        "electrons": 94,
+        "nonzero_formal_charges": [
+          [
+            0,
+            1
+          ],
+          [
+            6,
+            -1
+          ]
+        ],
+        "initial_only": {
+          "accepted": true,
+          "charge": 0,
+          "spin": 1,
+          "warnings": 2,
+          "initial_charge_after": 0,
+          "parity_ok": true,
+          "positive_spin": true
+        },
+        "explicit_singlet": {
+          "accepted": true,
+          "charge": 0,
+          "spin": 1,
+          "warnings": 0,
+          "initial_charge_after": 0,
+          "parity_ok": true,
+          "positive_spin": true
+        },
+        "spin_zero": {
+          "accepted": true,
+          "charge": 0,
+          "spin": 0,
+          "warnings": 0,
+          "initial_charge_after": 0,
+          "parity_ok": false,
+          "positive_spin": false
+        },
+        "wrong_parity": {
+          "accepted": true,
+          "charge": 0,
+          "spin": 2,
+          "warnings": 0,
+          "initial_charge_after": 0,
+          "parity_ok": false,
+          "positive_spin": true
+        },
+        "invalid_range": {
+          "accepted": false,
+          "exception": "ValueError",
+          "warnings": 0
+        }
+      },
+      {
+        "name": "Pregabalin",
+        "charge_class": "zwitterion",
+        "smiles": "CC(C)CC(C[NH3+])CC(=O)[O-]",
+        "formula": "C8H17NO2",
+        "n_atoms": 28,
+        "Z_sum": 88,
+        "reference_charge": 0,
+        "electrons": 88,
+        "nonzero_formal_charges": [
+          [
+            6,
+            1
+          ],
+          [
+            10,
+            -1
+          ]
+        ],
+        "initial_only": {
+          "accepted": true,
+          "charge": 0,
+          "spin": 1,
+          "warnings": 2,
+          "initial_charge_after": 0,
+          "parity_ok": true,
+          "positive_spin": true
+        },
+        "explicit_singlet": {
+          "accepted": true,
+          "charge": 0,
+          "spin": 1,
+          "warnings": 0,
+          "initial_charge_after": 0,
+          "parity_ok": true,
+          "positive_spin": true
+        },
+        "spin_zero": {
+          "accepted": true,
+          "charge": 0,
+          "spin": 0,
+          "warnings": 0,
+          "initial_charge_after": 0,
+          "parity_ok": false,
+          "positive_spin": false
+        },
+        "wrong_parity": {
+          "accepted": true,
+          "charge": 0,
+          "spin": 2,
+          "warnings": 0,
+          "initial_charge_after": 0,
+          "parity_ok": false,
+          "positive_spin": true
+        },
+        "invalid_range": {
+          "accepted": false,
+          "exception": "ValueError",
+          "warnings": 0
+        }
+      },
+      {
+        "name": "Levodopa",
+        "charge_class": "zwitterion",
+        "smiles": "[NH3+][C@@H](Cc1ccc(O)c(O)c1)C(=O)[O-]",
+        "formula": "C9H11NO4",
+        "n_atoms": 25,
+        "Z_sum": 104,
+        "reference_charge": 0,
+        "electrons": 104,
+        "nonzero_formal_charges": [
+          [
+            0,
+            1
+          ],
+          [
+            13,
+            -1
+          ]
+        ],
+        "initial_only": {
+          "accepted": true,
+          "charge": 0,
+          "spin": 1,
+          "warnings": 2,
+          "initial_charge_after": 0,
+          "parity_ok": true,
+          "positive_spin": true
+        },
+        "explicit_singlet": {
+          "accepted": true,
+          "charge": 0,
+          "spin": 1,
+          "warnings": 0,
+          "initial_charge_after": 0,
+          "parity_ok": true,
+          "positive_spin": true
+        },
+        "spin_zero": {
+          "accepted": true,
+          "charge": 0,
+          "spin": 0,
+          "warnings": 0,
+          "initial_charge_after": 0,
+          "parity_ok": false,
+          "positive_spin": false
+        },
+        "wrong_parity": {
+          "accepted": true,
+          "charge": 0,
+          "spin": 2,
+          "warnings": 0,
+          "initial_charge_after": 0,
+          "parity_ok": false,
+          "positive_spin": true
+        },
+        "invalid_range": {
+          "accepted": false,
+          "exception": "ValueError",
+          "warnings": 0
+        }
+      },
+      {
+        "name": "Baclofen",
+        "charge_class": "zwitterion",
+        "smiles": "[NH3+]CC(c1ccc(Cl)cc1)CC(=O)[O-]",
+        "formula": "C10H12ClNO2",
+        "n_atoms": 26,
+        "Z_sum": 112,
+        "reference_charge": 0,
+        "electrons": 112,
+        "nonzero_formal_charges": [
+          [
+            0,
+            1
+          ],
+          [
+            13,
+            -1
+          ]
+        ],
+        "initial_only": {
+          "accepted": true,
+          "charge": 0,
+          "spin": 1,
+          "warnings": 2,
+          "initial_charge_after": 0,
+          "parity_ok": true,
+          "positive_spin": true
+        },
+        "explicit_singlet": {
+          "accepted": true,
+          "charge": 0,
+          "spin": 1,
+          "warnings": 0,
+          "initial_charge_after": 0,
+          "parity_ok": true,
+          "positive_spin": true
+        },
+        "spin_zero": {
+          "accepted": true,
+          "charge": 0,
+          "spin": 0,
+          "warnings": 0,
+          "initial_charge_after": 0,
+          "parity_ok": false,
+          "positive_spin": false
+        },
+        "wrong_parity": {
+          "accepted": true,
+          "charge": 0,
+          "spin": 2,
+          "warnings": 0,
+          "initial_charge_after": 0,
+          "parity_ok": false,
+          "positive_spin": true
+        },
+        "invalid_range": {
+          "accepted": false,
+          "exception": "ValueError",
+          "warnings": 0
+        }
+      },
+      {
+        "name": "Tranexamic acid",
+        "charge_class": "zwitterion",
+        "smiles": "[NH3+]CC1CCC(C(=O)[O-])CC1",
+        "formula": "C8H15NO2",
+        "n_atoms": 26,
+        "Z_sum": 86,
+        "reference_charge": 0,
+        "electrons": 86,
+        "nonzero_formal_charges": [
+          [
+            0,
+            1
+          ],
+          [
+            8,
+            -1
+          ]
+        ],
+        "initial_only": {
+          "accepted": true,
+          "charge": 0,
+          "spin": 1,
+          "warnings": 2,
+          "initial_charge_after": 0,
+          "parity_ok": true,
+          "positive_spin": true
+        },
+        "explicit_singlet": {
+          "accepted": true,
+          "charge": 0,
+          "spin": 1,
+          "warnings": 0,
+          "initial_charge_after": 0,
+          "parity_ok": true,
+          "positive_spin": true
+        },
+        "spin_zero": {
+          "accepted": true,
+          "charge": 0,
+          "spin": 0,
+          "warnings": 0,
+          "initial_charge_after": 0,
+          "parity_ok": false,
+          "positive_spin": false
+        },
+        "wrong_parity": {
+          "accepted": true,
+          "charge": 0,
+          "spin": 2,
+          "warnings": 0,
+          "initial_charge_after": 0,
+          "parity_ok": false,
+          "positive_spin": true
+        },
+        "invalid_range": {
+          "accepted": false,
+          "exception": "ValueError",
+          "warnings": 0
+        }
+      },
+      {
+        "name": "Vigabatrin",
+        "charge_class": "zwitterion",
+        "smiles": "C=CC([NH3+])CCC(=O)[O-]",
+        "formula": "C6H11NO2",
+        "n_atoms": 20,
+        "Z_sum": 70,
+        "reference_charge": 0,
+        "electrons": 70,
+        "nonzero_formal_charges": [
+          [
+            3,
+            1
+          ],
+          [
+            8,
+            -1
+          ]
+        ],
+        "initial_only": {
+          "accepted": true,
+          "charge": 0,
+          "spin": 1,
+          "warnings": 2,
+          "initial_charge_after": 0,
+          "parity_ok": true,
+          "positive_spin": true
+        },
+        "explicit_singlet": {
+          "accepted": true,
+          "charge": 0,
+          "spin": 1,
+          "warnings": 0,
+          "initial_charge_after": 0,
+          "parity_ok": true,
+          "positive_spin": true
+        },
+        "spin_zero": {
+          "accepted": true,
+          "charge": 0,
+          "spin": 0,
+          "warnings": 0,
+          "initial_charge_after": 0,
+          "parity_ok": false,
+          "positive_spin": false
+        },
+        "wrong_parity": {
+          "accepted": true,
+          "charge": 0,
+          "spin": 2,
+          "warnings": 0,
+          "initial_charge_after": 0,
+          "parity_ok": false,
+          "positive_spin": true
+        },
+        "invalid_range": {
+          "accepted": false,
+          "exception": "ValueError",
+          "warnings": 0
+        }
+      },
+      {
+        "name": "Levocarnitine",
+        "charge_class": "zwitterion",
+        "smiles": "C[N+](C)(C)CC(O)CC(=O)[O-]",
+        "formula": "C7H15NO3",
+        "n_atoms": 26,
+        "Z_sum": 88,
+        "reference_charge": 0,
+        "electrons": 88,
+        "nonzero_formal_charges": [
+          [
+            1,
+            1
+          ],
+          [
+            10,
+            -1
+          ]
+        ],
+        "initial_only": {
+          "accepted": true,
+          "charge": 0,
+          "spin": 1,
+          "warnings": 2,
+          "initial_charge_after": 0,
+          "parity_ok": true,
+          "positive_spin": true
+        },
+        "explicit_singlet": {
+          "accepted": true,
+          "charge": 0,
+          "spin": 1,
+          "warnings": 0,
+          "initial_charge_after": 0,
+          "parity_ok": true,
+          "positive_spin": true
+        },
+        "spin_zero": {
+          "accepted": true,
+          "charge": 0,
+          "spin": 0,
+          "warnings": 0,
+          "initial_charge_after": 0,
+          "parity_ok": false,
+          "positive_spin": false
+        },
+        "wrong_parity": {
+          "accepted": true,
+          "charge": 0,
+          "spin": 2,
+          "warnings": 0,
+          "initial_charge_after": 0,
+          "parity_ok": false,
+          "positive_spin": true
+        },
+        "invalid_range": {
+          "accepted": false,
+          "exception": "ValueError",
+          "warnings": 0
+        }
+      }
+    ]
+  },
+  "tier1_public_qm": {
+    "sha256": {
+      "qm_parity.csv": "e97d0ba845ac235ad320b554bed909cba65eaba3c502d83a2c06b338b5f20fb9",
+      "summary.csv": "cc0887c2360709be087a3ce062ea05fe0b2b3651ac3f0421550178ed4bbd31fd"
+    },
+    "all_replicates": {
+      "n": 12,
+      "passed": 12,
+      "dE_Eh": {
+        "min": -1.9736035028472543e-10,
+        "median": 1.2209966371301562e-10,
+        "max": 2.0327206584624946e-10
+      },
+      "max_component_Eh_bohr": {
+        "min": 1.1759333617966661e-07,
+        "median": 1.4851403040694322e-07,
+        "max": 5.100708881933258e-07
+      },
+      "max_vector_Eh_bohr": {
+        "min": 1.2659128373165684e-07,
+        "median": 1.8512344994422037e-07,
+        "max": 5.982075949361791e-07
+      },
+      "rms_component_Eh_bohr": {
+        "min": 3.520653554896708e-08,
+        "median": 4.5023617664252773e-08,
+        "max": 1.0405877468517839e-07
+      },
+      "scf_speedup": {
+        "min": 6.652815769494382,
+        "median": 10.257282086140677,
+        "max": 11.425127304788024
+      },
+      "gradient_speedup": {
+        "min": 1.7322017722333156,
+        "median": 6.678024007602271,
+        "max": 7.322962122233257
+      },
+      "abs_dE_Eh": {
+        "min": 9.913492249324918e-11,
+        "median": 1.7064394342014566e-10,
+        "max": 2.0327206584624946e-10
+      },
+      "above_2e_10_Eh": 3
+    },
+    "cases": {
+      "156391": {
+        "parity": {
+          "n": 3,
+          "passed": 3,
+          "dE_Eh": {
+            "min": 2.0122570276726037e-10,
+            "median": 2.0258994481991976e-10,
+            "max": 2.0327206584624946e-10
+          },
+          "max_component_Eh_bohr": {
+            "min": 1.7712648925360952e-07,
+            "median": 1.771326108013227e-07,
+            "max": 1.7713347855163875e-07
+          },
+          "max_vector_Eh_bohr": {
+            "min": 2.2090298411126093e-07,
+            "median": 2.209078835013991e-07,
+            "max": 2.209210670116332e-07
+          },
+          "rms_component_Eh_bohr": {
+            "min": 5.190370305517363e-08,
+            "median": 5.190373980958948e-08,
+            "max": 5.190439095329357e-08
+          },
+          "scf_speedup": {
+            "min": 10.733915705136026,
+            "median": 10.733938526211679,
+            "max": 10.933358971218274
+          },
+          "gradient_speedup": {
+            "min": 1.7322017722333156,
+            "median": 6.603650423234838,
+            "max": 6.914846572084225
+          },
+          "abs_dE_Eh": {
+            "min": 2.0122570276726037e-10,
+            "median": 2.0258994481991976e-10,
+            "max": 2.0327206584624946e-10
+          },
+          "above_2e_10_Eh": 3
+        },
+        "timings": {
+          "cpu": {
+            "scf_s": 39.83569634202286,
+            "gradient_s": 4.455227888014633,
+            "seconds": 44.20498080999823,
+            "rate": 0.02262188517393997,
+            "cycles": 16.0
+          },
+          "gpu": {
+            "scf_s": 3.6919062430097256,
+            "gradient_s": 0.6616468449938111,
+            "seconds": 4.418066648999229,
+            "rate": 0.22634334867413505,
+            "cycles": 16.0
+          }
+        },
+        "paired_total_speedup": {
+          "cpu_x": 10.16935133927219,
+          "cpu_x_q1": 8.603558360831988,
+          "cpu_x_q3": 10.218644341269275
+        }
+      },
+      "15725919": {
+        "parity": {
+          "n": 3,
+          "passed": 3,
+          "dE_Eh": {
+            "min": -1.9736035028472543e-10,
+            "median": -1.9690560293383896e-10,
+            "max": -1.9599610823206604e-10
+          },
+          "max_component_Eh_bohr": {
+            "min": 1.1759333617966661e-07,
+            "median": 1.1759511553410817e-07,
+            "max": 1.1759806783917526e-07
+          },
+          "max_vector_Eh_bohr": {
+            "min": 1.2659128373165684e-07,
+            "median": 1.265935968242971e-07,
+            "max": 1.2659377456189098e-07
+          },
+          "rms_component_Eh_bohr": {
+            "min": 3.8143074335527144e-08,
+            "median": 3.8143320065708226e-08,
+            "max": 3.8143532273331924e-08
+          },
+          "scf_speedup": {
+            "min": 6.652815769494382,
+            "median": 6.791946110710454,
+            "max": 6.79704292847714
+          },
+          "gradient_speedup": {
+            "min": 5.3650291313744285,
+            "median": 5.69674523792816,
+            "max": 5.841820508072557
+          },
+          "abs_dE_Eh": {
+            "min": 1.9599610823206604e-10,
+            "median": 1.9690560293383896e-10,
+            "max": 1.9736035028472543e-10
+          },
+          "above_2e_10_Eh": 0
+        },
+        "timings": {
+          "cpu": {
+            "scf_s": 50.00802813700284,
+            "gradient_s": 8.771655870019458,
+            "seconds": 59.02184261701768,
+            "rate": 0.016942880053556163,
+            "cycles": 14.0
+          },
+          "gpu": {
+            "scf_s": 7.4120045870076865,
+            "gradient_s": 1.5429803890001494,
+            "seconds": 8.965203239000402,
+            "rate": 0.11154236812499718,
+            "cycles": 14.0
+          }
+        },
+        "paired_total_speedup": {
+          "cpu_x": 6.603846269480022,
+          "cpu_x_q1": 6.512042026692852,
+          "cpu_x_q3": 6.617644626157782
+        }
+      },
+      "2244": {
+        "parity": {
+          "n": 3,
+          "passed": 3,
+          "dE_Eh": {
+            "min": 1.4210854715202004e-10,
+            "median": 1.425632945029065e-10,
+            "max": 1.4529177860822529e-10
+          },
+          "max_component_Eh_bohr": {
+            "min": 5.100549764769369e-07,
+            "median": 5.100681468306334e-07,
+            "max": 5.100708881933258e-07
+          },
+          "max_vector_Eh_bohr": {
+            "min": 5.98189331613011e-07,
+            "median": 5.982071610913085e-07,
+            "max": 5.982075949361791e-07
+          },
+          "rms_component_Eh_bohr": {
+            "min": 1.0405613808953224e-07,
+            "median": 1.0405834778749127e-07,
+            "max": 1.0405877468517839e-07
+          },
+          "scf_speedup": {
+            "min": 11.099281700745923,
+            "median": 11.151390207802315,
+            "max": 11.425127304788024
+          },
+          "gradient_speedup": {
+            "min": 7.087537579128253,
+            "median": 7.2883554915875,
+            "max": 7.322962122233257
+          },
+          "abs_dE_Eh": {
+            "min": 1.4210854715202004e-10,
+            "median": 1.425632945029065e-10,
+            "max": 1.4529177860822529e-10
+          },
+          "above_2e_10_Eh": 0
+        },
+        "timings": {
+          "cpu": {
+            "scf_s": 29.052298051014077,
+            "gradient_s": 2.9336803769983817,
+            "seconds": 31.936726282001473,
+            "rate": 0.03131191316135518,
+            "cycles": 16.0
+          },
+          "gpu": {
+            "scf_s": 2.5856935970077757,
+            "gradient_s": 0.4026659849914722,
+            "seconds": 2.988209690025542,
+            "rate": 0.33464853665990635,
+            "cycles": 16.0
+          }
+        },
+        "paired_total_speedup": {
+          "cpu_x": 10.60233809592188,
+          "cpu_x_q1": 10.59414130951135,
+          "cpu_x_q3": 10.735716823187548
+        }
+      },
+      "39912": {
+        "parity": {
+          "n": 3,
+          "passed": 3,
+          "dE_Eh": {
+            "min": 9.913492249324918e-11,
+            "median": 1.0118128557223827e-10,
+            "max": 1.020907802740112e-10
+          },
+          "max_component_Eh_bohr": {
+            "min": 1.1989849246774043e-07,
+            "median": 1.1990115389437506e-07,
+            "max": 1.1990157156027692e-07
+          },
+          "max_vector_Eh_bohr": {
+            "min": 1.4932082857495511e-07,
+            "median": 1.4933272312078614e-07,
+            "max": 1.4934391577717978e-07
+          },
+          "rms_component_Eh_bohr": {
+            "min": 3.520653554896708e-08,
+            "median": 3.520773971365193e-08,
+            "max": 3.520931558102704e-08
+          },
+          "scf_speedup": {
+            "min": 9.137796490556708,
+            "median": 9.33844842021524,
+            "max": 9.780648467145328
+          },
+          "gradient_speedup": {
+            "min": 6.6394186256272425,
+            "median": 6.7166293895773,
+            "max": 6.81925998709217
+          },
+          "abs_dE_Eh": {
+            "min": 9.913492249324918e-11,
+            "median": 1.0118128557223827e-10,
+            "max": 1.020907802740112e-10
+          },
+          "above_2e_10_Eh": 0
+        },
+        "timings": {
+          "cpu": {
+            "scf_s": 33.40500793399406,
+            "gradient_s": 4.1317275970068295,
+            "seconds": 37.536735531000886,
+            "rate": 0.02664056918785915,
+            "cycles": 15.0
+          },
+          "gpu": {
+            "scf_s": 3.613208555005258,
+            "gradient_s": 0.6202748700161465,
+            "seconds": 4.234426581009757,
+            "rate": 0.236159484848486,
+            "cycles": 15.0
+          }
+        },
+        "paired_total_speedup": {
+          "cpu_x": 8.953740599892877,
+          "cpu_x_q1": 8.862849987327706,
+          "cpu_x_q3": 9.149967021054783
+        }
+      }
+    },
+    "case_median_total_speedup": {
+      "min": 6.603846269480022,
+      "median": 9.561545969582532,
+      "max": 10.60233809592188
+    }
+  },
+  "aspirin_fp64": {
+    "geometry": {
+      "name": "Aspirin",
+      "smiles": "CC(=O)Oc1ccccc1C(=O)O",
+      "geometry_A": [
+        [
+          "C",
+          [
+            3.352252055890038,
+            -0.36252838683571115,
+            0.2305649929766128
+          ]
+        ],
+        [
+          "C",
+          [
+            1.941961804585431,
+            0.023183212981725067,
+            0.5640325626795902
+          ]
+        ],
+        [
+          "O",
+          [
+            1.5257858598015144,
+            0.2013411875065352,
+            1.7012558244293379
+          ]
+        ],
+        [
+          "O",
+          [
+            1.2215258522612833,
+            0.15120076606370333,
+            -0.6174478874226362
+          ]
+        ],
+        [
+          "C",
+          [
+            -0.12101197158626645,
+            0.4664902609146238,
+            -0.39572808818886923
+          ]
+        ],
+        [
+          "C",
+          [
+            -0.46762464336555576,
+            1.8170940890983032,
+            -0.5268549648306594
+          ]
+        ],
+        [
+          "C",
+          [
+            -1.7899918378733437,
+            2.216299238842739,
+            -0.34169141448792284
+          ]
+        ],
+        [
+          "C",
+          [
+            -2.765366682127416,
+            1.2690681506443475,
+            -0.037065136629714605
+          ]
+        ],
+        [
+          "C",
+          [
+            -2.420148049266643,
+            -0.08109399737479435,
+            0.074321234256836
+          ]
+        ],
+        [
+          "C",
+          [
+            -1.0931968258075926,
+            -0.5028027717997702,
+            -0.11369223859235218
+          ]
+        ],
+        [
+          "C",
+          [
+            -0.837768331435836,
+            -1.960752441809986,
+            -0.0016503576046491024
+          ]
+        ],
+        [
+          "O",
+          [
+            -1.6603309011848264,
+            -2.7913436686419413,
+            0.3447139537039663
+          ]
+        ],
+        [
+          "O",
+          [
+            0.4004051012384218,
+            -2.3464062988471324,
+            -0.3537719068144887
+          ]
+        ],
+        [
+          "H",
+          [
+            3.9190077691801877,
+            -0.49696301080744126,
+            1.1563149699883575
+          ]
+        ],
+        [
+          "H",
+          [
+            3.8236365246510022,
+            0.42936198097036876,
+            -0.3566628819507702
+          ]
+        ],
+        [
+          "H",
+          [
+            3.3588516648671987,
+            -1.3068465017196045,
+            -0.3195599868734942
+          ]
+        ],
+        [
+          "H",
+          [
+            0.2924801219176079,
+            2.5568560466097745,
+            -0.7629211155851175
+          ]
+        ],
+        [
+          "H",
+          [
+            -2.059533545782292,
+            3.2658314601367278,
+            -0.43137223037618116
+          ]
+        ],
+        [
+          "H",
+          [
+            -3.797245839222817,
+            1.578507001629865,
+            0.11244614408991314
+          ]
+        ],
+        [
+          "H",
+          [
+            -3.1977239307072254,
+            -0.8074004867494049,
+            0.30684276015892187
+          ]
+        ],
+        [
+          "H",
+          [
+            0.3740358039670756,
+            -3.319095830812906,
+            -0.23207423292668944
+          ]
+        ]
+      ],
+      "preparation": "RDKit AddHs, ETKDGv3 seed 2244, MMFF94. Neutral closed shell."
+    },
+    "cpu": {
+      "backend": "cpu",
+      "pyscf": "2.15.1",
+      "numpy": "2.5.5",
+      "parameters": {
+        "xc": "b3lyp",
+        "basis": "6-31g*",
+        "auxbasis": "def2-universal-jkfit",
+        "grid_level": 2,
+        "conv_tol": 1e-10,
+        "charge": 0,
+        "spin_2S": 0,
+        "grid_response": false,
+        "unit": "Angstrom"
+      },
+      "geometry_sha256": "179723ae286805c6f1f13b01204a9b9c14e4b38702806eccfc35e371f5017755",
+      "scf_s": 10.219920900999568,
+      "gradient_s": 5.087144141987665,
+      "converged": true,
+      "cycles": 14,
+      "atoms": 21,
+      "aos": 198,
+      "grid_points": 188680,
+      "threads": 4,
+      "mo_coeff_dtype": "float64",
+      "gradient_dtype": "float64",
+      "energy_Eh": -648.6771485465922,
+      "gradient_Eh_bohr": [
+        [
+          -0.005419268366580354,
+          0.002054878540113547,
+          -0.007028147739222446
+        ],
+        [
+          -0.00511125284373648,
+          0.0004104714643179408,
+          -0.021077059318082902
+        ],
+        [
+          0.00020564153751556624,
+          0.0026950901880611333,
+          0.03614423925536059
+        ],
+        [
+          0.007006585183274794,
+          -0.0016971727259849079,
+          -0.02441956479933083
+        ],
+        [
+          0.0009692440136396252,
+          -0.01379668335361961,
+          0.010047041812580648
+        ],
+        [
+          0.0021388436502554065,
+          0.002570708144030931,
+          -0.0016806570613168148
+        ],
+        [
+          -0.000781713834174802,
+          -0.0003107149545478194,
+          0.0006699877372569052
+        ],
+        [
+          0.001986928916490882,
+          0.006126984973875871,
+          -0.0013202994121378486
+        ],
+        [
+          0.005559986268607986,
+          -0.008693898752214935,
+          0.0002633440794737041
+        ],
+        [
+          0.0040740263159686485,
+          0.0021950536117816277,
+          -0.001755776625692651
+        ],
+        [
+          0.007402894980671482,
+          0.005563953110977682,
+          -0.001975541034091144
+        ],
+        [
+          0.0023995524657642875,
+          -0.006318191142275609,
+          -0.0001833871764018724
+        ],
+        [
+          -0.008688905283712245,
+          0.006858742709608734,
+          0.0009815355476812115
+        ],
+        [
+          0.0016573894677724965,
+          -0.0011883244572797325,
+          0.0005998116932748321
+        ],
+        [
+          -0.0008910154950290128,
+          0.0019409589078283052,
+          0.004422705082044898
+        ],
+        [
+          -0.0005265630614452732,
+          -0.00176247007337893,
+          0.004540674330085759
+        ],
+        [
+          -0.0016701272639223497,
+          0.0033872899230433795,
+          -0.0004798030706577583
+        ],
+        [
+          -0.0008747812084833884,
+          0.00046305327849083255,
+          0.00029309725407672405
+        ],
+        [
+          -0.0009448246835703777,
+          0.0009322815783050498,
+          0.00010787164657533044
+        ],
+        [
+          -0.005800374287552756,
+          0.0013553863095974172,
+          0.00092045788231232
+        ],
+        [
+          -0.0025969886918406626,
+          -0.0027823921984611033,
+          0.0009330311972830969
+        ]
+      ]
+    },
+    "gpu": {
+      "backend": "gpu",
+      "pyscf": "2.15.1",
+      "numpy": "2.5.5",
+      "gpu4pyscf": "1.9.4",
+      "cupy": "14.3.0",
+      "device": "NVIDIA RTX PRO 5000 72GB Blackwell",
+      "parameters": {
+        "xc": "b3lyp",
+        "basis": "6-31g*",
+        "auxbasis": "def2-universal-jkfit",
+        "grid_level": 2,
+        "conv_tol": 1e-10,
+        "charge": 0,
+        "spin_2S": 0,
+        "grid_response": false,
+        "unit": "Angstrom"
+      },
+      "geometry_sha256": "179723ae286805c6f1f13b01204a9b9c14e4b38702806eccfc35e371f5017755",
+      "scf_s": 116.9546227370156,
+      "gradient_s": 2.6848501119820867,
+      "converged": true,
+      "cycles": 14,
+      "atoms": 21,
+      "aos": 198,
+      "grid_points": 188928,
+      "threads": 4,
+      "mo_coeff_dtype": "float64",
+      "gradient_dtype": "float64",
+      "energy_Eh": -648.6771485465702,
+      "gradient_Eh_bohr": [
+        [
+          -0.005419231877073827,
+          0.0020548050371131943,
+          -0.007028034536647798
+        ],
+        [
+          -0.005111796134038116,
+          0.00041053634428678265,
+          -0.021078879457178346
+        ],
+        [
+          0.0002056026776191544,
+          0.002695124266290261,
+          0.036144806248159966
+        ],
+        [
+          0.0070063818432632985,
+          -0.0016971327361678945,
+          -0.024418472413344716
+        ],
+        [
+          0.0009700409116227826,
+          -0.013796828687797191,
+          0.01004696274396455
+        ],
+        [
+          0.0021390730278363357,
+          0.0025703646138151015,
+          -0.0016806572971597156
+        ],
+        [
+          -0.0007813946055961196,
+          -0.0003103435958422551,
+          0.0006698647623673004
+        ],
+        [
+          0.001986566781900123,
+          0.0061271263839293155,
+          -0.0013202502597827737
+        ],
+        [
+          0.005560005157494885,
+          -0.00869428291851948,
+          0.0002633705368260131
+        ],
+        [
+          0.004074229436236809,
+          0.0021952185275091463,
+          -0.0017557836301719254
+        ],
+        [
+          0.007404562662959524,
+          0.005564148824382276,
+          -0.0019760794811726767
+        ],
+        [
+          0.002398916176261423,
+          -0.006318595963925588,
+          -0.00018315046927241951
+        ],
+        [
+          -0.008689772292019171,
+          0.006858851664807375,
+          0.0009817852619855572
+        ],
+        [
+          0.001657399409699778,
+          -0.0011883194181968593,
+          0.0005997756831381817
+        ],
+        [
+          -0.0008910517429088216,
+          0.0019408898393833418,
+          0.004422775451275784
+        ],
+        [
+          -0.0005265578716913133,
+          -0.0017623314159165293,
+          0.004540769089141472
+        ],
+        [
+          -0.001670257776909656,
+          0.0033872520442006504,
+          -0.0004797744363774781
+        ],
+        [
+          -0.0008748698453755477,
+          0.0004631299334607597,
+          0.0002931061778309596
+        ],
+        [
+          -0.0009450000109776369,
+          0.0009323351213464948,
+          0.00010789985927633916
+        ],
+        [
+          -0.0058005499861266685,
+          0.001355322590155028,
+          0.0009204989900375438
+        ],
+        [
+          -0.002597018315834254,
+          -0.002782265249682503,
+          0.0009330284355356447
+        ]
+      ]
+    },
+    "gpu_minus_cpu": {
+      "dE_Eh": 2.205524651799351e-11,
+      "max_component_Eh_bohr": 1.8201390954430963e-06,
+      "max_vector_Eh_bohr": 1.9005999286984655e-06,
+      "rms_component_Eh_bohr": 4.2487779357326747e-07
+    },
+    "scope": "Independent single geometry. First-call timings include setup within each kernel call. Do not pool with paired public benchmark timings."
+  }
+}
