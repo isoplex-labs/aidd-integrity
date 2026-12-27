@@ -1,0 +1,40 @@
+{
+  "arch": "l4_sm89",
+  "label": "l4_sys_torch214",
+  "hostname": "51d05a7f87d7",
+  "platform": "Linux-6.6.159+-x86_64-with-glibc2.39",
+  "python": "3.13.18",
+  "python_full": "3.13.18 (main, Oct 26 2026, 15:28:15) [GCC 13.3.0]",
+  "executable": "/usr/bin/python3",
+  "cpu_count": 12,
+  "cpu_model": "Intel(R) Xeon(R) CPU @ 2.20GHz",
+  "ram_total": "52Gi",
+  "nvidia_smi": "NVIDIA L4, 8.9, 23034 MiB, 580.82.07, 14.19 W, 72.00 W, P8",
+  "nvcc": "Cuda compilation tools, release 13.0, V13.0.88\nBuild cuda_13.0.r13.0/compiler.36424714_0",
+  "nvml": {
+    "readable": true,
+    "energy_mJ": 5122715,
+    "power_W": 16.21,
+    "name": "NVIDIA L4"
+  },
+  "nvml_power_readable": true,
+  "torch": "2.14.1+cu130",
+  "torch_cuda": "13.0",
+  "cuda_avail": true,
+  "gpu_name": "NVIDIA L4",
+  "compute_cap": [
+    8,
+    9
+  ],
+  "vram_bytes": 23659151360,
+  "sm_count": 58,
+  "bf16_supported": true,
+  "fp8_native_tc": true,
+  "packages": {
+    "torch": "2.14.1+cu130",
+    "triton": "3.8.0",
+    "cupy-cuda13x": "14.0.1",
+    "numpy": "2.4.6",
+    "scipy": "1.16.3"
+  }
+}

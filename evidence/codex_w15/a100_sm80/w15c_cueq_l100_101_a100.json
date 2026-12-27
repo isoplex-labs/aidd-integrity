@@ -1,0 +1,209 @@
+{
+  "arch": "a100_sm80",
+  "label": "a100_cueq0141",
+  "created_utc": "2026-12-27T05:56:22.904617+00:00",
+  "gpu_name": "NVIDIA A100-SXM4-40GB",
+  "compute_cap": [
+    8,
+    0
+  ],
+  "torch": "2.11.0+cu128",
+  "cuda": "12.8",
+  "cuequivariance": "0.14.1",
+  "cuequivariance_torch": "0.14.1",
+  "cuequivariance_ops_torch_cu12": "0.14.1",
+  "triangle_attention_py_sha256": "cda02ef0c957f13bb10e2dfa30d9e2dbbed3c705af41e2f44957496690d9588e",
+  "deterministic_algorithms": true,
+  "repeats": 30,
+  "results": [
+    {
+      "length": 100,
+      "route": "torch",
+      "status": "ok",
+      "changed_summary": {
+        "forward": {
+          "changed_runs": 0,
+          "max_changed_elems": 0,
+          "max_abs": 0.0
+        },
+        "dQ": {
+          "changed_runs": 0,
+          "max_changed_elems": 0,
+          "max_abs": 0.0
+        },
+        "dBias": {
+          "changed_runs": 0,
+          "max_changed_elems": 0,
+          "max_abs": 0.0
+        }
+      },
+      "max_abs_relative_to_L100_torch": {
+        "forward": 0.0,
+        "dQ": 0.0,
+        "dBias": 0.0
+      }
+    },
+    {
+      "length": 100,
+      "route": "cueq",
+      "status": "ok",
+      "changed_summary": {
+        "forward": {
+          "changed_runs": 0,
+          "max_changed_elems": 0,
+          "max_abs": 0.0
+        },
+        "dQ": {
+          "changed_runs": 0,
+          "max_changed_elems": 0,
+          "max_abs": 0.0
+        },
+        "dBias": {
+          "changed_runs": 0,
+          "max_changed_elems": 0,
+          "max_abs": 0.0
+        }
+      },
+      "max_abs_relative_to_L100_torch": {
+        "forward": 0.0,
+        "dQ": 0.0,
+        "dBias": 0.0
+      }
+    },
+    {
+      "length": 101,
+      "route": "cueq",
+      "status": "ok",
+      "changed_summary": {
+        "forward": {
+          "changed_runs": 0,
+          "max_changed_elems": 0,
+          "max_abs": 0.0
+        },
+        "dQ": {
+          "changed_runs": 0,
+          "max_changed_elems": 0,
+          "max_abs": 0.0
+        },
+        "dBias": {
+          "changed_runs": 30,
+          "max_changed_elems": 9,
+          "max_abs": 0.001953125
+        }
+      },
+      "max_abs_relative_to_L100_torch": {
+        "forward": 0.0302734375,
+        "dQ": 0.03125,
+        "dBias": 0.09375
+      }
+    },
+    {
+      "length": 104,
+      "route": "cueq",
+      "status": "ok",
+      "changed_summary": {
+        "forward": {
+          "changed_runs": 0,
+          "max_changed_elems": 0,
+          "max_abs": 0.0
+        },
+        "dQ": {
+          "changed_runs": 0,
+          "max_changed_elems": 0,
+          "max_abs": 0.0
+        },
+        "dBias": {
+          "changed_runs": 30,
+          "max_changed_elems": 9,
+          "max_abs": 0.001953125
+        }
+      },
+      "max_abs_relative_to_L100_torch": {
+        "forward": 0.0302734375,
+        "dQ": 0.03125,
+        "dBias": 0.09375
+      }
+    },
+    {
+      "length": 128,
+      "route": "cueq",
+      "status": "ok",
+      "changed_summary": {
+        "forward": {
+          "changed_runs": 0,
+          "max_changed_elems": 0,
+          "max_abs": 0.0
+        },
+        "dQ": {
+          "changed_runs": 0,
+          "max_changed_elems": 0,
+          "max_abs": 0.0
+        },
+        "dBias": {
+          "changed_runs": 30,
+          "max_changed_elems": 9,
+          "max_abs": 0.001953125
+        }
+      },
+      "max_abs_relative_to_L100_torch": {
+        "forward": 0.0302734375,
+        "dQ": 0.03125,
+        "dBias": 0.09375
+      }
+    },
+    {
+      "length": 192,
+      "route": "cueq",
+      "status": "ok",
+      "changed_summary": {
+        "forward": {
+          "changed_runs": 0,
+          "max_changed_elems": 0,
+          "max_abs": 0.0
+        },
+        "dQ": {
+          "changed_runs": 0,
+          "max_changed_elems": 0,
+          "max_abs": 0.0
+        },
+        "dBias": {
+          "changed_runs": 29,
+          "max_changed_elems": 5,
+          "max_abs": 0.00048828125
+        }
+      },
+      "max_abs_relative_to_L100_torch": {
+        "forward": 0.0302734375,
+        "dQ": 0.03125,
+        "dBias": 0.09375
+      }
+    },
+    {
+      "length": 256,
+      "route": "cueq",
+      "status": "ok",
+      "changed_summary": {
+        "forward": {
+          "changed_runs": 0,
+          "max_changed_elems": 0,
+          "max_abs": 0.0
+        },
+        "dQ": {
+          "changed_runs": 0,
+          "max_changed_elems": 0,
+          "max_abs": 0.0
+        },
+        "dBias": {
+          "changed_runs": 25,
+          "max_changed_elems": 2,
+          "max_abs": 0.001953125
+        }
+      },
+      "max_abs_relative_to_L100_torch": {
+        "forward": 0.0302734375,
+        "dQ": 0.03125,
+        "dBias": 0.09375
+      }
+    }
+  ]
+}

@@ -249,8 +249,8 @@ RAW_CATALOG_META: dict[str, tuple[str, str]] = {
     "codex_w13/w13_regime3_oracle_table.csv": ("Regime III", "W13 Regime III per-feature sensitivity, false-alarm, and fallback table across modes & seeds"),
     "codex_w13/w13_regime3_cases.csv": ("Regime III", "W13 per-sample Regime III collapse and epsilon-violation table"),
     "codex_w13/w13_regime3_signals.json": ("Regime III", "W13 extracted contact, clash, buried-SASA, PAE, and within/cross-seed Jaccard signals"),
-    # Cross-Hardware Verification (W15 Phase 1)
-    "codex_w15/w15_summary_cross_hardware.json": ("P1,P4,Regime I", "W15 Phase 1 cross-hardware verification summary (Turing T4 sm_75 x CPU x Blackwell sm_120): Inductor torch 2.11 vs 2.14, W13 48-pt MLIP & FP16 overflow, Boltz-2 FP32 15/15 (0/15 Top-1 flips), OpenMM 1UBQ, GPU4PySCF streams"),
+    # Cross-Hardware Verification (W15 Phase 1+2: T4 sm_75, A100 sm_80, L4 sm_89, Blackwell sm_120)
+    "codex_w15/w15_summary_cross_hardware.json": ("P1,P4,Regime I", "W15 Phase 1+2 cross-hardware verification summary (Turing T4 sm_75 x Ampere A100 sm_80 x Ada L4 sm_89 [native FP8] x CPU x Blackwell sm_120): Inductor torch 2.11 vs 2.14, W13 48-pt MLIP & cuEq, Boltz-2 255 runs (FP32 0/75 flips, L4 native FP8 vs BW), OpenMM 1UBQ (A100 1:2 FP64), GPU4PySCF streams/DF4, cuEq L=100->101"),
     # Core Atlas Catalog (W14)
     "atlas_catalog.json": ("P1-P4", "W14 unified machine-readable Atlas v0.2 catalog (4 pathologies P1-P4 + S0, 76 exemplars, 20 positive controls, Regime I-III bounds)"),
     # Certificates
@@ -1634,7 +1634,7 @@ def build_table_00(raw_rows: list[dict[str, Any]]) -> None:
         ["`TABLE_14`", "[TABLE_14_W13_PROSPECTIVE_BOUNDARIES.md](TABLE_14_W13_PROSPECTIVE_BOUNDARIES.md)",
          "`table_14a..14d_*.csv` (4 CSVs)", "Wave-4 W13: Pre-registered 480-point Ncrit phase boundary blind test (Fig. 2a), 25-ligand 12x6 cross-seam matrix (Fig. 3a), 5-probe overhead scaling, & Regime III oracle audit (Fig. 6c)"],
         ["`TABLE_15`", "[TABLE_15_W15_CROSS_HARDWARE.md](TABLE_15_W15_CROSS_HARDWARE.md)",
-         "`table_15a..15d_*.csv` (4 CSVs)", "W15 Phase 1 Cross-Hardware Verification (Turing T4 sm_75 x CPU x Blackwell sm_120): Inductor torch 2.11 vs 2.14, MLIP P1/FP16 overflow, Boltz-2 FP32 15/15 (0/15 Top-1 flips), OpenMM 1UBQ, & GPU4PySCF streams"],
+         "`table_15a..15f_*.csv` (6 CSVs)", "W15 Phase 1+2 Cross-Hardware Verification (T4 sm_75 x A100 sm_80 x L4 sm_89 [native FP8] x CPU x Blackwell sm_120): Inductor torch 2.11 vs 2.14, MLIP P1/cuEq, Boltz-2 255 runs, OpenMM 1UBQ, GPU4PySCF DF4/streams, & cuEq L=100->101"],
     ]
 
     md = [
@@ -3488,13 +3488,15 @@ def build_table_14() -> None:
 
 
 # ---------------------------------------------------------------------------
-# TABLE 15: W15 Phase 1 — Multi-Architecture Cross-Hardware Verification
+# TABLE 15: W15 Phase 1+2 — Multi-Architecture Cross-Hardware Verification
 # ---------------------------------------------------------------------------
 def build_table_15() -> None:
     src_p = EVIDENCE / "codex_w15" / "w15_summary_cross_hardware.json"
     if not src_p.is_file():
         return
     w15 = load_json("codex_w15/w15_summary_cross_hardware.json")
+    manifest_p = EVIDENCE / "codex_w15" / "SHA256SUMS"
+    n_manifest = sum(1 for ln in manifest_p.read_text(encoding="utf-8").splitlines() if ln.strip()) if manifest_p.is_file() else 0
 
     # 15A: Inductor single- vs dual-slot across architecture and PyTorch/Triton versions
     t15a_csv, t15a_md = [], []
@@ -3512,19 +3514,20 @@ def build_table_15() -> None:
             "mask": r["mask"],
             "grad_max_abs_err": r["grad_max_abs_err"],
         })
-        t15a_md.append([
-            f"`{r['arch']}`", f"`{r['torch']}`", f"`{r['triton']}`",
-            f"`{r['op']}`", r["slots"], str(r["block"]),
-            f"{r['noncancel_count']}/{r['n_pairs']}", f"`{r['mask']}`",
-            f"{r['grad_max_abs_err']:.1g}",
-        ])
+        if r["slots"] == 1 or "torch2.11" in r["arch"] or r["arch"] == "blackwell_sm120":
+            t15a_md.append([
+                f"`{r['arch']}`", f"`{r['torch']}`", f"`{r['triton']}`",
+                f"`{r['op']}`", r["slots"], str(r["block"]),
+                f"{r['noncancel_count']}/{r['n_pairs']}", f"`{r['mask']}`",
+                f"{r['grad_max_abs_err']:.1g}",
+            ])
     write_csv(
         "table_15a_w15_inductor_crosshw.csv",
         ["arch", "gpu", "torch", "triton", "op", "slots", "block", "noncancel_count", "n_pairs", "mask", "grad_max_abs_err"],
         t15a_csv,
     )
 
-    # 15B: W13 48-point MLIP ladder on Turing T4 sm_75 (with true FP64-E0 readout & FP16 overflow)
+    # 15B: W13 48-point MLIP ladder across T4 / A100 / L4
     t15b_csv, t15b_md = [], []
     for r in w15["w15a_mlip"]["summary_rows"]:
         t15b_csv.append({
@@ -3549,7 +3552,7 @@ def build_table_15() -> None:
         b64 = str(r["breaches_r64_gt1"]) if r["breaches_r64_gt1"] is not None else "—"
         bwm = f"{r['max_cross_gpu_dE_kcal']:.3g}" if r["max_cross_gpu_dE_kcal"] is not None else "—"
         t15b_md.append([
-            f"`{r['model']}`", f"`{r['regime']}`",
+            f"`{r['arch']}`", f"`{r['model']}`", f"`{r['regime']}`",
             f"{r['n_ok_finite']}/{r['n_total']} ({r['n_nonfinite']} NF, {r['n_error']} OOM)",
             mr, xr, r["breaches_raw_gt1"], x64, b64, bwm,
         ])
@@ -3561,50 +3564,72 @@ def build_table_15() -> None:
         t15b_csv,
     )
 
-    # 15C: Boltz-2 FP32 cross-hardware (T4 sm_75 vs frozen Blackwell sm_120, seed 12011)
-    tr = w15["w15b_boltz"]["target_rows"]
-    sr = w15["w15b_boltz"]["sample_rows"]
+    # 15C: Boltz-2 same-mode cross-GPU summary (vs Blackwell W11) & per-target FP32 CSV
+    sm_rows = w15["w15b_boltz"]["same_mode_summary"]
+    wa_rows = w15["w15b_boltz"]["within_arch_summary"]
+    bw_ref = w15["w15b_boltz"]["blackwell_within_ref"]
+    sm_tr = w15["w15b_boltz"]["same_mode_target_rows"]
+    sm_sr = w15["w15b_boltz"]["same_mode_sample_rows"]
     t15c_csv, t15c_md = [], []
-    for r in sorted(tr, key=lambda x: x["total_res"]):
-        sub = [s for s in sr if s["name"] == r["name"] and s["arch"] == r["arch"]]
-        dqs = [s["delta_DockQ"] for s in sub if s.get("delta_DockQ") is not None]
-        vlr = [s["vs_bw_LRMSD_A"] for s in sub if s.get("vs_bw_LRMSD_A") is not None]
-        vdq = [s["vs_bw_DockQ"] for s in sub if s.get("vs_bw_DockQ") is not None]
-        worst_dq = min(dqs) if dqs else None
-        max_lr = max(vlr) if vlr else None
-        min_vdq = min(vdq) if vdq else None
-        n_col = sum(bool(s.get("collapse")) for s in sub)
+    for r in sm_rows:
         t15c_csv.append({
+            "comparison": r["comparison"],
             "arch": r["arch"],
-            "name": r["name"],
-            "total_res": r["total_res"],
-            "status": r["status"],
-            "wall_s": round(r["wall_s"], 2) if r.get("wall_s") is not None else None,
-            "peak_GB": round(r["peak_GB"], 3) if r.get("peak_GB") is not None else None,
-            "arch_top": r.get("arch_top"),
-            "bw_top": r.get("bw_top"),
-            "top1_flip": r.get("top1_flip"),
-            "atom_keys_match": r.get("atom_keys_match"),
-            "n_collapses": n_col,
-            "worst_delta_DockQ": round(worst_dq, 6) if worst_dq is not None else None,
-            "min_vs_bw_DockQ": round(min_vdq, 6) if min_vdq is not None else None,
-            "max_vs_bw_LRMSD_A": round(max_lr, 4) if max_lr is not None else None,
+            "mode": r["mode"],
+            "seed": r["seed"],
+            "n_targets": r["n_targets"],
+            "n_samples": r["n_samples"],
+            "top1_flips": r["top1_flips"],
+            "atom_keys_match": r["atom_keys_match"],
+            "feature_match": r["feature_match"],
+            "xyz_bit_identical": r["xyz_bit_identical"],
+            "median_vs_bw_DockQ": round(r["median_vs_bw_DockQ"], 6),
+            "min_vs_bw_DockQ": round(r["min_vs_bw_DockQ"], 6),
+            "median_vs_bw_LRMSD_A": round(r["median_vs_bw_LRMSD_A"], 4),
+            "max_vs_bw_LRMSD_A": round(r["max_vs_bw_LRMSD_A"], 4),
+            "min_delta_DockQ": round(r["min_delta_DockQ"], 6),
+            "max_delta_DockQ": round(r["max_delta_DockQ"], 6),
+            "median_wall_s": round(r["median_wall_s"], 2),
         })
         t15c_md.append([
-            f"`{r['name']}`", r["total_res"],
-            f"{r['wall_s']:.1f}" if r.get("wall_s") is not None else "OOM",
-            f"{r['peak_GB']:.2f}" if r.get("peak_GB") is not None else "—",
-            f"{r.get('arch_top')} / {r.get('bw_top')}",
-            "Yes" if r.get("top1_flip") else "No",
-            f"{n_col}/3",
-            f"{worst_dq:+.4f}" if worst_dq is not None else "—",
-            f"{max_lr:.4f}" if max_lr is not None else "—",
+            f"`{r['arch']}`", f"`{r['mode']}`", r["seed"],
+            f"{r['n_targets']}/{r['n_samples']}",
+            f"{r['top1_flips']}/{r['n_targets']}",
+            f"{r['median_vs_bw_DockQ']:.4f} ({r['min_vs_bw_DockQ']:.4f})",
+            f"{r['median_vs_bw_LRMSD_A']:.4f} ({r['max_vs_bw_LRMSD_A']:.3f})",
+            f"[{r['min_delta_DockQ']:+.4f}, {r['max_delta_DockQ']:+.4f}]",
+            f"{r['median_wall_s']:.1f}",
         ])
     write_csv(
         "table_15c_w15_boltz2_fp32_crosshw.csv",
-        ["arch", "name", "total_res", "status", "wall_s", "peak_GB", "arch_top", "bw_top",
-         "top1_flip", "atom_keys_match", "n_collapses", "worst_delta_DockQ", "min_vs_bw_DockQ", "max_vs_bw_LRMSD_A"],
+        ["comparison", "arch", "mode", "seed", "n_targets", "n_samples", "top1_flips",
+         "atom_keys_match", "feature_match", "xyz_bit_identical", "median_vs_bw_DockQ",
+         "min_vs_bw_DockQ", "median_vs_bw_LRMSD_A", "max_vs_bw_LRMSD_A",
+         "min_delta_DockQ", "max_delta_DockQ", "median_wall_s"],
         t15c_csv,
+    )
+
+    # 15E: Within-architecture precision collapses & native FP8 cross-GPU agreement
+    t15e_csv, t15e_md = [], []
+    for r in wa_rows:
+        t15e_csv.append(r)
+        t15e_md.append([
+            f"`{r['arch']}`", f"`{r['mode']}`", r["seed"],
+            f"{r['top1_flips_vs_own_fp32']}/{r['n_targets']}",
+            f"{r['collapses_vs_own_fp32']}/{r['n_samples']}",
+            f"{r['bw_collapses_vs_bw_fp32']}/{r['n_samples']}",
+            f"{r['shared_collapses']} / {r['arch_only_collapses']} / {r['bw_only_collapses']}",
+            f"{r['median_vs_own_fp32_DockQ']:.4f} ({r['min_vs_own_fp32_DockQ']:.4f})",
+            f"{r['min_delta_DockQ']:+.4f}",
+        ])
+    write_csv(
+        "table_15e_w15_boltz2_crossgpu_and_fp8.csv",
+        ["arch", "mode", "seed", "n_targets", "n_samples", "top1_flips_vs_own_fp32",
+         "collapses_vs_own_fp32", "bw_collapses_vs_bw_fp32", "shared_collapses",
+         "arch_only_collapses", "bw_only_collapses", "median_vs_own_fp32_DockQ",
+         "min_vs_own_fp32_DockQ", "median_vs_own_fp32_LRMSD_A", "max_vs_own_fp32_LRMSD_A",
+         "median_delta_DockQ", "min_delta_DockQ"],
+        t15e_csv,
     )
 
     # 15D: OpenMM 1UBQ + GPU4PySCF stream safety cross-hardware
@@ -3653,20 +3678,94 @@ def build_table_15() -> None:
         t15d_csv,
     )
 
-    import statistics as _stats
-    vlrs_all = [s["vs_bw_LRMSD_A"] for s in sr if s.get("vs_bw_LRMSD_A") is not None]
-    vdqs_all = [s["vs_bw_DockQ"] for s in sr if s.get("vs_bw_DockQ") is not None]
-    n_flips = sum(bool(r.get("top1_flip")) for r in tr)
-    n_cols = sum(bool(s.get("collapse")) for s in sr)
+    # 15F: MACE-OFF23 cuEq accel/parity + cuEq L=100->101 boundary + GPU4PySCF DF4 summary
+    t15f_csv, t15f_md_mc, t15f_md_cq, t15f_md_df = [], [], [], []
+    for r in w15["w15a_mace_cueq"]["rows"]:
+        t15f_csv.append({
+            "section": "mace_cueq",
+            "arch": r["arch"],
+            "item": f"{r['dtype']}:{r['id']}",
+            "size_or_L": r["n_atoms"],
+            "metric_a": r["speedup"],
+            "metric_b": r["abs_dE_kcal_mol"],
+            "metric_c": r["max_dF_kcal_mol_A"],
+            "note": f"e3nn={r['e3nn_ms']}ms,cueq={r['cueq_ms']}ms",
+        })
+        t15f_md_mc.append([
+            f"`{r['arch']}`", f"`{r['dtype']}`", f"`{r['id']}`", r["n_atoms"],
+            f"{r['e3nn_ms']:.2f}", f"{r['cueq_ms']:.2f}", f"{r['speedup']:.2f}×",
+            f"{r['abs_dE_kcal_mol']:.4g}", f"{r['max_dF_kcal_mol_A']:.3e}",
+        ])
+    for r in w15["w15c_cueq_boundary"]["rows"]:
+        if r["length"] in (100, 101, 128, 256):
+            rm = f"{r['dBias_repeat_max_abs']:.4g}" if r.get("dBias_repeat_max_abs") is not None else "—"
+            t15f_csv.append({
+                "section": "cueq_l100_101",
+                "arch": r["arch"],
+                "item": r["route"],
+                "size_or_L": r["length"],
+                "metric_a": r["fwd_diff_vs_L100_torch"],
+                "metric_b": r["dBias_changed_runs"],
+                "metric_c": r.get("dBias_repeat_max_abs"),
+                "note": r["api_path"],
+            })
+            t15f_md_cq.append([
+                f"`{r['arch']}`", f"`{r['api_path']}`", r["length"], f"`{r['route']}`",
+                f"{r['fwd_diff_vs_L100_torch']:.5g}",
+                f"{r['dBias_changed_runs']}/{r['repeats']}",
+                rm,
+            ])
+    for arch in ("blackwell_sm120", "a100_sm80", "l4_sm89", "t4_sm75"):
+        br = [x for x in w15["w15c_qm"]["bench_rows"] if x["arch"] == arch]
+        if not br:
+            continue
+        spds = [x.get("speedup_vs_local_cpu") or x.get("speedup_vs_cpu12t") for x in br if (x.get("speedup_vs_local_cpu") or x.get("speedup_vs_cpu12t"))]
+        w6s = [x.get("speedup_vs_w6_cpu12t") for x in br if x.get("speedup_vs_w6_cpu12t")]
+        bw_r = [x.get("gpu_vs_blackwell_ratio") for x in br if x.get("gpu_vs_blackwell_ratio")]
+        gaps = [x["abs_gap_err_kcal_mol"] for x in br if x.get("abs_gap_err_kcal_mol") is not None]
+        w6_str = f"{min(w6s):.2f}–{max(w6s):.2f}×" if w6s else "ref"
+        bwr_str = f"{min(bw_r):.2f}–{max(bw_r):.2f}×" if bw_r else "1.00×"
+        t15f_md_df.append([
+            f"`{arch}`", len(br), f"{min(spds):.2f}–{max(spds):.2f}×",
+            w6_str, bwr_str, f"{max(gaps):.2e}" if gaps else "—",
+        ])
+        t15f_csv.append({
+            "section": "gpu4pyscf_df4",
+            "arch": arch,
+            "item": "B3LYP/6-31G*_DF4",
+            "size_or_L": len(br),
+            "metric_a": f"{min(spds):.2f}-{max(spds):.2f}x",
+            "metric_b": w6_str,
+            "metric_c": f"{max(gaps):.2e}" if gaps else None,
+            "note": f"vs_bw_time={bwr_str}",
+        })
+    write_csv(
+        "table_15f_w15_cueq_and_qm_df4.csv",
+        ["section", "arch", "item", "size_or_L", "metric_a", "metric_b", "metric_c", "note"],
+        t15f_csv,
+    )
 
+    col_rows = []
+    for r in w15["w15b_boltz"]["collapse_agreement_rows"]:
+        if r["mode"] == "fp8":
+            col_rows.append([
+                f"`{r['arch']}`", r["seed"], f"`{r['name']}/{r['sample']}`",
+                f"{r['arch_fp32_DockQ']:.3f} → {r['arch_mode_DockQ']:.3f} ({r['arch_delta_DockQ']:+.3f})",
+                f"`{r['arch_fp32_kept']}` → `{r['arch_kept']}`",
+                "Yes" if r["arch_collapse"] else "No",
+                f"{r['bw_delta_DockQ']:+.3f}" if r["bw_delta_DockQ"] is not None else "—",
+                "Yes" if r["bw_collapse"] else "No",
+            ])
+
+    feat_info = w15["w15b_boltz"].get("a100_vs_l4_feature_sha_match", {})
     md = [
-        "# Table 15 — W15 Phase 1: Cross-Hardware Verification (`Turing T4 sm_75` × CPU × `Blackwell sm_120`)",
+        "# Table 15 — W15 Phase 1+2: Multi-Architecture Cross-Hardware Verification (`T4 sm_75` × `A100 sm_80` × `L4 sm_89` × CPU × `Blackwell sm_120`)",
         "",
-        "**Companion CSVs**: `table_15a_w15_inductor_crosshw.csv`, `table_15b_w15_mlip_crosshw.csv`, `table_15c_w15_boltz2_fp32_crosshw.csv`, `table_15d_w15_openmm_and_qm_crosshw.csv`  ",
-        "**Full Dossier**: [W15_cross_hardware_verification.md](../../dossiers/W15_cross_hardware_verification.md) · **Manifest**: [evidence/codex_w15/SHA256SUMS](../codex_w15/SHA256SUMS) (`38` files)  ",
-        "**Phase 2 Status**: Schema ready for `L4 (sm_89)` / `A100 (sm_80)` / `H100 (sm_90)`; cloud allocation returned persistent HTTP `503 Service Unavailable` during Phase 1.",
+        "**Companion CSVs**: `table_15a_w15_inductor_crosshw.csv`, `table_15b_w15_mlip_crosshw.csv`, `table_15c_w15_boltz2_fp32_crosshw.csv`, `table_15d_w15_openmm_and_qm_crosshw.csv`, `table_15e_w15_boltz2_crossgpu_and_fp8.csv`, `table_15f_w15_cueq_and_qm_df4.csv`  ",
+        f"**Full Dossier**: [W15_cross_hardware_verification.md](../../dossiers/W15_cross_hardware_verification.md) · **Manifest**: [evidence/codex_w15/SHA256SUMS](../codex_w15/SHA256SUMS) (`{n_manifest}` files)  ",
+        "**Scope**: `Turing T4 (sm_75)`, `Ampere A100-SXM4-40GB (sm_80, 1:2 FP64)`, `Ada L4 (sm_89, native FP8)`, and frozen `Blackwell RTX PRO 5000 (sm_120)`. Three single Public API checks for `Hopper H100 (sm_90)` returned `generic::resource_exhausted`.",
         "",
-        "## 15A. PyTorch Inductor Modular Non-Cancellation (Architecture × Version Control)",
+        "## 15A. PyTorch Inductor Modular Non-Cancellation (Version-Specific Compiler Defect)",
         "",
         md_table(
             ["Arch / Run", "PyTorch", "Triton", "Op", "Slots", "Block B", "Non-Cancel", "Mask", "Max |dGrad|"],
@@ -3674,25 +3773,43 @@ def build_table_15() -> None:
             ["l", "l", "l", "l", "c", "c", "r", "c", "r"],
         ),
         "",
-        "## 15B. W13 48-Point MLIP Phase Boundary on Turing `T4 sm_75` (`47–2,199` Atoms)",
+        "> **Calibrated note**: In `torch 2.11.0+cu128 / triton 3.6.0`, the autotuned `(scatter_add_, index_add_, scatter_reduce_)` block-width tuple shifts across GPUs (`T4`/`Blackwell` `(128,128,128)`, `L4` `(128,256,128)`, `A100` `(128,256,256)`), matching modulo-`XBLOCK` counts on every op. Dual-slot (`slots=2`) and newer `torch 2.14.1+cu130 / triton 3.8.0` both restore `mask=xmask` (`0/20`, full rows in `table_15a_w15_inductor_crosshw.csv`).",
+        "",
+        "## 15B. W13 48-Point MLIP Ladder (`47–2,199` Atoms, `T4` / `A100` / `L4`)",
         "",
         md_table(
-            ["Model", "Regime", "ok/total (NF, OOM)", "Med |dE|", "Max |dE|", "Br>1", "True FP64-E0 Max", "Br64", "Max |dE| vs BW"],
+            ["Arch", "Model", "Regime", "ok/total (NF, OOM)", "Med |dE|", "Max |dE|", "Br>1", "True FP64-E0 Max", "Br64", "Max |dE| vs BW"],
             t15b_md,
-            ["l", "l", "l", "r", "r", "r", "r", "r", "r"],
+            ["l", "l", "l", "l", "r", "r", "r", "r", "r", "r"],
         ),
         "",
-        "> **Key Findings**: (1) `MACE-OFF23` and `MACE-OMOL-0` Turing-native `fp16_raw` overflow `48/48` (96/96 non-finite); (2) true un-narrowed checkpoint `FP64-E0` readout yields `0/48` (`0.00944 kcal/mol`) on OFF23 and `0/36` (`0.000905 kcal/mol`) on OMOL (reading `E0` after `default_dtype='float32'` cast leaks `0.372 kcal/mol` at `2,147` atoms); (3) `OMOL fp32_default` and `fp64` match Blackwell bit-for-bit (`max |dE| = 0.0`).",
+        "> **Key Findings**: `fp16_raw` is `48/48` non-finite on both `MACE-OFF23` and `MACE-OMOL-0` across all 3 remote GPUs (`288/288`). True un-narrowed checkpoint `FP64-E0` readout clears all breaches (`0/48` `OFF23`, `0/36`–`0/48` `OMOL-0`, `0/48` `AIMNet2` native `FP32`). `OMOL fp32_default` matches Blackwell bit-for-bit (`0.0`) on all 3 GPUs, and `A100 40 GB` fits all `48/48` geometries (revealing `1/48` raw breach `1.115 kcal/mol` at `2,199` atoms → `0.00295` with `FP64-E0`).",
         "",
-        "## 15C. `Boltz-2` `FP32` Cross-Hardware Stability (`T4 sm_75` vs `Blackwell sm_120`, `seed=12011`)",
+        "## 15C. `Boltz-2 2.2.1` Same-Mode Cross-GPU Comparison vs Frozen `Blackwell sm_120` (W11)",
         "",
         md_table(
-            ["Target", "Res", "T4 Wall (s)", "Peak GB", "Top (T4/BW)", "Flip", "Collapses", "Worst dDockQ", "Max vs-BW LRMSD (A)"],
+            ["Arch", "Mode", "Seed", "n (tgt/smp)", "Top-1 Flips", "Med vs-BW DockQ (min)", "Med vs-BW LRMSD (max, A)", "dDockQ Range", "Med Wall (s)"],
             t15c_md,
-            ["l", "r", "r", "r", "c", "c", "c", "r", "r"],
+            ["l", "c", "c", "c", "c", "r", "r", "c", "r"],
         ),
         "",
-        f"> **Summary**: `{len(tr)}/15` targets completed with `0` OOMs; **`{n_flips}/15` Top-1 flips**, **`{n_cols}/{len(sr)}` collapses**, `vs_Blackwell DockQ` median `{_stats.median(vdqs_all):.6f}` (min `{min(vdqs_all):.6f}`), `vs_Blackwell LRMSD` median `{_stats.median(vlrs_all):.4f} A` (max `{max(vlrs_all):.4f} A` on `1AHW/2`).",
+        f"> **Parity note**: `atom_keys_sha256` matches W11 `100%` byte-for-byte across all `255` target runs (`765` samples, `0` OOMs); `feature_sha256` matches `{feat_info.get('matched', 0)}/{feat_info.get('checked', 0)}` identically between `A100` and `L4` (differing from W11's stored digest solely due to serializer format). `FP32` gives **`0/75` Top-1 flips** across all 4 GPUs (one `A100 12011` sample drifts `7.902 A`, `dDockQ=-0.0287`), whereas native `FP8` (`L4` vs `Blackwell`) flips `10/15` (`12011`) and `9/15` (`12012`) Top-1 rankings.",
+        "",
+        "## 15E. Within-Architecture Precision Collapses (`L4`/`A100` vs Own `FP32`, Compared to `Blackwell` W11)",
+        "",
+        md_table(
+            ["Arch", "Mode", "Seed", "Top-1 Flips (vs FP32)", "Collapses (Arch)", "Collapses (BW)", "Shared / Arch-only / BW-only", "Med vs-FP32 DockQ (min)", "Min dDockQ"],
+            t15e_md,
+            ["l", "c", "c", "c", "c", "c", "c", "r", "r"],
+        ),
+        "",
+        "### Native `FP8` Tail-Collapse Overlap (`L4 sm_89` vs `Blackwell sm_120`)",
+        "",
+        md_table(
+            ["Arch", "Seed", "Target/Sample", "Arch DockQ (FP32 -> FP8, d)", "Arch Kept", "Arch Col", "BW dDockQ", "BW Col"],
+            col_rows,
+            ["l", "c", "l", "l", "c", "c", "r", "c"],
+        ),
         "",
         "## 15D. `OpenMM 8.4.0.post2` (`1UBQ`) & `GPU4PySCF 1.9.4` Stream Safety Parity",
         "",
@@ -3710,6 +3827,32 @@ def build_table_15() -> None:
             ["Arch", "Stream Mode", "n", "rc=0 (no exc)", "SCF Conv", "SCF Non-Conv (rc=0)", "Silent Bad Grad (rc=0)", "Exc", "Max |dGrad| (Eh/bohr)"],
             t15d_md_qm,
             ["l", "l", "r", "r", "r", "r", "r", "r", "r"],
+        ),
+        "",
+        "## 15F. `MACE-OFF23 cuEquivariance`, `cuEq L=100->101` Boundary & `GPU4PySCF` DF4 Scaling",
+        "",
+        "### `MACE-OFF23` `cuEquivariance 0.14.1` vs `e3nn` (`A100` & `L4`)",
+        "",
+        md_table(
+            ["Arch", "Dtype", "Geometry", "Atoms", "e3nn (ms)", "cuEq (ms)", "Speedup", "|dE| (kcal/mol)", "Max |dF| (kcal/mol/A)"],
+            t15f_md_mc,
+            ["l", "c", "l", "r", "r", "r", "r", "r", "r"],
+        ),
+        "",
+        "### `cuEquivariance 0.14.1` `L=100->101` Determinism Boundary (`30` repeats, BF16)",
+        "",
+        md_table(
+            ["Arch", "API Path", "L", "Route", "Fwd vs L=100 torch", "dBias Changed", "dBias Repeat Max"],
+            t15f_md_cq,
+            ["l", "l", "r", "c", "r", "c", "r"],
+        ),
+        "",
+        "### `GPU4PySCF 1.9.4` `B3LYP/6-31G*` DF4 Throughput (10-Pair Benchmark)",
+        "",
+        md_table(
+            ["Arch", "Pairs", "vs Local CPU", "vs W6 CPU (12t)", "Time Ratio vs BW", "Max |dGap| (kcal/mol)"],
+            t15f_md_df,
+            ["l", "r", "c", "c", "c", "r"],
         ),
         "",
     ]

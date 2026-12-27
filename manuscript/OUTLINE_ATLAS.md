@@ -50,10 +50,10 @@
 
 ### Section 3 · Results II：四条可预测的安全边界（从现象到预注册前瞻盲测验证）
 - **3.1 双条件数值动态范围相边界（`W13` 480 点预注册盲测，mapping `TABLE_14`）**：在 6 个未见新药 × `47–2,199` 原子 × 4 套 MLIP 上，SHA-256 事前冻结的 `0.5 ULP` 规则对末端总能舍入实现 **`0/312`（0.00%）误放行**（$`R^2 = 0.973`$、$`\rho = 0.985`$），同时定量暴露内层 `BF16` 放大（`AIMNet2 BF16` `48/48` 超限）导致完整前向误放行 `36.54%`，严格确立“内层 `>= FP32` + 末端 $`N \le N_{\text{crit}}`$ 或 FP64 读出分离（`0/144` 超限）”双条件边界律。
-- **3.2 代数与长度分派边界**：Inductor 模余抵消律（`20/20` 动态形状精确命中 + 静态形状块宽混合反例）与 `OpenFold3/cuEq` `L=100->101` 阶跃边界；跨硬件对照（`W15` Phase 1，`TABLE_15`）进一步确认在严格版本对齐的 `PyTorch 2.11.0+cu128 / Triton 3.6.0` 下，Turing `T4 (sm_75)` 与 Blackwell `sm_120` 完全一致复现 `8/20` 非抵消，而更新版本 `PyTorch 2.14.1+cu130 / Triton 3.8.0` 已原生恢复 `xmask`（`0/20`）。
+- **3.2 代数与长度分派边界**：Inductor 模余抵消缺陷（`torch 2.11 / triton 3.6` 版本特异性代码生成问题，已在 `torch 2.14.1 / triton 3.8` 修复；跨卡对照 `W15` 显示自动调优块宽元组随 GPU 在 `(128,128,128)`、`L4 (128,256,128)`、`A100 (128,256,256)` 间切换，双槽均归零）与 `cuEquivariance 0.14.1` `L=100->101` 非确定性反向阶跃（`Blackwell` `30/30`、`A100` `30/30`、`L4` `29/30`）。
 - **3.3 跨接缝 12×6 信息守恒兼容矩阵（`W13` 25 全新配体 300 次盲测，mapping `TABLE_14`）**：按 `(HeavyGraph, BondOrder, ChargeSpin, StereoCIP, AtomResidueIndex, CrossEntityEdge)` 6 维度定量刻画 12 条主流格式/引擎流转的保真与有损转移率。
 - **3.4 公开数据集底座卫生边界**：并列呈现 `LIT-PCBA`（15 靶标 `92` 矛盾）、`CycPeptMPDB-4D`（`100` 区域异构错配 / `0` 手性翻转）、`OpenFE` `thrombin` 与 `TDC` 8 终点阴性对照。
-- **3.5 跨硬件可移植性复核（`W15` Phase 1：Turing `sm_75` × CPU × Blackwell `sm_120`，mapping `TABLE_15`）**：版本对齐的 48 点 MLIP 梯队复核验证双条件 P1 律跨代成立（真 FP64 检查点 `E0` 读出下 `MACE-OFF23` `0/48`、`OMOL-0` `0/36`、`AIMNet2` `0/48`；Turing 原生 `fp16_raw` 在两套 MACE 上均 `48/48` 溢出）；`Boltz-2 FP32` 全 `15/15` 多链靶点实现 `0/15` Top-1 翻转与 `0/45` 坍塌（`vs_Blackwell` 中位 LRMSD `0.0001 Å`，最大 `1.078 Å` 落在 `1AHW/2`）；`OpenMM 1UBQ` 同起态漂移与 `GPU4PySCF` `gradient_first` 静默梯度失真（`1,753.9–1,761.4 Eh/bohr`）均跨代复现。*（云端 `L4`/`A100`/`H100` 返回 `503`，原生 `FP8`/`BF16` 跨卡比较留待 Phase 2。）*
+- **3.5 跨硬件可移植性与 FP64/FP8 硬件比值校准（`W15` Phase 1+2：`T4 sm_75` × `A100 sm_80` × `L4 sm_89` [原生 `FP8`] × CPU × `Blackwell sm_120`，mapping `TABLE_15`）**：在版本对齐的 Python `3.12.16` 环境中验证四代 NVIDIA 架构（`H100 sm_90` 经 3 次单发 Public API 检查均返回 `generic::resource_exhausted`）：真 `FP64-E0` 读出在 `T4`/`A100`/`L4` 上清除全部 MLIP 越界（`MACE-OFF23` `0/48`、`OMOL-0` `0/36`–`0/48`、`AIMNet2` `0/48`；`fp16_raw` `288/288` 非有限）；`MACE-OFF23 cuEq` 在 `L4` FP64 上实现 `4.93×` 提速，并在 `A100` FP32 `2,199` 原子处暴露 `17.30 kcal/mol` 舍入偏移。`Boltz-2` 全 `255` 次运行（`765` 样本）中，`FP32` 保持 `0/75` Top-1 翻转（中位 `LRMSD 0.0001 Å`，`A100 12011` 单样本最大 `7.902 Å`），而 `L4` vs `Blackwell` 原生 `FP8` 出现 `10/15`（`12011`）与 `9/15`（`12012`）Top-1 翻转；尾部坍塌在 `12011` 上 `3/3` 共享，在 `12012` 上仅部分重合（`1WEJ/2` 仅 `L4` `-0.677`）。`A100` 1:2 FP64 使 `OpenMM double` 达 `181.6 ns/day`（`5.5×` `Blackwell`）、`GPU4PySCF` DF4 达 `14.32–34.67×` vs 12t CPU，而 `gradient_first` 静默失真（`A100` `4/4`、`106.0M Eh/bohr`）在四代 GPU 上均复现。
 
 ### Section 4 · Results III：三区安全加速相图与同队列五阶段湿实验闭环
 - **Regime I（确定性/代数安全区，`1.13×–23.62×`）**：汇总 7 份 SHA-256 认证证书 + `W3/W4/W6` 扩展（`MACE-OMOL 23.62×`、`OpenMM mixed 16.25×`、`GPU4PySCF 10.26×`、`MACE-MP-0 8.73×`、`MACE-OFF23 9.48×`、`Uni-Dock 2.66×`、`Chai-1 1.71×`、`GROMACS 1.68×`、`Boltz-2 1.42×`、`BoltzGen 1.13×`）。
@@ -62,7 +62,7 @@
 
 ### Section 5 · Discussion：面向可信 AIDD 基础设施的建设性治理
 - 提出 **Domain-Semantic Invariant Contracts** 作为未来 AIDD 引擎与编译器的标准化接口层（类似 MLIR/OpenAPI 契约，而非事后打补丁）。
-- 讨论负责任预印本前披露流程、开源社区协作（将安全默认配置回馈上游），以及本研究的诚实适用范围（公开基准/单代主卡与跨架构迁移展望、非临床终局外推）。
+- 讨论负责任预印本前披露流程、开源社区协作（将安全默认配置回馈上游），以及本研究的诚实适用范围（覆盖 4 代 NVIDIA 架构 `T4`/`A100`/`L4`/`Blackwell` 与 CPU，诚实标注 `H100` 云端配额不可用与非临床终局外推）。
 
 ---
 
@@ -73,14 +73,14 @@
 | 图号 | 主题定位 | 视觉核心设计（Atlas / Phase-Diagram 范式） | 对应数据表 |
 | :---: | :--- | :--- | :--- |
 | **Fig. 1** | **全栈病理图谱与 34 工具生态版图** | 左侧：现代 AIDD 五层全漏斗管线与 34 工具生态体量气泡（引用 × PyPI）；右侧：四类普适病理（P1–P4）穿透五层接缝的机理拓扑映射 | `TABLE_00`, `TABLE_01`, `TABLE_06` |
-| **Fig. 2** | **P1 双条件解析相边界：预注册盲测与离散算术** | (a) `W13` 480 未见点预注册相图：末端 `0.5 ULP` 理论曲线（`0/312` 误放行）叠合 `MACE-MP-0/OFF23/OMOL/AIMNet2` 实测点与内层 `BF16` 放大区；(b) 960 原子 NVE 能量晶格量化 vs 全量 FP64 读出（`23.62×`）；(c) Inductor 块宽模余律 `20/20` 网格热图；(d) `OpenMM` `single/mixed/double` 漂移–吞吐前沿 | `TABLE_02`, `TABLE_04`, `TABLE_07`, `TABLE_14` |
+| **Fig. 2** | **P1 双条件解析相边界：预注册盲测与离散算术** | (a) `W13` 480 未见点预注册相图：末端 `0.5 ULP` 理论曲线（`0/312` 误放行）叠合 `MACE-MP-0/OFF23/OMOL/AIMNet2` 实测点与内层 `BF16` 放大区；(b) 960 原子 NVE 能量晶格量化 vs 全量 FP64 读出（`23.62×`）；(c) Inductor `2.11` 块宽缺陷（`128/256`）与 `2.14.1`/双槽修复对照；(d) `OpenMM` 四代卡 `single/mixed/double` 漂移–吞吐前沿 | `TABLE_02`, `TABLE_04`, `TABLE_07`, `TABLE_14`, `TABLE_15` |
 | **Fig. 3** | **P2 跨接缝 12×6 信息守恒兼容矩阵** | (a) `W13` 25 全新配体 12×6 信息守恒实测热图（`SMILES/SDF/Meeko/PDBQT/OpenBabel/PDB/mmCIF/ASE/Interchange`）；(b) `Chemprop` 等效 SMILES 漂移分布；(c) `GNINA` V2000 价态因果消融（`882/882` 离群值消除）；(d) `ParmEd` CMAP 塌缩 vs `OpenFF Interchange` `86/86` 零偏差对照 | `TABLE_03`, `TABLE_08`, `TABLE_09`, `TABLE_10`, `TABLE_12`, `TABLE_14` |
 | **Fig. 4** | **P3 多阶段解耦与几何–特异性盲区** | (a) `Boltz-2` Stage-1 引导（`0/120`、`0/30`）vs Stage-2 二次翻转（`72/120`、`13/30`）桑基流向图；(b) `3NXU` 血红素缺失侵占空腔与 `11/11` 零直接配对掩码；(c) 8 对临床耐药突变实测 vs 预测药序散点（高亮 `BTK C481S` / `MET D1228V` 与 `0/120` 侧链无碰撞对照）；(d) `Ab-Ag` `ipTM` vs `ipSAE` 诱饵校准曲线 | `TABLE_03`, `TABLE_09`, `TABLE_11`, `TABLE_12` |
 | **Fig. 5** | **P4 状态/并发耦合与真实湿实验活性决策** | (a) `LIT-PCBA` 三靶标 `OMP=6` vs `OMP=1` `EF1%` 与 Top-25 活性命中分布；(b) `GROMACS` auto-PME 4 网格漂移 vs fixed-PME 锁定、HMR `625 K` 初态热冲击曲线；(c) `GPU4PySCF` 非阻塞流 `20/20` 梯度跳变 vs 默认流 `0/104` 排序保真；(d) `AIMNet2` 复用串扰与 `parmchk2 -s gaff2` 非确定性分支 | `TABLE_04`, `TABLE_07`, `TABLE_09`, `TABLE_10` |
 | **Fig. 6** | **三区安全加速相图与同队列五阶段湿实验闭环** | (a) 全栈 10 套引擎 Regime I 认证加速相图（`1.13×–23.62×`）；(b) `W12` 同队列 120 分子五阶段漏斗对照（`Stack A` 231 违规 / `1/6` 阳性 vs `Stack B` `4/6` vs `Stack C` **`3.10×`** / `-65.87%` Wh / `0` 违规 / `3/6`）；(c) `W1` 22 策略帕累托与 `W13` 探针扩展（`0.756 ms/分子`）+ Regime III `11/11` 捕获 vs `113/259` 误报红线 | `TABLE_05`, `TABLE_12`, `TABLE_13`, `TABLE_14` |
 
 - **Main Tables（正文 2 张）**：Table 1（四类普适病理 P1–P4 机理、预测边界与安全处方总表）；Table 2（三区安全加速相图与同队列五阶段闭环总表）。
-- **Extended Data Tables（15 张，直接零改动映射）**：`TABLE_01`–`TABLE_15` 全部由 `scripts/build_readable_tables.py` 自动从 `162` 份 SHA-256 顶层原始文件生成（含 `W15` Phase 1 38 文件子清单）。
+- **Extended Data Tables（15 张，直接零改动映射）**：`TABLE_01`–`TABLE_15` 全部由 `scripts/build_readable_tables.py` 自动从 `162` 份 SHA-256 顶层原始文件生成（含 `W15` Phase 1+2 `299` 文件 4 架构子清单）。
 
 ---
 

@@ -1,0 +1,97 @@
+{
+  "arch": "a100_sm80",
+  "created_utc": "2026-12-27T05:55:41.666764+00:00",
+  "gpu_name": "NVIDIA A100-SXM4-40GB",
+  "compute_cap": [
+    8,
+    0
+  ],
+  "torch": "2.11.0+cu128",
+  "cuda": "12.8",
+  "mace_torch": "0.3.17",
+  "cuequivariance": "0.14.1",
+  "cuequivariance_torch": "0.14.1",
+  "cuequivariance_ops_torch_cu12": "0.14.1",
+  "runs": [
+    {
+      "id": "Rivaroxaban-0",
+      "n_atoms": 47,
+      "dtype": "float32",
+      "e3nn_ms": 155.8503,
+      "cueq_ms": 35.4923,
+      "speedup": 4.3911,
+      "abs_dE_kcal_mol": 0.0,
+      "max_dF_kcal_mol_A": 2.474128371185914e-05
+    },
+    {
+      "id": "Venetoclax-40",
+      "n_atoms": 231,
+      "dtype": "float32",
+      "e3nn_ms": 112.1621,
+      "cueq_ms": 37.4774,
+      "speedup": 2.9928,
+      "abs_dE_kcal_mol": 0.0,
+      "max_dF_kcal_mol_A": 4.60462780192934e-05
+    },
+    {
+      "id": "Finasteride-301",
+      "n_atoms": 966,
+      "dtype": "float32",
+      "e3nn_ms": 152.6692,
+      "cueq_ms": 47.375,
+      "speedup": 3.2226,
+      "abs_dE_kcal_mol": 0.0,
+      "max_dF_kcal_mol_A": 6.649219997562143e-05
+    },
+    {
+      "id": "Venetoclax-696",
+      "n_atoms": 2199,
+      "dtype": "float32",
+      "e3nn_ms": 70.8713,
+      "cueq_ms": 59.5807,
+      "speedup": 1.1895,
+      "abs_dE_kcal_mol": 17.295410872964272,
+      "max_dF_kcal_mol_A": 5.9104177756107944e-05
+    },
+    {
+      "id": "Rivaroxaban-0",
+      "n_atoms": 47,
+      "dtype": "float64",
+      "e3nn_ms": 127.2724,
+      "cueq_ms": 36.1557,
+      "speedup": 3.5201,
+      "abs_dE_kcal_mol": 2.4191611637206017e-06,
+      "max_dF_kcal_mol_A": 1.3495578205065596e-06
+    },
+    {
+      "id": "Venetoclax-40",
+      "n_atoms": 231,
+      "dtype": "float64",
+      "e3nn_ms": 29.0382,
+      "cueq_ms": 38.3907,
+      "speedup": 0.7564,
+      "abs_dE_kcal_mol": 1.0174638158414293e-06,
+      "max_dF_kcal_mol_A": 2.3815400704314297e-06
+    },
+    {
+      "id": "Finasteride-301",
+      "n_atoms": 966,
+      "dtype": "float64",
+      "e3nn_ms": 44.4232,
+      "cueq_ms": 48.7131,
+      "speedup": 0.9119,
+      "abs_dE_kcal_mol": 2.736145438273311e-05,
+      "max_dF_kcal_mol_A": 9.496847543104598e-07
+    },
+    {
+      "id": "Venetoclax-696",
+      "n_atoms": 2199,
+      "dtype": "float64",
+      "e3nn_ms": 90.2563,
+      "cueq_ms": 59.8543,
+      "speedup": 1.5079,
+      "abs_dE_kcal_mol": 6.734590312453325e-05,
+      "max_dF_kcal_mol_A": 2.800879264756676e-06
+    }
+  ]
+}

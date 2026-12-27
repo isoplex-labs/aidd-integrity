@@ -51,16 +51,27 @@ def summarize(w15_dir: Path) -> None:
     ind = s["w15a_inductor"]["rows"]
     print(f"Inductor rows: {len(ind)}")
     for r in ind:
-        if r["op"] == "scatter_add_":
-            print(f"  {r['arch']:38s} s={r['slots']} B={r['block']} nc={r['noncancel_count']}/{r['n_pairs']} mask={r['mask']}")
-    tr = s["w15b_boltz"]["target_rows"]
-    sr = s["w15b_boltz"]["sample_rows"]
+        if r["slots"] == 1:
+            print(f"  {r['arch']:42s} {r['op']:15s} B={r['block']} nc={r['noncancel_count']}/{r['n_pairs']} mask={r['mask']}")
+    sm = s["w15b_boltz"]["same_mode_summary"]
+    print(f"Boltz-2 same-mode cross-GPU rows: {len(sm)}")
+    for r in sm:
+        print(
+            f"  {r['arch']:10s} {r['mode']:6s} s={r['seed']} flips={r['top1_flips']}/{r['n_targets']} "
+            f"vsBW_DQ_med={r['median_vs_bw_DockQ']:.4f} vsBW_LRMSD_med={r['median_vs_bw_LRMSD_A']:.4f}A"
+        )
+    wa = s["w15b_boltz"]["within_arch_summary"]
+    print(f"Boltz-2 within-arch vs own FP32 rows: {len(wa)}")
+    for r in wa:
+        print(
+            f"  {r['arch']:10s} {r['mode']:6s} s={r['seed']} col={r['collapses_vs_own_fp32']}/{r['n_samples']} "
+            f"bw={r['bw_collapses_vs_bw_fp32']} shared={r['shared_collapses']}"
+        )
     print(
-        f"Boltz-2 FP32: targets={sum(x['status']=='ok' for x in tr)}/{len(tr)}, "
-        f"top1_flip={sum(bool(x.get('top1_flip')) for x in tr)}/{len(tr)}, "
-        f"collapses={sum(bool(x.get('collapse')) for x in sr)}/{len(sr)}"
+        f"OpenMM rows: {len(s['w15c_openmm']['rows'])}, "
+        f"GPU4PySCF stream rows: {len(s['w15c_qm']['stream_rows'])}, "
+        f"cuEq L=100->101 rows: {len(s['w15c_cueq_boundary']['rows'])}"
     )
-    print(f"OpenMM rows: {len(s['w15c_openmm']['rows'])}, GPU4PySCF stream rows: {len(s['w15c_qm']['stream_rows'])}")
 
 
 def main() -> int:
