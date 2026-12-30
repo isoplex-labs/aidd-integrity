@@ -626,6 +626,31 @@ EXPLICIT_NC_PRINCIPLE = {
     "NC-274": "P1", "NC-275": "P4", "NC-276": "P3",
     "NC-277": "P4",
     "NC-278": "P2", "NC-279": "P3",
+    # Round 5 Ecosystem Expansion explicit overrides (NC-280..NC-354, ISS-14..ISS-41, INST-10..INST-12)
+    # Cluster 1: QM, Dispersion, MLIP & MolSSI Infrastructure (NC-280..NC-295)
+    "NC-280": "P4", "NC-281": "P1", "NC-282": "P1", "NC-283": "P1", "NC-284": "P1", "NC-285": "P4",
+    "NC-286": "P1", "NC-287": "P1", "NC-288": "P1", "NC-289": "P1", "NC-290": "P4", "NC-291": "P1",
+    "NC-292": "P4", "NC-293": "P3", "NC-294": "P4", "NC-295": "P1",
+    # Cluster 2: MM/PBSA, Amber Prep, Structure Alignment, Pocket Detection & PDB-Tools (NC-296..NC-319)
+    "NC-296": "P1", "NC-297": "P3", "NC-298": "P3", "NC-299": "P2", "NC-300": "P2", "NC-301": "P4",
+    "NC-302": "P3", "NC-303": "P1", "NC-304": "P2", "NC-305": "P1", "NC-306": "P1", "NC-307": "P1",
+    "NC-308": "P3", "NC-309": "P1", "NC-310": "P1", "NC-311": "P3", "NC-312": "P2", "NC-313": "P1",
+    "NC-314": "P1", "NC-315": "P2", "NC-316": "P1", "NC-317": "P1", "NC-318": "P1", "NC-319": "P1",
+    # Cluster 3: Ligand Standardization, Medchem Filters, Featurization, ProDy & ML Benchmarks (NC-320..NC-337)
+    "NC-320": "P3", "NC-321": "P1", "NC-322": "P1", "NC-323": "P2", "NC-324": "P2", "NC-325": "P2",
+    "NC-326": "P1", "NC-327": "P3", "NC-328": "P4", "NC-329": "P1", "NC-330": "P3", "NC-331": "P1",
+    "NC-332": "P2", "NC-333": "B0", "NC-334": "P2", "NC-335": "P2", "NC-336": "P2", "NC-337": "P4",
+    # Cluster 4: Antibody Numbering, Ensembles, Co-Folding & Inverse Folding (NC-338..NC-354)
+    "NC-338": "P2", "NC-339": "P1", "NC-340": "P1", "NC-341": "P1", "NC-342": "P4", "NC-343": "P4",
+    "NC-344": "P1", "NC-345": "P1", "NC-346": "P1", "NC-347": "P1", "NC-348": "P2", "NC-349": "P1",
+    "NC-350": "P2", "NC-351": "P2", "NC-352": "P2", "NC-353": "P1", "NC-354": "P2",
+    # Round 5 Open Upstream Issues & Installed-Fixed Controls
+    "ISS-14": "P1", "ISS-15": "P4", "ISS-16": "P4", "ISS-17": "P1", "ISS-18": "P1", "ISS-19": "P1",
+    "ISS-20": "P3", "ISS-21": "P1", "ISS-22": "P1", "ISS-23": "P1", "ISS-24": "P2", "ISS-25": "P2",
+    "ISS-26": "P3", "ISS-27": "B0", "ISS-28": "P2", "ISS-29": "B0", "ISS-30": "B0", "ISS-31": "P2",
+    "ISS-32": "P4", "ISS-33": "P4", "ISS-34": "P4", "ISS-35": "P2", "ISS-36": "P1", "ISS-37": "P3",
+    "ISS-38": "P3", "ISS-39": "P2", "ISS-40": "P1", "ISS-41": "P1",
+    "INST-10": "P3", "INST-11": "P4", "INST-12": "P4",
 }
 
 STAGE_MAP_BY_TOOL = {
@@ -705,6 +730,33 @@ STAGE_MAP_BY_TOOL = {
     "Smina": "分子对接打分函数与局部能量最小化",
     "TorchANI": "全电子神经网络势函数与电荷预测",
     "tblite (GFN2-xTB)": "紧束缚半经验量子化学与周期性接口",
+    "ANARCI": "抗体序列编号与 CDR 分区",
+    "AbNumber": "抗体编号解析与工程化分析",
+    "BioEmu": "蛋白质构象系综生成与对齐",
+    "ChEMBL Structure Pipeline": "药物分子标准化与去盐母体提取",
+    "ColabFold": "多序列比对、自定义模板与结构预测",
+    "DFT-D4": "色散校正与周期性量子化学接口",
+    "Datamol": "化学信息学分子清洗与构象聚类",
+    "ESM": "蛋白质语言模型与三维结构评测",
+    "MACE": "等变机器学习原子间势与数据加载",
+    "MMPBSA.py": "MM/PB(GB)SA 结合自由能与能量分解",
+    "MMPBSA.py & gmx_MMPBSA": "MM/PB(GB)SA 与 3D-RISM 结合自由能",
+    "Medchem": "药物化学结构警报与类药性过滤",
+    "Molfeat": "分子图特征化与机器学习表征",
+    "Polaris": "药物发现公开盲测与对接评测",
+    "PyTDC": "药物发现数据集拆分与基准评测",
+    "QCElemental": "量子化学分子几何标准化与对齐",
+    "QCEngine": "量子化学与力场统一计算调度引擎",
+    "TorsionDrive": "波前扭转角扫描与力场参数化",
+    "US-align": "多链蛋白质结构叠合与 TM-score 评测",
+    "US-align & TM-score": "蛋白质结构比对与残基编号对齐",
+    "cclib": "量子化学输出解析与波函数格式互转",
+    "fpocket": "蛋白质结合口袋几何识别与成药性打分",
+    "gmx_MMPBSA": "GROMACS MM/PB(GB)SA 与 QM/MM 自由能分解",
+    "pdb-tools": "PDB/mmCIF 结构清洗与格式转换",
+    "pdb4amber": "Amber 分子动力学蛋白结构预处理",
+    "simple-dftd3": "DFT-D3 色散校正与周期性晶胞接口",
+    "torch-dftd": "PyTorch 可微 DFT-D3/ATM 色散校正",
 }
 
 MECH_TAG_ZH = {
@@ -746,6 +798,10 @@ def infer_stage_zh(tool: str, domain_layer: str = "") -> str:
         "L_referees_stats": "质检裁判与自由能统计估计",
         "L_plumed_xtb": "增强采样与半经验量子化学",
         "L_pka_opt_design": "质子化、几何优化与前沿共折叠管线",
+        "L_qm_molssi": "量子化学、色散校正与 MolSSI 基础设施",
+        "L_amber_pocket": "自由能分解、结构比对与口袋预处理",
+        "L_chem_bench": "配体标准化、分子特征与基准评测",
+        "L_design_fold": "抗体编号、系综生成与逆折叠管线",
     }
     return dl_map.get(domain_layer, "早期药物设计工具链")
 
@@ -978,7 +1034,13 @@ def _md_esc(text: str) -> str:
 
 
 def _md_esc_prose(text: str) -> str:
-    return re.sub(r"(?<!`)(\$[A-Za-z_][A-Za-z0-9_]*)(?!`)", r"`\1`", _md_esc(text))
+    parts = re.split(r"(`[^`]*`)", _md_esc(text))
+    for i in range(0, len(parts), 2):
+        seg = parts[i]
+        seg = re.sub(r"'([^'\n]*\$[^'\n]*)'", r"`\1`", seg)
+        seg = re.sub(r"(?<!`)(\$[A-Za-z_][A-Za-z0-9_]*)(?!`)", r"`\1`", seg)
+        parts[i] = seg
+    return "".join(parts)
 
 
 def render_markdown(db: dict) -> str:

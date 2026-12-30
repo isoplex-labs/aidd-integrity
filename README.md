@@ -11,20 +11,20 @@
 
 ## 一、研究背景与核心结论
 
-今天的早期计算药物设计普遍由五到八个不同团队开发的开源软件串联接力：从 GPU 虚拟筛选、三维神经网络重打分、全原子共折叠与从头蛋白设计，到全电子机器学习势函数、量子化学以及分子动力学与相对结合自由能微扰。我们对这一链条上最常用的 **62 个主流开源工具、质检裁判与公开活性基准**（累计学术引用逾 `25` 万次，领域专用 Python 包月下载逾 `1,500` 万次）开展了跨软件、跨版本与跨五款英伟达显卡的系统实测。
+今天的早期计算药物设计普遍由五到八个不同团队开发的开源软件串联接力：从 GPU 虚拟筛选、三维神经网络重打分、全原子共折叠与从头蛋白设计，到全电子机器学习势函数、量子化学以及分子动力学与相对结合自由能微扰。我们对这一链条上最常用的 **83 个主流开源工具、质检裁判与公开活性基准**（累计学术引用逾 `25` 万次，领域专用 Python 包月下载逾 `1,500` 万次）开展了跨软件、跨版本与跨五款英伟达显卡的系统实测。
 
-实测表明，**绝大多数主流开源软件在作者原本设定的原生输入与参考精度内工程质量过硬**（仓库完整记录了 **`77` 项**实测通过的正面设计标杆与清白阴性对照，见 [补充表 S2](manuscript/SUPPLEMENTARY_MASTER_REGISTRY.md)）。真正频繁吞噬早期研发预算的，是软件之间倒手简化文件或开启多线程、低精度与图编译提速开关时出现的**“静默失效”**——程序全程不报错，输出结构也能通过常规单帧几何检查，但分子的手性、净电荷、结合位置或活性候选排名已在后台被悄悄改写。
+实测表明，**绝大多数主流开源软件在作者原本设定的原生输入与参考精度内工程质量过硬**（仓库完整记录了 **`89` 项**实测通过的正面设计标杆与清白阴性对照，见 [补充表 S2](manuscript/SUPPLEMENTARY_MASTER_REGISTRY.md)）。真正频繁吞噬早期研发预算的，是软件之间倒手简化文件或开启多线程、低精度与图编译提速开关时出现的**“静默失效”**——程序全程不报错，输出结构也能通过常规单帧几何检查，但分子的手性、净电荷、结合位置或活性候选排名已在后台被悄悄改写。
 
-顺着一个分子走完计算设计流程必然经历的四个环节，全链条实测抓到的静默失真（当前主表经严格去重共收录 **`307` 项**活体实测条目：含 `28` 项跨工具交接缝/加速开关主干机制与 `279` 项截至最新上游 `HEAD` 仍未修复的 C/C++/Fortran/Rust/Python 源码级缺陷，另单列 `3` 项边界发现与 `22` 项历史已修/已登记对照）可不重不漏地归纳为**四条底层原则**：
+顺着一个分子走完计算设计流程必然经历的四个环节，全链条实测抓到的静默失真（当前主表经严格去重共收录 **`382` 项**活体实测条目：含 `28` 项跨工具交接缝/加速开关主干机制与 `354` 项截至最新上游 `HEAD` 仍未修复的 C/C++/Fortran/Rust/Python 源码级缺陷，另单列 `3` 项边界发现与 `53` 项历史已修/已登记对照）可不重不漏地归纳为**四条底层原则**：
 
 | 原则与所处流转环节 | 为什么会静默出错 | 正面设计标杆（已验证可靠区间） | 代表性失真案例与实测后果 | 交接处防范办法（单核 `< 1 ms`/分子） | 对应主图 |
 | :--- | :--- | :--- | :--- | :--- | :---: |
-| **原则一 · 跨软件信息无损**<br>*Lossless cross-software handoff*<br>（工具间文件与力场移植，共 `125` 项） | `.pdbqt`、无键 `.pdb`、`.sdf`、双编号 `.cif`、跨引擎 `.top` 记不全单双键、电荷、闭环或残基修正表，下游读不到时静默填默认值 | `OpenFF Interchange`（`86/86` 跨引擎零偏差）；`Meeko` / `Gemmi` 无损往返 | 抗结核药利福平大环断成 `18.9 Å` 开链反排第 1；`OpenBabel .sdf` 异常价态列砍掉 8 靶标 `GNINA` 真活性药；`MolScrub` 改写 `10/10` 皮质类固醇异构体；`PDBFixer` `100%` 造错别异亮氨酸；`ParmEd` 压扁 13 张 `CMAP` 表致泛素 `Gly10` 翻 `119.4°` | 查 `12×6` 转换守恒表；强制经原始模板或保信息接口交接，清洗异常价态列，核验成键闭环、电荷–电子奇偶与多表 `CMAP` | [图 2](manuscript/figures/atlas_ncs/out/fig2_principle1_lossless.png) |
-| **原则二 · 生成与打分对齐**<br>*Generation–QC–scoring alignment*<br>（生成、质检与亲和力打分，共 `70` 项） | 生成、几何质检与亲和力模块各管一摊：前一步修好的手性在打分重采样时关掉约束翻回镜像，新药无参考质检与裁判公式失准 | `Boltz-2` 第一步开物理势引导（`0/120` 对映体、`0/30` 共价药翻转）；`PoseBusters` 有参考 `redock`（`100%` 拦错手性） | `Boltz-2` 第二步算亲和力翻回 `60%` 对映体且屏蔽 `11/11` 个金属/血红素直接配对（`3NXU` 漏血红素塌入空腔 `4.4 Å`，反拿 `2.97×` 虚高分）；`PoseBusters 0.7.1` 无参考 `mol` `100%` 漏放错手性且平面性随旋转变号；`PoseCheck` 低估 RMSD `1.732×`；`DockQ v2` 飞离 `707 Å` 仍判及格 | 锁死生成与打分两步配体构型；前瞻质检串联输入 `SMILES` 手性（含手性磷）与顺反比对；金属酶核查辅因子掩码，抗体筛查改用 `ipSAE` | [图 3](manuscript/figures/atlas_ncs/out/fig3_principle2_alignment.png) |
-| **原则三 · 并行与初态独立**<br>*Concurrency & init independence*<br>（多线程、批处理与启动，共 `55` 项） | 多线程抢无序队列、同批次共用随机数流、实例残留前分子电荷、未封口栈内存碰撞，或动力学先赋速度后把氢质量乘 3 | `AutoDock Vina` / `Smina` 跨核一致；`GNINA` 固定命令重打分（`2,560/2,560` 复现） | 丙肝药索磷布韦同命令同种子仅换批次排队位置即跳偏 `10.4 Å`；`Uni-Dock` 默认 6 线程致 8 靶标前 25 名洗牌；`parmchk2 -s gaff2` 因栈漏 `'\0'` 精确以 `1/4`（`24.6%`）概率退回 `GAFF1`；`ProteinMPNN` 循环变量串链篡改 `42.5%` 固定位点；`GROMACS` 内置 HMR 起步飙至 `618 K` | 按分子哈希独立设随机种子；`Uni-Dock` 锁 `OMP=1` 配 `4×MPS`（快 `2.66×`）；`GROMACS` 锁 `-notunepme` 并先改氢质量再按 `300 K` 赋速；`parmchk2` 只传 `-s 2` | [图 4](manuscript/figures/atlas_ncs/out/fig4_principle3_determinism.png) |
-| **原则四 · 数值精度够分辨**<br>*Numerical resolution sufficiency*<br>（低精度浮点与分块归约，共 `53` 项） | 显式水合千万级原子基准能吃光 `FP32` 有效位数使最小刻度粗于 `1.44 kcal/mol`；旧编译器单槽归约漏尾部掩码；多链 `FP8` 中位数掩盖单样本界面滑脱 | `AIMNet2`（内层 `FP32` + 末端 `FP64` 累加基准能，`40/40 < 0.01 kcal/mol`）；`PLUMED` `56/56` CV；`OpenMM mixed` | `MACE` 与 `TorchANI 2` 算水分子包裹药物在 `FP32` 下卡在 `1.44–4.90 kcal/mol` 台阶；`PyTorch 2.8–2.11` 单槽求和能量不抵消而力误差恰为 `0.0`；`alchemlyb` 将阶跃未平衡轨迹判为 `t=0` 收敛；`1AHW` 抗体在 `FP8` 下滑脱 `64.3 Å` 仍报 `pLDDT=85.6` | 内层保持 `≥ FP32` 且从未窄化权重读 `FP64` 基准能在末端拆分相加（五款显卡零超标，快 `2.12×–23.62×`）；关键表位多链预测不靠无 `FP32` 锚定的 `FP8` 签发 | [图 5](manuscript/figures/atlas_ncs/out/fig5_principle4_precision.png) |
+| **原则一 · 跨软件信息无损**<br>*Lossless cross-software handoff*<br>（工具间文件与力场移植，共 `162` 项） | `.pdbqt`、无键 `.pdb`、`.sdf`、双编号 `.cif`、跨引擎 `.top` 记不全单双键、电荷、闭环或残基修正表，下游读不到时静默填默认值 | `OpenFF Interchange`（`86/86` 跨引擎零偏差）；`Meeko` / `Gemmi` 无损往返；`ChEMBL` 临床药盐与 V2000/V3000 立体往返 | 抗结核药利福平大环断成 `18.9 Å` 开链反排第 1；`OpenBabel .sdf` 异常价态列砍掉 8 靶标 `GNINA` 真活性药；`QCElemental` 无 `det=+1` 翻转手性；`ProDy` `writeDCD` 将正交盒体积压为 `0 Å³`；`ParmEd` 压扁 13 张 `CMAP` 表致泛素 `Gly10` 翻 `119.4°` | 查 `12×6` 转换守恒表；强制经原始模板或保信息接口交接，清洗异常价态列，核验成键闭环、电荷–电子奇偶与多表 `CMAP` | [图 2](manuscript/figures/atlas_ncs/out/fig2_principle1_lossless.png) |
+| **原则二 · 生成与打分对齐**<br>*Generation–QC–scoring alignment*<br>（生成、质检与亲和力打分，共 `88` 项） | 生成、几何质检与亲和力模块各管一摊：前一步修好的手性在打分重采样时关掉约束翻回镜像，新药无参考质检与裁判公式失准 | `Boltz-2` 第一步开物理势引导（`0/120` 对映体、`0/30` 共价药翻转）；`PoseBusters` 有参考 `redock`（`100%` 拦错手性）；`fpocket` PDB/mmCIF `69/69` 一致 | `Boltz-2` 第二步算亲和力翻回 `60%` 对映体且屏蔽 `11/11` 个金属/血红素直接配对；`PoseBusters 0.7.1` 无参考 `mol` `100%` 漏放错手性；`fpocket` NMR 多模型泄漏致 `1B8Q` 口袋暴增 `6.90×` 成药性归零；`MMPBSA.py` 准谐熵突变 `ΔΔG` 翻号；`ESM` `lddt_ca` 错切掩码伪造 `1.000` | 锁死生成与打分两步配体构型；前瞻质检串联输入 `SMILES` 手性（含手性磷）与顺反比对；金属酶核查辅因子掩码，抗体筛查改用 `ipSAE` | [图 3](manuscript/figures/atlas_ncs/out/fig3_principle2_alignment.png) |
+| **原则三 · 并行与初态独立**<br>*Concurrency & init independence*<br>（多线程、批处理与启动，共 `64` 项） | 多线程抢无序队列、同批次共用随机数流、实例残留前分子电荷、未封口栈内存碰撞，或动力学先赋速度后把氢质量乘 3 | `AutoDock Vina` / `Smina` 跨核一致；`GNINA` 固定命令重打分（`2,560/2,560` 复现） | 丙肝药索磷布韦同命令同种子仅换批次排队位置即跳偏 `10.4 Å`；`Uni-Dock` 默认 6 线程致 8 靶标前 25 名洗牌；`parmchk2 -s gaff2` 因栈漏 `'\0'` 精确以 `1/4`（`24.6%`）概率退回 `GAFF1`；`gmx_MMPBSA` 仅配体 QM 覆写受体多帧；`US-align` 互换链序丢整条链；`GROMACS` 内置 HMR 起步飙至 `618 K` | 按分子哈希独立设随机种子；`Uni-Dock` 锁 `OMP=1` 配 `4×MPS`（快 `2.66×`）；`GROMACS` 锁 `-notunepme` 并先改氢质量再按 `300 K` 赋速；`parmchk2` 只传 `-s 2` | [图 4](manuscript/figures/atlas_ncs/out/fig4_principle3_determinism.png) |
+| **原则四 · 数值精度够分辨**<br>*Numerical resolution sufficiency*<br>（低精度浮点与分块归约，共 `63` 项） | 显式水合千万级原子基准能吃光 `FP32` 有效位数使最小刻度粗于 `1.44 kcal/mol`；旧编译器单槽归约漏尾部掩码；单位量纲与低精度尾部失稳 | `PySCF` CPU 核心（`10/10` 解析梯度误差 `1.2–1.9e-9 Eh/bohr`）；`AIMNet2`（末端 `FP64` 累加，`40/40 < 0.01 kcal/mol`）；`OpenMM mixed` | `MACE` 与 `TorchANI 2` 算水分子包裹药物在 `FP32` 下卡在 `1.44–4.90 kcal/mol` 台阶；`QCEngine` `RDKitHarness` 能量错 `4.184×` 梯度错 `3.571×`；`BioEmu` 末端 `OXT` 反射符反致键长 `3.40 Å`；`1AHW` 抗体在 `FP8` 下滑脱 `64.3 Å` 仍报 `pLDDT=85.6` | 内层保持 `≥ FP32` 且从未窄化权重读 `FP64` 基准能在末端拆分相加（五款显卡零超标，快 `2.12×–23.62×`）；关键表位多链预测不靠无 `FP32` 锚定的 `FP8` 签发 | [图 5](manuscript/figures/atlas_ncs/out/fig5_principle4_precision.png) |
 
-> **公开基准底座核查**（`4` 项发现 + `TDC` 阴性对照，见 [图 6c](manuscript/figures/atlas_ncs/out/fig6_ecosystem_impact.png)）：`OpenFE IndustryBenchmarks2024` 凝血酶受体轻链残基倒序（`500 ps` 显式水 MD 总势能重叠掩盖二硫键锚定 `CYS L1` 被撕开 `4.95 Å`）、`LIT-PCBA` 全库 `92` 个同靶标同分子正负矛盾标签（`ESR1_ago` `6/13` 活性药自相矛盾）、`CycPeptMPDB-4D` `100` 条 `2-Nal ↔ 1-Nal` 三维连接错配（手性 `0` 错）、`DeepChem ScaffoldSplitter` 反离子跨集母核泄漏，以及 `TDC` 8 个成药性数据集无系统性母核泄漏虚高对照。
+> **公开基准底座核查**（`5` 项发现 + `TDC` 阴性对照，见 [图 6c](manuscript/figures/atlas_ncs/out/fig6_ecosystem_impact.png)）：`OpenFE IndustryBenchmarks2024` 凝血酶受体轻链残基倒序（`500 ps` 显式水 MD 总势能重叠掩盖二硫键锚定 `CYS L1` 被撕开 `4.95 Å`）、`LIT-PCBA` 全库 `92` 个同靶标同分子正负矛盾标签（`ESR1_ago` `6/13` 活性药自相矛盾）、`CycPeptMPDB-4D` `100` 条 `2-Nal ↔ 1-Nal` 三维连接错配（手性 `0` 错）、`DeepChem ScaffoldSplitter` 反离子跨集母核泄漏、`PyTDC` `create_fold_time` 边界样本跨集泄漏，以及 `TDC` 8 个成药性数据集无系统性母核泄漏虚高对照。
 
 ---
 
@@ -44,7 +44,7 @@
 - **可读总表（含分类统计看板 + 表 S1 + 表 S2）**：[`manuscript/SUPPLEMENTARY_MASTER_REGISTRY.md`](manuscript/SUPPLEMENTARY_MASTER_REGISTRY.md)
 - **期刊投稿级标准 CSV**：
   - `Supplementary Data 1`（静默失效全量明细）：[`evidence/tables/SUPPLEMENTARY_DATA_S1_SILENT_FAILURES.csv`](evidence/tables/SUPPLEMENTARY_DATA_S1_SILENT_FAILURES.csv)
-  - `Supplementary Data 2`（`77` 项正面标杆与阴性对照）：[`evidence/tables/SUPPLEMENTARY_DATA_S2_POSITIVE_NEGATIVE_CONTROLS.csv`](evidence/tables/SUPPLEMENTARY_DATA_S2_POSITIVE_NEGATIVE_CONTROLS.csv)
+  - `Supplementary Data 2`（`89` 项正面标杆与阴性对照）：[`evidence/tables/SUPPLEMENTARY_DATA_S2_POSITIVE_NEGATIVE_CONTROLS.csv`](evidence/tables/SUPPLEMENTARY_DATA_S2_POSITIVE_NEGATIVE_CONTROLS.csv)
 - **如何追加新发现**：向 [`registry/custom_additions.csv`](registry/custom_additions.csv) 追加一行（或放入新一轮 `evidence/native_core_hunt/native_core_candidates_r*.csv`），运行 `python3 scripts/build_supplementary_registry.py` 即可自动校验证据路径并刷新全部总表（详见 [`registry/README.md`](registry/README.md)）。
 
 ---
@@ -54,14 +54,14 @@
 ```text
 ├── manuscript/                                # 论文正文、补充总表、叙事设计与出版级主图
 │   ├── MANUSCRIPT_DRAFT_ZH.md                 # 去 AI 味精磨中文手稿（完整嵌入图 1–图 8）
-│   ├── SUPPLEMENTARY_MASTER_REGISTRY.md       # 补充材料表 S1（307 静默失效）与表 S2（77 正/阴性对照）
+│   ├── SUPPLEMENTARY_MASTER_REGISTRY.md       # 补充材料表 S1（382 静默失效）与表 S2（89 正/阴性对照）
 │   ├── EDITORIAL_DESIGN_AND_STORYBOARD.md     # 标题定稿、五项反成果通胀标尺与四原则架构说明
 │   ├── SUBMISSION_RISKS_AND_2026_COLLISION_MAP.md # 投稿评估与 2025–2026 同期文献差异化切割表
 │   └── figures/atlas_ncs/                     # Nature Computational Science 183mm 双栏主图生成器与 600 DPI / PDF 成品
 ├── registry/                                  # 补充总表可扩展单源 Schema、增量入口 CSV 与 JSON 总库
 ├── evidence/                                  # 全部原始实测 JSON/CSV、分专题数据表与 SHA-256 校验清单
 │   ├── supplementary_w16_w18/                 # 268 公开仓库普查、多靶标筛选、5–10 ns 动力学与蒙特卡洛损耗数据
-│   ├── native_core_hunt/                      # 四轮 279 项严格去重源码/原生内核活体取证与 57 项清白阴性对照 CSV
+│   ├── native_core_hunt/                      # 五轮 354 项严格去重源码/原生内核活体取证与 69 项清白阴性对照 CSV
 │   └── tables/                                # 汇总数据表（含 SUPPLEMENTARY_DATA_S1 / S2 CSV 与 TABLE_00–18）
 ├── dossiers/                                  # 按专题与取证轮次存档的技术复现与源码/反汇编分析报告
 ├── src/aidd_integrity/                        # 跨接口离线预检 Python SDK、AtlasProbeBench 基准与 CLI 工具包
