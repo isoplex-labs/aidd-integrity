@@ -400,5 +400,26 @@
       0.6298
     ],
     "wall_s": 810.31
+  },
+  "pbc_nojump_verified": {
+    "note": "Dimer-whole gmx trjconv -pbc nojump verification",
+    "shock_618K": {
+      "n_frames": 1151,
+      "total_ns": 2.52,
+      "median_lig_rmsd_A": 1.541,
+      "last_quarter_mean_rmsd_A": 1.582,
+      "max_lig_rmsd_A": 2.255,
+      "last_quarter_native_contact_retention": 0.6471,
+      "last_quarter_pocket_ca_rmsd_A": 0.944
+    },
+    "clean_300K": {
+      "n_frames": 1151,
+      "total_ns": 2.52,
+      "median_lig_rmsd_A": 1.365,
+      "last_quarter_mean_rmsd_A": 1.266,
+      "max_lig_rmsd_A": 2.313,
+      "last_quarter_native_contact_retention": 0.7444,
+      "last_quarter_pocket_ca_rmsd_A": 0.653
+    }
   }
 }

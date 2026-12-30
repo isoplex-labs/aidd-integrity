@@ -406,5 +406,26 @@
       0.5195
     ],
     "wall_s": 1673.4
+  },
+  "pbc_nojump_verified": {
+    "note": "Dimer-whole gmx trjconv -pbc nojump verification (eliminates 26.78 A dimer periodic-box-crossing illusion present in naive single-center minimize_vectors)",
+    "shock_618K": {
+      "n_frames": 2401,
+      "total_ns": 5.02,
+      "median_lig_rmsd_A": 2.605,
+      "last_quarter_mean_rmsd_A": 2.945,
+      "max_lig_rmsd_A": 5.789,
+      "last_quarter_native_contact_retention": 0.4958,
+      "last_quarter_pocket_ca_rmsd_A": 1.023
+    },
+    "clean_300K": {
+      "n_frames": 2401,
+      "total_ns": 5.02,
+      "median_lig_rmsd_A": 2.36,
+      "last_quarter_mean_rmsd_A": 2.609,
+      "max_lig_rmsd_A": 4.627,
+      "last_quarter_native_contact_retention": 0.479,
+      "last_quarter_pocket_ca_rmsd_A": 1.003
+    }
   }
 }
