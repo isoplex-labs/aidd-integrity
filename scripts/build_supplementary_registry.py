@@ -1,0 +1,1099 @@
+#!/usr/bin/env python3
+"""Compile and validate the extensible Supplementary Master Registry (Tables S1 & S2).
+
+Single-source compiler for:
+  《现代 AI 药物设计计算工具链的静默失效图谱》
+  An atlas of silent failures in modern AI drug design toolchains
+
+Ingests:
+  1. Flagship cross-tool seam, runtime concurrency, precision & benchmark findings (W1-W18)
+  2. All source-code & native-kernel forensic CSVs matching evidence/native_core_hunt/native_core_candidates*.csv
+  3. Any newly appended rows in registry/custom_additions.csv
+  4. Cross-stack positive benchmarks (evidence/atlas_catalog.json) + native negative controls (negative_controls.csv)
+
+Outputs:
+  - manuscript/SUPPLEMENTARY_MASTER_REGISTRY.md
+  - evidence/tables/SUPPLEMENTARY_DATA_S1_SILENT_FAILURES.csv
+  - evidence/tables/SUPPLEMENTARY_DATA_S2_POSITIVE_NEGATIVE_CONTROLS.csv
+  - registry/master_silent_failures_registry.json
+"""
+from __future__ import annotations
+
+import argparse
+import csv
+import hashlib
+import json
+import sys
+from collections import Counter
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[1]
+EVIDENCE = ROOT / "evidence"
+REGISTRY_DIR = ROOT / "registry"
+MANUSCRIPT_DIR = ROOT / "manuscript"
+TABLES_DIR = EVIDENCE / "tables"
+
+OUT_MD = MANUSCRIPT_DIR / "SUPPLEMENTARY_MASTER_REGISTRY.md"
+OUT_S1_CSV = TABLES_DIR / "SUPPLEMENTARY_DATA_S1_SILENT_FAILURES.csv"
+OUT_S2_CSV = TABLES_DIR / "SUPPLEMENTARY_DATA_S2_POSITIVE_NEGATIVE_CONTROLS.csv"
+OUT_JSON = REGISTRY_DIR / "master_silent_failures_registry.json"
+CUSTOM_CSV = REGISTRY_DIR / "custom_additions.csv"
+
+TITLE_ZH = "现代 AI 药物设计计算工具链的静默失效图谱"
+TITLE_EN = "An atlas of silent failures in modern AI drug design toolchains"
+
+PRINCIPLES = {
+    "P1": {
+        "order": 1,
+        "name_zh": "原则一 · 跨软件信息无损",
+        "name_en": "Principle 1 · Lossless cross-software information transfer",
+        "desc_zh": "文件格式解析/写出与跨引擎拓扑转换不得静默丢失成键、单双键级、净电荷、手性或残基专属力场修正表。",
+    },
+    "P2": {
+        "order": 2,
+        "name_zh": "原则二 · 生成与打分对齐",
+        "name_en": "Principle 2 · Alignment across structure generation, geometry QC, and scoring",
+        "desc_zh": "结构生成、引导势/约束、几何质检、自由能原子映射与亲和力打分须核对同一分子构型与完整辅因子口袋，且不把局部无碰撞误判为真实结合。",
+    },
+    "P3": {
+        "order": 3,
+        "name_zh": "原则三 · 并行与初态独立",
+        "name_en": "Principle 3 · Concurrency, batch-order, and initialization independence",
+        "desc_zh": "多线程调度、同批排队、实例复用、未清零内存缓冲及动力学快捷启动不得混入顺序洗牌、跨样本残留状态或高温初态冲击。",
+    },
+    "P4": {
+        "order": 4,
+        "name_zh": "原则四 · 数值精度够分辨",
+        "name_en": "Principle 4 · Numerical resolution sufficient for physical energy scales",
+        "desc_zh": "低精度浮点、类型截断、编译分块归约与单位/晶胞算术的最小有效刻度不得粗于待分辨的化学能量差，且总体中位数不得掩盖单样本尾部崩塌。",
+    },
+    "B0": {
+        "order": 5,
+        "name_zh": "底座附录 · 公开评测基准与数据卫生",
+        "name_en": "Substrate Appendix · Public benchmark and dataset provenance hygiene",
+        "desc_zh": "社区通用活性与自由能基准库自身携带的预处理受体残基倒序、同分子活性矛盾标签与三维位置异构错接。",
+    },
+}
+
+
+# ------------------------------------------------------------------------------
+# 1. Curated Flagship Cross-Stack Toolchain & Acceleration Seam Findings
+# ------------------------------------------------------------------------------
+CORE_CROSS_STACK = [
+    # === P1: 原则一 · 跨软件信息无损 ===
+    {
+        "origin_id": "CS-P1-01",
+        "principle": "P1",
+        "severity": "CRITICAL",
+        "tool": "OpenBabel → GNINA",
+        "tested_version": "3.1.0–3.2.1 / 1.3.3",
+        "stage_zh": "虚拟筛选与三维重打分",
+        "trigger_zh": "默认社区管线 (公开暴露 92.9%)",
+        "location": "PDBQT → OpenBabel SDF V2000 原子行第 48–51 列 → GNINA --score_only",
+        "mechanism_summary": "OpenBabel 写出非标准 SDF V2000 原子价态覆盖标记，误导下游 GNINA 篡改氮/氧质子化与氢键状态",
+        "quantitative_impact": "8 个 LIT-PCBA 湿实验靶标 (n=6,194)：TP53 Top-100 真活性药从 8 跌至 4，扩展 5 靶标 44.2% 打分离群、Top-50 重合度跌至 0.45；仅清零该 4 列即消除 77.5%–100% 离群并找回 ESR1 全部 12/12 真药",
+        "upstream_status_zh": "OpenBabel 3.2.1 仍 100% 留存",
+        "guard_or_fix": "改用 Meeko 原始模板还原 (25/25 无损)，或在交接处运行 sanitize_v2000_valence 清洗第 48–51 列",
+        "evidence_path": "evidence/supplementary_w16_w18/w18_e1_5new_targets_results.json",
+    },
+    {
+        "origin_id": "CS-P1-02",
+        "principle": "P1",
+        "severity": "CRITICAL",
+        "tool": "AutoDock Vina / Uni-Dock (.pdbqt 大环交接)",
+        "tested_version": "1.2.7 / 1.2.0",
+        "stage_zh": "柔性大环分子对接",
+        "trigger_zh": "有损 .pdbqt 拆环未做模板闭环核验",
+        "location": "PDBQT CG0/G0 柔性拆环伪原子导出 → 无模板下游读取",
+        "mechanism_summary": ".pdbqt 拆开大环后若未对照原始化学图核验闭环键长，断裂开链构象无报错直接进入榜首推荐",
+        "quantitative_impact": "3HTB 抗结核药利福平 (Rifampicin) 25 元大环两端 C30···C58 被拉开至 18.94 Å 彻底断成开链却排第 1 名；Uni-Dock 1.2.0 6/6 大环未闭合 (>2.15 Å)",
+        "upstream_status_zh": "Uni-Dock 1.2.0 修妥 −100 分爆炸，开环仍留存",
+        "guard_or_fix": "强制与输入 SMILES 模板做重原子图同构及闭环键长 (≤1.85 Å) 校验",
+        "evidence_path": "evidence/tables/table_04b_macrocycle_docking.csv",
+    },
+    {
+        "origin_id": "CS-P1-03",
+        "principle": "P1",
+        "severity": "CRITICAL",
+        "tool": "无 CONECT .pdb → RDKit / ProLIF / MDAnalysis",
+        "tested_version": "2026.09.3 / 2.2.3 / 2.11.0",
+        "stage_zh": "蛋白–配体相互作用指纹",
+        "trigger_zh": "默认重原子 PDB 交接",
+        "location": "无显式 CONECT 成键记录的对接导出 .pdb → 下游键级推断",
+        "mechanism_summary": "老式 .pdb 缺失单双键与形式电荷列，下游按三维距离猜测杂化态导致氢键供体与立体双键大面积丢失",
+        "quantitative_impact": "50 个药物中 18/50 化学身份被改写；25 个盲测配体 0/25 保住键级；ProLIF 在 11/11 个供体复合物上氢键供体 (HBDonor) 召回率跌至 0%",
+        "upstream_status_zh": "格式固有缺陷，跨工具 100% 留存",
+        "guard_or_fix": "禁用无键 .pdb 传配体；统一经 SDF V3000 或带模板赋键级后再计算相互作用指纹",
+        "evidence_path": "evidence/tables/table_08c_w7_prolif_route_loss.csv",
+    },
+    {
+        "origin_id": "CS-P1-04",
+        "principle": "P1",
+        "severity": "CRITICAL",
+        "tool": "ParmEd (AMBER ff19SB → GROMACS .top)",
+        "tested_version": "4.3.1",
+        "stage_zh": "跨引擎力场拓扑移植",
+        "trigger_zh": "默认 save('topol.top') 转换",
+        "location": "ParmEd GROMACS 拓扑写出器通用 C-N-XC-C-N CMAP 键合并 (参见 Miletić et al. JCTC 2026)",
+        "mechanism_summary": "将 AMBER ff19SB 针对不同氨基酸区分的 13–14 张残基专属二面角 CMAP 表静默压扁为同一张表",
+        "quantitative_impact": "258/280 (92.1%) CMAP 项失真，单点偏差达 +16.14 kcal/mol；泛素 (1UBQ) 10.0 ns 显式水 MD 中 12/74 残基平均 |Δψ|>10°，折叠核心发夹弯 Gly10 翻转 119.4°",
+        "upstream_status_zh": "ParmEd 4.3.1 默认仍留存",
+        "guard_or_fix": "运行 audit_gromacs_topology_cmap 检测并恢复残基专属 CMAP 表，或改用 GROMACS 原生 amber19sb.ff",
+        "evidence_path": "evidence/supplementary_w16_w18/e4a_1ubq_10ns_cmap.json",
+    },
+    {
+        "origin_id": "CS-P1-05",
+        "principle": "P1",
+        "severity": "HIGH",
+        "tool": "FairChem UMA / MACE-OMOL-0 / AIMNet2 (ASE 接口)",
+        "tested_version": "UMA 1.x / OMOL 0.3.18 / AIMNet2 0.2.6",
+        "stage_zh": "生理 pH 量子化学与机器学习势",
+        "trigger_zh": "标准 ASE Atoms 接口默认调用 (公开暴露 64.4%)",
+        "location": "ASE Atoms.get_initial_charges() → FAIRChemCalculator / MACECalculator info 字典",
+        "mechanism_summary": "计算器默认忽略 ASE Atoms 自带形式电荷属性，未手写专用 info['charge']/['spin'] 时静默按 Q=0 单重态求解",
+        "quantitative_impact": "50 个生理 pH 7.4 FDA 药物中 33/50 (66.0%) 带电药被强行归零，其中 24/50 (48.0%) 沦为物理不可能的奇数电子闭壳单重态；构象排序翻转",
+        "upstream_status_zh": "最新发行版仍默认忽略 initial_charges",
+        "guard_or_fix": "在计算器入口强制执行电荷显式传递与电子数–自旋多重度奇偶校验 (audit_charge_spin_parity)",
+        "evidence_path": "evidence/tables/table_03e_uma_50drugs_charge_parity.csv",
+    },
+    {
+        "origin_id": "CS-P1-06",
+        "principle": "P1",
+        "severity": "HIGH",
+        "tool": "Chemprop",
+        "tested_version": "2.3.1",
+        "stage_zh": "图神经网络成药性 (ADMET) 预测",
+        "trigger_zh": "默认原子特征化输入非规范化等价 SMILES",
+        "location": "Chemprop v2 原子特征编码器直接编码 RDKit ChiralType (CW/CCW) 局部词法序标签",
+        "mechanism_summary": "局部顺/逆时针标签依赖 SMILES 原子书写顺序而非三维绝对 R/S 构型，同分子换等价写法即改变输入张量",
+        "quantitative_impact": "50 个手性药 × 5 种等价 SMILES (n=250)：132/250 (52.8%) 特征改变；25 药盲测 MolLogP Top-10 榜单仅 16% 一致；11/20 轴手性/阻转异构对坍缩为同一表示",
+        "upstream_status_zh": "Chemprop 2.3.1 仍留存",
+        "guard_or_fix": "推理与训练前强制执行 RDKit 规范异构 SMILES 标准化并显式注入绝对 CIP R/S 特征",
+        "evidence_path": "evidence/tables/table_08a_w7_chemprop_v2_stereopairs.csv",
+    },
+    {
+        "origin_id": "CS-P1-07",
+        "principle": "P1",
+        "severity": "HIGH",
+        "tool": "RFdiffusion3 (AtomWorks PDB vs mmCIF)",
+        "tested_version": "0.1.0",
+        "stage_zh": "从头结合蛋白热区锚定设计",
+        "trigger_zh": "同一 contig 字符串用于 PDB 与 mmCIF 格式",
+        "location": "PDB auth_seq_id vs mmCIF label_seq_id 残基索引解析分叉",
+        "mechanism_summary": "同一靶标结构传 .pdb 时按作者编号截取片段，传 .cif 时按连续 1-based label_seq_id 截取，无任何偏移提示",
+        "quantitative_impact": "10/10 个含插入码或断号晶体靶标选中不同物理残基片段，结合热区空间质心偏移高达 17.57 Å",
+        "upstream_status_zh": "0.1.0 仍留存",
+        "guard_or_fix": "运行 audit_cif_vs_pdb_residue_indexing 统一显式映射 auth_seq_id 与序列比对校验",
+        "evidence_path": "evidence/tables/table_09c_w8_foundry_rf3_contrasts.csv",
+    },
+    {
+        "origin_id": "CS-P1-08",
+        "principle": "P1",
+        "severity": "CRITICAL",
+        "tool": "LigandMPNN / BindCraft",
+        "tested_version": "2025–2026 主分支",
+        "stage_zh": "配体口袋序列逆折叠与结合剂筛选",
+        "trigger_zh": "PDB 缺第 77–78 元素列或多链复合物默认链角色",
+        "location": "LigandMPNN PDB 元素列过滤与链筛选；BindCraft 多链 A_B vs AB_C 接触统计",
+        "mechanism_summary": "PDB 缺元素列或按蛋白链过滤时静默删光全部配体原子并对空口袋设计序列；多链靶标把靶标内部接触算成结合剂接触",
+        "quantitative_impact": "LigandMPNN 10/10 -> 0/10 配体原子被静默擦除（口袋残基邻居从 52 跌至 31）；BindCraft 计入 766 对靶内接触而真实界面接触为 0",
+        "upstream_status_zh": "上游默认仍留存",
+        "guard_or_fix": "强制解析后断言非零配体原子数 (MetadataGuard) 并显式声明靶标链与设计链集合",
+        "evidence_path": "evidence/tables/table_04c_pipeline_seams.csv",
+    },
+    {
+        "origin_id": "CS-P1-09",
+        "principle": "P1",
+        "severity": "HIGH",
+        "tool": "Boltz-2 / Chai-1 / Protenix (mmCIF 共价与长原子名导出)",
+        "tested_version": "2.2.1 / 0.6.1 / 2.0.0",
+        "stage_zh": "共价复合物结构导出与下游交接",
+        "trigger_zh": "共价配体推理导出 mmCIF 或转定宽 PDB",
+        "location": "_struct_conn 跨实体共价键序列化；Chai-1 4+ 字符原子名定宽 PDB 列移位；Protenix 非聚体数字 label_seq_id",
+        "mechanism_summary": "Boltz-2 与 Chai-1 虽启用共价几何引导却不在导出 CIF 中写 _struct_conn 共价边；Chai-1 转 PDB 时超长配体原子名挤歪元素列",
+        "quantitative_impact": "Boltz-2 / Chai-1 写出 0/30 显式跨链共价边；Protenix 静默忽略外来 bondedAtomPairs 格式；Chai-1 30/30 定宽 PDB 截断移位（直读 CIF 可恢复）",
+        "upstream_status_zh": "各工具格式方言差异持续留存",
+        "guard_or_fix": "直读 mmCIF 并运行 audit_covalent_cif_export 补齐标准 _struct_conn 共价记录",
+        "evidence_path": "evidence/tables/table_11b_w9_covalent_drugs.csv",
+    },
+    {
+        "origin_id": "CS-P1-10",
+        "principle": "P1",
+        "severity": "MEDIUM-HIGH",
+        "tool": "OpenBabel (+0/-0 SMILES) & OpenFF NAGL / Dimorphite-DL",
+        "tested_version": "OB 3.1.0–3.2.1 / NAGL 0.6.1.post3",
+        "stage_zh": "质子化与部分电荷指派",
+        "trigger_zh": "含显式 +0/-0 记号 SMILES 或跨工具 pH 7.4 质子化交接",
+        "location": "OpenBabel SMILES [+0]/[-0] 形式电荷解析；OpenBabel vs Dimorphite-DL pH 7.4 状态及 NAGL 局部电荷离群",
+        "mechanism_summary": "OpenBabel 将合法 [+0]/[-0] 顺符号方向误偏 ±1 形式电荷；不同预处理工具对同一药物赋予冲突的净电荷",
+        "quantitative_impact": "显式 [+0]/[-0] 触发净电荷错移 ±1 e；50 药面板中两套 pH 7.4 工具净电荷不一致，直接改变下游静电打分",
+        "upstream_status_zh": "OpenBabel 3.2.1 仍留存",
+        "guard_or_fix": "统一使用规范化质子化清单并在跨阶段交接时锁定总形式电荷不变量",
+        "evidence_path": "evidence/tables/table_03c_chem_50drugs_seams.csv",
+    },
+
+    # === P2: 原则二 · 生成与打分对齐 ===
+    {
+        "origin_id": "CS-P2-01",
+        "principle": "P2",
+        "severity": "CRITICAL",
+        "tool": "Boltz-2 (结构生成 vs 亲和力重采样)",
+        "tested_version": "2.2.1",
+        "stage_zh": "全原子共折叠与结合亲和力预测",
+        "trigger_zh": "开启 --use_potentials 联合预测亲和力 (公开未开引导暴露 89.7%)",
+        "location": "Stage-1 扩散生成 (potentials 开启) → Stage-2 亲和力模块内部重采样 (硬编码关闭 potentials)",
+        "mechanism_summary": "第一步生成并展示给用户的结构已修好全部手性，但第二步算亲和力时内部关掉物理势重采样，偷偷评估翻回镜像的错误构型 (参见 Wang et al. & Rowan 2026)",
+        "quantitative_impact": "12 对同体系湿实验对映体 (n=120) 与 6 种共价药 (n=30)：第一步 0/120、0/30 翻转；第二步重新翻错 72/120 (60.0%) 对映体与 13/30 共价药，使优/劣映体活性排序准确率跌至 41.7%（锁定第一步构型后回升至 75.0%）",
+        "upstream_status_zh": "Boltz-2 2.2.1 仍留存",
+        "guard_or_fix": "运行 audit_stage1_stage2_consistency 锁死第一步已验证的三维配体构型送入亲和力评估",
+        "evidence_path": "evidence/tables/table_09b_w8_cognate_eutomer_distomer.csv",
+    },
+    {
+        "origin_id": "CS-P2-02",
+        "principle": "P2",
+        "severity": "CRITICAL",
+        "tool": "Boltz-2 亲和力模块 & PoseBusters dock (金属/血红素酶)",
+        "tested_version": "Boltz-2 2.2.1 / PoseBusters 0.7.0–0.7.1",
+        "stage_zh": "金属酶与血红素靶标亲和力打分",
+        "trigger_zh": "含催化金属/血红素靶标打分或输入漏放辅因子",
+        "location": "Boltz-2 亲和力配对注意力掩码 (屏蔽非蛋白辅因子–配体直接对) + 无参考几何碰撞检查",
+        "mechanism_summary": "亲和力头把全部直接辅因子–配体注意力权重置零；若输入漏放血红素，抑制剂塌入原辅因子空腔却因无蛋白碰撞而获高分",
+        "quantitative_impact": "11/11 个金属/血红素蛋白平移辅因子 20 Å 后 22/22 个亲和力输出头数值逐位不变；一氧化氮合酶 3NXU 漏放血红素时抑制剂下塌 4.38 Å 占满卟啉空腔，5/5 通过 PoseBusters dock 且预测亲和力虚高 2.97 倍",
+        "upstream_status_zh": "Boltz-2 2.2.1 仍留存",
+        "guard_or_fix": "推理前运行 3.8 μs 级靶标辅因子完备性与配对掩码非零校验 (audit_cofactor_and_affinity_mask)",
+        "evidence_path": "evidence/tables/table_11c_w9_metalloprotein_audit.csv",
+    },
+    {
+        "origin_id": "CS-P2-03",
+        "principle": "P2",
+        "severity": "CRITICAL",
+        "tool": "PoseBusters & AlphaFold 3 官方立体评估器",
+        "tested_version": "PoseBusters 0.7.0 & 0.7.1 (2026-12-28) / AF3 chirality.py",
+        "stage_zh": "新药虚拟筛选与共折叠几何质检",
+        "trigger_zh": "前瞻无共晶参考模式 (mol / dock，公开暴露 43.9%)",
+        "location": "PoseBusters mol/dock 配置未核对输入 SMILES 立体构型；AF3 chirality.py 硬编码仅检 C/S 原子",
+        "mechanism_summary": "有共晶标准答案的 redock 模式 100% 拦错手性，但真实筛新药的无参考模式只检键长键角与碰撞，不回查输入分子手性或手性磷中心",
+        "quantitative_impact": "PoseBusters 0.7.0 放行 44/44 (mol) 与 16/42 (dock) 翻转异构体；最新 0.7.1 在 21 个未见翻转手性配体上 redock 拦截 21/21，但 mol 仍 21/21 (100%) 静默放行；AF3 漏检 5/5 手性磷抗病毒药 (索磷布韦/瑞德西韦) 与 2/2 E/Z 双键药",
+        "upstream_status_zh": "PoseBusters 0.7.1 (2026-12-28 最新版) 范式边界 100% 留存",
+        "guard_or_fix": "在前瞻质检后强制串联输入 SMILES ↔ 三维有向四面体体积 (含手性磷) 与双键顺反核验",
+        "evidence_path": "evidence/supplementary_w16_w18/e5_posebusters_0_7_1_live.json",
+    },
+    {
+        "origin_id": "CS-P2-04",
+        "principle": "P2",
+        "severity": "HIGH",
+        "tool": "Boltz-2 / Chai-1 / Protenix & ipSAE",
+        "tested_version": "2.2.1 / 0.6.1 / 2.0.0 / ipSAE v4",
+        "stage_zh": "抗体–抗原与蛋白结合剂特异性初筛",
+        "trigger_zh": "使用全局 ipTM ≥ 0.70 筛查结合特异性，或含修饰残基调原始 ipSAE",
+        "location": "全局界面置信度 ipTM 自洽性偏差；原始 ipSAE 压缩修饰残基 token 导致 PAE 矩阵错位 160 行",
+        "mechanism_summary": "高 ipTM 仅反映假想贴合界面的内部几何自洽而非真实生物结合；原始 ipSAE 脚本遇多原子修饰残基时错切 PAE 矩阵",
+        "quantitative_impact": "20 对非同源交叉错配抗体–抗原假诱饵中 12/20 (60.0%) 通过 ipTM ≥ 0.70；原始 ipSAE 错改 23,387/23,736 个 PAE 单元；修复对齐并改用局部高置信接触 ipSAE ≥ 0.60 后假诱饵误放行压低 12 倍至 5.0% (1/20)",
+        "upstream_status_zh": "ipTM 误用普遍存在；ipSAE 错位待上游合并",
+        "guard_or_fix": "蛋白/抗体初筛改用修复 token 对齐后的局部接触指标 ipSAE ≥ 0.60 并附阴性诱饵对照",
+        "evidence_path": "evidence/tables/table_12b_w11_abag_decoy_calibration.csv",
+    },
+    {
+        "origin_id": "CS-P2-05",
+        "principle": "P2",
+        "severity": "HIGH",
+        "tool": "Boltz-2 / Chai-1 / Protenix (临床激酶耐药突变)",
+        "tested_version": "2.2.1 / 0.6.1 / 2.0.0",
+        "stage_zh": "肿瘤耐药突变二代抑制剂选型",
+        "trigger_zh": "直接用共折叠置信度或经验亲和力头排定野生型/突变体耐药药序",
+        "location": "缺乏共价成键反应自由能与热力学溶剂重组建模的经验亲和力头",
+        "mechanism_summary": "模型能顺畅排开突变侧链给出 pLDDT > 98 零碰撞漂亮结构（并非死背野生型坐标），但打分头无法反映共价失活与耐药热力学悬崖",
+        "quantitative_impact": "8 对临床激酶耐药突变 (120 个预测主构象 <2.2 Å 硬碰撞为 0/120)：BTK C481S 将已耐药失效的一代药依鲁替尼排在有效二代药匹妥布替尼前约 10 倍 (与湿实验颠倒 21×)；KRAS Y96D 药序颠倒；MET D1228V 漏检 >2,500× 耐药断崖",
+        "upstream_status_zh": "现行共折叠打分范式固有能力边界",
+        "guard_or_fix": "禁止单靠共折叠分签发耐药突变选型，须移交显式水炼金术自由能 (RBFE) 或量子力学共价反应能验证",
+        "evidence_path": "evidence/tables/table_11a_w9_clinical_resistance.csv",
+    },
+    {
+        "origin_id": "CS-P2-06",
+        "principle": "P2",
+        "severity": "HIGH",
+        "tool": "OpenFE / Lomap 2D 原子映射与直接协议调用",
+        "tested_version": "OpenFE 1.13.2",
+        "stage_zh": "相对结合自由能微扰 (RBFE) 准备",
+        "trigger_zh": "直接调用底层协议跳过 RBFE 规划器，或近似平面氮/2D 映射手性翻转",
+        "location": "直接协议层净电荷变迁未自动补齐反离子；p38 / TNKS2 配体对映射立体中心标签反转",
+        "mechanism_summary": "高层 RBFE 规划器能 10/10 自动中和净电荷变化，但底层协议直接调用保留未补偿带电端点；部分 2D 映射在 λ=0 端翻转手性参考",
+        "quantitative_impact": "10/10 对直接协议调用保留 ±1 e 未补偿净电荷变迁；p38 选定映射反转 λ=0 手性中心",
+        "upstream_status_zh": "1.13.2 协议层与规划器层契约差异仍留存",
+        "guard_or_fix": "强制经高层电中性规划器生成网络并在混合拓扑构建后核验两端三维绝对手性",
+        "evidence_path": "evidence/tables/table_04f_openfe_audit.csv",
+    },
+
+    # === P3: 原则三 · 并行与初态独立 ===
+    {
+        "origin_id": "CS-P3-01",
+        "principle": "P3",
+        "severity": "CRITICAL",
+        "tool": "Uni-Dock",
+        "tested_version": "1.2.0",
+        "stage_zh": "GPU 超大规模虚拟筛选",
+        "trigger_zh": "默认多线程解析 (OMP_NUM_THREADS=6，公开暴露 100.0%)",
+        "location": "OpenMP 并发解析配体入队注释掉稳定排序，随机抢占 GPU 搜索种子槽位；且不同串行 batch size 改变内部截断",
+        "mechanism_summary": "同命令同输入重跑时谁先抢到 CPU 线程谁先领随机种子，导致对接姿态与前排命中名单大幅洗牌",
+        "quantitative_impact": "3HTB 7,168 对重复运行仅 5.0% (361/7,168) 姿态一致，49.3% 偏移 >2 Å；全部 8 个 LIT-PCBA 湿实验靶标同命令重跑 Top-25 名单重合度跌至 0.51–0.78（MAPK1 EF1% 从 1.48 跌至 0，MTORC1 Top-25 真药从 4 跌至 0）",
+        "upstream_status_zh": "Uni-Dock 1.2.0 最新版仍默认并发无序入队",
+        "guard_or_fix": "锁定 OMP_NUM_THREADS=1 + SHA-256 排序输入清单 + 固定 batch=64 + 单卡 4×NVIDIA MPS 多进程：8/8 靶标 100% 逐位复现且反而提速 2.66×、省电 57.6%",
+        "evidence_path": "evidence/supplementary_w16_w18/w18_e1_5new_targets_results.json",
+    },
+    {
+        "origin_id": "CS-P3-02",
+        "principle": "P3",
+        "severity": "CRITICAL",
+        "tool": "Boltz-2 / RoseTTAFold-3 / Protenix / BoltzGen",
+        "tested_version": "Boltz-2 2.2.1 / RF3 2026 / Protenix 2.0.0 / BoltzGen 0.3.2",
+        "stage_zh": "批量三维共折叠与生成设计",
+        "trigger_zh": "同目录多分子批处理或默认非确定性重跑",
+        "location": "同批次样本共享连续推进的全局 PRNG 随机流；BoltzGen CIF/CSV 样本索引与 B-factor 错位",
+        "mechanism_summary": "固定同一个 --seed 时，分子预测出的三维结合位置取决于它在输入文件夹里排第几位；BoltzGen 多候选汇总表与 CIF 错配",
+        "quantitative_impact": "Boltz-2 6 药同批：排第 1 的瑞德西韦 0.00 Å 不变，排第 3 的丙肝药索磷布韦直接跳偏 10.39 Å (质心移 9.18 Å)，布洛芬/奥司他韦移 >5 Å；RF3 仅将名单倒序即致 29/30 配体移 >2 Å、5/6 靶标榜首换人；Protenix 默认重跑翻转 12/435 对 ipTM；BoltzGen 105/800 索引错配",
+        "upstream_status_zh": "各引擎默认批处理仍共享随机流",
+        "guard_or_fix": "按单分子规范化哈希派生独立随机种子 (per-input PRNG isolation) 并校验输出 CIF-CSV 哈希绑定",
+        "evidence_path": "evidence/tables/table_03b_cofold_batch_rng.csv",
+    },
+    {
+        "origin_id": "CS-P3-03",
+        "principle": "P3",
+        "severity": "CRITICAL",
+        "tool": "AmberTools parmchk2",
+        "tested_version": "24.8 & 26.0.0 (最新 HEAD)",
+        "stage_zh": "小分子力场补参 (GAFF2)",
+        "trigger_zh": "CLI 传官方宣称等价的 -s gaff2 字符串 (公开暴露 60.0%)",
+        "location": "src/antechamber/parmchk2.c:5522,5742–5755 未初始化栈数组 lowerstr[2048] 漏写 '\\0' + glibc _dl_runtime_resolve_xsavec xmm4 残渣",
+        "mechanism_summary": "Linux x86_64 栈 ASLR 4 个 16 字节对齐类中精确有 1/4 命中 addr%64==0x20 处动态链接器残留的 \"early_init\"，把 \"gaff2\" 拼成 \"gaff2_init\" 匹配失败并静默退回第一代 GAFF1",
+        "quantitative_impact": "74 个可区分 FDA 药重复 2,368 次：582/2,368 (24.58%，吻合理论 1/4=25.00%) 静默退回 GAFF1；55/74 能量跳变 >1 kcal/mol（西罗莫司 −50.14 kcal/mol），69/1,200 对构象序翻转；另传 -p 时跳过 gaff_set=2 致经验角外推锁死 GAFF1（见 NC-09）",
+        "upstream_status_zh": "AmberTools 24.8 / 26.0.0 / AmberClassic HEAD 均未修复",
+        "guard_or_fix": "仅传数字参数 parmchk2 -s 2 且不附带指向标准库的 -p 标志 (640/640 次 100% 稳定，audit_parmchk2_cli_flags)",
+        "evidence_path": "dossiers/W10_parmchk2_c_forensics.md",
+    },
+    {
+        "origin_id": "CS-P3-04",
+        "principle": "P3",
+        "severity": "HIGH",
+        "tool": "GROMACS (内置 HMR + gen-vel & 自动 -tunepme)",
+        "tested_version": "2026.4",
+        "stage_zh": "显式水分子动力学启动与多副本并发",
+        "trigger_zh": "mdp 同时开 mass-repartition-factor=3 与 gen-vel=yes；或同卡并发未加 -notunepme (暴露 95.0%)",
+        "location": "GROMACS 预处理先按轻氢质量抽样 300 K 麦克斯韦初速度再将氢质量乘 3；并发负载干扰 PME 自动调优网格",
+        "mechanism_summary": "速度抽样与氢质量重分配顺序颠倒使起步瞬间动能翻倍飙至 ~618 K（2 ps 内被控温器压回 300 K 掩盖痕迹）；同卡并发将相同体系分裂成 4 套不同静电网格",
+        "quantitative_impact": "12/12 条内置 HMR 轨迹以 615–628 K 热冲击起步；154,599 原子 PKM2 显式水 MD (经 pbc nojump 消除二聚体跨盒幻觉核实) 中 p027 峰值 RMSD 升至 5.79 vs 4.63 Å，晶体口袋真药 p043 末端天然接触保留率从 74.4% 降至 64.7%；并发 -tunepme 分裂出 4 套 PME 网格",
+        "upstream_status_zh": "GROMACS 2026.4 仍留存",
+        "guard_or_fix": "运行 audit_gromacs_mdp_hmr：先离线完成拓扑氢质量重分配再按 300 K 赋初速，生产运行显式加 -notunepme 配 4×MPS (快 1.68×)",
+        "evidence_path": "evidence/supplementary_w16_w18/e4b_p043_2_5ns.json",
+    },
+    {
+        "origin_id": "CS-P3-05",
+        "principle": "P3",
+        "severity": "CRITICAL",
+        "tool": "AIMNet2ASE & GPU4PySCF & cuEquivariance",
+        "tested_version": "AIMNet2 0.2.6 / GPU4PySCF 1.9.4 / cuEq 0.14.1",
+        "stage_zh": "高通量机器学习势、DFT 梯度与等变反向传播",
+        "trigger_zh": "循环复用同一计算器对象、SCF 后切非阻塞 CUDA 流算梯度、或序列跨 L=100→101",
+        "location": "AIMNet2ASE 实例缓存残留前分子电荷；GPU4PySCF 非阻塞流缓冲区未同步；cuEq L>100 切非确定性原子归约内核",
+        "mechanism_summary": "计算器复用把首个带电药净电荷永久留在后续中性药上；DFT 收敛后首次非阻塞流梯度读到未同步显存垃圾却正常返回；序列补 1 个 mask token 即切入非确定性反向内核",
+        "quantitative_impact": "AIMNet2 复用污染 38/38 (100%) 后续药物电荷；GPU4PySCF 非阻塞流梯度在 T4/A100/L4/Blackwell 四代显卡上偏离 1.76×10³ 至 1.06×10⁸ Eh/Bohr (A100 4/4 全静默无异常)；cuEq L=100→101 在多卡 29–30/30 次反向 dBias 非确定漂移",
+        "upstream_status_zh": "现行发行版均留存",
+        "guard_or_fix": "逐分子重置/新建计算器状态 (audit_mlip_calculator_state)；GPU4PySCF 锁定默认同步流 (0/104 构象翻转)；训练跨长度分派做确定性校验",
+        "evidence_path": "evidence/tables/table_15d_w15_openmm_and_qm_crosshw.csv",
+    },
+
+    # === P4: 原则四 · 数值精度够分辨 ===
+    {
+        "origin_id": "CS-P4-01",
+        "principle": "P4",
+        "severity": "CRITICAL",
+        "tool": "MACE-OFF23 & MACE-OMOL-0 (显式水合体系 FP32 / BF16)",
+        "tested_version": "0.3.17 & 0.3.18",
+        "stage_zh": "显式水分子包裹药物机器学习势计算与 NVE 动力学",
+        "trigger_zh": "开启 FP32 或 BF16 加速计算百原子以上全电子水合体系",
+        "location": "全电子自由原子基准能 E0 (~1.2×10^7 kcal/mol @ ~960 原子) 与微小相互作用能在窄浮点尾数中直接相加",
+        "mechanism_summary": "千万级总基准能吃光 FP32 23 位尾数，使相邻可表示浮点数间隔 (1 ULP) 放大至 1.4413 kcal/mol，抹平真实化学能量变化；内层降 BF16 更在安全原子上限内累积放大误差",
+        "quantitative_impact": "300 水分子包裹药物 480/480 步 NVE 势能被死锁在 1.4413 kcal/mol 台阶上跳变 (水合簇 MAE 6.23–10.89 kcal/mol，39/40 超标)；6 未见药 480 点盲测证实内层 BF16 致 36.5% 安全区内点越界；MACE 0.3.18 在 A100 2,199 原子仍越界 17.3 kcal/mol",
+        "upstream_status_zh": "MACE 0.3.18 局部缓解但大体系仍越界；AIMNet2 原生 FP64 读出无此问题",
+        "guard_or_fix": "守住“内层 ≥ FP32 + 从未窄化原始权重读取 FP64-E0 与节点项在末端 FP64 拆分相加”：四代显卡 47–2,199 原子 0 超标，且比纯 FP64 快 5.90×–23.62×",
+        "evidence_path": "evidence/tables/table_14a_w13_prospective_ncrit.csv",
+    },
+    {
+        "origin_id": "CS-P4-02",
+        "principle": "P4",
+        "severity": "HIGH",
+        "tool": "PyTorch Inductor / Triton 单槽图归约",
+        "tested_version": "PyTorch 2.11.0 / Triton 3.6.0 (已在 2.14.1 / 3.8.0 修复)",
+        "stage_zh": "图神经网络编译加速算子",
+        "trigger_zh": "torch.compile 编译变长分子图单输出槽 scatter_add_ / index_add_ / scatter_reduce_",
+        "location": "Triton 自动分块 (XBLOCK=128 或 256) 单槽归约核漏生成尾部边界掩码 xmask (关联 AlignGuard & pytorch#178871)",
+        "mechanism_summary": "把线程块尾部未掩码悬空槽位残值加进分子总能量导致主客体无穷远能量不抵消；但悬空残值对原子坐标导数为零，反向受力误差精确为 0.0，完全绕过力场梯度单测",
+        "quantitative_impact": "20 对主客体长度中 8–13/20 对能量不抵消，而最大力梯度误差精确 = 0.0；T4/Blackwell (128,128,128)、L4 (128,256,128) 与 A100 (128,256,256) 自动挑选块宽不同导致跨显卡污染不同分子子集",
+        "upstream_status_zh": "PyTorch 2.14.1 已修复；锁定旧版容器镜像仍受影响",
+        "guard_or_fix": "升级至 PyTorch ≥ 2.14.1，或在旧版容器中启用双槽归约隔离守卫 (guarded_single_graph_scatter_sum，60/60 残差归零)",
+        "evidence_path": "evidence/tables/table_15a_w15_inductor_crosshw.csv",
+    },
+    {
+        "origin_id": "CS-P4-03",
+        "principle": "P4",
+        "severity": "CRITICAL",
+        "tool": "Boltz-2 / BoltzGen / RF3 (多链 FP8 / BF16 低精度扩散)",
+        "tested_version": "Boltz-2 2.2.1 / BoltzGen 0.3.2",
+        "stage_zh": "多链蛋白–蛋白与治疗性抗体–抗原低精度加速预测",
+        "trigger_zh": "开启 FP8 或 BF16-medium 量化扩散加速",
+        "location": "低精度扩散去噪轨迹分叉 + 跨显卡原生 FP8 算子非互换 + 无参考代理指标失灵 (参见 Ma & Cao 2026, Pazienza 2026)",
+        "mechanism_summary": "全测试集中位数几乎不变，但个别关键抗体复合物发生界面彻底滑脱且自评 pLDDT 仍超 85；两代原生 FP8 显卡崩塌样本不重合，任何无参考内部指标抓全崩塌均付出近半误报",
+        "quantitative_impact": "15 个多链复合物中位 |ΔDockQ| 仅 0.012，但组织因子–抗体 1AHW 在 FP8 下整体滑脱 64.33 Å、天然接触从 64/73 归零至 0/73 (仍报 pLDDT=85.6)；Ada L4 与 Blackwell 原生 FP8 跨卡翻转 9–10/15 个榜首且 1WEJ 仅在 L4 崩塌；270 样本回放中抓全 11/11 崩塌至少误报 43.6% (113/259)；BoltzGen 低精度静默替换 2–5/36 残基",
+        "upstream_status_zh": "硬件与低精度量化固有边界 (不可仅靠无参考指标兜底)",
+        "guard_or_fix": "涉及关键表位决策的多链预测保持 FP32 主干 (跨四代显卡 0/75 榜首翻转) 或必须以 FP32 锚定抽检，不单独签发无参考 FP8 结果",
+        "evidence_path": "evidence/tables/table_15e_w15_boltz2_crossgpu_and_fp8.csv",
+    },
+    {
+        "origin_id": "CS-P4-04",
+        "principle": "P4",
+        "severity": "HIGH",
+        "tool": "OpenMM (纯单精度 single 积分 vs mixed / double)",
+        "tested_version": "8.4",
+        "stage_zh": "经典分子动力学长时积分",
+        "trigger_zh": "在 GPU 上选择纯 single 精度而非 mixed 混合精度",
+        "location": "坐标与速度累加器使用 FP32 单精度导致长时积分舍入漂移",
+        "mechanism_summary": "纯 FP32 积分速度虽快但能量漂移比混合精度高出两个数量级；且不同显卡双精度硬件配比 (A100 1:2 vs 工作站卡 1:64) 剧烈改变 double 与 mixed 的速度比",
+        "quantitative_impact": "泛素 NVE 在四代显卡上纯 FP32 漂移高达 ~2,131–2,166 kJ/(mol·ns)，而 OpenMM 原生 mixed 精度将漂移压低 126× 至 2.66–24.98 kJ/(mol·ns) 并保留 88%–98% 速度；A100 纯 double 达 181.6 ns/day (比 Blackwell 快 5.5×)",
+        "upstream_status_zh": "OpenMM 原生已提供 mixed 正面方案，需防脚本误配 single",
+        "guard_or_fix": "1:32/1:64 显卡强制选 mixed 精度；A100 (1:2 FP64) 高精度基准可直接选用 double",
+        "evidence_path": "evidence/tables/table_15d_w15_openmm_and_qm_crosshw.csv",
+    },
+
+    # === B0: 底座附录 · 公开评测基准与数据卫生 ===
+    {
+        "origin_id": "CS-B0-01",
+        "principle": "B0",
+        "severity": "CRITICAL",
+        "tool": "OpenFE IndustryBenchmarks2024 (凝血酶 Thrombin 受体)",
+        "tested_version": "2024–2026 公开基准库",
+        "stage_zh": "15 药企联合相对结合自由能评测基准",
+        "trigger_zh": "直接使用已发表基准库内置预处理 thrombin 受体 PDB",
+        "location": "轻链 N 端残基插入码顺序倒置 (1C-1B-1A-1 颠倒了晶体 2ZFF 真实拓扑顺序)",
+        "mechanism_summary": "倒序残基让拓扑构建器硬连出 5 根 4.99–7.06 Å 畸形跨距肽键；36,554 原子显式水 500 ps MD 中水热涨落将总势能完全掩盖，但二硫键锚定残基已被撕离原位",
+        "quantitative_impact": "影响 11 个配体 / 14 条自由能微扰边，初始能量尖峰 +746,506 kJ/mol；500 ps 显式水 MD 总势能与正常结构重叠 (−572,939 vs −572,929 kJ/mol)，但二硫键锚定的 CYS L1 Cα 被撕开 4.95 Å（按 2ZFF 修好顺序后仅 0.56 Å）",
+        "upstream_status_zh": "已发表静态基准文件仍留存",
+        "guard_or_fix": "入库前扫描受体相邻肽键 C–N 几何长度 (>2.0 Å 即报警) 并按原始晶体 2ZFF 恢复残基顺序",
+        "evidence_path": "evidence/supplementary_w16_w18/w18_e4c_thrombin_openmm_500ps.json",
+    },
+    {
+        "origin_id": "CS-B0-02",
+        "principle": "B0",
+        "severity": "HIGH",
+        "tool": "LIT-PCBA 全库 15 靶标公开筛选基准",
+        "tested_version": "2,808,770 条全量公开版",
+        "stage_zh": "虚拟筛选与机器学习重打分评测基准",
+        "trigger_zh": "直接使用原始 active/inactive SMILES 文件训练或评测富集率",
+        "location": "同一靶标内完全相同的规范异构 SMILES 同时出现在 actives.smi 与 inactives.smi，及 SID 多重重复权重",
+        "mechanism_summary": "除前人已报告的跨划分相似分子问题 (SieveStack 2025, MolSCISSOR 2026) 外，同一靶标内存在同分子正负标签直接自相矛盾",
+        "quantitative_impact": "全库检出 92 个同靶标同规范异构 SMILES 正负标签直接冲突分子（如 ESR1_ago 仅有的 13 个活性药中就有 6 个自相矛盾，占 46.2%）；是否按规范图去重直接改变 TP53 早期富集分母与得分",
+        "upstream_status_zh": "原始静态基准文件仍留存",
+        "guard_or_fix": "评测前按规范异构 InChIKey / SMILES 执行同靶标去重与冲突标签隔离",
+        "evidence_path": "evidence/tables/table_10c_w10_litpcba_15targets_hygiene.csv",
+    },
+    {
+        "origin_id": "CS-B0-03",
+        "principle": "B0",
+        "severity": "HIGH",
+        "tool": "CycPeptMPDB-4D 三维环肽构象渗透率库",
+        "tested_version": "5,160 条 / 103.2 万帧",
+        "stage_zh": "大环多肽三维构象与膜渗透率建模基准",
+        "trigger_zh": "联合使用 CSV 序列/2D 标签与配套 3D PDB 构象集",
+        "location": "HELM/CSV 化学序列定义 (2-萘基丙氨酸 2-Nal) 与生成 3D PDB 坐标 (接成 1-萘基丙氨酸 1-Nal) 位置异构错配",
+        "mechanism_summary": "分子式完全一致故逃过常规分子量与原子计数质检，但三维芳环连接位点与二维标签不是同一个异构体（注：703.5 万次手性中心核查为 0 翻转）",
+        "quantitative_impact": "100 / 5,160 条记录存在 2-Nal ↔ 1-Nal 区域异构错接，另含 3 条氢数偏差、20 组重复冲突与 215 条 −10.0 截尾值",
+        "upstream_status_zh": "与 2026 社区 2D 勘误互补，3D 构象集需按图同构过滤",
+        "guard_or_fix": "加载 3D 环肽前执行 CSV 重建分子图与 3D 连接图的重原子严格图同构校验",
+        "evidence_path": "evidence/tables/table_04g_cycpeptmpdb4d_errata.csv",
+    },
+]
+
+
+# ------------------------------------------------------------------------------
+# 2. Deterministic Classifier for Native-Core CSV Rows (NC-01..NC-132+, etc.)
+# ------------------------------------------------------------------------------
+EXPLICIT_NC_PRINCIPLE = {
+    # Round 1 explicit overrides
+    "NC-01": "P3",  # grompp -t order before calcPosresCom / deformInitFlow / NVE buffer
+    "NC-02": "P1",  # RDKit PDBParser missing minus sign in cols 79-80 formal charge
+    "NC-03": "P1",  # RDKit PDBConformerLine missing altloc filter in MODEL 2+
+    "NC-04": "P3",  # Vina/Uni-Dock unzeroed minus_forces[G0..G3] + CG3 radius LUT
+    "NC-05": "P4",  # MDTraj neighborlist periodicBoxVectors[1][0] vs [1][1] box geometry math
+    "NC-06": "P1",  # MDAnalysis TPR XDR cursor desync scrambling 100% coordinates
+    "NC-07": "P3",  # OpenMM amber_file_parser [[]]*N list aliasing locking wrong HAngles
+    "NC-08": "P4",  # OpenMM MonteCarloMembraneBarostat missing Hastings Jacobian kT ln(A'/A)
+    "NC-09": "P1",  # openmmforcefields x parmchk2 -p skipping gaff_set=2 -> GAFF1 fallback
+    "NC-10": "P1",  # cpptraj .gro box diagonal-first copied linearly into row-major ucell
+    "NC-11": "P1",  # cpptraj OpenMM DCD misread as CHARMM shape matrix
+    "NC-12": "P4",  # AmberTools respgen (int) dcharge 0.99->0 float truncation
+    "NC-13": "P1",  # ParmEd CHARMM->GROMACS negative epsilon -> Potential=nan
+    "NC-14": "P1",  # OpenBabel WriteV3000 writes V2000 CFG=6 wiping stereocenters
+    "NC-15": "P3",  # Packmol Fortran OOB xcart(0) collapsing 602 protein atoms
+    "NC-16": "P1",  # Reduce Hg->H, CA10->Ca, HETATM occ=0.00
+    "NC-17": "P3",  # tleap saveMol2 4-char residue stack overflow leaking 40 stack bytes
+    "NC-18": "P1",  # tleap saveMol2 sTypeAt[1]='\0' truncating Cl->C, Br->B
+    "NC-19": "P1",  # antechamber -fi ccif resetting usercharge=0 clobbering -nc
+    "NC-20": "P1",  # antechamber -fi sdf ignoring M CHG lines
+    "NC-21": "P2",  # GNINA AddAtomConstraint(latom_index+1) off-by-one covalent anchor
+    "NC-22": "P2",  # GNINA string_to_smina_type Si/CL/BR -> GenericMetal fake H-bond donor
+    "NC-23": "P1",  # OpenBabel mmcifformat merging NMR models & stripping altloc/charge
+    "NC-24": "P4",  # MDTraj & MDAnalysis xdrfile.c NaN->INT_MIN int32 delta overflow
+    "NC-25": "P1",  # Gemmi to_pdb strict_altloc deleting SSBOND
+    "NC-26": "P1",  # OpenMM GromacsTopFile comb-rule=1 omitting fudgeLJ on C6
+    "NC-27": "P1",  # cpptraj Parm_Gromacs inline ';' comment setting Mass=0
+    "NC-28": "P1",  # OpenBabel PDBQT substr(64,6) chopping '-' sign & MOL2 int cast
+    "NC-29": "P4",  # MDAnalysis & Biotite unreduced triclinic MIC distance error
+    "NC-30": "P2",  # AmberTools sqm xmin printing 'geometry converged !' on maxcyc
+    "NC-31": "P3",  # antechamber gcrt.c missing-NUL stack buffer + parmcal 1-char truncation
+    "SEC-01": "P3", # GROMACS nnpotforceprovider pairlist before centerAtomPositions
+    "SEC-02": "P3", # PySCF MAX_THREADS=256 OOB stack write at OMP=257
+    "SEC-03": "P4", # Packmol outside box midpoint formula & f8.3 overflow
+    # Round 2 key overrides
+    "NC-32": "P2", "NC-33": "P2", "NC-34": "P1", "NC-35": "P2", "NC-36": "P1",
+    "NC-37": "P2", "NC-38": "P2", "NC-39": "P3", "NC-40": "P1",
+    "NC-41": "P3", "NC-42": "P1", "NC-43": "P2", "NC-44": "P3", "NC-45": "P1",
+    "NC-46": "P1", "NC-47": "P1", "NC-48": "P1",
+    "NC-49": "P1", "NC-50": "P2", "NC-51": "P1", "NC-52": "P2", "NC-53": "P1",
+    "NC-54": "P1", "NC-55": "P2", "NC-56": "P3", "NC-57": "P1", "NC-58": "P4",
+    "NC-59": "P1", "NC-60": "P2", "NC-61": "P3", "NC-62": "P3", "NC-63": "P1", "NC-64": "P2",
+    "NC-65": "P1", "NC-66": "P1", "NC-67": "P3", "NC-68": "P1", "NC-69": "P2", "NC-70": "P1",
+    "NC-71": "P4", "NC-72": "P4", "NC-73": "P2", "NC-74": "P1", "NC-75": "P2",
+    "NC-76": "P3", "NC-77": "P4", "NC-78": "P1", "NC-79": "P1", "NC-80": "P3",
+    "NC-81": "P2", "NC-82": "P4", "NC-83": "P3", "NC-84": "P1", "NC-85": "P1",
+    "NC-86": "P1", "NC-87": "P3", "NC-88": "P1", "NC-89": "P2",
+    "NC-90": "P2", "NC-91": "P2", "NC-92": "P2", "NC-93": "P2", "NC-94": "P3",
+    "NC-95": "P1", "NC-96": "P3", "NC-97": "P4",
+    "NC-98": "P3", "NC-99": "P1", "NC-100": "P1", "NC-101": "P1", "NC-102": "P1",
+    "NC-103": "P1", "NC-104": "P3", "NC-105": "P4", "NC-106": "P3", "NC-107": "P4", "NC-108": "P3",
+    "NC-109": "P3", "NC-110": "P4",
+    "NC-111": "P2", "NC-112": "P2", "NC-113": "P2", "NC-114": "P4", "NC-115": "P3",
+    "NC-116": "P3", "NC-117": "P2", "NC-118": "P4", "NC-119": "P2", "NC-120": "P2",
+    "NC-121": "P1", "NC-122": "P1", "NC-123": "P3", "NC-124": "P4", "NC-125": "P4", "NC-126": "P1",
+    "NC-127": "P2", "NC-128": "P4", "NC-129": "P3", "NC-130": "P1", "NC-131": "P3", "NC-132": "P2",
+    "INST-01": "P1", "INST-02": "P3", "INST-03": "P1", "INST-04": "P1", "INST-05": "P3",
+    "ISS-01": "P1", "ISS-02": "P4", "ISS-03": "P1",
+}
+
+STAGE_MAP_BY_TOOL = {
+    "Boltz-2": "全原子共折叠与引导",
+    "BoltzGen": "从头蛋白生成设计",
+    "Chai-1": "全原子共折叠与约束",
+    "OpenFold3": "全原子共折叠与模板",
+    "Protenix": "全原子共折叠与引导",
+    "RFdiffusion3": "从头蛋白设计质检",
+    "LigandMPNN": "配体口袋序列逆折叠",
+    "IPSAE": "蛋白界面特异性评分",
+    "RDKit": "化学信息学与构象嵌入",
+    "Meeko": "对接配体/受体预处理",
+    "OpenBabel": "跨格式化学文件转换",
+    "ProLIF": "蛋白–配体相互作用指纹",
+    "OpenFF Toolkit": "小分子拓扑与电荷参数化",
+    "Chemprop": "图神经网络成药性预测",
+    "AutoDock Vina": "分子对接与能量优化",
+    "Uni-Dock": "GPU 分子对接与筛选",
+    "AutoDock Vina & Uni-Dock": "大环与柔性分子对接",
+    "GNINA": "3D-CNN 与共价分子对接",
+    "Reduce": "蛋白/配体质子化加氢",
+    "GROMACS": "分子动力学预处理与分析",
+    "OpenMM": "分子动力学力场与积分器",
+    "openmmforcefields & AmberTools parmchk2": "小分子 GAFF2 跨库补参",
+    "AmberTools cpptraj": "动力学轨迹与晶胞分析",
+    "AmberTools respgen": "量子力学 RESP 电荷拟合",
+    "AmberTools tleap": "力场建模与 MOL2 导出",
+    "AmberTools antechamber": "小分子电荷与原子定型",
+    "AmberTools sqm": "半经验量子力学几何优化",
+    "AmberTools antechamber & parmcal": "经验力常数外推与输入生成",
+    "ParmEd": "跨引擎力场拓扑转换",
+    "Packmol": "溶剂化体系初始堆积建模",
+    "Kartograf": "自由能微扰三维原子映射",
+    "Lomap": "自由能微扰网络映射",
+    "OpenFE": "相对结合自由能协议",
+    "OpenMMTools": "炼金术混合拓扑自由能",
+    "ASE": "通用原子模拟接口与控温器",
+    "FairChem": "周期性图构建与机器学习势",
+    "AIMNet2": "长程静电与机器学习势",
+    "PySCF": "量子化学密度泛函积分",
+    "Gemmi": "晶体学 mmCIF/PDB 转换",
+    "MDTraj": "动力学轨迹几何与周期盒分析",
+    "MDAnalysis": "动力学拓扑与轨迹解析",
+    "MDTraj & MDAnalysis": "XTC 压缩轨迹底层读写",
+    "MDAnalysis & Biotite": "三斜晶胞最小镜像距离计算",
+}
+
+MECH_TAG_ZH = {
+    "M1_state_order": "[状态顺序/标志遮蔽]",
+    "M2_memory_oob": "[未清零内存/越界光标]",
+    "M3_typo_lut": "[符号索引/常数表错位]",
+}
+
+
+def infer_principle_for_nc(row: dict) -> str:
+    if row.get("principle") in PRINCIPLES:
+        return row["principle"]
+    rid = row["id"].strip()
+    if rid in EXPLICIT_NC_PRINCIPLE:
+        return EXPLICIT_NC_PRINCIPLE[rid]
+    txt = f"{row.get('source_location','')} {row.get('root_cause_summary','')}".lower()
+    if any(k in txt for k in ("parser", "format", "cif", "pdb", "mol2", "sdf", "top", "cmap", "charge", "isomorphic")):
+        return "P1"
+    if any(k in txt for k in ("potential", "restraint", "clash", "scoring", "affinity", "mapping", "rmsd")):
+        return "P2"
+    if any(k in txt for k in ("radian", "degree", "truncat", "overflow", "nan", "ulp", "precision", "jacobian", "triclinic")):
+        return "P4"
+    return "P3"
+
+
+def infer_stage_zh(tool: str, domain_layer: str = "") -> str:
+    if tool in STAGE_MAP_BY_TOOL:
+        return STAGE_MAP_BY_TOOL[tool]
+    for k, v in STAGE_MAP_BY_TOOL.items():
+        if k.lower() in tool.lower():
+            return v
+    dl_map = {
+        "L_cofold_design": "全原子共折叠与蛋白设计",
+        "L_chem_dock": "化学信息学与分子对接",
+        "L_md_fep": "分子动力学与自由能微扰",
+        "L_mlip_ase": "机器学习势与原子模拟",
+        "L_md_analysis": "动力学轨迹与结构分析",
+    }
+    return dl_map.get(domain_layer, "早期药物设计工具链")
+
+
+def format_upstream_zh(status_raw: str, category: str) -> str:
+    s = status_raw.strip()
+    if category == "installed_fixed_head" or s.startswith("fixed_"):
+        return f"上游最新 HEAD 已修 ({s.replace('fixed_at_', '')})"
+    if category == "open_upstream_issue" or s.startswith("open_issue"):
+        return f"上游已有公开 Issue ({s.replace('open_issue_', '#')})"
+    if "partially_patched" in s:
+        return "上游局部补丁未修全 (HEAD 仍复现)"
+    commit = s.replace("unfixed_HEAD_", "").replace("unfixed_", "")
+    return f"最新 HEAD 未修复 ({commit})" if commit and commit != "main" else "最新主分支 HEAD 未修复"
+
+
+def infer_guard_for_nc(p_code: str, row: dict) -> str:
+    loc = row.get("source_location", "").split(";")[0].strip()
+    if p_code == "P1":
+        return f"跨工具交接处核验分子图同构、净电荷与立体/晶胞元数据；规避有损路径 ({loc})"
+    if p_code == "P2":
+        return f"对生成构象与约束/打分输入执行独立几何与能量一致性复核 ({loc})"
+    if p_code == "P3":
+        return f"隔离运行态缓冲/随机源并校验初始化前后状态不变量 ({loc})"
+    return f"核验物理单位量纲、晶胞约化与数值截断容差 ({loc})"
+
+
+def compile_registry() -> dict:
+    records: list[dict] = []
+    seen_origin_ids: set[str] = set()
+
+    # 1. Load curated flagship cross-stack records
+    for item in CORE_CROSS_STACK:
+        oid = item["origin_id"]
+        if oid in seen_origin_ids:
+            raise ValueError(f"Duplicate origin_id: {oid}")
+        seen_origin_ids.add(oid)
+        p = item["principle"]
+        records.append({
+            "atlas_id": "",  # assigned after sorting by Principle
+            "origin_id": oid,
+            "principle": p,
+            "principle_label_zh": PRINCIPLES[p]["name_zh"],
+            "track": "core_cross_stack",
+            "track_zh": "主干跨工具与加速接缝",
+            "category": "active_verified",
+            "severity": item["severity"],
+            "tool": item["tool"],
+            "tested_version": item["tested_version"],
+            "stage_zh": item["stage_zh"],
+            "trigger_zh": item["trigger_zh"],
+            "location": item["location"],
+            "mechanism_summary": item["mechanism_summary"],
+            "quantitative_impact": item["quantitative_impact"],
+            "upstream_status_zh": item["upstream_status_zh"],
+            "guard_or_fix": item["guard_or_fix"],
+            "evidence_path": item["evidence_path"],
+        })
+
+    # 2. Auto-discover all native_core_candidates*.csv files (r1, r2, future r3, r4...)
+    nc_dir = EVIDENCE / "native_core_hunt"
+    nc_files = sorted(nc_dir.glob("native_core_candidates*.csv"))
+    for csv_path in nc_files:
+        rel_ev = str(csv_path.relative_to(ROOT))
+        rows = list(csv.DictReader(csv_path.read_text(encoding="utf-8").splitlines()))
+        for r in rows:
+            oid = r["id"].strip()
+            if oid in seen_origin_ids:
+                raise ValueError(f"Duplicate ID {oid} in {rel_ev}")
+            seen_origin_ids.add(oid)
+            cat_raw = r["category"].strip()
+            p = infer_principle_for_nc(r)
+            if cat_raw == "live_hit":
+                cat = "active_verified"
+                trig = "默认/常规调用静默触发 (exit 0)"
+            elif cat_raw.startswith("secondary_"):
+                cat = "secondary_boundary"
+                trig = "静态源码/极端并发边界"
+            else:
+                cat = "historical_or_open_issue"
+                trig = "已装发行版触发 (上游已修或已登记)"
+
+            mtag = MECH_TAG_ZH.get(r.get("mechanism_family", "").strip(), "")
+            mech = f"{mtag} {r['root_cause_summary'].strip()}".strip()
+            records.append({
+                "atlas_id": "",
+                "origin_id": oid,
+                "principle": p,
+                "principle_label_zh": PRINCIPLES[p]["name_zh"],
+                "track": "native_source_forensics",
+                "track_zh": "源码与原生内核级取证",
+                "category": cat,
+                "severity": r["severity"].strip(),
+                "tool": r["tool"].strip(),
+                "tested_version": r["tested_version"].strip(),
+                "stage_zh": infer_stage_zh(r["tool"].strip(), r.get("domain_layer", "").strip()),
+                "trigger_zh": trig,
+                "location": r["source_location"].strip(),
+                "mechanism_summary": mech,
+                "quantitative_impact": r["live_repro_quant_delta"].strip(),
+                "upstream_status_zh": format_upstream_zh(r["upstream_head_status"], cat_raw),
+                "guard_or_fix": r.get("guard_or_fix", "").strip() or infer_guard_for_nc(p, r),
+                "evidence_path": rel_ev,
+            })
+
+    # 3. Auto-ingest any ongoing custom additions from registry/custom_additions.csv
+    if CUSTOM_CSV.exists():
+        c_rows = list(csv.DictReader(CUSTOM_CSV.read_text(encoding="utf-8").splitlines()))
+        for r in c_rows:
+            if not any(v.strip() for v in r.values() if v):
+                continue
+            oid = r["id"].strip()
+            if oid in seen_origin_ids:
+                raise ValueError(f"Duplicate ID {oid} in {CUSTOM_CSV}")
+            seen_origin_ids.add(oid)
+            p = r["principle"].strip()
+            if p not in PRINCIPLES:
+                raise ValueError(f"Invalid principle {p!r} for {oid}; expected one of {list(PRINCIPLES)}")
+            records.append({
+                "atlas_id": "",
+                "origin_id": oid,
+                "principle": p,
+                "principle_label_zh": PRINCIPLES[p]["name_zh"],
+                "track": "ongoing_expansion",
+                "track_zh": "持续扩充新增实证",
+                "category": "active_verified",
+                "severity": r["severity"].strip(),
+                "tool": r["tool"].strip(),
+                "tested_version": r["tested_version"].strip(),
+                "stage_zh": r["stage_zh"].strip(),
+                "trigger_zh": r["trigger_zh"].strip(),
+                "location": r["location"].strip(),
+                "mechanism_summary": r["mechanism_summary"].strip(),
+                "quantitative_impact": r["quantitative_impact"].strip(),
+                "upstream_status_zh": r["upstream_status_zh"].strip(),
+                "guard_or_fix": r["guard_or_fix"].strip(),
+                "evidence_path": r["evidence_path"].strip(),
+            })
+
+    # Assign stable sequential Atlas IDs within each Principle (ATL-P1-001, ATL-P2-001, ...)
+    cat_rank = {"active_verified": 0, "secondary_boundary": 1, "historical_or_open_issue": 2}
+    track_rank = {"core_cross_stack": 0, "ongoing_expansion": 1, "native_source_forensics": 2}
+    records.sort(key=lambda x: (PRINCIPLES[x["principle"]]["order"], cat_rank[x["category"]], track_rank[x["track"]], x["origin_id"]))
+
+    counters: dict[str, int] = Counter()
+    for rec in records:
+        p = rec["principle"]
+        counters[p] += 1
+        rec["atlas_id"] = f"ATL-{p}-{counters[p]:03d}"
+        # Verify evidence file exists inside repository
+        ev_file = ROOT / rec["evidence_path"]
+        if not ev_file.exists():
+            raise FileNotFoundError(f"Missing evidence_path for {rec['origin_id']}: {rec['evidence_path']}")
+
+    # 4. Compile Supplementary Table S2: Positive Engineering Benchmarks & Calibrated Negative Controls
+    controls: list[dict] = []
+    cat_json = json.loads((EVIDENCE / "atlas_catalog.json").read_text(encoding="utf-8"))
+    for idx, pc in enumerate(cat_json["positive_controls"], 1):
+        metrics_str = ", ".join(f"{k}={v}" for k, v in pc["metrics"].items())
+        controls.append({
+            "control_id": f"CTRL-POS-{idx:02d}",
+            "origin_id": pc["id"],
+            "control_type_zh": "跨栈正面工程标杆 / 校准基线",
+            "tool": pc["tool"],
+            "tested_version": pc["wave"],
+            "audited_scope": pc["endpoint"],
+            "verified_result": metrics_str,
+            "evidence_path": pc["source"],
+        })
+
+    neg_csv = nc_dir / "negative_controls.csv"
+    if neg_csv.exists():
+        for r in csv.DictReader(neg_csv.read_text(encoding="utf-8").splitlines()):
+            controls.append({
+                "control_id": f"CTRL-{r['id'].strip()}",
+                "origin_id": r["id"].strip(),
+                "control_type_zh": "底层内核实测清白阴性对照",
+                "tool": r["tool"].strip(),
+                "tested_version": r["tested_version"].strip(),
+                "audited_scope": r["audited_path"].strip(),
+                "verified_result": r["verified_clean_result"].strip(),
+                "evidence_path": "evidence/native_core_hunt/negative_controls.csv",
+            })
+
+    # Compute summary statistics
+    active_recs = [r for r in records if r["category"] == "active_verified"]
+    sec_recs = [r for r in records if r["category"] == "secondary_boundary"]
+    hist_recs = [r for r in records if r["category"] == "historical_or_open_issue"]
+
+    by_principle = {}
+    for p_code, p_info in PRINCIPLES.items():
+        p_act = [r for r in active_recs if r["principle"] == p_code]
+        p_core = [r for r in p_act if r["track"] != "native_source_forensics"]
+        p_nat = [r for r in p_act if r["track"] == "native_source_forensics"]
+        by_principle[p_code] = {
+            "name_zh": p_info["name_zh"],
+            "active_total": len(p_act),
+            "core_cross_stack": len(p_core),
+            "native_source_forensics": len(p_nat),
+        }
+
+    unique_tools = sorted({r["tool"] for r in active_recs})
+    summary = {
+        "active_verified_total": len(active_recs),
+        "core_cross_stack_active": sum(1 for r in active_recs if r["track"] != "native_source_forensics"),
+        "native_forensics_active": sum(1 for r in active_recs if r["track"] == "native_source_forensics"),
+        "secondary_boundary_total": len(sec_recs),
+        "historical_or_open_issue_controls": len(hist_recs),
+        "all_s1_rows_total": len(records),
+        "positive_and_negative_controls_s2_total": len(controls),
+        "distinct_tool_entries_covered": len(unique_tools),
+        "by_principle": by_principle,
+    }
+
+    return {
+        "schema_version": "1.0.0",
+        "manuscript_title_zh": TITLE_ZH,
+        "manuscript_title_en": TITLE_EN,
+        "summary": summary,
+        "principles": PRINCIPLES,
+        "records": records,
+        "controls": controls,
+    }
+
+
+def _md_esc(text: str) -> str:
+    return text.replace("|", "\\|").replace("\n", " ")
+
+
+def render_markdown(db: dict) -> str:
+    s = db["summary"]
+    lines = [
+        f"# 补充材料总表：静默失效全量明细与正阴性校准对照台账",
+        f"",
+        f"**对应论文**：《{TITLE_ZH}》（*{TITLE_EN}*）  ",
+        f"**配套机器可读数据表**：[`SUPPLEMENTARY_DATA_S1_SILENT_FAILURES.csv`](../evidence/tables/SUPPLEMENTARY_DATA_S1_SILENT_FAILURES.csv) · [`SUPPLEMENTARY_DATA_S2_POSITIVE_NEGATIVE_CONTROLS.csv`](../evidence/tables/SUPPLEMENTARY_DATA_S2_POSITIVE_NEGATIVE_CONTROLS.csv) · [`master_silent_failures_registry.json`](../registry/master_silent_failures_registry.json)  ",
+        f"**持续扩充说明**：本总表由 `python3 scripts/build_supplementary_registry.py` 从单源数据自动校验编译；新增调查记录只需写入 [`registry/custom_additions.csv`](../registry/custom_additions.csv) 或放入 `evidence/native_core_hunt/native_core_candidates_r*.csv` 并重跑脚本即可（详见 [`registry/README.md`](../registry/README.md)）。",
+        f"",
+        f"> **口径与反成果通胀声明**：为确保科学严谨性，本总表将 **① 活体实测静默失效主集（共 `{s['active_verified_total']}` 项：含主干跨工具/加速接缝 `{s['core_cross_stack_active']}` 项［其中 `CS-P4-02` `PyTorch 2.11` 融合漏洞已于 `2.14.1` 修复并在表中明示］+ 源码/原生内核最新 `HEAD` 仍未修复的深度取证 `{s['native_forensics_active']}` 项）**、**② 静态/极端并发边界发现（`{s['secondary_boundary_total']}` 项）**、**③ 上游最新 `HEAD` 已修复或已有公开 Issue 的原生内核版本对照项（`{s['historical_or_open_issue_controls']}` 项，不计入未修缺陷总数）**，以及 **④ 实测表现稳健的正面工程标杆与清白阴性对照（补充表 S2，共 `{s['positive_and_negative_controls_s2_total']}` 项）** 严格分列呈现。",
+        f"",
+        f"---",
+        f"",
+        f"## 一、按四条核心原则汇总的全局分布统计",
+        f"",
+        f"| 原则编码与分类维度 | 主干跨工具与加速接缝（项） | 源码与原生内核级深挖（项） | 当前活体实测未修合计（项） | 核心失真特征简述 |",
+        f"| :--- | :---: | :---: | :---: | :--- |",
+    ]
+    for p_code in ("P1", "P2", "P3", "P4", "B0"):
+        bp = s["by_principle"][p_code]
+        desc = PRINCIPLES[p_code]["desc_zh"]
+        lines.append(
+            f"| **{bp['name_zh']}** | `{bp['core_cross_stack']}` | `{bp['native_source_forensics']}` | **`{bp['active_total']}`** | {desc} |"
+        )
+    lines.extend([
+        f"| **合计（活体实测静默失效）** | **`{s['core_cross_stack_active']}`** | **`{s['native_forensics_active']}`** | **`{s['active_verified_total']}`** | 另附边界项 `{s['secondary_boundary_total']}` 项、历史已修/已登记对照 `{s['historical_or_open_issue_controls']}` 项、正/阴性清白对照 **`{s['positive_and_negative_controls_s2_total']}`** 项 |",
+        f"",
+        f"---",
+        f"",
+        f"## 二、补充表 S1（Supplementary Data 1）：静默失效全量明细总表",
+        f"",
+    ])
+
+    active_and_sec = [r for r in db["records"] if r["category"] in ("active_verified", "secondary_boundary")]
+    for p_code in ("P1", "P2", "P3", "P4", "B0"):
+        p_info = PRINCIPLES[p_code]
+        sub = [r for r in active_and_sec if r["principle"] == p_code]
+        if not sub:
+            continue
+        lines.extend([
+            f"### 2.{p_info['order']} {p_info['name_zh']}（*{p_info['name_en']}*，共 `{len(sub)}` 项）",
+            f"",
+            f"| 统一编号 | 原档案号 | 赛道 | 级别 | 工具与实测版本 | 所处环节 | 交接缝 / 精确源码位置 | 静默失效机理 | 实测定量破坏与样本量 | 上游状态 | 防范办法 / 预检探针 |",
+            f"| :--- | :--- | :--- | :---: | :--- | :--- | :--- | :--- | :--- | :--- | :--- |",
+        ])
+        for r in sub:
+            track_short = "跨工具主干" if r["track"] != "native_source_forensics" else ("边界核查" if r["category"] == "secondary_boundary" else "源码深挖")
+            lines.append(
+                f"| `{r['atlas_id']}` | `{r['origin_id']}` | {track_short} | `{r['severity']}` | "
+                f"**{_md_esc(r['tool'])}**<br>`{_md_esc(r['tested_version'])}` | {_md_esc(r['stage_zh'])} | "
+                f"`{_md_esc(r['location'])}` | {_md_esc(r['mechanism_summary'])} | "
+                f"{_md_esc(r['quantitative_impact'])} | {_md_esc(r['upstream_status_zh'])} | {_md_esc(r['guard_or_fix'])} |"
+            )
+        lines.append("")
+
+    hist = [r for r in db["records"] if r["category"] == "historical_or_open_issue"]
+    if hist:
+        lines.extend([
+            f"### 2.6 附表 S1-B：已在上游最新 `HEAD` 修复或已有公开 Issue 的版本对照项（共 `{len(hist)}` 项，不计入未修总数）",
+            f"",
+            f"| 统一编号 | 原档案号 | 归属原则 | 工具与发行版 | 源码位置 | 失效机理 | 发行版实测影响 | 上游核实状态 |",
+            f"| :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- |",
+        ])
+        for r in hist:
+            lines.append(
+                f"| `{r['atlas_id']}` | `{r['origin_id']}` | {_md_esc(r['principle_label_zh'])} | "
+                f"**{_md_esc(r['tool'])}** `{_md_esc(r['tested_version'])}` | `{_md_esc(r['location'])}` | "
+                f"{_md_esc(r['mechanism_summary'])} | {_md_esc(r['quantitative_impact'])} | {_md_esc(r['upstream_status_zh'])} |"
+            )
+        lines.append("")
+
+    lines.extend([
+        f"---",
+        f"",
+        f"## 三、补充表 S2（Supplementary Data 2）：正面工程标杆与实测清白阴性对照总表（共 `{len(db['controls'])}` 项）",
+        f"",
+        f"为确保图谱客观公允、明确标定主流开源软件在原生设计契约内的可靠区间，下表完整记录已通过严格定量核验的 `20` 项跨栈正面标杆与 `35` 项底层内核阴性对照：",
+        f"",
+        f"| 对照编号 | 类型 | 工具名称 | 版本 / 轮次 | 核验路径与测试范围 | 实测通过指标与精度界 | 原始证据路径 |",
+        f"| :--- | :--- | :--- | :--- | :--- | :--- | :--- |",
+    ])
+    for c in db["controls"]:
+        lines.append(
+            f"| `{c['control_id']}` | {_md_esc(c['control_type_zh'])} | **{_md_esc(c['tool'])}** | "
+            f"`{_md_esc(c['tested_version'])}` | {_md_esc(c['audited_scope'])} | "
+            f"{_md_esc(c['verified_result'])} | `{_md_esc(c['evidence_path'])}` |"
+        )
+    lines.append("")
+    return "\n".join(lines)
+
+
+def write_csv_outputs(db: dict) -> tuple[str, str]:
+    s1_fields = [
+        "atlas_id", "origin_id", "principle", "principle_label_zh", "track", "category",
+        "severity", "tool", "tested_version", "stage_zh", "trigger_zh", "location",
+        "mechanism_summary", "quantitative_impact", "upstream_status_zh", "guard_or_fix", "evidence_path",
+    ]
+    from io import StringIO
+    buf1 = StringIO()
+    w1 = csv.DictWriter(buf1, fieldnames=s1_fields, extrasaction="ignore", lineterminator="\n")
+    w1.writeheader()
+    w1.writerows(db["records"])
+
+    s2_fields = ["control_id", "origin_id", "control_type_zh", "tool", "tested_version", "audited_scope", "verified_result", "evidence_path"]
+    buf2 = StringIO()
+    w2 = csv.DictWriter(buf2, fieldnames=s2_fields, extrasaction="ignore", lineterminator="\n")
+    w2.writeheader()
+    w2.writerows(db["controls"])
+    return buf1.getvalue(), buf2.getvalue()
+
+
+def append_custom_record(args: argparse.Namespace) -> None:
+    CUSTOM_CSV.parent.mkdir(parents=True, exist_ok=True)
+    fields = [
+        "id", "principle", "severity", "tool", "tested_version", "stage_zh", "trigger_zh",
+        "location", "mechanism_summary", "quantitative_impact", "upstream_status_zh", "guard_or_fix", "evidence_path",
+    ]
+    write_header = not CUSTOM_CSV.exists() or CUSTOM_CSV.stat().st_size == 0
+    with CUSTOM_CSV.open("a", encoding="utf-8", newline="\n") as f:
+        w = csv.DictWriter(f, fieldnames=fields, lineterminator="\n")
+        if write_header:
+            w.writeheader()
+        w.writerow({
+            "id": args.id,
+            "principle": args.principle,
+            "severity": args.severity,
+            "tool": args.tool,
+            "tested_version": args.version,
+            "stage_zh": args.stage,
+            "trigger_zh": args.trigger,
+            "location": args.location,
+            "mechanism_summary": args.mechanism,
+            "quantitative_impact": args.impact,
+            "upstream_status_zh": args.upstream,
+            "guard_or_fix": args.guard,
+            "evidence_path": args.evidence,
+        })
+    print(f"Appended {args.id} to {CUSTOM_CSV.relative_to(ROOT)}")
+
+
+def main() -> int:
+    ap = argparse.ArgumentParser(description="Build or validate the extensible Supplementary Master Registry.")
+    ap.add_argument("--check", action="store_true", help="Verify generated outputs are in sync without writing.")
+    ap.add_argument("--add", action="store_true", help="Append a new finding to registry/custom_additions.csv and rebuild.")
+    ap.add_argument("--id", help="Unique ID for --add (e.g. EXT-001)")
+    ap.add_argument("--principle", choices=list(PRINCIPLES), help="Principle code (P1..P4 or B0)")
+    ap.add_argument("--severity", default="HIGH")
+    ap.add_argument("--tool")
+    ap.add_argument("--version")
+    ap.add_argument("--stage")
+    ap.add_argument("--trigger", default="默认触发")
+    ap.add_argument("--location")
+    ap.add_argument("--mechanism")
+    ap.add_argument("--impact")
+    ap.add_argument("--upstream", default="最新 HEAD 未修复")
+    ap.add_argument("--guard")
+    ap.add_argument("--evidence")
+    args = ap.parse_args()
+
+    if args.add:
+        req = ["id", "principle", "tool", "version", "stage", "location", "mechanism", "impact", "guard", "evidence"]
+        missing = [k for k in req if not getattr(args, k)]
+        if missing:
+            raise SystemExit(f"--add missing required flags: {missing}")
+        append_custom_record(args)
+
+    db = compile_registry()
+    md_txt = render_markdown(db)
+    s1_txt, s2_txt = write_csv_outputs(db)
+    json_txt = json.dumps(db, ensure_ascii=False, indent=2) + "\n"
+
+    targets = [
+        (OUT_MD, md_txt),
+        (OUT_S1_CSV, s1_txt),
+        (OUT_S2_CSV, s2_txt),
+        (OUT_JSON, json_txt),
+    ]
+
+    if args.check:
+        for path, expected in targets:
+            if not path.exists():
+                print(f"MISSING generated registry output: {path}", file=sys.stderr)
+                return 1
+            actual = path.read_text(encoding="utf-8")
+            if actual != expected:
+                print(f"OUT-OF-SYNC registry output: {path} (run python3 scripts/build_supplementary_registry.py)", file=sys.stderr)
+                return 1
+        print(f"REGISTRY CHECK PASSED: {db['summary']['active_verified_total']} active silent failures + "
+              f"{db['summary']['positive_and_negative_controls_s2_total']} controls verified in sync.")
+        return 0
+
+    for path, content in targets:
+        path.parent.mkdir(parents=True, exist_ok=True)
+        path.write_text(content, encoding="utf-8")
+
+    s = db["summary"]
+    print(f"Compiled Supplementary Master Registry:")
+    print(f"  Active verified silent failures : {s['active_verified_total']} "
+          f"(Core cross-stack: {s['core_cross_stack_active']}, Native source forensics: {s['native_forensics_active']})")
+    print(f"  Secondary/boundary findings     : {s['secondary_boundary_total']}")
+    print(f"  Historical/open-issue controls  : {s['historical_or_open_issue_controls']}")
+    print(f"  Table S2 positive/neg controls  : {s['positive_and_negative_controls_s2_total']}")
+    for p_code, bp in s["by_principle"].items():
+        print(f"    {p_code} ({bp['name_zh']}): {bp['active_total']} active "
+              f"[{bp['core_cross_stack']} core + {bp['native_source_forensics']} native]")
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

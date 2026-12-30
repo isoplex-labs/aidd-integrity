@@ -1,0 +1,62 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "AIDD Silent Failures Master Registry Schema",
+  "version": "1.0.0",
+  "description": "Extensible single-source schema for Supplementary Data 1 (Silent Failures) and Supplementary Data 2 (Positive & Calibrated Negative Controls) of 'An atlas of silent failures in modern AI drug design toolchains'.",
+  "type": "object",
+  "required": [
+    "schema_version",
+    "manuscript_title_zh",
+    "manuscript_title_en",
+    "summary",
+    "principles",
+    "records",
+    "controls"
+  ],
+  "properties": {
+    "schema_version": { "type": "string" },
+    "manuscript_title_zh": { "type": "string" },
+    "manuscript_title_en": { "type": "string" },
+    "summary": { "type": "object" },
+    "principles": { "type": "object" },
+    "records": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "atlas_id",
+          "origin_id",
+          "principle",
+          "principle_label_zh",
+          "track",
+          "severity",
+          "tool",
+          "tested_version",
+          "stage_zh",
+          "trigger_zh",
+          "location",
+          "mechanism_summary",
+          "quantitative_impact",
+          "upstream_status_zh",
+          "guard_or_fix",
+          "evidence_path"
+        ]
+      }
+    },
+    "controls": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "control_id",
+          "control_type_zh",
+          "tool",
+          "tested_version",
+          "audited_scope",
+          "verified_result",
+          "evidence_path"
+        ]
+      }
+    }
+  }
+}

@@ -1,22 +1,31 @@
-# Figure sources and interpretation
+# 出版级主图套件说明（*Nature Computational Science* Double-Column Suite）
 
-Run `python manuscript/figures/build_all_figures.py` from the repository root. Each script also runs independently. The scripts read the local evidence, use bundled sans-serif fonts, and write selectable text and vector marks to PDF. The companion PNGs are 600 dpi. [The source index](out/figure_sources.json) records input files, field selections and SHA-256 hashes.
+## 1. 当前正式投稿主图套件（`atlas_ncs/`，图 1–图 7）
 
-| Figure | Reading the panels |
-|---|---|
-| [1 · Taxonomy](out/fig1_taxonomy.pdf) | Counts are ledger entries. The non-exclusive stage crosswalk uses tool names in each entry. C and H indicate critical and high severity. A dash means no entry mapped to that cell. |
-| [2 · Precision](out/fig2_compiler_precision.pdf) | The shift-and-sum tests are operator analogues. The spacing plot uses absolute ULP values and the absolute conformer energy-difference errors. The binding comparisons are distinct runs. Boltz-2 graph displacements use eager as the reference, and FP8 uses BF16 diffusion. |
-| [3 · Stereo](out/fig3_stereo_blindspots.pdf) | Each symbol denotes an archived output slot. Stereo identity and PoseBusters are separate binary endpoints. The AF3 breakdown uses the complete cross-tool panel. The focused phosphorus controls are not added to that denominator. |
-| [4 · Pipeline and MD](out/fig4_pipeline_md_data.pdf) | The table uses fixed-reference replays. Where available, the separate run-bootstrap interval describes all unordered pairs of the same library. Grid sizes are paired with observed cutoffs. The dataset rows have separate denominators. |
-| [5 · Frontier](out/fig5_pareto_frontier.pdf) | Median and quartiles are the archived certificate statistics, including single-ratio certificates. The frontier compares speedup, energy saving and recorded pass rate. All current pass rates coincide. Missing energy prevents a point from entering the two-axis comparison. The retry curve consumes failing output slots in file order and reports both identity and joint geometry outcomes. |
-| [6 · Campaign](out/fig6_campaign_unified.pdf) | The [campaign methods](../../evidence/codex_w5/README.md) define each stack and its measurements. Bars sum screening and MD only. The serial cost is projected. The fixtures do not track the same molecules across stages. |
+围绕定稿标题 **《现代 AI 药物设计计算工具链的静默失效图谱》**（*An atlas of silent failures in modern AI drug design toolchains*）与**四条核心原则**，全套 7 张主图位于 [`atlas_ncs/out/`](atlas_ncs/out/)，严格遵循 *Nature Portfolio* 技术规范：
 
-## Refresh rules
+- **物理尺寸**：精确双栏宽度 **`183 mm`**（高度 `180–186 mm`）
+- **输出格式**：**Type-42 字体内嵌可编辑矢量 PDF** + **`600 DPI` 高分辨率位图 PNG**（`4322 px` 宽）
+- **视觉与无障碍规范**：纯白论文画布、**`8.8 pt` Arial Bold 小写 `a, b, c, d`** 子图标签、`5–7 pt` 坐标与标注层级、去上/右框线（despine）、Okabe–Ito 色盲安全色板，结合无雾化高倍活性口袋 Mol\* 三维分子结构渲染与精确二维原子投影矢量标注。
 
-The core archive is sufficient to render every figure. Rebuild after new peer files arrive. Only compatible records enter the corresponding panels.
+### 一键重绘命令
 
-- Boltz-2 uses paired default and potentials records keyed by drug and CIF basename. A separate ranked batch control can contribute a stereo-change count. A timing axis requires `elapsed_s` for both modes and matched `n_predictions` in `summary_by_mode`. With those inputs, projected seconds equal the measured default panel time plus the retry fraction times the measured potentials panel time. Otherwise the axis shows actual retry counts.
-- The expanded Uni-Dock analysis supplies the all-pair interval alongside the original fixed-reference estimate. The independent Inductor sweep can supply dynamic-shape control counts. The expanded UMA panel can report parity failures separately from the original ion panel.
-- CycPeptMPDB-4D uses entry-level graph and formula counts. An optional GROMACS launch table adds the number of runs ending with mixed settings.
+```bash
+python3 manuscript/figures/atlas_ncs/build_ncs_atlas.py
+```
 
-The builder checks for non-finite or off-page marks, clipped or overlapping labels, PNG dimensions and resolution, and raster content in the PDF. These checks complement visual inspection of the final PDF renders.
+| 主图文件 | 对应章节与核心视觉内容 |
+| :--- | :--- |
+| [`fig1_atlas_overview.pdf`](atlas_ncs/out/fig1_atlas_overview.pdf) / `.png` | **图 1**：五层 34 组件工具链交接缝（**a**）与四条静默失效原则定量风险图谱及正面标杆（**b**） |
+| [`fig2_principle1_lossless.pdf`](atlas_ncs/out/fig2_principle1_lossless.pdf) / `.png` | **图 2（原则一 · 跨软件信息无损）**：`3HTB` 利福平 `18.9 Å` 断环三维现场（**a**）、`12×6` 盲测守恒表（**b**）、8 靶标 `GNINA` 价态清洗恢复（**c**）、泛素 `10 ns` `Gly10` `119.4°` 畸变谱与三维发夹叠合（**d**） |
+| [`fig3_principle2_alignment.pdf`](atlas_ncs/out/fig3_principle2_alignment.pdf) / `.png` | **图 3（原则二 · 生成与打分对齐）**：`3NXU` 缺失血红素幽灵轮廓与抑制剂塌陷 `4.4 Å` 虚高 `2.97×`（**a**）、双阶段 `60%` 手性翻回与 `PoseBusters 0.7.1` 无参考盲区（**b**）、临床耐药突变倒挂（**c**）、错配抗体 `ipSAE` 校准（**d**） |
+| [`fig4_principle3_determinism.pdf`](atlas_ncs/out/fig4_principle3_determinism.pdf) / `.png` | **图 4（原则三 · 并行与初态独立）**：索磷布韦同种子双姿态口袋叠合跳偏 `10.4 Å` 与 6 药漂移谱（**a**）、8 靶标 `Uni-Dock` 多线程洗牌 vs `4×MPS` 锁定（**b**）、`parmchk2` 栈内存 `1/4` 碰撞机理（**c**）、`GROMACS` `618 K` 初态热冲击与 `nojump` 接触曲线（**d**） |
+| [`fig5_principle4_precision.pdf`](atlas_ncs/out/fig5_principle4_precision.pdf) / `.png` | **图 5（原则四 · 数值精度够分辨）**：`1AHW` 抗体 `FP32` 表位扣合 vs `FP8` `64.3 Å` 滑脱（**a**）、480 点双对数水合盲测相图（**b**）、`300` 水分子 `NVE` `1.4413 kcal/mol` 势能台阶波 vs 拆分读出（**c**）、四代显卡 `OpenMM` 速度—漂移权衡（**d**） |
+| [`fig6_ecosystem_impact.pdf`](atlas_ncs/out/fig6_ecosystem_impact.pdf) / `.png` | **图 6（行业生态警钟）**：268 个公开仓库暴露率（**a**）、5 条工具链跨版本留存矩阵（**b**）、`OpenFE` 凝血酶倒序撕裂与基准矛盾标签（**c**）、蒙特卡洛早期损耗分布与二维敏感性速查表（**d**） |
+| [`fig7_prevention_and_funnel.pdf`](atlas_ncs/out/fig7_prevention_and_funnel.pdf) / `.png` | **图 7（亚毫秒防范与串联验证）**：10 项任务准确度回升与速度倍率（**a**）、单核 CPU `0.756 ms/分子` 批量耗时（**b**）、120 个 `PKM2` 分子五步串联漏斗与节电实测（**c**）、多链 `FP8` 无参考指标 `≥ 43.6%` 误报边界（**d**） |
+
+---
+
+## 2. 早期离线胶囊回归基线脚本（`build_all_figures.py`）
+
+同目录下的 `build_all_figures.py`、`plotting.py` 与 `fig1_taxonomy.py`–`fig6_campaign_unified.py`（输出至 `out/`）仅作为第一阶段离线复现胶囊与自动化集成测试 [`tests/integration/test_public_figures.py`](../../tests/integration/test_public_figures.py) 的向后兼容回归夹具保留；正式论文配图请统一使用上方的 `atlas_ncs/` 套件。

@@ -1,4 +1,6 @@
-# 现代 AIDD 全栈静默计算完整性故障总谱（主档案）
+# 现代 AIDD 全栈静默计算完整性故障总谱（第一阶段历史存档）
+
+> **归档提示**：本文件为项目早期（第一阶段 12 类初始台账）的只读历史快照，保留以兼容自动化证据回归校验（`repro/check_evidence.py`）。围绕正式定稿标题 **《现代 AI 药物设计计算工具链的静默失效图谱》** 与**四条底层原则**整理的全量最新明细（含 `160` 项活体实测静默失效与 `55` 项正/阴性对照），请直接查阅 [`../manuscript/SUPPLEMENTARY_MASTER_REGISTRY.md`](../manuscript/SUPPLEMENTARY_MASTER_REGISTRY.md)。
 
 **文档编号**：`AIDD-AUDIT-00`  
 **目标期刊**：*Nature Computational Science*  

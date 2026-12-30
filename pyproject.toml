@@ -5,7 +5,7 @@ build-backend = "setuptools.build_meta"
 [project]
 name = "aidd-integrity"
 version = "0.1.0"
-description = "Unifying Computational Integrity and System Efficiency in Modern AI Drug Discovery Toolchains"
+description = "An atlas of silent failures in modern AI drug design toolchains — cross-seam verification SDK and CLI"
 readme = "README.md"
 requires-python = ">=3.10"
 license = {text = "MIT"}

@@ -1,5 +1,7 @@
 # *Nature Computational Science* 投稿风险评估、审稿攻防与 2026 年底同期文献防撞车手册
 
+> **对齐说明**：本手册服务于定稿标题 **《现代 AI 药物设计计算工具链的静默失效图谱》**（*An atlas of silent failures in modern AI drug design toolchains*）。正文与图面叙事统一遵循 [`EDITORIAL_DESIGN_AND_STORYBOARD.md`](EDITORIAL_DESIGN_AND_STORYBOARD.md) 确立的四条原则新顺序与反成果通胀标尺，全量问题与对照表统一汇总于 [`SUPPLEMENTARY_MASTER_REGISTRY.md`](SUPPLEMENTARY_MASTER_REGISTRY.md)。
+
 本文档记录面向 *Nature Computational Science*（NCS）投稿全流程的冷静风险评估、作者规模与审稿心理博弈，以及 **2026 年底密集涌现的同类局部预印本/论文防撞车切割矩阵**。所有正文起草、主图设计与 Cover Letter 撰写均须以本手册为红线校验清单。
 
 ---
@@ -8,7 +10,7 @@
 
 *Nature Computational Science* 全年发表原创研究论文（`Article` / `Analysis` / `Resource` / `Brief Communication`）约 `100–140` 篇，全刊自然初审拒稿率（Desk Reject）约 `78%–82%`，综合录用率约 `5%–8%`。
 
-| 投稿关卡 | NCS 全刊自然基准 | 未补强初稿直接投递 | 完成全部补强实验、6 张新主图与文献切割后投递 |
+| 投稿关卡 | NCS 全刊自然基准 | 未补强初稿直接投递 | 完成全部补强实验、7 张双栏新主图与文献切割后投递 |
 | :--- | :---: | :---: | :---: |
 | **第 1 关：过编辑初审送外审** $P(\text{Send to Review})$ | `18%–22%` | `12%–18%` | **`38%–48%`** |
 | **第 2 关：首轮外审获大修机会** $P(\text{Revision} \mid \text{Reviewed})$ | `35%–45%` | `15%–25%` | **`45%–55%`** |
@@ -21,7 +23,7 @@
   - **编辑拒稿逻辑**：*Nature* 研究子刊专职编辑极力避免将版面分配给“帮现有开源包查 bug、配运行参数的工程技术报告（Technical Audit / Best-Practices Guide）”。若摘要与前两张主图给人的第一印象是“跑 `Uni-Dock` 需设 `OMP=1`、跑 `GROMACS` 需加 `-notunepme`”，稿件会在 1–2 周内被直接初审退稿并建议转投领域专业刊。
   - **应对策略**：
     1. **栏目精准选型**：投递时优先选择 NCS 官方设立的 **`Analysis`** 栏目而非传统 `Article`。NCS 对 `Article` 要求“提出全新的基础算法或模型”，而对 **`Analysis`** 的官方定位恰好是*“对现有计算范式、模型与方法开展深度实证评估，揭示计算科学中的普遍规律与能力边界”*（同样为正式原创长文，正文约 `3,500` 词、最多 `6` 张主图表）。选 `Analysis` 可从制度上消除“未发明新神经网络架构”的拒稿借口。
-    2. **叙事重心锚定**：摘要与主图必须以**四类跨栈机制（`P1–P4`）、事前哈希冻结的可预测相边界（$N_{\text{crit}}$ 双条件定律与 `12×6` 信息守恒矩阵）以及三区安全加速相图（含 Regime III 无参考代理不可认证定理式证伪）**为主角，具体工具作为验证定律的实证标本。
+    2. **叙事重心锚定**：摘要与主图必须以**按分子流转路径归纳的四条核心原则（跨软件信息无损、生成与打分对齐、并行与初态独立、数值精度够分辨）、事前哈希冻结的可预测边界（$N_{\text{crit}}$ 双条件上限与 `12×6` 信息守恒检查表）以及亚毫秒接口核验与多链 `FP8` 不可兜底禁区**为主角，具体工具作为验证原则的实证标本。
 - **风险 B：2026 年底局部题材密集撞车引发的初审审美疲劳**
   - 2026 年 11–12 月已有多篇针对单一模型或单一环节的稳定性/手性/量化预印本上线，部分稿件极可能已进入 NCS 编辑视野。若不在摘要、引言与 Cover Letter 中主动完成文献切割并亮出全栈高维增量，极易被归入“同质化边缘测试”（详见第二节逐篇切割表）。
 
@@ -46,7 +48,7 @@
 
 ### 3. 阶梯备选落点（控制项目下限）
 
-即便在 `~17%` 胜算的冲刺中未能录用 NCS，按 NCS `Analysis` 最高标准打磨完的成稿与开源 `Atlas v0.2` 工具链可无损顺位转投：
+即便在 `~17%` 胜算的冲刺中未能录用 NCS，按 NCS `Analysis` 最高标准打磨完的成稿与开源 `aidd-integrity` 跨接口预检工具包可无损顺位转投：
 1. **第一顺位综合子刊**：*Nature Communications* / *Science Advances*（预估综合胜算 `45%–60%`）；
 2. **第二顺位计算化学与药物设计旗舰刊**：*Journal of Chemical Theory and Computation (JCTC)* / *Chemical Science*（参照 `PoseBusters` 发表路径）/ *Communications Chemistry* / *Journal of Chemical Information and Modeling (JCIM)*（预估录用率 `>80%`，配合预印本与开源 CLI 可确保同等行业引用影响力）。
 

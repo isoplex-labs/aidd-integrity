@@ -43,6 +43,10 @@ def main() -> int:
     if fw.returncode != 0:
         return fw.returncode
 
+    reg = subprocess.run([sys.executable, str(ROOT / "scripts" / "build_supplementary_registry.py"), "--check"], check=False)
+    if reg.returncode != 0:
+        return reg.returncode
+
     env = {"PYTHONPATH": str(ROOT / "src")}
     import os
     merged_env = {**os.environ, **env}

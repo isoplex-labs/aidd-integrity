@@ -1,4 +1,4 @@
-"""Unified computational integrity and system efficiency framework for AIDD toolchains."""
+"""Cross-seam verification SDK and CLI for modern AI drug design toolchains."""
 
 from .catalog import ATLAS_VERSION, load_atlas_catalog
 from .contracts import (
