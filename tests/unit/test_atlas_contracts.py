@@ -14,13 +14,15 @@ from aidd_integrity import contracts
 @pytest.mark.parametrize("precision,bits", [("fp64", 52), ("FP32", 23), ("bf16", 7), ("fp16", 10)])
 def test_analytical_limit_is_inclusive(precision, bits):
     ncrit = 1 << (bits - 2)
-    safe = sdk.predict_ncrit_boundary(precision, -2.0, ncrit)
+    safe = sdk.predict_ncrit_boundary(precision, -2.0, ncrit, inner_precision="fp32")
     assert safe["mantissa_bits"] == bits
     assert safe["N_crit"] == ncrit
+    assert safe["n_crit_conservative"] == ncrit
+    assert safe["n_crit"] == 2 * ncrit
     assert safe["total_energy_kcal_mol"] == 2 * ncrit
     assert safe["ULP_kcal_mol"] == 0.5
     assert safe["regime"] == "SAFE" and safe["passed"]
-    over = sdk.predict_ncrit_boundary(precision, 2.0, ncrit + 1)
+    over = sdk.predict_ncrit_boundary(precision, 2.0, ncrit + 1, inner_precision="fp32")
     assert over["status"] == "BREACH" and "FP64-E0" in over["prescription"]
     assert over["violations"] == ["N_CRIT_EXCEEDED"]
 
@@ -46,7 +48,9 @@ def test_bfloat16_rounding_and_minimum_step():
 def test_storage_overflow_is_a_breach_even_with_large_budget():
     result = sdk.predict_ncrit_boundary("fp16", 65520.0, 1, eps_kcal_mol=1e5)
     assert result["ULP_kcal_mol"] is None
-    assert result["violations"] == ["ENERGY_OVERFLOW"]
+    assert result["violations"] == ["INNER_PRECISION_BELOW_FP32", "ENERGY_OVERFLOW"]
+    readout_only = sdk.predict_ncrit_boundary("fp16", 65520.0, 1, eps_kcal_mol=1e5, inner_precision="fp32")
+    assert readout_only["violations"] == ["ENERGY_OVERFLOW"]
 
 
 @pytest.mark.parametrize("args", [
@@ -66,7 +70,11 @@ def test_unreset_calculator_crosses_charge_states():
 
 
 def test_calculator_reset_first_use_and_same_charge_controls():
-    for previous, reused, reset in [(None, False, False), (1, True, False), (-1, True, True), (-1, False, False)]:
+    assert sdk.audit_mlip_calculator_state(None, 0, False, False)["passed"]
+    assert sdk.audit_mlip_calculator_state(None, 1, False, True)["passed"]
+    first_use_unreset = sdk.audit_mlip_calculator_state(None, 1, False, False)
+    assert not first_use_unreset["passed"] and "UNRESET_FIRST_USE_CHARGE" in first_use_unreset["violations"]
+    for previous, reused, reset in [(1, True, False), (-1, True, True), (-1, False, False)]:
         assert sdk.audit_mlip_calculator_state(previous, 1, reused, reset)["passed"]
 
 
@@ -81,7 +89,10 @@ def test_gradient_transition_and_nonblocking_scf_are_separate_hazards():
 def test_qm_default_control_and_diagnostic_blocking():
     assert sdk.audit_qm_stream_policy("default", "default")["production_safe"]
     blocked = sdk.audit_qm_stream_policy("default", "nonblocking", True)
-    assert blocked["passed"] and not blocked["production_safe"]
+    assert blocked["status"] == "DIAGNOSTIC_ONLY"
+    assert not blocked["passed"] and not blocked["production_safe"]
+    assert blocked["violations"] == ["DIAGNOSTIC_BLOCKING_ONLY"]
+    assert blocked["masked_hazards"] == ["NONBLOCKING_GRADIENT"]
     with pytest.raises(ValueError, match="stream"):
         sdk.audit_qm_stream_policy("default", "unknown")
 
@@ -137,15 +148,19 @@ def _mol(valence, newline="\n"):
 def test_multi_record_valence_offsets_and_lossless_idempotent_fix():
     source = _mol(4, "\r\n") + _mol(0) + _mol(15).rstrip("\n")
     report = sdk.audit_sdf_v2000_valence_hygiene(source)
-    assert report["n_records"] == 3 and report["n_overrides"] == 2
-    assert [(r["record"], r["atom"], r["valence"]) for r in report["overrides"]] == [(1, 1, 4), (3, 1, 15)]
+    assert report["n_records"] == 3 and report["n_overrides"] == 1 and report["n_zero_valence"] == 1
+    assert [(r["record"], r["atom"], r["valence"]) for r in report["overrides"]] == [(1, 1, 4)]
+    assert [(r["record"], r["atom"], r["valence"]) for r in report["zero_valence_atoms"]] == [(3, 1, 15)]
     lines = source.splitlines(keepends=True)
-    for i in (4, 26):
-        lines[i] = lines[i][:48] + "  0" + lines[i][51:]
+    # Default sanitization clears vvv=4 (line 5) while preserving valid zero-valence vvv=15 (line 27).
+    lines[4] = lines[4][:48] + "  0" + lines[4][51:]
     fixed = sdk.sanitize_v2000_valence(source)
     assert fixed == "".join(lines)
     assert sdk.sanitize_v2000_valence(fixed) == fixed
     assert sdk.audit_sdf_v2000_valence_hygiene(fixed)["passed"]
+    # Explicit opt-in clears vvv=15 as well.
+    lines[26] = lines[26][:48] + "  0" + lines[26][51:]
+    assert sdk.sanitize_v2000_valence(source, clear_zero_valence=True) == "".join(lines)
 
 
 def test_unset_valence_and_final_record_without_separator():

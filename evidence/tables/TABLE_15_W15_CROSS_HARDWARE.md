@@ -46,49 +46,49 @@
 
 ## 15B. W13 48-Point MLIP Ladder (`47–2,199` Atoms, `T4` / `A100` / `L4`)
 
-| Arch | Model | Regime | ok/total (NF, OOM) | Med \|dE\| | Max \|dE\| | Br>1 | True FP64-E0 Max | Br64 | Max \|dE\| vs BW |
+| Arch | Model | Regime | Scored/Total (NF, OOM; Ref) | Med \|dE\| | Max \|dE\| (Worst Geom, N) | Br>1 | True FP64-E0 Max | Br64 | Max \|dE\| vs BW |
 | :--- | :--- | :--- | :--- | ---: | ---: | ---: | ---: | ---: | ---: |
-| `t4_sm75` | `off` | `bf16_raw` | 48/48 (0 NF, 0 OOM) | 8.32e+04 | 2.31e+07 | 48 | 512 | 47 | 5.67e+05 |
-| `t4_sm75` | `off` | `fp16_raw` | 0/48 (48 NF, 0 OOM) | Inf/NaN | Inf/NaN | 0 | — | — | — |
-| `t4_sm75` | `off` | `fp32_raw` | 48/48 (0 NF, 0 OOM) | 9.69 | 146 | 40 | 0.00944 | 0 | 28.8 |
-| `t4_sm75` | `off` | `fp64` | 48/48 (0 NF, 0 OOM) | 0 | 0 | 0 | 2.47e-07 | 0 | 1.07e-08 |
-| `t4_sm75` | `omol` | `bf16_raw` | 48/48 (0 NF, 0 OOM) | 1.69e+27 | 2.6e+30 | 30 | 2.58e+30 | 30 | 4.23e+30 |
-| `t4_sm75` | `omol` | `fp16_raw` | 0/48 (48 NF, 0 OOM) | Inf/NaN | Inf/NaN | 0 | — | — | — |
-| `t4_sm75` | `omol` | `fp32_default` | 36/48 (0 NF, 12 OOM) | 0.0723 | 0.301 | 0 | 0.000894 | 0 | 0 |
-| `t4_sm75` | `omol` | `fp32_raw` | 36/48 (0 NF, 12 OOM) | 3.62 | 19 | 22 | 0.000905 | 0 | 4.32 |
-| `t4_sm75` | `omol` | `fp64` | 30/48 (0 NF, 18 OOM) | 0 | 0 | 0 | 1.34e-09 | 0 | 0 |
-| `t4_sm75` | `aim` | `bf16_autocast` | 48/48 (0 NF, 0 OOM) | 39 | 306 | 48 | — | — | 50.6 |
-| `t4_sm75` | `aim` | `fp16_autocast` | 48/48 (0 NF, 0 OOM) | 6.68 | 41.3 | 42 | — | — | — |
-| `t4_sm75` | `aim` | `fp32_native` | 48/48 (0 NF, 0 OOM) | 0.000913 | 0.00658 | 0 | — | — | 0.00552 |
-| `t4_sm75` | `aim` | `fp64` | 48/48 (0 NF, 0 OOM) | 0 | 0 | 0 | — | — | 0.00341 |
-| `a100_sm80` | `off` | `bf16_raw` | 48/48 (0 NF, 0 OOM) | 8.32e+04 | 2.31e+07 | 48 | 509 | 48 | 5.67e+05 |
-| `a100_sm80` | `off` | `fp16_raw` | 0/48 (48 NF, 0 OOM) | Inf/NaN | Inf/NaN | 0 | — | — | — |
-| `a100_sm80` | `off` | `fp32_raw` | 48/48 (0 NF, 0 OOM) | 9.69 | 143 | 39 | 0.0087 | 0 | 25.9 |
-| `a100_sm80` | `off` | `fp64` | 48/48 (0 NF, 0 OOM) | 0 | 0 | 0 | 2.47e-07 | 0 | 1.07e-08 |
-| `a100_sm80` | `omol` | `bf16_raw` | 48/48 (0 NF, 0 OOM) | 9.02e+27 | 2.23e+31 | 40 | 2.25e+31 | 40 | 8.16e+30 |
-| `a100_sm80` | `omol` | `fp16_raw` | 0/48 (48 NF, 0 OOM) | Inf/NaN | Inf/NaN | 0 | — | — | — |
-| `a100_sm80` | `omol` | `fp32_default` | 48/48 (0 NF, 0 OOM) | 0.0779 | 1.11 | 1 | 0.00295 | 0 | 0 |
-| `a100_sm80` | `omol` | `fp32_raw` | 48/48 (0 NF, 0 OOM) | 9.12 | 142 | 32 | 0.00292 | 0 | 4.32 |
-| `a100_sm80` | `omol` | `fp64` | 40/48 (0 NF, 8 OOM) | 0 | 0 | 0 | 5.37e-09 | 0 | 0 |
-| `a100_sm80` | `aim` | `bf16_autocast` | 48/48 (0 NF, 0 OOM) | 39.8 | 320 | 48 | — | — | 31.3 |
-| `a100_sm80` | `aim` | `fp16_autocast` | 48/48 (0 NF, 0 OOM) | 6.51 | 44.2 | 41 | — | — | — |
-| `a100_sm80` | `aim` | `fp32_native` | 48/48 (0 NF, 0 OOM) | 0.000514 | 0.00925 | 0 | — | — | 0.00678 |
-| `a100_sm80` | `aim` | `fp64` | 48/48 (0 NF, 0 OOM) | 0 | 0 | 0 | — | — | 0.002 |
-| `l4_sm89` | `off` | `bf16_raw` | 48/48 (0 NF, 0 OOM) | 8.34e+04 | 2.31e+07 | 48 | 522 | 47 | 5.67e+05 |
-| `l4_sm89` | `off` | `fp16_raw` | 0/48 (48 NF, 0 OOM) | Inf/NaN | Inf/NaN | 0 | — | — | — |
-| `l4_sm89` | `off` | `fp32_raw` | 48/48 (0 NF, 0 OOM) | 10 | 135 | 37 | 0.00919 | 0 | 8.65 |
-| `l4_sm89` | `off` | `fp64` | 48/48 (0 NF, 0 OOM) | 0 | 0 | 0 | 2.47e-07 | 0 | 1.07e-08 |
-| `l4_sm89` | `omol` | `bf16_raw` | 48/48 (0 NF, 0 OOM) | 3.04e+27 | 2.64e+31 | 35 | 2.65e+31 | 35 | 8.22e+30 |
-| `l4_sm89` | `omol` | `fp16_raw` | 0/48 (48 NF, 0 OOM) | Inf/NaN | Inf/NaN | 0 | — | — | — |
-| `l4_sm89` | `omol` | `fp32_default` | 41/48 (0 NF, 7 OOM) | 0.0758 | 0.577 | 0 | 0.00111 | 0 | 0 |
-| `l4_sm89` | `omol` | `fp32_raw` | 42/48 (0 NF, 6 OOM) | 8.08 | 49.9 | 28 | 0.00113 | 0 | 5.77 |
-| `l4_sm89` | `omol` | `fp64` | 35/48 (0 NF, 13 OOM) | 0 | 0 | 0 | 1.34e-09 | 0 | 0 |
-| `l4_sm89` | `aim` | `bf16_autocast` | 48/48 (0 NF, 0 OOM) | 39.7 | 292 | 48 | — | — | 27.5 |
-| `l4_sm89` | `aim` | `fp16_autocast` | 48/48 (0 NF, 0 OOM) | 6.47 | 38.9 | 41 | — | — | — |
-| `l4_sm89` | `aim` | `fp32_native` | 48/48 (0 NF, 0 OOM) | 0.000884 | 0.00679 | 0 | — | — | 0.00398 |
-| `l4_sm89` | `aim` | `fp64` | 48/48 (0 NF, 0 OOM) | 0 | 0 | 0 | — | — | 0.00271 |
+| `t4_sm75` | `off` | `bf16_raw` | 48/48 (0 NF, 0 OOM; local) | 8.32e+04 | 2.31e+07 (`Paclitaxel-695`, 2,198) | 48/48 | 512 | 47 | 5.67e+05 |
+| `t4_sm75` | `off` | `fp16_raw` | 0/48 (48 NF, 0 OOM; —) | Inf/NaN | Inf/NaN | 0/0 | — | — | — |
+| `t4_sm75` | `off` | `fp32_raw` | 48/48 (0 NF, 0 OOM; local) | 9.69 | 146.5 (`Paclitaxel-695`, 2,198) | 40/48 | 0.00944 | 0 | 28.8 |
+| `t4_sm75` | `off` | `fp64` | 48/48 (0 NF, 0 OOM; local) | 0 | 0 | 0/48 | 2.47e-07 | 0 | 1.07e-08 |
+| `t4_sm75` | `omol` | `bf16_raw` | 48/48 (0 NF, 0 OOM; local+BW*) | 2.29e+28 | 2.238e+31 (`Finasteride-301`, 966) | 48/48 | 2.23e+31 | 48 | 4.23e+30 |
+| `t4_sm75` | `omol` | `fp16_raw` | 0/48 (48 NF, 0 OOM; —) | Inf/NaN | Inf/NaN | 0/0 | — | — | — |
+| `t4_sm75` | `omol` | `fp32_default` | 36/48 (0 NF, 12 OOM; local+BW*) | 0.0747 | 0.5766 (`Paclitaxel-299`, 1,010) | 0/36 | 0.0021 | 0 | 0 |
+| `t4_sm75` | `omol` | `fp32_raw` | 36/48 (0 NF, 12 OOM; local+BW*) | 8.97 | 59.12 (`Venetoclax-299`, 1,008) | 28/36 | 0.00207 | 0 | 4.32 |
+| `t4_sm75` | `omol` | `fp64` | 30/48 (0 NF, 18 OOM; local) | 0 | 0 | 0/30 | 1.34e-09 | 0 | 0 |
+| `t4_sm75` | `aim` | `bf16_autocast` | 48/48 (0 NF, 0 OOM; local) | 39 | 305.5 (`Lopinavir-700`, 2,194) | 48/48 | — | — | 50.6 |
+| `t4_sm75` | `aim` | `fp16_autocast` | 48/48 (0 NF, 0 OOM; local) | 6.68 | 41.3 (`Finasteride-700`, 2,163) | 42/48 | — | — | — |
+| `t4_sm75` | `aim` | `fp32_native` | 48/48 (0 NF, 0 OOM; local) | 0.000913 | 0.00658 (`Venetoclax-696`, 2,199) | 0/48 | — | — | 0.00552 |
+| `t4_sm75` | `aim` | `fp64` | 48/48 (0 NF, 0 OOM; local) | 0 | 0 | 0/48 | — | — | 0.00341 |
+| `a100_sm80` | `off` | `bf16_raw` | 48/48 (0 NF, 0 OOM; local) | 8.32e+04 | 2.31e+07 (`Paclitaxel-695`, 2,198) | 48/48 | 509 | 48 | 5.67e+05 |
+| `a100_sm80` | `off` | `fp16_raw` | 0/48 (48 NF, 0 OOM; —) | Inf/NaN | Inf/NaN | 0/0 | — | — | — |
+| `a100_sm80` | `off` | `fp32_raw` | 48/48 (0 NF, 0 OOM; local) | 9.69 | 143.2 (`Venetoclax-696`, 2,199) | 39/48 | 0.0087 | 0 | 25.9 |
+| `a100_sm80` | `off` | `fp64` | 48/48 (0 NF, 0 OOM; local) | 0 | 0 | 0/48 | 2.47e-07 | 0 | 1.07e-08 |
+| `a100_sm80` | `omol` | `bf16_raw` | 48/48 (0 NF, 0 OOM; local+BW*) | 2.47e+28 | 2.227e+31 (`Rivaroxaban-499`, 1,544) | 48/48 | 2.25e+31 | 48 | 8.16e+30 |
+| `a100_sm80` | `omol` | `fp16_raw` | 0/48 (48 NF, 0 OOM; —) | Inf/NaN | Inf/NaN | 0/0 | — | — | — |
+| `a100_sm80` | `omol` | `fp32_default` | 48/48 (0 NF, 0 OOM; local+BW*) | 0.0891 | 1.115 (`Venetoclax-499`, 1,608) | 2/48 | 0.005 | 0 | 0 |
+| `a100_sm80` | `omol` | `fp32_raw` | 48/48 (0 NF, 0 OOM; local+BW*) | 10.2 | 142.2 (`Finasteride-501`, 1,566) | 40/48 | 0.00499 | 0 | 4.32 |
+| `a100_sm80` | `omol` | `fp64` | 40/48 (0 NF, 8 OOM; local) | 0 | 0 | 0/40 | 5.37e-09 | 0 | 0 |
+| `a100_sm80` | `aim` | `bf16_autocast` | 48/48 (0 NF, 0 OOM; local) | 39.8 | 319.7 (`Lopinavir-700`, 2,194) | 48/48 | — | — | 31.3 |
+| `a100_sm80` | `aim` | `fp16_autocast` | 48/48 (0 NF, 0 OOM; local) | 6.51 | 44.16 (`Finasteride-700`, 2,163) | 41/48 | — | — | — |
+| `a100_sm80` | `aim` | `fp32_native` | 48/48 (0 NF, 0 OOM; local) | 0.000514 | 0.009249 (`Venetoclax-696`, 2,199) | 0/48 | — | — | 0.00678 |
+| `a100_sm80` | `aim` | `fp64` | 48/48 (0 NF, 0 OOM; local) | 0 | 0 | 0/48 | — | — | 0.002 |
+| `l4_sm89` | `off` | `bf16_raw` | 48/48 (0 NF, 0 OOM; local) | 8.34e+04 | 2.314e+07 (`Venetoclax-696`, 2,199) | 48/48 | 522 | 47 | 5.67e+05 |
+| `l4_sm89` | `off` | `fp16_raw` | 0/48 (48 NF, 0 OOM; —) | Inf/NaN | Inf/NaN | 0/0 | — | — | — |
+| `l4_sm89` | `off` | `fp32_raw` | 48/48 (0 NF, 0 OOM; local) | 10 | 134.6 (`Venetoclax-696`, 2,199) | 37/48 | 0.00919 | 0 | 8.65 |
+| `l4_sm89` | `off` | `fp64` | 48/48 (0 NF, 0 OOM; local) | 0 | 0 | 0/48 | 2.47e-07 | 0 | 1.07e-08 |
+| `l4_sm89` | `omol` | `bf16_raw` | 48/48 (0 NF, 0 OOM; local+BW*) | 2.04e+28 | 2.638e+31 (`Finasteride-301`, 966) | 48/48 | 2.65e+31 | 48 | 8.22e+30 |
+| `l4_sm89` | `omol` | `fp16_raw` | 0/48 (48 NF, 0 OOM; —) | Inf/NaN | Inf/NaN | 0/0 | — | — | — |
+| `l4_sm89` | `omol` | `fp32_default` | 41/48 (0 NF, 7 OOM; local+BW*) | 0.0787 | 1.115 (`Venetoclax-499`, 1,608) | 2/41 | 0.00339 | 0 | 0 |
+| `l4_sm89` | `omol` | `fp32_raw` | 42/48 (0 NF, 6 OOM; local+BW*) | 9.28 | 145.1 (`Finasteride-501`, 1,566) | 35/42 | 0.00342 | 0 | 5.77 |
+| `l4_sm89` | `omol` | `fp64` | 35/48 (0 NF, 13 OOM; local) | 0 | 0 | 0/35 | 1.34e-09 | 0 | 0 |
+| `l4_sm89` | `aim` | `bf16_autocast` | 48/48 (0 NF, 0 OOM; local) | 39.7 | 291.9 (`Finasteride-700`, 2,163) | 48/48 | — | — | 27.5 |
+| `l4_sm89` | `aim` | `fp16_autocast` | 48/48 (0 NF, 0 OOM; local) | 6.47 | 38.86 (`Rivaroxaban-700`, 2,147) | 41/48 | — | — | — |
+| `l4_sm89` | `aim` | `fp32_native` | 48/48 (0 NF, 0 OOM; local) | 0.000884 | 0.006791 (`Finasteride-501`, 1,566) | 0/48 | — | — | 0.00398 |
+| `l4_sm89` | `aim` | `fp64` | 48/48 (0 NF, 0 OOM; local) | 0 | 0 | 0/48 | — | — | 0.00271 |
 
-> **Key Findings**: `fp16_raw` is `48/48` non-finite on both `MACE-OFF23` and `MACE-OMOL-0` across all 3 remote GPUs (`288/288`). True un-narrowed checkpoint `FP64-E0` readout clears all breaches (`0/48` `OFF23`, `0/36`–`0/48` `OMOL-0`, `0/48` `AIMNet2` native `FP32`). `OMOL fp32_default` matches Blackwell bit-for-bit (`0.0`) on all 3 GPUs, and `A100 40 GB` fits all `48/48` geometries (revealing `1/48` raw breach `1.115 kcal/mol` at `2,199` atoms → `0.00295` with `FP64-E0`).
+> **Key Findings**: Every finite evaluated geometry is scored (`n_scored == n_ok_finite`; zero OOM drops). `local+BW*` uses the exact matched Blackwell W13 `fp64` reference whenever local `OMOL fp64` OOMs (`8` A100, `13` L4, `18` T4; verified `0.0 kcal/mol` exact agreement across all overlapping `30/30` T4, `40/40` A100, `35/35` L4 points). `fp16_raw` is `48/48` non-finite on both `MACE-OFF23` and `MACE-OMOL-0` across all 3 remote GPUs (`288/288`). `OMOL fp32_default` matches Blackwell bit-for-bit (`0.0`) on all 3 GPUs: `A100 40 GB` fits all `48/48` geometries and reproduces W13 identically with **`2/48` breaches** (`Venetoclax-499`, `1,608` atoms, `1.115 kcal/mol`; `Lopinavir-499`, `1,591` atoms, `1.074 kcal/mol`), and `L4` (`41/48` fit) hits **`2/41` breaches** (`Venetoclax-499`, `Lopinavir-499`). True un-narrowed checkpoint `FP64-E0` readout clears **all** breaches on every tested GPU (`0/48` `OFF23` max `0.00870–0.00944`; `0/48` `A100` `OMOL` max `0.00500`, `0/41` `L4` `OMOL` max `0.00339`, `0/36` `T4` `OMOL` max `0.00210`; `0/48` `AIMNet2` native `FP32` max `0.00658–0.00925 kcal/mol`).
 
 ## 15C. `Boltz-2 2.2.1` Same-Mode Cross-GPU Comparison vs Frozen `Blackwell sm_120` (W11)
 
@@ -165,49 +165,53 @@
 | `blackwell_sm120` | `nonblocking` | 26 | 14 | 0 | 14 | 0 | 12 | — |
 | `blackwell_sm120` | `sync` | 26 | 15 | 0 | 15 | 0 | 11 | — |
 | `blackwell_sm120` | `blocking_launch` | 26 | 26 | 26 | 0 | 0 | 0 | 5.254e-06 |
-| `blackwell_sm120` | `gradient` | 26 | 20 | 26 | 0 | 0 | 6 | 5.254e-06 |
+| `blackwell_sm120` | `gradient` (NB replay) | 26 | 0 | 26 | 0 | 0 | 26 | — |
 | `blackwell_sm120` | `gradient_first` | 26 | 2 | 26 | 0 | 2 | 24 | 8.184e+04 |
 | `t4_sm75` | `default` | 4 | 4 | 4 | 0 | 0 | 0 | 3.105e-06 |
 | `t4_sm75` | `nonblocking` | 4 | 4 | 0 | 4 | 0 | 0 | — |
 | `t4_sm75` | `sync` | 4 | 4 | 0 | 4 | 0 | 0 | — |
 | `t4_sm75` | `blocking_launch` | 4 | 4 | 4 | 0 | 0 | 0 | 3.105e-06 |
-| `t4_sm75` | `gradient` | 4 | 4 | 4 | 0 | 0 | 0 | 3.105e-06 |
-| `t4_sm75` | `gradient_first` | 4 | 2 | 2 | 0 | 2 | 2 | 1.761e+03 |
+| `t4_sm75` | `gradient` (NB replay) | 4 | 2 | 4 | 0 | 2 | 2 | 3.268e+03 |
+| `t4_sm75` | `gradient_first` | 4 | 2 | 2* | 0 | 2 | 2 | 1.761e+03 |
 | `a100_sm80` | `default` | 4 | 4 | 4 | 0 | 0 | 0 | 3.105e-06 |
 | `a100_sm80` | `nonblocking` | 4 | 4 | 0 | 4 | 0 | 0 | — |
 | `a100_sm80` | `sync` | 4 | 4 | 0 | 4 | 0 | 0 | — |
 | `a100_sm80` | `blocking_launch` | 4 | 4 | 4 | 0 | 0 | 0 | 3.105e-06 |
-| `a100_sm80` | `gradient` | 4 | 4 | 4 | 0 | 0 | 0 | 3.105e-06 |
+| `a100_sm80` | `gradient` (NB replay) | 4 | 4 | 4 | 0 | 4 | 0 | 5.831e+07 |
 | `a100_sm80` | `gradient_first` | 4 | 4 | 4 | 0 | 4 | 0 | 1.060e+08 |
 | `l4_sm89` | `default` | 4 | 4 | 4 | 0 | 0 | 0 | 3.105e-06 |
 | `l4_sm89` | `nonblocking` | 4 | 4 | 0 | 4 | 0 | 0 | — |
 | `l4_sm89` | `sync` | 4 | 4 | 0 | 4 | 0 | 0 | — |
 | `l4_sm89` | `blocking_launch` | 4 | 4 | 4 | 0 | 0 | 0 | 3.105e-06 |
-| `l4_sm89` | `gradient` | 4 | 4 | 4 | 0 | 0 | 0 | 3.105e-06 |
-| `l4_sm89` | `gradient_first` | 4 | 2 | 2 | 0 | 2 | 2 | 1.299e+06 |
+| `l4_sm89` | `gradient` (NB replay) | 4 | 2 | 4 | 0 | 2 | 2 | 1.753e+05 |
+| `l4_sm89` | `gradient_first` | 4 | 2 | 2* | 0 | 2 | 2 | 1.299e+06 |
+
+> **Stream Notes**: (1) `gradient` (NB replay) runs default-stream SCF + clean default-stream first gradient (`<= 3.105e-06 Eh/bohr` on `T4/A100/L4`, `<= 5.254e-06` on `Blackwell`), then replays the gradient on a non-blocking stream; the table reports the **non-blocking replay** outcome directly (`4/4` silent `5.831e+07` on `A100`, `2/4` silent `1.753e+05` on `L4`, `2/4` silent `3.268e+03` on `T4`, vs `26/26` exceptions [`6` outer + `20` replay] on `Blackwell`). (2) `*` On `T4`/`L4` `gradient_first`, `2/4` immutable raw JSON rows (`Aspirin A/B`) threw `RuntimeError: PBCint1e_ipkin failed` inside `nuc_grad_method().kernel()` (which is gated by `if grad and mf.converged:`), where the legacy exception handler in `w15_c_gpu4pyscf.py` discarded `row` and wrote `converged=False` (`SCF_s` absent); the runner script has been fixed for future replays while preserving raw JSONs unmodified.
 
 ## 15F. `MACE-OFF23 cuEquivariance`, `cuEq L=100->101` Boundary & `GPU4PySCF` DF4 Scaling
 
 ### `MACE-OFF23` `cuEquivariance 0.14.1` vs `e3nn` (`A100` & `L4`)
 
-| Arch | Dtype | Geometry | Atoms | e3nn (ms) | cuEq (ms) | Speedup | \|dE\| (kcal/mol) | Max \|dF\| (kcal/mol/A) |
-| :--- | :---: | :--- | ---: | ---: | ---: | ---: | ---: | ---: |
-| `a100_sm80` | `float32` | `Rivaroxaban-0` | 47 | 155.85 | 35.49 | 4.39× | 0 | 2.474e-05 |
-| `a100_sm80` | `float32` | `Venetoclax-40` | 231 | 112.16 | 37.48 | 2.99× | 0 | 4.605e-05 |
-| `a100_sm80` | `float32` | `Finasteride-301` | 966 | 152.67 | 47.38 | 3.22× | 0 | 6.649e-05 |
-| `a100_sm80` | `float32` | `Venetoclax-696` | 2199 | 70.87 | 59.58 | 1.19× | 17.3 | 5.910e-05 |
-| `a100_sm80` | `float64` | `Rivaroxaban-0` | 47 | 127.27 | 36.16 | 3.52× | 2.419e-06 | 1.350e-06 |
-| `a100_sm80` | `float64` | `Venetoclax-40` | 231 | 29.04 | 38.39 | 0.76× | 1.017e-06 | 2.382e-06 |
-| `a100_sm80` | `float64` | `Finasteride-301` | 966 | 44.42 | 48.71 | 0.91× | 2.736e-05 | 9.497e-07 |
-| `a100_sm80` | `float64` | `Venetoclax-696` | 2199 | 90.26 | 59.85 | 1.51× | 6.735e-05 | 2.801e-06 |
-| `l4_sm89` | `float32` | `Rivaroxaban-0` | 47 | 156.03 | 36.13 | 4.32× | 0.5405 | 4.124e-05 |
-| `l4_sm89` | `float32` | `Venetoclax-40` | 231 | 109.60 | 36.81 | 2.98× | 2.162 | 7.079e-05 |
-| `l4_sm89` | `float32` | `Finasteride-301` | 966 | 177.69 | 44.50 | 3.99× | 1.441 | 7.766e-05 |
-| `l4_sm89` | `float32` | `Venetoclax-696` | 2199 | 160.26 | 56.11 | 2.86× | 2.883 | 1.175e-04 |
-| `l4_sm89` | `float64` | `Rivaroxaban-0` | 47 | 126.89 | 36.02 | 3.52× | 2.418e-06 | 1.350e-06 |
-| `l4_sm89` | `float64` | `Venetoclax-40` | 231 | 77.32 | 37.63 | 2.05× | 1.017e-06 | 2.382e-06 |
-| `l4_sm89` | `float64` | `Finasteride-301` | 966 | 322.90 | 69.69 | 4.63× | 2.736e-05 | 9.497e-07 |
-| `l4_sm89` | `float64` | `Venetoclax-696` | 2199 | 750.95 | 152.43 | 4.93× | 6.734e-05 | 2.801e-06 |
+| Arch | Dtype | Geometry | Atoms | e3nn (ms) | cuEq (ms) | Speedup | \|dE\| (kcal/mol) | Max \|dF\| (kcal/mol/A) | Timing Status |
+| :--- | :---: | :--- | ---: | ---: | ---: | ---: | ---: | ---: | :--- |
+| `a100_sm80` | `float32` | `Rivaroxaban-0` | 47 | 155.85 | 35.49 | 4.39×* | 0 | 2.474e-05 | cold JIT (1 warmup)* |
+| `a100_sm80` | `float32` | `Venetoclax-40` | 231 | 112.16 | 37.48 | 2.99× | 0 | 4.605e-05 | warmed |
+| `a100_sm80` | `float32` | `Finasteride-301` | 966 | 152.67 | 47.38 | 3.22× | 0 | 6.649e-05 | warmed |
+| `a100_sm80` | `float32` | `Venetoclax-696` | 2199 | 70.87 | 59.58 | 1.19× | 17.3 | 5.910e-05 | warmed |
+| `a100_sm80` | `float64` | `Rivaroxaban-0` | 47 | 127.27 | 36.16 | 3.52×* | 2.419e-06 | 1.350e-06 | cold JIT (1 warmup)* |
+| `a100_sm80` | `float64` | `Venetoclax-40` | 231 | 29.04 | 38.39 | 0.76× | 1.017e-06 | 2.382e-06 | warmed |
+| `a100_sm80` | `float64` | `Finasteride-301` | 966 | 44.42 | 48.71 | 0.91× | 2.736e-05 | 9.497e-07 | warmed |
+| `a100_sm80` | `float64` | `Venetoclax-696` | 2199 | 90.26 | 59.85 | 1.51× | 6.735e-05 | 2.801e-06 | warmed |
+| `l4_sm89` | `float32` | `Rivaroxaban-0` | 47 | 156.03 | 36.13 | 4.32×* | 0.5405 | 4.124e-05 | cold JIT (1 warmup)* |
+| `l4_sm89` | `float32` | `Venetoclax-40` | 231 | 109.60 | 36.81 | 2.98× | 2.162 | 7.079e-05 | warmed |
+| `l4_sm89` | `float32` | `Finasteride-301` | 966 | 177.69 | 44.50 | 3.99× | 1.441 | 7.766e-05 | warmed |
+| `l4_sm89` | `float32` | `Venetoclax-696` | 2199 | 160.26 | 56.11 | 2.86× | 2.883 | 1.175e-04 | warmed |
+| `l4_sm89` | `float64` | `Rivaroxaban-0` | 47 | 126.89 | 36.02 | 3.52×* | 2.418e-06 | 1.350e-06 | cold JIT (1 warmup)* |
+| `l4_sm89` | `float64` | `Venetoclax-40` | 231 | 77.32 | 37.63 | 2.05× | 1.017e-06 | 2.382e-06 | warmed |
+| `l4_sm89` | `float64` | `Finasteride-301` | 966 | 322.90 | 69.69 | 4.63× | 2.736e-05 | 9.497e-07 | warmed |
+| `l4_sm89` | `float64` | `Venetoclax-696` | 2199 | 750.95 | 152.43 | 4.93× | 6.734e-05 | 2.801e-06 | warmed |
+
+> **Warmup Quarantine Note**: `*` `Rivaroxaban-0 (47 atoms)` is flagged `cold_jit_warmup=True` (`w15_a_cueq_accel.py:74` executed only `1` warmup call before timing the first geometry, causing cold `e3nn` TorchScript JIT compilation over calls `2–3` to inflate `47`-atom `e3nn` latency to `126.9–156.0 ms`) and is **excluded** from warmed speedup summaries. Across the fully warmed `231 / 966 / 2,199`-atom rows: on `A100` (`1:2` FP64), warmed `cuEq` `float64` is `0.76×` (`231`), `0.91×` (`966`), and `1.51×` (`2,199`) (`|dE| <= 6.74e-05 kcal/mol`, `|dF| <= 2.80e-06`), while warmed `float32` is `1.19–3.22×` (`|dE| = 17.30 kcal/mol` at `2,199`); on `L4` (`1:64` FP64), warmed `cuEq` `float64` is `2.05×` (`231`), `4.63×` (`966`), and `4.93×` (`2,199`), while warmed `float32` is `2.86–3.99×` (`|dE| = 1.44–2.88 kcal/mol`).
 
 ### `cuEquivariance 0.14.1` `L=100->101` Determinism Boundary (`30` repeats, BF16)
 
@@ -228,11 +232,13 @@
 | `l4_sm89` | `cuequivariance_torch_direct` | 128 | `cueq` | 0.023438 | 23/30 | 0.001953 |
 | `l4_sm89` | `cuequivariance_torch_direct` | 256 | `cueq` | 0.023438 | 1/30 | 9.537e-07 |
 
-### `GPU4PySCF 1.9.4` `B3LYP/6-31G*` DF4 Throughput (10-Pair Benchmark)
+### `GPU4PySCF 1.9.4` `B3LYP/6-31G*` DF4 Throughput (10-Pair Benchmark, Common W6 12t EPYC Baseline Primary)
 
-| Arch | Pairs | vs Local CPU | vs W6 CPU (12t) | Time Ratio vs BW | Max \|dGap\| (kcal/mol) |
+| Arch | Pairs | vs W6 CPU (12t EPYC, primary) | Time Ratio vs BW | vs Local Cloud vCPU (secondary) | Max \|dGap\| (kcal/mol) |
 | :--- | ---: | :---: | :---: | :---: | ---: |
-| `blackwell_sm120` | 10 | 2.19–5.44× | ref | 1.00× | 1.80e-07 |
-| `a100_sm80` | 10 | 14.32–34.67× | 2.59–13.52× | 0.40–0.85× | 2.33e-07 |
-| `l4_sm89` | 10 | 7.55–8.44× | 1.46–3.02× | 1.31–1.88× | 6.85e-08 |
-| `t4_sm75` | 10 | 11.77–12.82× | 0.94–1.53× | 2.34–4.03× | 4.78e-08 |
+| `a100_sm80` | 10 | **2.59–13.52×** (med 5.60×) | 0.40–0.85× | 14.32–34.67× (10p, 12vCPU) | 2.33e-07 |
+| `blackwell_sm120` | 10 | **2.19–5.44×** (med 3.62×) | 1.00× (ref) | ref (10p, 12t EPYC) | 1.80e-07 |
+| `l4_sm89` | 10 | **1.46–3.02×** (med 2.19×) | 1.31–1.88× | 7.55–8.44× (3p, 12vCPU) | 6.85e-08 |
+| `t4_sm75` | 10 | **0.94–1.53×** (med 1.07×) | 2.34–4.03× | 11.77–12.82× (3p, 2vCPU) | 4.78e-08 |
+
+> **Common-Baseline Note**: Cross-architecture DF4 speedups lead with the shared bare-metal W6 `12`-thread EPYC baseline across all `10` pairs (`A100 2.59–13.52× > Blackwell 2.19–5.44× > L4 1.46–3.02× > T4 0.94–1.53×`). Local cloud host vCPU ratios are shown strictly as a secondary column because throttled cloud vCPUs are `~5.5×` slower per thread than bare-metal EPYC (which would otherwise make `L4`/`T4` appear faster than `Blackwell`).

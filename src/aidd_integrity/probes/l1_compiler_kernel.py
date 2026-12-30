@@ -2,10 +2,11 @@
 
 from __future__ import annotations
 
+import math
 from typing import Sequence
 
 from ..contracts.scatter_guard import guarded_single_graph_scatter_sum, verify_scatter_sum_equivalence
-from ..schema import IntegrityLayer, ProbeResult
+from ..schema import ContractViolation, IntegrityLayer, ProbeResult, Severity
 
 DEFAULT_TEST_LENGTHS: tuple[int, ...] = (33, 99, 255, 256, 501, 511, 512, 513, 1024, 2001)
 
@@ -16,12 +17,14 @@ def run_l1_scatter_xmask_probe(
     device: str = "auto",
     compile_mode: str = "default",
     shift_constant: float = 1.0,
+    grad_tol: float = 1e-5,
 ) -> ProbeResult:
     """Test whether torch.compile Inductor omits xmask on single-graph scatter_add_.
 
     Constructs x = zeros(N), z = x + shift_constant, and reduces z into a 1-slot buffer
     using all-zero indices. True sum = N * shift_constant; true gradient = ones(N).
-    Compares eager, unguarded torch.compile, and 2-slot guarded torch.compile.
+    Compares eager, unguarded torch.compile, and 2-slot guarded torch.compile (both values
+    and gradients).
     """
     try:
         import torch
@@ -30,10 +33,10 @@ def run_l1_scatter_xmask_probe(
             probe_id="PROBE-L1-INDUCTOR-SCATTER-XMASK",
             layer=IntegrityLayer.L1_COMPILER_KERNEL,
             tool="PyTorch Inductor / Triton",
-            passed=True,
+            passed=False,
             silent_corruption_detected=False,
             metrics={"skipped": True, "reason": "torch not installed in current interpreter"},
-            notes="Run inside a PyTorch GPU/CPU environment to test torch.compile Inductor lowering.",
+            notes="Skipped: torch not installed; run inside a PyTorch GPU/CPU environment to execute L1 Inductor probe.",
         )
 
     dev = "cuda" if (device == "auto" and torch.cuda.is_available()) else ("cpu" if device == "auto" else device)
@@ -55,6 +58,8 @@ def run_l1_scatter_xmask_probe(
     violations = []
     n_raw_corrupted = 0
     n_guard_corrupted = 0
+    n_guard_grad_corrupted = 0
+    max_guard_grad_err = 0.0
 
     for n in lengths:
         idx = torch.zeros((n,), dtype=torch.long, device=dev)
@@ -73,15 +78,30 @@ def run_l1_scatter_xmask_probe(
         g_out.backward()
         g_val = float(g_out.item())
         g_grad_max_err = float((x_g.grad - 1.0).abs().max().item())
+        if math.isfinite(g_grad_max_err):
+            max_guard_grad_err = max(max_guard_grad_err, g_grad_max_err)
 
         raw_v = verify_scatter_sum_equivalence(r_val, e_val, n, tol_mev_per_atom=0.01, energy_unit_ev=True)
         guard_v = verify_scatter_sum_equivalence(g_val, e_val, n, tol_mev_per_atom=0.01, energy_unit_ev=True)
+        guard_grad_bad = (not math.isfinite(g_grad_max_err)) or (g_grad_max_err > grad_tol)
         if raw_v is not None:
             n_raw_corrupted += 1
             violations.append(raw_v)
         if guard_v is not None:
             n_guard_corrupted += 1
             violations.append(guard_v)
+        if guard_grad_bad:
+            n_guard_grad_corrupted += 1
+            violations.append(
+                ContractViolation(
+                    contract="L1_SCATTER_SUM_GUARD",
+                    layer=IntegrityLayer.L1_COMPILER_KERNEL,
+                    severity=Severity.CRITICAL,
+                    code="GUARDED_SCATTER_GRADIENT_DRIFT",
+                    message=f"Guarded scatter_add_ gradient max error {g_grad_max_err} exceeds {grad_tol} at N={n}",
+                    details={"n_atoms": n, "guard_grad_max_err": g_grad_max_err, "grad_tol": grad_tol},
+                )
+            )
 
         rows.append(
             {
@@ -92,7 +112,7 @@ def run_l1_scatter_xmask_probe(
                 "compiled_guard_sum": g_val,
                 "compiled_guard_grad_max_err": g_grad_max_err,
                 "raw_corrupted": raw_v is not None,
-                "guard_corrupted": guard_v is not None,
+                "guard_corrupted": (guard_v is not None) or guard_grad_bad,
             }
         )
 
@@ -100,7 +120,7 @@ def run_l1_scatter_xmask_probe(
         probe_id="PROBE-L1-INDUCTOR-SCATTER-XMASK",
         layer=IntegrityLayer.L1_COMPILER_KERNEL,
         tool=f"PyTorch {torch.__version__} ({dev})",
-        passed=(n_guard_corrupted == 0),
+        passed=(n_guard_corrupted == 0 and n_guard_grad_corrupted == 0),
         silent_corruption_detected=(n_raw_corrupted > 0),
         metrics={
             "device": dev,
@@ -108,13 +128,15 @@ def run_l1_scatter_xmask_probe(
             "n_lengths": len(lengths),
             "n_raw_corrupted": n_raw_corrupted,
             "n_guard_corrupted": n_guard_corrupted,
+            "n_guard_grad_corrupted": n_guard_grad_corrupted,
+            "max_guard_grad_err": max_guard_grad_err,
             "rows": rows,
         },
         violations=violations,
         notes=(
             "Raw torch.compile silently corrupted non-block-aligned sums while keeping exact gradients; "
             "2-slot guard eliminated all corruption."
-            if n_raw_corrupted > 0 and n_guard_corrupted == 0
+            if n_raw_corrupted > 0 and n_guard_corrupted == 0 and n_guard_grad_corrupted == 0
             else "Completed single-graph scatter_add_ xmask check."
         ),
     )

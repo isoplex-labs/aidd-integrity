@@ -72,6 +72,28 @@ def summarize(w15_dir: Path) -> None:
         f"GPU4PySCF stream rows: {len(s['w15c_qm']['stream_rows'])}, "
         f"cuEq L=100->101 rows: {len(s['w15c_cueq_boundary']['rows'])}"
     )
+    print("MLIP OMOL fp32_default / fp32_raw (all finite geometries scored, zero OOM skips):")
+    for r in s["w15a_mlip"]["summary_rows"]:
+        if r["model"] == "omol" and r["regime"] in ("fp32_default", "fp32_raw"):
+            print(
+                f"  {r['arch']:10s} {r['regime']:13s} scored={r['n_scored']}/{r['n_total']} ({r['fp64_ref_source']}) "
+                f"raw_br={r['breaches_raw_gt1']}/{r['n_scored']} max={r['max_abs_err_vs_fp64_kcal']:.4g} "
+                f"({r['worst_raw_id']}, {r['worst_raw_n_atoms']}) | r64_br={r['breaches_r64_gt1']} r64_max={r['max_abs_err_r64_kcal']:.4g}"
+            )
+    print("GPU4PySCF non-blocking gradient modes (gradient NB replay & gradient_first):")
+    for r in s["w15c_qm"]["stream_rows"]:
+        if r["stream"] in ("gradient", "gradient_first"):
+            mg = f"{r['max_grad_err_Eh_bohr']:.3e}" if r.get("max_grad_err_Eh_bohr") is not None else "—"
+            print(
+                f"  {r['arch']:15s} {r['stream']:15s} n={r['n_inputs']:2d} "
+                f"silent_bad={r['silent_bad_grad']:2d} exc={r['exceptions']:2d} max_dGrad={mg}"
+            )
+    print("MACE-OFF23 cuEq warmed summary (Rivaroxaban-0 47-atom cold JIT quarantined):")
+    for w in s["w15a_mace_cueq"].get("warmed_summary", []):
+        print(
+            f"  {w['arch']:10s} {w['dtype']:7s} warmed={w['atoms_list']} "
+            f"speedup={w['speedup_min']:.2f}-{w['speedup_max']:.2f}x max|dE|={w['max_abs_dE_kcal_mol']:.4g}"
+        )
 
 
 def main() -> int:

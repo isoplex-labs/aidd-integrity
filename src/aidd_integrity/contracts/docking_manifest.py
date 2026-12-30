@@ -9,10 +9,15 @@ from __future__ import annotations
 import hashlib
 import json
 from math import isfinite
+import numbers
 from dataclasses import asdict, dataclass
 from typing import Mapping, Sequence
 
 from ..schema import ContractViolation, IntegrityLayer, Severity
+
+
+def _is_strict_int(value: object) -> bool:
+    return isinstance(value, numbers.Integral) and not isinstance(value, bool)
 
 
 @dataclass(frozen=True)
@@ -41,18 +46,23 @@ def build_docking_manifest(
     omp_num_threads: int = 1,
 ) -> DockingManifest:
     """Create a canonical SHA-256 locked docking manifest with strict input ordering."""
+    if isinstance(ligand_ids, (str, bytes)):
+        raise TypeError("ligand_ids must be a sequence of ligand ID strings, not a bare string")
+    if not all(_is_strict_int(x) for x in (seed, batch_size, omp_num_threads)):
+        raise TypeError("seed, batch_size, and omp_num_threads must be integers (non-bool)")
+    seed_int, batch_int, omp_int = int(seed), int(batch_size), int(omp_num_threads)
     ordered = tuple(ligand_ids)
-    if not ordered or len(set(ordered)) != len(ordered) or not all(ordered):
-        raise ValueError("Manifest keys must be nonempty, unique ligand IDs")
-    if min(batch_size, omp_num_threads) < 1:
+    if not ordered or len(set(ordered)) != len(ordered) or not all(isinstance(x, str) and x for x in ordered):
+        raise ValueError("Manifest keys must be nonempty, unique ligand ID strings")
+    if min(batch_int, omp_int) < 1:
         raise ValueError("Batch size and thread count must be positive")
     payload = json.dumps(
         {
             "engine": engine,
             "engine_version": engine_version,
-            "omp_num_threads": omp_num_threads,
-            "seed": seed,
-            "batch_size": batch_size,
+            "omp_num_threads": omp_int,
+            "seed": seed_int,
+            "batch_size": batch_int,
             "ligand_ids": list(ordered),
         },
         sort_keys=True,
@@ -61,9 +71,9 @@ def build_docking_manifest(
     return DockingManifest(
         engine=engine,
         engine_version=engine_version,
-        omp_num_threads=omp_num_threads,
-        seed=seed,
-        batch_size=batch_size,
+        omp_num_threads=omp_int,
+        seed=seed_int,
+        batch_size=batch_int,
         ligand_ids=ordered,
         manifest_sha256=digest,
     )
@@ -146,7 +156,7 @@ def derive_per_input_seed(base_seed: int, input_payload_str: str) -> int:
     Reset the worker RNG for each input. This does not fix shared parsing
     races or engine-internal batch coupling without per-input RNG support.
     """
-    if not isinstance(base_seed, int) or not isinstance(input_payload_str, str):
-        raise TypeError("Expected an integer seed and a text payload")
-    payload = json.dumps([base_seed, input_payload_str], ensure_ascii=False, separators=(",", ":"))
+    if not _is_strict_int(base_seed) or not isinstance(input_payload_str, str):
+        raise TypeError("Expected an integer seed (non-bool) and a text payload")
+    payload = json.dumps([int(base_seed), input_payload_str], ensure_ascii=False, separators=(",", ":"))
     return int.from_bytes(hashlib.sha256(payload.encode("utf-8")).digest()[:4], "big")

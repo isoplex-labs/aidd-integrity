@@ -166,8 +166,14 @@ def test_replay_archived_cofactor_controls_and_affinity_heads():
     omissions = masked = 0
     for row in rows.values():
         check = sdk.audit_cofactor_and_affinity_mask(row["required"], row["supplied"])
-        assert check["passed"] == (not row["omission"])
-        omissions += not check["passed"]
+        assert check["phi_chem"] == (not row["omission"])
+        if row["required"]:
+            assert "COFACTOR_PAIR_MASK_UNVERIFIED" in check["violations"] and not check["passed"]
+        chem_only = sdk.audit_cofactor_and_affinity_mask(
+            row["required"], row["supplied"], require_pair_mask=False
+        )
+        assert chem_only["passed"] == (not row["omission"])
+        omissions += not chem_only["passed"]
         if "observed_interacting_pairs" in row:
             for count in row["observed_interacting_pairs"]:
                 report = sdk.audit_cofactor_and_affinity_mask(row["required"], row["supplied"], count)
@@ -286,12 +292,18 @@ def test_sdf_cli_preserves_non_utf8_bytes_and_source(tmp_path, capsys):
     raw = b"name\r\nprogram\r\n\r\n  1  0  0  0  0  0  0  0  0  0999 V2000\r\n" + atom
     raw += b"\r\nM  END\r\n>  <tag>\r\ncaf\xe9\r\n\r\n$$$$"
     source.write_bytes(raw)
-    result = _run_json(capsys, "audit-sdf", source, "--fix-out", out, code=1)
+    # Blind --fix-out without --template-smiles or --allow-unchecked-strip is refused.
+    with pytest.raises(SystemExit) as exc:
+        cli.main(["audit-sdf", str(source), "--fix-out", str(out)])
+    assert exc.value.code == 2 and not out.exists()
+    capsys.readouterr()
+
+    result = _run_json(capsys, "audit-sdf", source, "--fix-out", out, "--allow-unchecked-strip", code=1)
     assert result["n_overrides"] == 1 and source.read_bytes() == raw
     assert out.read_bytes() == raw.replace(b"  4  0", b"  0  0")
     assert _run_json(capsys, "audit-sdf", out)["passed"]
     with pytest.raises(SystemExit) as exc:
-        cli.main(["audit-sdf", str(source), "--fix-out", str(source)])
+        cli.main(["audit-sdf", str(source), "--fix-out", str(source), "--allow-unchecked-strip"])
     assert exc.value.code == 2 and source.read_bytes() == raw
 
 

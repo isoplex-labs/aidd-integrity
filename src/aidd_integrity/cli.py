@@ -11,9 +11,9 @@ from .contracts import (
     audit_gromacs_mdp_hmr,
     audit_gromacs_topology_cmap,
     audit_sdf_v2000_valence_hygiene,
+    predict_ncrit_boundary,
     sanitize_v2000_valence,
 )
-from .contracts.mlip_boundary import _energy_boundary
 from .probes import (
     run_l1_scatter_xmask_probe,
     run_l2_precision_policy_probe,
@@ -21,6 +21,43 @@ from .probes import (
     run_l4_metadata_and_docking_probe,
     run_l5_md_pbc_and_pme_probe,
 )
+
+
+def _read_text_with_latin1_fallback(path: Path) -> str:
+    raw = path.read_bytes()
+    try:
+        return raw.decode("utf-8")
+    except UnicodeDecodeError:
+        return raw.decode("latin-1")
+
+
+def _verify_sanitized_sdf_matches_template(sanitized_sdf: str, template_smiles: str) -> None:
+    try:
+        from rdkit import Chem
+    except ImportError as exc:
+        raise ValueError(
+            "RDKit is required for --template-smiles verification; install aidd-integrity[chem]"
+        ) from exc
+
+    template_mol = Chem.MolFromSmiles(template_smiles)
+    if template_mol is None or not template_mol.GetNumAtoms():
+        raise ValueError(f"Invalid --template-smiles: {template_smiles!r}")
+    expected_canonical = Chem.MolToSmiles(template_mol, isomericSmiles=True)
+
+    supplier = Chem.SDMolSupplier()
+    supplier.SetData(sanitized_sdf, sanitize=True, removeHs=False)
+    if len(supplier) == 0:
+        raise ValueError("Sanitized SDF produced zero readable records for template verification")
+    for idx, mol in enumerate(supplier, 1):
+        if mol is None:
+            raise ValueError(f"Sanitized SDF record {idx} failed RDKit sanitization")
+        mol_no_h = Chem.RemoveHs(mol)
+        observed = Chem.MolToSmiles(mol_no_h, isomericSmiles=True)
+        if observed != expected_canonical:
+            raise ValueError(
+                f"Sanitized SDF record {idx} chemistry ({observed}) does not match "
+                f"--template-smiles ({expected_canonical}); refusing to write --fix-out"
+            )
 
 
 def cmd_doctor(out_json: Path | None = None) -> int:
@@ -41,7 +78,7 @@ def cmd_doctor(out_json: Path | None = None) -> int:
         out_json.write_text(json.dumps(payload, indent=2) + "\n", encoding="utf-8")
 
     for r in results:
-        status = "PASS" if r.passed else "FAIL"
+        status = "SKIP" if r.metrics.get("skipped") else ("PASS" if r.passed else "FAIL")
         print(f"[{status}] {r.probe_id} ({r.layer.value}) :: silent_detected={r.silent_corruption_detected} :: {r.notes}")
     return 0 if payload["all_passed"] else 1
 
@@ -73,24 +110,39 @@ def _atlas_summary(root: Path | None, as_json: bool) -> int:
 
 def _audit(args: argparse.Namespace) -> dict:
     if args.command == "predict-boundary":
-        factor = 1.602176634e-19 * 6.02214076e23 / 4184 if args.unit == "ev" else 1.0
-        result = _energy_boundary(args.precision, args.e0_per_atom, args.n_atoms,
-                                  args.eps_kcal, args.safety_factor, kcal_per_unit=factor)
-        result["storage_unit"] = "eV" if args.unit == "ev" else "kcal/mol"
-        return result
+        return predict_ncrit_boundary(
+            args.precision,
+            args.e0_per_atom,
+            args.n_atoms,
+            args.eps_kcal,
+            args.safety_factor,
+            inner_precision=args.inner_precision,
+            unit=args.unit,
+        )
     if args.command == "audit-mdp":
-        text = args.path.read_text(encoding="utf-8")
+        text = _read_text_with_latin1_fallback(args.path)
         if args.mdrun_flag:
             text += f"\nmdrun = {args.mdrun_flag}"
         return audit_gromacs_mdp_hmr(text)
     if args.command == "audit-top":
-        return audit_gromacs_topology_cmap(args.path.read_text(encoding="utf-8"))
+        return audit_gromacs_topology_cmap(
+            _read_text_with_latin1_fallback(args.path),
+            force_field=args.force_field,
+        )
 
     # A one-to-one byte mapping preserves SDF properties in any source encoding.
     sdf = args.path.read_bytes().decode("latin-1")
-    result = audit_sdf_v2000_valence_hygiene(sdf)
+    result = audit_sdf_v2000_valence_hygiene(sdf, flag_zero_valence=args.clear_zero_valence)
     if args.fix_out:
-        sanitized = sanitize_v2000_valence(sdf).encode("latin-1")
+        if not args.allow_unchecked_strip and not args.template_smiles:
+            raise ValueError(
+                "Refusing blind V2000 valence stripping for --fix-out; supply --template-smiles "
+                "for chemical identity verification or pass --allow-unchecked-strip explicitly."
+            )
+        sanitized_text = sanitize_v2000_valence(sdf, clear_zero_valence=args.clear_zero_valence)
+        if args.template_smiles:
+            _verify_sanitized_sdf_matches_template(sanitized_text, args.template_smiles)
+        sanitized = sanitized_text.encode("latin-1")
         with args.fix_out.open("xb") as out:
             out.write(sanitized)
         result["fix_out"] = str(args.fix_out)
@@ -107,9 +159,13 @@ def main(argv: list[str] | None = None) -> int:
     campaign.add_argument("--check", action="store_true", help="Check stored JSON without writing")
     boundary = sub.add_parser("predict-boundary", help="Predict the scalar energy resolution limit")
     boundary.add_argument("--precision", required=True, type=str.lower,
-                          choices=("fp64", "fp32", "bf16", "fp16"))
+                          choices=("fp64", "fp32", "tf32", "bf16", "fp16"))
+    boundary.add_argument("--inner-precision", type=str.lower,
+                          choices=("fp64", "fp32", "tf32", "bf16", "fp16"), default=None,
+                          help="Inner message-passing/force precision (defaults to --precision)")
     boundary.add_argument("--e0-per-atom", type=float, required=True)
-    boundary.add_argument("--unit", "--e0-unit", type=str.lower, choices=("ev", "kcal/mol"),
+    boundary.add_argument("--unit", "--e0-unit", type=str.lower,
+                          choices=("ev", "kcal/mol", "kj/mol", "eh"),
                           default="kcal/mol", help="Native energy unit (default kcal/mol)")
     boundary.add_argument("--n-atoms", type=int, required=True)
     boundary.add_argument("--eps-kcal", type=float, default=1.0)
@@ -120,10 +176,18 @@ def main(argv: list[str] | None = None) -> int:
         tuning.add_argument(f"--{flag}", action="store_const", dest="mdrun_flag", const=f"-{flag}",
                             help=f"Include the mdrun -{flag} launch option in the audit")
     top = sub.add_parser("audit-top", help="Check CMAP keys in a flattened GROMACS topology")
+    top.add_argument("--force-field", type=str.lower, choices=("ff19sb", "charmm36", "generic"),
+                     default="ff19sb", help="Force-field CMAP sharing policy (default ff19sb)")
     sdf = sub.add_parser("audit-sdf", help="Check explicit V2000 atom valences")
     for command in (mdp, top, sdf):
         command.add_argument("path", type=Path)
     sdf.add_argument("--fix-out", type=Path, help="Write a new copy with overrides cleared")
+    sdf.add_argument("--template-smiles", type=str, default=None,
+                     help="Verify sanitized chemistry against this template SMILES before writing --fix-out")
+    sdf.add_argument("--allow-unchecked-strip", action="store_true",
+                     help="Explicitly allow --fix-out without --template-smiles identity verification")
+    sdf.add_argument("--clear-zero-valence", action="store_true",
+                     help="Also clear MDL V2000 explicit zero-valence markers (vvv=15); preserved by default")
     summary = sub.add_parser("atlas-summary", help="Summarize the W1–W11 Atlas catalog")
     summary.add_argument("--root", type=Path, help="Repository containing evidence/atlas_catalog.json")
     for command in (boundary, mdp, top, sdf, summary):
@@ -131,11 +195,11 @@ def main(argv: list[str] | None = None) -> int:
     args = parser.parse_args(argv)
     if args.command == "doctor":
         return cmd_doctor(args.out)
-    if args.command == "campaign":
-        from .campaign import run_campaign
-
-        return run_campaign(args.root, check=args.check)
     try:
+        if args.command == "campaign":
+            from .campaign import run_campaign
+
+            return run_campaign(args.root, check=args.check)
         if args.command == "atlas-summary":
             return _atlas_summary(args.root, args.json)
         result = _audit(args)

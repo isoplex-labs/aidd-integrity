@@ -21,7 +21,7 @@ AUX = "def2-universal-jkfit"
 H2KCAL = 627.5094740631
 
 
-def run_one_scf(f: dict, xc: str, grid: int, fit: bool, mode: str, grad: bool):
+def run_one_scf(f: dict, xc: str, grid: int, fit: bool, mode: str, grad: bool, *, catch_exc: bool = False):
     from pyscf import dft, gto
 
     gpu = mode != "cpu"
@@ -57,6 +57,7 @@ def run_one_scf(f: dict, xc: str, grid: int, fit: bool, mode: str, grad: bool):
         nao=int(mol.nao),
         converged=False,
         exception=None,
+        exception_stage=None,
     )
     with stream:
         mf = rks.RKS(mol) if gpu else dft.RKS(mol)
@@ -69,10 +70,19 @@ def run_one_scf(f: dict, xc: str, grid: int, fit: bool, mode: str, grad: bool):
         if gpu and mode in ("default", "sync", "gradient", "gradient_first", "gradient_first_blocked", "blocking_launch"):
             cp.cuda.runtime.deviceSynchronize()
         t0 = time.perf_counter_ns()
-        e = mf.kernel()
-        if gpu and mode in ("default", "sync", "gradient", "gradient_first", "gradient_first_blocked", "blocking_launch"):
-            stream.synchronize()
-            cp.cuda.runtime.deviceSynchronize()
+        try:
+            e = mf.kernel()
+            if gpu and mode in ("default", "sync", "gradient", "gradient_first", "gradient_first_blocked", "blocking_launch"):
+                stream.synchronize()
+                cp.cuda.runtime.deviceSynchronize()
+        except Exception as exc:
+            if not catch_exc:
+                raise
+            row["SCF_s"] = (time.perf_counter_ns() - t0) * 1e-9
+            row["converged"] = bool(getattr(mf, "converged", False))
+            row["exception"] = f"{type(exc).__name__}: {str(exc)[:240]}"
+            row["exception_stage"] = "scf"
+            return row
         scf_s = (time.perf_counter_ns() - t0) * 1e-9
         row["converged"] = bool(mf.converged)
         row["cycles"] = int(mf.cycles)
@@ -82,16 +92,25 @@ def run_one_scf(f: dict, xc: str, grid: int, fit: bool, mode: str, grad: bool):
         row["MO_dtype"] = str(mf.mo_coeff.dtype)
         if grad and mf.converged:
             t1 = time.perf_counter_ns()
-            if mode in ("gradient_first", "gradient_first_blocked"):
-                ds = cp.cuda.Stream(non_blocking=True)
-                with ds:
+            try:
+                if mode in ("gradient_first", "gradient_first_blocked"):
+                    ds = cp.cuda.Stream(non_blocking=True)
+                    with ds:
+                        g = mf.nuc_grad_method().kernel()
+                        ds.synchronize()
+                else:
                     g = mf.nuc_grad_method().kernel()
-                    ds.synchronize()
-            else:
-                g = mf.nuc_grad_method().kernel()
-            if gpu:
-                stream.synchronize()
-                cp.cuda.runtime.deviceSynchronize()
+                if gpu:
+                    stream.synchronize()
+                    cp.cuda.runtime.deviceSynchronize()
+            except Exception as exc:
+                if not catch_exc:
+                    raise
+                # Preserve SCF convergence state (converged=True, cycles, SCF_s, SCF_Eh) when gradient throws!
+                row["grad_s"] = (time.perf_counter_ns() - t1) * 1e-9
+                row["exception"] = f"{type(exc).__name__}: {str(exc)[:240]}"
+                row["exception_stage"] = "gradient"
+                return row
             row["grad_s"] = (time.perf_counter_ns() - t1) * 1e-9
             g = np.asarray(cp.asnumpy(g) if gpu else g)
             row["grad_finite"] = bool(np.isfinite(g).all())
@@ -124,7 +143,9 @@ def run_worker(args) -> None:
     pair = next(p for p in fx["pairs"] if p["name"] == args.name)
     f = pair[args.side]
     try:
-        row = run_one_scf(f, args.xc, args.grid, args.df, args.stream_mode, grad=True)
+        row = run_one_scf(f, args.xc, args.grid, args.df, args.stream_mode, grad=True, catch_exc=True)
+        row["name"] = args.name
+        row["side"] = args.side
         row["exit_code"] = 0
     except Exception as exc:
         row = dict(
@@ -132,8 +153,9 @@ def run_worker(args) -> None:
             side=args.side,
             xc=args.xc,
             stream=args.stream_mode,
-            converged=False,
+            converged=None,
             exception=f"{type(exc).__name__}: {str(exc)[:240]}",
+            exception_stage="setup",
         )
     Path(args.worker_out).write_text(json.dumps(row, indent=2) + "\n")
 

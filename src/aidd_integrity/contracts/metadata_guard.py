@@ -9,6 +9,8 @@ Intercepts silent pipeline desynchronizations discovered in BoltzGen and structu
 
 from __future__ import annotations
 
+from collections import Counter
+import math
 from typing import Mapping, Sequence
 
 import numpy as np
@@ -31,7 +33,10 @@ def audit_mmcif_nonpolymer_label_seq_id(
             if kind not in {"polymer", "nonpolymer", "water", "branched"}:
                 raise ValueError(f"Unknown entity_type at row {i}")
             nonpolymer = kind != "polymer"
-        if nonpolymer and row["label_seq_id"] not in (None, ".", "?"):
+        val = row["label_seq_id"]
+        if isinstance(val, str):
+            val = val.strip()
+        if nonpolymer and val not in (None, ".", "?"):
             bad.append(i)
     if not bad:
         return []
@@ -76,23 +81,45 @@ def audit_ligandmpnn_nonzero_ligand(
 def audit_multichain_binder_assignment(
     target_chains: Sequence[str], binder_chain: str, interface_spec: str,
 ) -> ContractViolation | None:
-    """Require a disjoint binder and complete target group, e.g. AB_C or A,B_C."""
-    if isinstance(target_chains, str) and "," in target_chains:
-        target_chains = [chain.strip() for chain in target_chains.split(",")]
-    targets = tuple(target_chains)
-    if not targets or not all(targets) or len(set(targets)) != len(targets) or not binder_chain:
-        raise ValueError("Provide distinct nonempty target IDs and a binder ID")
-    left, _, right = interface_spec.partition("_")
-    if "," in left or any(len(t) > 1 for t in targets):
-        specified = [t.strip() for t in left.split(",")]
+    """Require a disjoint binder and complete target group, e.g. AB_C, A,B_C, or AA_B."""
+    if isinstance(target_chains, str):
+        raw = target_chains.strip()
+        if "," in raw:
+            targets = tuple(chain.strip() for chain in raw.split(","))
+        elif len(raw) > 1 and (len(set(raw)) != len(raw) or raw == interface_spec.partition("_")[0].strip()):
+            # Treat repeated-letter multi-char IDs (e.g. "AA") or an exact multi-char match as one chain
+            # when it cannot be distinct single-letter chains; still preserve "AB" -> ("A", "B").
+            if len(set(raw)) != len(raw):
+                targets = (raw,)
+            else:
+                targets = tuple(raw)
+        elif raw:
+            targets = tuple(raw)
+        else:
+            targets = ()
     else:
-        specified = list(left)
-    if binder_chain not in targets and right == binder_chain and sorted(specified) == sorted(targets):
+        targets = tuple(chain.strip() for chain in target_chains)
+    binder = binder_chain.strip() if isinstance(binder_chain, str) else ""
+    if not targets or not all(targets) or len(set(targets)) != len(targets) or not binder:
+        raise ValueError("Provide distinct nonempty target IDs and a binder ID")
+    left, sep, right = interface_spec.partition("_")
+    left_s, right_s = left.strip(), right.strip()
+    if "," in left_s or any(len(t) > 1 for t in targets):
+        specified = [t.strip() for t in left_s.split(",") if t.strip()]
+    else:
+        specified = list(left_s)
+    if (
+        sep == "_"
+        and binder not in targets
+        and right_s == binder
+        and len(specified) == len(set(specified))
+        and sorted(specified) == sorted(targets)
+    ):
         return None
     return ContractViolation(
         "L4_BINDER_INTERFACE", IntegrityLayer.L4_PIPELINE_CONCURRENCY, Severity.CRITICAL,
         "BINDER_CHAIN_MISASSIGNMENT", "Binder and target groups do not define the requested interface.",
-        {"target_chains": list(targets), "binder_chain": binder_chain, "interface_spec": interface_spec},
+        {"target_chains": list(targets), "binder_chain": binder, "interface_spec": interface_spec},
     )
 
 
@@ -134,6 +161,8 @@ def audit_bfactor_coordinate_alignment(
     atol: float = 1e-3,
 ) -> ContractViolation | None:
     """Verify CIF B-factor column matches the per-atom/per-residue pLDDT of the same sample."""
+    if isinstance(atol, (bool, np.bool_)) or not math.isfinite(atol) or atol < 0:
+        raise ValueError("atol must be finite and nonnegative")
     bf = np.asarray(cif_bfactors, dtype=np.float64)
     pl = np.asarray(expected_plddt, dtype=np.float64)
     if not np.isfinite(bf).all() or not np.isfinite(pl).all() or not bf.size or not pl.size:
@@ -170,13 +199,19 @@ def audit_residue_index_mapping(
     engine_supplied_indices: Sequence[int],
     *,
     engine_is_one_based_array_index: bool = True,
+    order_sensitive: bool = False,
 ) -> list[ContractViolation]:
     """Verify binding-site indices match the engine's exact indexing convention.
 
-    If the engine indexes residues by 1-based chain array position rather than PDB ``auth_seq_id``,
-    computes the bijective expected array indices and flags any offset mismatch.
+    Rejects duplicate entries in ``chain_auth_seq_ids`` (e.g., stripped PDB insertion codes).
+    By default compares hotspot index multisets order-independently (``order_sensitive=False``).
     """
-    auth_to_1based = {auth_id: idx + 1 for idx, auth_id in enumerate(chain_auth_seq_ids)}
+    chain_ids = list(chain_auth_seq_ids)
+    if len(set(chain_ids)) != len(chain_ids):
+        raise ValueError(
+            "chain_auth_seq_ids contains duplicate residue IDs (preserve insertion codes before mapping)"
+        )
+    auth_to_1based = {auth_id: idx + 1 for idx, auth_id in enumerate(chain_ids)}
     violations: list[ContractViolation] = []
     missing = [a for a in requested_auth_ids if a not in auth_to_1based]
     if missing:
@@ -194,8 +229,13 @@ def audit_residue_index_mapping(
 
     expected = [auth_to_1based[a] for a in requested_auth_ids] if engine_is_one_based_array_index else list(requested_auth_ids)
     supplied = list(engine_supplied_indices)
-    if supplied != expected:
-        offsets = [s - e for s, e in zip(supplied, expected)] if len(supplied) == len(expected) else []
+    mismatch = (supplied != expected) if order_sensitive else (Counter(supplied) != Counter(expected))
+    if mismatch:
+        if len(supplied) == len(expected):
+            s_cmp, e_cmp = (supplied, expected) if order_sensitive else (sorted(supplied), sorted(expected))
+            offsets = [s - e for s, e in zip(s_cmp, e_cmp)]
+        else:
+            offsets = []
         violations.append(
             ContractViolation(
                 contract="L4_RESIDUE_INDEX_MAPPING",

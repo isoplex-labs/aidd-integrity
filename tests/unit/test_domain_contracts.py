@@ -67,7 +67,11 @@ def test_d_residue_helix_alert_wraps_angles_and_requires_both_coordinates():
 
 def test_meeko_checks_both_columns_without_matching_protein_gamma_carbon():
     assert audit_meeko_dummy_atoms(["CG", "C1"], ["C", "C"]) == []
-    error, = audit_meeko_dummy_atoms(["CG0", " CG12 ", "C", "G0"], ["C", "C", "G1", "G0"])
+    assert audit_meeko_dummy_atoms(
+        ["N", "CA", "C", "O", "CB", "CG1", "CG2", "CD1"],
+        ["N", "C", "C", "O", "C", "C", "C", "C"],
+    ) == []
+    error, = audit_meeko_dummy_atoms(["CG0", "CG1", "C", "G0"], ["C", " CG12 ", "G1", "G0"])
     assert error.details["atom_indices"] == [0, 1, 2, 3]
     with pytest.raises(ValueError):
         audit_meeko_dummy_atoms(["CG0"], [])
@@ -92,9 +96,11 @@ def test_fp32_magnitude_spacing_and_fp64_recovery():
 
 
 def test_energy_precision_rejects_nonfloating_and_nonfinite_inputs():
-    for e, dtype in [(1.0, "int32"), (np.inf, "fp32"), (1e20, "float16")]:
+    for e, dtype in [(1.0, "int32"), (np.inf, "fp32")]:
         with pytest.raises(ValueError):
             audit_float_ulp_budget(e, dtype)
+    overflow = audit_float_ulp_budget(1e20, "float16")
+    assert overflow is not None and overflow.code == "FLOAT_OVERFLOW"
 
 
 def test_fp64_reduction_preserves_interactions_lost_in_single_precision():

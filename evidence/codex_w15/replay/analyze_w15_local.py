@@ -83,10 +83,23 @@ def summarize_w15a_inductor(repo: Path, arch_dirs: dict[str, Path]) -> dict:
 
 def summarize_w15a_mlip(repo: Path, arch_dirs: dict[str, Path]) -> dict:
     w13 = json.loads((repo / "evidence/codex_w13/w13_forward_observations.json").read_text())
+    w13_nc = json.loads((repo / "evidence/codex_w13/w13_preregistered_ncrit.json").read_text())
+    w13_geom = json.loads((repo / "evidence/codex_w13/w13_geometries.json").read_text())
+    structs = w13_geom["structures"]
+
     bw: dict[tuple[str, str, str], dict] = {}
+    bw_fp64: dict[tuple[str, str], dict] = {}
     for r in w13["records"]:
         obs = r["observations"][0]
         bw[(r["model"], r["regime"], r["id"])] = obs
+        if r["regime"] == "fp64":
+            bw_fp64[(r["model"], r["id"])] = obs
+
+    def exact_ckpt_e0(model_key: str, rec: dict) -> float:
+        table = w13_nc["checkpoints"][model_key]["atomic_eV"]
+        g = structs[rec["name"]]
+        zs = list(g["Z"]) + [8, 1, 1] * int(rec["waters"])
+        return math.fsum(float(table[str(z)]) for z in zs)
 
     summary_rows = []
     for arch, adir in arch_dirs.items():
@@ -105,10 +118,20 @@ def summarize_w15a_mlip(repo: Path, arch_dirs: dict[str, Path]) -> dict:
                 for r in recs
                 if r["regime"] == "fp64" and r["status"] == "ok" and r.get("energy_finite")
             }
+            ov_fp64_diffs = [
+                abs(float(lr["energy_eV"]) - float(bw_fp64[(model_key, sid)]["energy_eV"])) * KCAL
+                for sid, lr in fp64_map.items()
+                if (model_key, sid) in bw_fp64
+            ]
+            local_vs_bw_fp64_max = max(ov_fp64_diffs) if ov_fp64_diffs else None
             for reg in sorted({r["regime"] for r in recs}):
                 sub = [r for r in recs if r["regime"] == reg]
-                errs_raw, errs_r64, bw_diffs = [], [], []
+                errs_raw, errs_r64, errs_vs_bw_fp64, bw_diffs = [], [], [], []
                 n_ok = n_nonfin = n_err = 0
+                n_scored_local = n_scored_bw_fb = 0
+                worst_raw: tuple[float, str, int] | None = None
+                worst_r64: tuple[float, str, int] | None = None
+                breach_details: list[dict] = []
                 for r in sub:
                     if r["status"] != "ok":
                         n_err += 1
@@ -117,22 +140,55 @@ def summarize_w15a_mlip(repo: Path, arch_dirs: dict[str, Path]) -> dict:
                         n_nonfin += 1
                         continue
                     n_ok += 1
-                    ref = fp64_map.get(r["id"])
-                    if ref is not None:
-                        e_ref = float(ref["energy_eV"])
-                        errs_raw.append(abs(float(r["energy_eV"]) - e_ref) * KCAL)
-                        if r.get("full_finite", False) and model_key in ("off", "omol"):
-                            t_vals = r.get("terms_eV", {})
-                            if all(isinstance(v, (int, float)) and math.isfinite(v) for v in t_vals.values()):
-                                true_r64 = math.fsum([float(ref["E0_eV"]), *t_vals.values()])
-                                errs_r64.append(abs(true_r64 - e_ref) * KCAL)
-                            else:
-                                errs_r64.append(abs(float(r["full_readout_eV"]) - e_ref) * KCAL)
-                        elif r.get("full_finite", False):
-                            errs_r64.append(abs(float(r["full_readout_eV"]) - e_ref) * KCAL)
+                    lref = fp64_map.get(r["id"])
+                    bref = bw_fp64.get((model_key, r["id"]))
+                    if lref is not None:
+                        e_ref = float(lref["energy_eV"])
+                        n_scored_local += 1
+                    elif bref is not None:
+                        e_ref = float(bref["energy_eV"])
+                        n_scored_bw_fb += 1
+                    else:
+                        raise KeyError(f"Missing both local and Blackwell W13 fp64 reference for {(arch, model_key, r['id'])}")
+                    err_raw = abs(float(r["energy_eV"]) - e_ref) * KCAL
+                    errs_raw.append(err_raw)
+                    if worst_raw is None or err_raw > worst_raw[0]:
+                        worst_raw = (err_raw, r["id"], int(r["n_atoms"]))
+                    if err_raw > 1.0:
+                        breach_details.append(
+                            dict(id=r["id"], n_atoms=int(r["n_atoms"]), abs_err_kcal_mol=round(err_raw, 6))
+                        )
+                    if bref is not None:
+                        errs_vs_bw_fp64.append(abs(float(r["energy_eV"]) - float(bref["energy_eV"])) * KCAL)
+                    if r.get("full_finite", False) and model_key in ("off", "omol"):
+                        t_vals = r.get("terms_eV", {})
+                        if all(isinstance(v, (int, float)) and math.isfinite(v) for v in t_vals.values()):
+                            # Always use un-narrowed FP64 checkpoint E0 (guards against post-cast E0 leak & local FP64 OOMs)
+                            e0_true = float(lref["E0_eV"]) if lref is not None else exact_ckpt_e0(model_key, r)
+                            true_r64 = math.fsum([e0_true, *t_vals.values()])
+                            er64 = abs(true_r64 - e_ref) * KCAL
+                        else:
+                            er64 = abs(float(r["full_readout_eV"]) - e_ref) * KCAL
+                        errs_r64.append(er64)
+                        if worst_r64 is None or er64 > worst_r64[0]:
+                            worst_r64 = (er64, r["id"], int(r["n_atoms"]))
+                    elif r.get("full_finite", False):
+                        er64 = abs(float(r["full_readout_eV"]) - e_ref) * KCAL
+                        errs_r64.append(er64)
+                        if worst_r64 is None or er64 > worst_r64[0]:
+                            worst_r64 = (er64, r["id"], int(r["n_atoms"]))
                     bw_obs = bw.get((model_key, reg, r["id"]))
                     if bw_obs is not None:
                         bw_diffs.append(abs(float(r["energy_eV"]) - float(bw_obs["energy_eV"])) * KCAL)
+                # Guardrail: every finite evaluated geometry MUST be scored (zero silent OOM drops)
+                assert len(errs_raw) == n_ok, (arch, model_key, reg, len(errs_raw), n_ok)
+                if n_ok == 0:
+                    ref_src = "none"
+                elif n_scored_bw_fb == 0:
+                    ref_src = "local_fp64"
+                else:
+                    ref_src = "local+bw_fp64"
+                breach_details.sort(key=lambda x: x["abs_err_kcal_mol"], reverse=True)
                 summary_rows.append(
                     dict(
                         arch=arch,
@@ -142,14 +198,26 @@ def summarize_w15a_mlip(repo: Path, arch_dirs: dict[str, Path]) -> dict:
                         regime=reg,
                         n_total=len(sub),
                         n_ok_finite=n_ok,
+                        n_scored=len(errs_raw),
+                        n_scored_local_fp64=n_scored_local,
+                        n_scored_bw_fp64_fallback=n_scored_bw_fb,
+                        fp64_ref_source=ref_src,
+                        local_vs_bw_fp64_max_dE_kcal=local_vs_bw_fp64_max,
                         n_nonfinite=n_nonfin,
                         n_error=n_err,
                         median_abs_err_vs_fp64_kcal=statistics.median(errs_raw) if errs_raw else None,
                         max_abs_err_vs_fp64_kcal=max(errs_raw) if errs_raw else None,
+                        worst_raw_id=worst_raw[1] if worst_raw else None,
+                        worst_raw_n_atoms=worst_raw[2] if worst_raw else None,
                         breaches_raw_gt1=sum(x > 1.0 for x in errs_raw),
+                        top_breaches=breach_details[:5],
                         median_abs_err_r64_kcal=statistics.median(errs_r64) if errs_r64 else None,
                         max_abs_err_r64_kcal=max(errs_r64) if errs_r64 else None,
+                        worst_r64_id=worst_r64[1] if worst_r64 else None,
+                        worst_r64_n_atoms=worst_r64[2] if worst_r64 else None,
                         breaches_r64_gt1=sum(x > 1.0 for x in errs_r64) if errs_r64 else None,
+                        max_abs_err_vs_bw_fp64_kcal=max(errs_vs_bw_fp64) if errs_vs_bw_fp64 else None,
+                        breaches_vs_bw_fp64_gt1=sum(x > 1.0 for x in errs_vs_bw_fp64) if errs_vs_bw_fp64 else 0,
                         n_vs_blackwell=len(bw_diffs),
                         median_cross_gpu_dE_kcal=statistics.median(bw_diffs) if bw_diffs else None,
                         max_cross_gpu_dE_kcal=max(bw_diffs) if bw_diffs else None,
@@ -164,8 +232,43 @@ def summarize_w15a_mace_cueq(arch_dirs: dict[str, Path]) -> dict:
         for jf in sorted(adir.glob("w15a_mace_cueq_*.json")):
             d = json.loads(jf.read_text())
             for r in d["runs"]:
-                rows.append(dict(arch=arch, gpu=d["gpu_name"], cueq=d["cuequivariance"], **r))
-    return {"rows": rows}
+                # w15_a_cueq_accel.py ran only 1 warmup call on the first geometry (Rivaroxaban-0, 47 atoms),
+                # causing cold e3nn TorchScript JIT compilation over calls 2-3 to pollute its e3nn timing.
+                cold = (r.get("id") == "Rivaroxaban-0" and int(r.get("n_atoms", 0)) == 47)
+                rows.append(
+                    dict(
+                        arch=arch,
+                        gpu=d["gpu_name"],
+                        cueq=d["cuequivariance"],
+                        cold_jit_warmup=cold,
+                        warmup_calls=1,
+                        timing_status="cold_jit_warmup_quarantined" if cold else "warmed",
+                        **r,
+                    )
+                )
+    warmed_summary = []
+    for arch in sorted({r["arch"] for r in rows}):
+        for dt in ("float32", "float64"):
+            w = [r for r in rows if r["arch"] == arch and r["dtype"] == dt and not r["cold_jit_warmup"]]
+            if not w:
+                continue
+            w.sort(key=lambda x: x["n_atoms"])
+            spds = [r["speedup"] for r in w if r.get("speedup") is not None]
+            warmed_summary.append(
+                dict(
+                    arch=arch,
+                    dtype=dt,
+                    n_warmed=len(w),
+                    excluded_cold_ids=[r["id"] for r in rows if r["arch"] == arch and r["dtype"] == dt and r["cold_jit_warmup"]],
+                    atoms_list=[r["n_atoms"] for r in w],
+                    speedups_by_atoms={str(r["n_atoms"]): r["speedup"] for r in w},
+                    speedup_min=min(spds) if spds else None,
+                    speedup_max=max(spds) if spds else None,
+                    max_abs_dE_kcal_mol=max(r["abs_dE_kcal_mol"] for r in w),
+                    max_dF_kcal_mol_A=max(r["max_dF_kcal_mol_A"] for r in w),
+                )
+            )
+    return {"rows": rows, "warmed_summary": warmed_summary}
 
 
 def summarize_w15c_cueq_boundary(repo: Path, arch_dirs: dict[str, Path]) -> dict:
@@ -270,16 +373,35 @@ def summarize_w15c_qm(repo: Path, arch_dirs: dict[str, Path]) -> dict:
     for mode in ("default", "nonblocking", "sync", "blocking_launch", "gradient", "gradient_first"):
         v = w6["stream_summary"]["combined"][mode]
         cases = [rec[mode] for rec in w6["streams"]]
-        n_exc = sum(bool(x.get("exception")) for x in cases)
-        n_rc0_no_exc = sum((not x.get("exception")) and x.get("process_exit") == 0 for x in cases)
+        n_outer_exc = sum(bool(x.get("exception")) for x in cases)
+        n_outer_rc0 = sum((not x.get("exception")) and x.get("process_exit") == 0 for x in cases)
         n_conv = sum(bool(x.get("converged")) for x in cases)
         n_scf_nonconv = sum((not x.get("exception")) and x.get("process_exit") == 0 and (not x.get("converged")) for x in cases)
-        n_bad_grad = sum(
-            (not x.get("exception"))
-            and x.get("max_gradient_delta_vs_cpu_Eh_bohr") is not None
-            and x["max_gradient_delta_vs_cpu_Eh_bohr"] > 1e-2
-            for x in cases
-        )
+        if mode == "gradient":
+            nb = v.get("nonblocking", {})
+            nb_exc = int(nb.get("exceptions", 0))
+            nb_att = int(nb.get("attempted", 0))
+            nb_bad = int(nb.get("above_1e_3_Eh_bohr", 0))
+            nb_max = nb.get("max_delta_Eh_bohr")
+            # Evaluate the non-blocking gradient replay outcome directly (preserving default-stream 1st-grad err separately)
+            n_exc = n_outer_exc + nb_exc
+            n_rc0_no_exc = len(cases) - n_exc
+            n_bad_grad = nb_bad
+            max_gerr = nb_max
+            first_default_gerr = v.get("max_abs_gradient_vs_cpu_Eh_bohr")
+        else:
+            nb_exc = nb_att = nb_bad = None
+            nb_max = None
+            n_exc = n_outer_exc
+            n_rc0_no_exc = n_outer_rc0
+            n_bad_grad = sum(
+                (not x.get("exception"))
+                and x.get("max_gradient_delta_vs_cpu_Eh_bohr") is not None
+                and x["max_gradient_delta_vs_cpu_Eh_bohr"] > 1e-2
+                for x in cases
+            )
+            max_gerr = v.get("max_abs_gradient_vs_cpu_Eh_bohr")
+            first_default_gerr = None
         assert n_rc0_no_exc + n_exc == len(cases), (mode, n_rc0_no_exc, n_exc, len(cases))
         stream_rows.append(
             dict(
@@ -289,10 +411,17 @@ def summarize_w15c_qm(repo: Path, arch_dirs: dict[str, Path]) -> dict:
                 n_inputs=len(cases),
                 exit_zero_no_exc=n_rc0_no_exc,
                 converged=n_conv,
+                scf_conv_unrecorded_grad_exc=0,
                 scf_nonconv_no_exc=n_scf_nonconv,
                 silent_bad_grad=n_bad_grad,
                 exceptions=n_exc,
-                max_grad_err_Eh_bohr=v.get("max_abs_gradient_vs_cpu_Eh_bohr"),
+                outer_exceptions=n_outer_exc,
+                max_grad_err_Eh_bohr=max_gerr,
+                first_default_grad_max_err_Eh_bohr=first_default_gerr,
+                nb_replay_attempted=nb_att,
+                nb_replay_silent_bad_grad=nb_bad,
+                nb_replay_exceptions=nb_exc,
+                nb_replay_max_delta=nb_max,
             )
         )
     bench_rows = []
@@ -302,15 +431,20 @@ def summarize_w15c_qm(repo: Path, arch_dirs: dict[str, Path]) -> dict:
             if r["xc"] == "B3LYP" and r["gpu_grid"] == "4" and r["gpu_integrals"] == "DF":
                 bw_df4[r["name"]] = r
     for name, r in bw_df4.items():
+        spd = float(r["speedup_vs_cpu_DF4"])
         bench_rows.append(
             dict(
                 arch="blackwell_sm120",
                 gpu="NVIDIA RTX PRO 5000 72GB Blackwell",
                 name=name,
                 xc="B3LYP",
+                cpu_threads=12,
                 gpu_pair_s=float(r["gpu_pair_s"]),
                 cpu_pair_s=float(r["cpu_DF4_pair_s"]),
-                speedup_vs_cpu12t=float(r["speedup_vs_cpu_DF4"]),
+                speedup_vs_cpu12t=spd,
+                speedup_vs_w6_cpu12t=spd,
+                speedup_vs_local_cpu=spd,
+                gpu_vs_blackwell_ratio=1.0,
                 abs_gap_err_kcal_mol=float(r["abs_delta_vs_DF4_kcal_mol"]),
             )
         )
@@ -324,41 +458,76 @@ def summarize_w15c_qm(repo: Path, arch_dirs: dict[str, Path]) -> dict:
             if not sub:
                 continue
             gerrs = [x["max_grad_err_vs_cpu_Eh_bohr"] for x in sub if x.get("max_grad_err_vs_cpu_Eh_bohr") is not None]
-            nb_replay_errs, nb_replay_exc = [], 0
+            nb_replay_errs, nb_replay_exc, nb_replay_bad, nb_replay_att = [], 0, 0, 0
             for x in sub:
                 for rep in x.get("gradient_replay", []):
                     if rep["stream"] == "nonblocking":
+                        nb_replay_att += 1
                         if rep.get("exception"):
                             nb_replay_exc += 1
                         elif rep.get("max_delta_vs_default_Eh_bohr") is not None:
-                            nb_replay_errs.append(rep["max_delta_vs_default_Eh_bohr"])
-            n_exc = sum(bool(x.get("exception")) or x.get("exit_code") != 0 for x in sub)
-            n_rc0_no_exc = sum((not x.get("exception")) and x.get("exit_code") == 0 for x in sub)
+                            delta = float(rep["max_delta_vs_default_Eh_bohr"])
+                            nb_replay_errs.append(delta)
+                            if delta > 1e-2:
+                                nb_replay_bad += 1
+            n_outer_exc = sum(bool(x.get("exception")) or x.get("exit_code") != 0 for x in sub)
+            n_outer_rc0 = sum((not x.get("exception")) and x.get("exit_code") == 0 for x in sub)
             n_conv = sum(bool(x.get("converged")) for x in sub)
-            n_scf_nonconv = sum((not x.get("exception")) and x.get("exit_code") == 0 and (not x.get("converged")) for x in sub)
-            n_bad_grad = sum(
-                (not x.get("exception"))
-                and x.get("max_grad_err_vs_cpu_Eh_bohr") is not None
-                and x["max_grad_err_vs_cpu_Eh_bohr"] > 1e-2
+            # In immutable Phase 1/2 raw T4/L4 JSONs, w15_c_gpu4pyscf.py's legacy exception handler overwrote
+            # converged=False (omitting SCF_s) when gradient_first raised RuntimeError: PBCint1e_ipkin inside
+            # nuc_grad_method().kernel() (which is only entered when mf.converged is True).
+            n_unrec_grad_exc = sum(
+                bool(x.get("exception"))
+                and ("SCF_s" not in x)
+                and (sm in ("gradient", "gradient_first"))
                 for x in sub
             )
-            assert n_rc0_no_exc + n_exc == len(sub), (sm, n_rc0_no_exc, n_exc, len(sub))
-            stream_rows.append(
-                dict(
-                    arch=arch,
-                    gpu=d["gpu_name"],
-                    stream=sm,
-                    n_inputs=len(sub),
-                    exit_zero_no_exc=n_rc0_no_exc,
-                    converged=n_conv,
-                    scf_nonconv_no_exc=n_scf_nonconv,
-                    silent_bad_grad=n_bad_grad,
-                    exceptions=n_exc,
-                    max_grad_err_Eh_bohr=max(gerrs) if gerrs else None,
-                    nb_replay_exceptions=nb_replay_exc if sm == "gradient" else None,
-                    nb_replay_max_delta=max(nb_replay_errs) if nb_replay_errs else None,
+            n_scf_nonconv = sum((not x.get("exception")) and x.get("exit_code") == 0 and (not x.get("converged")) for x in sub)
+            if sm == "gradient":
+                # Report the non-blocking replay gradient outcome directly (instead of hiding it behind default 1st grad)
+                n_exc = n_outer_exc + nb_replay_exc
+                n_rc0_no_exc = len(sub) - n_exc
+                n_bad_grad = nb_replay_bad
+                max_gerr = max(nb_replay_errs) if nb_replay_errs else None
+                first_default_gerr = max(gerrs) if gerrs else None
+            else:
+                n_exc = n_outer_exc
+                n_rc0_no_exc = n_outer_rc0
+                n_bad_grad = sum(
+                    (not x.get("exception"))
+                    and x.get("max_grad_err_vs_cpu_Eh_bohr") is not None
+                    and x["max_grad_err_vs_cpu_Eh_bohr"] > 1e-2
+                    for x in sub
                 )
+                max_gerr = max(gerrs) if gerrs else None
+                first_default_gerr = None
+            assert n_rc0_no_exc + n_exc == len(sub), (sm, n_rc0_no_exc, n_exc, len(sub))
+            row_qm = dict(
+                arch=arch,
+                gpu=d["gpu_name"],
+                stream=sm,
+                n_inputs=len(sub),
+                exit_zero_no_exc=n_rc0_no_exc,
+                converged=n_conv,
+                scf_conv_unrecorded_grad_exc=n_unrec_grad_exc,
+                scf_nonconv_no_exc=n_scf_nonconv,
+                silent_bad_grad=n_bad_grad,
+                exceptions=n_exc,
+                outer_exceptions=n_outer_exc,
+                max_grad_err_Eh_bohr=max_gerr,
+                first_default_grad_max_err_Eh_bohr=first_default_gerr,
+                nb_replay_attempted=nb_replay_att if sm == "gradient" else None,
+                nb_replay_silent_bad_grad=nb_replay_bad if sm == "gradient" else None,
+                nb_replay_exceptions=nb_replay_exc if sm == "gradient" else None,
+                nb_replay_max_delta=max(nb_replay_errs) if nb_replay_errs else None,
             )
+            if n_unrec_grad_exc > 0:
+                row_qm["scf_conv_note"] = (
+                    f"{n_unrec_grad_exc}/{len(sub)} immutable raw JSON rows threw gradient-stage RuntimeError "
+                    f"(PBCint1e_ipkin) where legacy exception handler overwrote converged=False (SCF_s omitted); "
+                    f"SCF necessarily converged prior to entering if grad and mf.converged."
+                )
+            stream_rows.append(row_qm)
         for b in d["benchmark_pairs"]:
             bw_ref = bw_df4.get(b["name"])
             bench_rows.append(
@@ -370,13 +539,39 @@ def summarize_w15c_qm(repo: Path, arch_dirs: dict[str, Path]) -> dict:
                     cpu_threads=d.get("cpu_threads"),
                     gpu_pair_s=b["gpu_pair_s"],
                     cpu_pair_s=b["cpu_pair_s"],
-                    speedup_vs_local_cpu=b["speedup_vs_local_cpu"],
                     speedup_vs_w6_cpu12t=(float(bw_ref["cpu_DF4_pair_s"]) / b["gpu_pair_s"]) if (bw_ref and b["gpu_pair_s"] > 0) else None,
+                    speedup_vs_local_cpu=b["speedup_vs_local_cpu"],
                     gpu_vs_blackwell_ratio=(b["gpu_pair_s"] / float(bw_ref["gpu_pair_s"])) if bw_ref else None,
                     abs_gap_err_kcal_mol=b.get("abs_gap_err_kcal_mol"),
                 )
             )
-    return {"stream_rows": stream_rows, "bench_rows": bench_rows}
+    bench_summary = []
+    for arch in ("a100_sm80", "blackwell_sm120", "l4_sm89", "t4_sm75"):
+        br = [x for x in bench_rows if x["arch"] == arch]
+        if not br:
+            continue
+        w6s = [x["speedup_vs_w6_cpu12t"] for x in br if x.get("speedup_vs_w6_cpu12t") is not None]
+        locs = [x["speedup_vs_local_cpu"] for x in br if x.get("speedup_vs_local_cpu") is not None]
+        bwr = [x["gpu_vs_blackwell_ratio"] for x in br if x.get("gpu_vs_blackwell_ratio") is not None]
+        gaps = [x["abs_gap_err_kcal_mol"] for x in br if x.get("abs_gap_err_kcal_mol") is not None]
+        bench_summary.append(
+            dict(
+                arch=arch,
+                gpu=br[0]["gpu"],
+                n_pairs=len(br),
+                speedup_vs_w6_cpu12t_min=min(w6s) if w6s else None,
+                speedup_vs_w6_cpu12t_median=statistics.median(w6s) if w6s else None,
+                speedup_vs_w6_cpu12t_max=max(w6s) if w6s else None,
+                gpu_vs_blackwell_ratio_min=min(bwr) if bwr else None,
+                gpu_vs_blackwell_ratio_max=max(bwr) if bwr else None,
+                local_cpu_threads=br[0].get("cpu_threads"),
+                local_cpu_pairs=len(locs),
+                speedup_vs_local_cpu_min=min(locs) if locs else None,
+                speedup_vs_local_cpu_max=max(locs) if locs else None,
+                max_abs_gap_err_kcal_mol=max(gaps) if gaps else None,
+            )
+        )
+    return {"stream_rows": stream_rows, "bench_rows": bench_rows, "bench_summary": bench_summary}
 
 
 def _geom_from_raw(w11, raw_f32: np.ndarray, ak: list, ng: int):

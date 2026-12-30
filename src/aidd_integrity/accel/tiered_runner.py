@@ -10,7 +10,7 @@ from ..schema import ContractViolation
 
 X = TypeVar("X")
 Y = TypeVar("Y")
-Probe = Callable[[X, Y], ContractViolation | list[ContractViolation] | None]
+Probe = Callable[[X, Y], ContractViolation | Sequence[ContractViolation] | None]
 
 
 class CertificationError(RuntimeError):
@@ -51,7 +51,8 @@ class TieredCertifiedRunner(Generic[X, Y]):
         for probe in self.probes:
             found = probe(sample, output)
             if found is not None:
-                for violation in found if isinstance(found, list) else [found]:
+                items = [found] if isinstance(found, ContractViolation) else found
+                for violation in items:
                     failures.append(violation.code)
         bound = float(self.error_bound(sample, output))
         if not math.isfinite(bound) or bound < 0:

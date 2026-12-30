@@ -10,12 +10,21 @@ def run_l2_precision_policy_probe() -> ProbeResult:
     """Verify L2 precision circuit breaker rejects known catastrophic precision cliffs."""
     test_cases = [
         ("mlip", PrecisionRegime.BF16_GLOBAL, True),
+        ("mlip", PrecisionRegime.BF16_MIXED_FP32_ACCUM, True),
+        ("mlip", PrecisionRegime.TF32, True),
+        ("mlip", PrecisionRegime.FP16, True),
         ("mlip", PrecisionRegime.FP32, False),
         ("qm_dft", PrecisionRegime.FP32, True),
+        ("qm_dft", PrecisionRegime.BF16_MIXED_FP32_ACCUM, True),
         ("qm_dft", PrecisionRegime.FP64, False),
         ("cofolding_diffusion", PrecisionRegime.FP8_E4M3_DIFFUSION, True),
+        ("cofolding_diffusion", PrecisionRegime.BF16_GLOBAL, True),
+        ("cofolding_diffusion", PrecisionRegime.TF32, True),
         ("cofolding_diffusion", PrecisionRegime.FP32, False),
+        ("cofolding_trunk", PrecisionRegime.BF16_GLOBAL, True),
         ("cofolding_trunk", PrecisionRegime.BF16_MIXED_FP32_ACCUM, False),
+        ("md_classical", PrecisionRegime.FP16, True),
+        ("md_classical", PrecisionRegime.FP32, False),
     ]
     violations = []
     mismatches = 0

@@ -3527,40 +3527,60 @@ def build_table_15() -> None:
         t15a_csv,
     )
 
-    # 15B: W13 48-point MLIP ladder across T4 / A100 / L4
+    # 15B: W13 48-point MLIP ladder across T4 / A100 / L4 (all finite geometries scored; zero silent OOM drops)
     t15b_csv, t15b_md = [], []
     for r in w15["w15a_mlip"]["summary_rows"]:
+        ref_src = r.get("fp64_ref_source", "local_fp64")
+        ref_lbl = {"local_fp64": "local", "local+bw_fp64": "local+BW*", "none": "—"}.get(ref_src, ref_src)
         t15b_csv.append({
             "arch": r["arch"],
             "model": r["model"],
             "regime": r["regime"],
             "n_ok_finite": r["n_ok_finite"],
+            "n_scored": r["n_scored"],
+            "fp64_ref_source": ref_src,
+            "n_scored_local_fp64": r["n_scored_local_fp64"],
+            "n_scored_bw_fp64_fallback": r["n_scored_bw_fp64_fallback"],
             "n_total": r["n_total"],
             "n_nonfinite": r["n_nonfinite"],
             "n_error": r["n_error"],
             "median_abs_err_vs_fp64_kcal": r["median_abs_err_vs_fp64_kcal"],
             "max_abs_err_vs_fp64_kcal": r["max_abs_err_vs_fp64_kcal"],
+            "worst_raw_id": r.get("worst_raw_id"),
+            "worst_raw_n_atoms": r.get("worst_raw_n_atoms"),
             "breaches_raw_gt1": r["breaches_raw_gt1"],
             "max_abs_err_r64_kcal": r["max_abs_err_r64_kcal"],
+            "worst_r64_id": r.get("worst_r64_id"),
+            "worst_r64_n_atoms": r.get("worst_r64_n_atoms"),
             "breaches_r64_gt1": r["breaches_r64_gt1"],
             "max_cross_gpu_dE_kcal": r["max_cross_gpu_dE_kcal"],
             "n_vs_blackwell": r["n_vs_blackwell"],
         })
         mr = f"{r['median_abs_err_vs_fp64_kcal']:.3g}" if r["median_abs_err_vs_fp64_kcal"] is not None else "Inf/NaN"
-        xr = f"{r['max_abs_err_vs_fp64_kcal']:.3g}" if r["max_abs_err_vs_fp64_kcal"] is not None else "Inf/NaN"
+        if r["max_abs_err_vs_fp64_kcal"] is None:
+            xr = "Inf/NaN"
+        elif r["max_abs_err_vs_fp64_kcal"] == 0.0:
+            xr = "0"
+        elif r.get("worst_raw_id") and r.get("worst_raw_n_atoms") is not None:
+            xr = f"{r['max_abs_err_vs_fp64_kcal']:.4g} (`{r['worst_raw_id']}`, {r['worst_raw_n_atoms']:,})"
+        else:
+            xr = f"{r['max_abs_err_vs_fp64_kcal']:.4g}"
         x64 = f"{r['max_abs_err_r64_kcal']:.3g}" if r["max_abs_err_r64_kcal"] is not None else "—"
         b64 = str(r["breaches_r64_gt1"]) if r["breaches_r64_gt1"] is not None else "—"
         bwm = f"{r['max_cross_gpu_dE_kcal']:.3g}" if r["max_cross_gpu_dE_kcal"] is not None else "—"
         t15b_md.append([
             f"`{r['arch']}`", f"`{r['model']}`", f"`{r['regime']}`",
-            f"{r['n_ok_finite']}/{r['n_total']} ({r['n_nonfinite']} NF, {r['n_error']} OOM)",
-            mr, xr, r["breaches_raw_gt1"], x64, b64, bwm,
+            f"{r['n_scored']}/{r['n_total']} ({r['n_nonfinite']} NF, {r['n_error']} OOM; {ref_lbl})",
+            mr, xr, f"{r['breaches_raw_gt1']}/{r['n_scored']}" if r["n_scored"] else "0/0",
+            x64, b64, bwm,
         ])
     write_csv(
         "table_15b_w15_mlip_crosshw.csv",
-        ["arch", "model", "regime", "n_ok_finite", "n_total", "n_nonfinite", "n_error",
-         "median_abs_err_vs_fp64_kcal", "max_abs_err_vs_fp64_kcal", "breaches_raw_gt1",
-         "max_abs_err_r64_kcal", "breaches_r64_gt1", "max_cross_gpu_dE_kcal", "n_vs_blackwell"],
+        ["arch", "model", "regime", "n_ok_finite", "n_scored", "fp64_ref_source",
+         "n_scored_local_fp64", "n_scored_bw_fp64_fallback", "n_total", "n_nonfinite", "n_error",
+         "median_abs_err_vs_fp64_kcal", "max_abs_err_vs_fp64_kcal", "worst_raw_id", "worst_raw_n_atoms",
+         "breaches_raw_gt1", "max_abs_err_r64_kcal", "worst_r64_id", "worst_r64_n_atoms",
+         "breaches_r64_gt1", "max_cross_gpu_dE_kcal", "n_vs_blackwell"],
         t15b_csv,
     )
 
@@ -3652,6 +3672,22 @@ def build_table_15() -> None:
         ])
     for r in w15["w15c_qm"]["stream_rows"]:
         g = f"{r['max_grad_err_Eh_bohr']:.3e}" if r.get("max_grad_err_Eh_bohr") is not None else "—"
+        unrec = int(r.get("scf_conv_unrecorded_grad_exc", 0))
+        conv_str = f"{r['converged']}*" if unrec > 0 else str(r["converged"])
+        mode_lbl = "`gradient` (NB replay)" if r["stream"] == "gradient" else f"`{r['stream']}`"
+        extra_parts = [
+            f"rc0_no_exc={r['exit_zero_no_exc']}",
+            f"scf_nonconv={r['scf_nonconv_no_exc']}",
+            f"silent_bad_grad={r['silent_bad_grad']}",
+            f"exc={r['exceptions']}",
+        ]
+        if r["stream"] == "gradient":
+            if r.get("first_default_grad_max_err_Eh_bohr") is not None:
+                extra_parts.append(f"first_default_grad_max={r['first_default_grad_max_err_Eh_bohr']:.3e}")
+            extra_parts.append(f"outer_exc={r.get('outer_exceptions', 0)}")
+            extra_parts.append(f"nb_replay_exc={r.get('nb_replay_exceptions', 0)}")
+        if unrec > 0:
+            extra_parts.append(f"scf_conv_unrecorded_grad_exc={unrec}")
         t15d_csv.append({
             "engine": "GPU4PySCF_1.9.4",
             "arch": r["arch"],
@@ -3659,17 +3695,12 @@ def build_table_15() -> None:
             "n_or_steps": r["n_inputs"],
             "metric_primary": r.get("max_grad_err_Eh_bohr"),
             "metric_unit": "max_grad_err_Eh_bohr",
-            "throughput_or_conv": f"conv={r['converged']}/{r['n_inputs']}",
-            "extra": (
-                f"rc0_no_exc={r['exit_zero_no_exc']},"
-                f"scf_nonconv={r['scf_nonconv_no_exc']},"
-                f"silent_bad_grad={r['silent_bad_grad']},"
-                f"exc={r['exceptions']}"
-            ),
+            "throughput_or_conv": f"conv={conv_str}/{r['n_inputs']}",
+            "extra": ",".join(extra_parts),
         })
         t15d_md_qm.append([
-            f"`{r['arch']}`", f"`{r['stream']}`", r["n_inputs"],
-            r["exit_zero_no_exc"], r["converged"], r["scf_nonconv_no_exc"],
+            f"`{r['arch']}`", mode_lbl, r["n_inputs"],
+            r["exit_zero_no_exc"], conv_str, r["scf_nonconv_no_exc"],
             r["silent_bad_grad"], r["exceptions"], g,
         ])
     write_csv(
@@ -3681,6 +3712,9 @@ def build_table_15() -> None:
     # 15F: MACE-OFF23 cuEq accel/parity + cuEq L=100->101 boundary + GPU4PySCF DF4 summary
     t15f_csv, t15f_md_mc, t15f_md_cq, t15f_md_df = [], [], [], []
     for r in w15["w15a_mace_cueq"]["rows"]:
+        cold = bool(r.get("cold_jit_warmup", False))
+        status_str = "cold JIT (1 warmup)*" if cold else "warmed"
+        spd_str = f"{r['speedup']:.2f}×*" if cold else f"{r['speedup']:.2f}×"
         t15f_csv.append({
             "section": "mace_cueq",
             "arch": r["arch"],
@@ -3689,12 +3723,12 @@ def build_table_15() -> None:
             "metric_a": r["speedup"],
             "metric_b": r["abs_dE_kcal_mol"],
             "metric_c": r["max_dF_kcal_mol_A"],
-            "note": f"e3nn={r['e3nn_ms']}ms,cueq={r['cueq_ms']}ms",
+            "note": f"e3nn={r['e3nn_ms']}ms,cueq={r['cueq_ms']}ms,cold_jit_warmup={cold}",
         })
         t15f_md_mc.append([
             f"`{r['arch']}`", f"`{r['dtype']}`", f"`{r['id']}`", r["n_atoms"],
-            f"{r['e3nn_ms']:.2f}", f"{r['cueq_ms']:.2f}", f"{r['speedup']:.2f}×",
-            f"{r['abs_dE_kcal_mol']:.4g}", f"{r['max_dF_kcal_mol_A']:.3e}",
+            f"{r['e3nn_ms']:.2f}", f"{r['cueq_ms']:.2f}", spd_str,
+            f"{r['abs_dE_kcal_mol']:.4g}", f"{r['max_dF_kcal_mol_A']:.3e}", status_str,
         ])
     for r in w15["w15c_cueq_boundary"]["rows"]:
         if r["length"] in (100, 101, 128, 256):
@@ -3715,29 +3749,38 @@ def build_table_15() -> None:
                 f"{r['dBias_changed_runs']}/{r['repeats']}",
                 rm,
             ])
-    for arch in ("blackwell_sm120", "a100_sm80", "l4_sm89", "t4_sm75"):
-        br = [x for x in w15["w15c_qm"]["bench_rows"] if x["arch"] == arch]
-        if not br:
-            continue
-        spds = [x.get("speedup_vs_local_cpu") or x.get("speedup_vs_cpu12t") for x in br if (x.get("speedup_vs_local_cpu") or x.get("speedup_vs_cpu12t"))]
-        w6s = [x.get("speedup_vs_w6_cpu12t") for x in br if x.get("speedup_vs_w6_cpu12t")]
-        bw_r = [x.get("gpu_vs_blackwell_ratio") for x in br if x.get("gpu_vs_blackwell_ratio")]
-        gaps = [x["abs_gap_err_kcal_mol"] for x in br if x.get("abs_gap_err_kcal_mol") is not None]
-        w6_str = f"{min(w6s):.2f}–{max(w6s):.2f}×" if w6s else "ref"
-        bwr_str = f"{min(bw_r):.2f}–{max(bw_r):.2f}×" if bw_r else "1.00×"
+    for bs in w15["w15c_qm"]["bench_summary"]:
+        arch = bs["arch"]
+        w6_str = f"**{bs['speedup_vs_w6_cpu12t_min']:.2f}–{bs['speedup_vs_w6_cpu12t_max']:.2f}×** (med {bs['speedup_vs_w6_cpu12t_median']:.2f}×)"
+        w6_csv = f"{bs['speedup_vs_w6_cpu12t_min']:.2f}-{bs['speedup_vs_w6_cpu12t_max']:.2f}x"
+        bwr_str = (
+            "1.00× (ref)"
+            if arch == "blackwell_sm120"
+            else f"{bs['gpu_vs_blackwell_ratio_min']:.2f}–{bs['gpu_vs_blackwell_ratio_max']:.2f}×"
+        )
+        loc_str = (
+            "ref (10p, 12t EPYC)"
+            if arch == "blackwell_sm120"
+            else f"{bs['speedup_vs_local_cpu_min']:.2f}–{bs['speedup_vs_local_cpu_max']:.2f}× ({bs['local_cpu_pairs']}p, {bs['local_cpu_threads']}vCPU)"
+        )
+        loc_csv = (
+            f"{bs['speedup_vs_local_cpu_min']:.2f}-{bs['speedup_vs_local_cpu_max']:.2f}x"
+            if bs.get("speedup_vs_local_cpu_min") is not None
+            else ""
+        )
+        gap_str = f"{bs['max_abs_gap_err_kcal_mol']:.2e}" if bs.get("max_abs_gap_err_kcal_mol") is not None else "—"
         t15f_md_df.append([
-            f"`{arch}`", len(br), f"{min(spds):.2f}–{max(spds):.2f}×",
-            w6_str, bwr_str, f"{max(gaps):.2e}" if gaps else "—",
+            f"`{arch}`", bs["n_pairs"], w6_str, bwr_str, loc_str, gap_str,
         ])
         t15f_csv.append({
             "section": "gpu4pyscf_df4",
             "arch": arch,
             "item": "B3LYP/6-31G*_DF4",
-            "size_or_L": len(br),
-            "metric_a": f"{min(spds):.2f}-{max(spds):.2f}x",
-            "metric_b": w6_str,
-            "metric_c": f"{max(gaps):.2e}" if gaps else None,
-            "note": f"vs_bw_time={bwr_str}",
+            "size_or_L": bs["n_pairs"],
+            "metric_a": w6_csv,
+            "metric_b": loc_csv,
+            "metric_c": gap_str if bs.get("max_abs_gap_err_kcal_mol") is not None else None,
+            "note": f"primary=vs_w6_cpu12t_epyc,vs_bw_time={bwr_str},local_cpu={bs['local_cpu_pairs']}p_{bs['local_cpu_threads']}t",
         })
     write_csv(
         "table_15f_w15_cueq_and_qm_df4.csv",
@@ -3778,12 +3821,12 @@ def build_table_15() -> None:
         "## 15B. W13 48-Point MLIP Ladder (`47–2,199` Atoms, `T4` / `A100` / `L4`)",
         "",
         md_table(
-            ["Arch", "Model", "Regime", "ok/total (NF, OOM)", "Med |dE|", "Max |dE|", "Br>1", "True FP64-E0 Max", "Br64", "Max |dE| vs BW"],
+            ["Arch", "Model", "Regime", "Scored/Total (NF, OOM; Ref)", "Med |dE|", "Max |dE| (Worst Geom, N)", "Br>1", "True FP64-E0 Max", "Br64", "Max |dE| vs BW"],
             t15b_md,
             ["l", "l", "l", "l", "r", "r", "r", "r", "r", "r"],
         ),
         "",
-        "> **Key Findings**: `fp16_raw` is `48/48` non-finite on both `MACE-OFF23` and `MACE-OMOL-0` across all 3 remote GPUs (`288/288`). True un-narrowed checkpoint `FP64-E0` readout clears all breaches (`0/48` `OFF23`, `0/36`–`0/48` `OMOL-0`, `0/48` `AIMNet2` native `FP32`). `OMOL fp32_default` matches Blackwell bit-for-bit (`0.0`) on all 3 GPUs, and `A100 40 GB` fits all `48/48` geometries (revealing `1/48` raw breach `1.115 kcal/mol` at `2,199` atoms → `0.00295` with `FP64-E0`).",
+        "> **Key Findings**: Every finite evaluated geometry is scored (`n_scored == n_ok_finite`; zero OOM drops). `local+BW*` uses the exact matched Blackwell W13 `fp64` reference whenever local `OMOL fp64` OOMs (`8` A100, `13` L4, `18` T4; verified `0.0 kcal/mol` exact agreement across all overlapping `30/30` T4, `40/40` A100, `35/35` L4 points). `fp16_raw` is `48/48` non-finite on both `MACE-OFF23` and `MACE-OMOL-0` across all 3 remote GPUs (`288/288`). `OMOL fp32_default` matches Blackwell bit-for-bit (`0.0`) on all 3 GPUs: `A100 40 GB` fits all `48/48` geometries and reproduces W13 identically with **`2/48` breaches** (`Venetoclax-499`, `1,608` atoms, `1.115 kcal/mol`; `Lopinavir-499`, `1,591` atoms, `1.074 kcal/mol`), and `L4` (`41/48` fit) hits **`2/41` breaches** (`Venetoclax-499`, `Lopinavir-499`). True un-narrowed checkpoint `FP64-E0` readout clears **all** breaches on every tested GPU (`0/48` `OFF23` max `0.00870–0.00944`; `0/48` `A100` `OMOL` max `0.00500`, `0/41` `L4` `OMOL` max `0.00339`, `0/36` `T4` `OMOL` max `0.00210`; `0/48` `AIMNet2` native `FP32` max `0.00658–0.00925 kcal/mol`).",
         "",
         "## 15C. `Boltz-2 2.2.1` Same-Mode Cross-GPU Comparison vs Frozen `Blackwell sm_120` (W11)",
         "",
@@ -3829,15 +3872,19 @@ def build_table_15() -> None:
             ["l", "l", "r", "r", "r", "r", "r", "r", "r"],
         ),
         "",
+        "> **Stream Notes**: (1) `gradient` (NB replay) runs default-stream SCF + clean default-stream first gradient (`<= 3.105e-06 Eh/bohr` on `T4/A100/L4`, `<= 5.254e-06` on `Blackwell`), then replays the gradient on a non-blocking stream; the table reports the **non-blocking replay** outcome directly (`4/4` silent `5.831e+07` on `A100`, `2/4` silent `1.753e+05` on `L4`, `2/4` silent `3.268e+03` on `T4`, vs `26/26` exceptions [`6` outer + `20` replay] on `Blackwell`). (2) `*` On `T4`/`L4` `gradient_first`, `2/4` immutable raw JSON rows (`Aspirin A/B`) threw `RuntimeError: PBCint1e_ipkin failed` inside `nuc_grad_method().kernel()` (which is gated by `if grad and mf.converged:`), where the legacy exception handler in `w15_c_gpu4pyscf.py` discarded `row` and wrote `converged=False` (`SCF_s` absent); the runner script has been fixed for future replays while preserving raw JSONs unmodified.",
+        "",
         "## 15F. `MACE-OFF23 cuEquivariance`, `cuEq L=100->101` Boundary & `GPU4PySCF` DF4 Scaling",
         "",
         "### `MACE-OFF23` `cuEquivariance 0.14.1` vs `e3nn` (`A100` & `L4`)",
         "",
         md_table(
-            ["Arch", "Dtype", "Geometry", "Atoms", "e3nn (ms)", "cuEq (ms)", "Speedup", "|dE| (kcal/mol)", "Max |dF| (kcal/mol/A)"],
+            ["Arch", "Dtype", "Geometry", "Atoms", "e3nn (ms)", "cuEq (ms)", "Speedup", "|dE| (kcal/mol)", "Max |dF| (kcal/mol/A)", "Timing Status"],
             t15f_md_mc,
-            ["l", "c", "l", "r", "r", "r", "r", "r", "r"],
+            ["l", "c", "l", "r", "r", "r", "r", "r", "r", "l"],
         ),
+        "",
+        "> **Warmup Quarantine Note**: `*` `Rivaroxaban-0 (47 atoms)` is flagged `cold_jit_warmup=True` (`w15_a_cueq_accel.py:74` executed only `1` warmup call before timing the first geometry, causing cold `e3nn` TorchScript JIT compilation over calls `2–3` to inflate `47`-atom `e3nn` latency to `126.9–156.0 ms`) and is **excluded** from warmed speedup summaries. Across the fully warmed `231 / 966 / 2,199`-atom rows: on `A100` (`1:2` FP64), warmed `cuEq` `float64` is `0.76×` (`231`), `0.91×` (`966`), and `1.51×` (`2,199`) (`|dE| <= 6.74e-05 kcal/mol`, `|dF| <= 2.80e-06`), while warmed `float32` is `1.19–3.22×` (`|dE| = 17.30 kcal/mol` at `2,199`); on `L4` (`1:64` FP64), warmed `cuEq` `float64` is `2.05×` (`231`), `4.63×` (`966`), and `4.93×` (`2,199`), while warmed `float32` is `2.86–3.99×` (`|dE| = 1.44–2.88 kcal/mol`).",
         "",
         "### `cuEquivariance 0.14.1` `L=100->101` Determinism Boundary (`30` repeats, BF16)",
         "",
@@ -3847,13 +3894,15 @@ def build_table_15() -> None:
             ["l", "l", "r", "c", "r", "c", "r"],
         ),
         "",
-        "### `GPU4PySCF 1.9.4` `B3LYP/6-31G*` DF4 Throughput (10-Pair Benchmark)",
+        "### `GPU4PySCF 1.9.4` `B3LYP/6-31G*` DF4 Throughput (10-Pair Benchmark, Common W6 12t EPYC Baseline Primary)",
         "",
         md_table(
-            ["Arch", "Pairs", "vs Local CPU", "vs W6 CPU (12t)", "Time Ratio vs BW", "Max |dGap| (kcal/mol)"],
+            ["Arch", "Pairs", "vs W6 CPU (12t EPYC, primary)", "Time Ratio vs BW", "vs Local Cloud vCPU (secondary)", "Max |dGap| (kcal/mol)"],
             t15f_md_df,
             ["l", "r", "c", "c", "c", "r"],
         ),
+        "",
+        "> **Common-Baseline Note**: Cross-architecture DF4 speedups lead with the shared bare-metal W6 `12`-thread EPYC baseline across all `10` pairs (`A100 2.59–13.52× > Blackwell 2.19–5.44× > L4 1.46–3.02× > T4 0.94–1.53×`). Local cloud host vCPU ratios are shown strictly as a secondary column because throttled cloud vCPUs are `~5.5×` slower per thread than bare-metal EPYC (which would otherwise make `L4`/`T4` appear faster than `Blackwell`).",
         "",
     ]
     (OUT / "TABLE_15_W15_CROSS_HARDWARE.md").write_text("\n".join(md), encoding="utf-8")
