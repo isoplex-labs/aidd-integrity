@@ -1,0 +1,25 @@
+probe_id,principle,name_zh,name_en,exit_finite_recall,ref_free_geom_recall,self_confidence_recall,atlas_probe_recall,atlas_probe_specificity,atlas_probe_mcc,median_latency_ms
+P1-01,P1,化学图、键级与 SDF V2000 价态守恒探针,Chemical graph & V2000 valence conservation,0.0,0.25,0.0,1.0,1.0,1.0,0.01261
+P1-02,P1,大环闭合、伪原子残留与共价 mmCIF 接缝探针,Macrocycle closure & covalent mmCIF seam,0.0,0.25,0.0,1.0,1.0,1.0,0.01379
+P1-03,P1,生理净电荷、电子奇偶与定宽列符号探针,"Formal charge, spin parity & fixed-width sign",0.0,0.0,0.0,1.0,1.0,1.0,0.01733
+P1-04,P1,三维立体构型、V3000 CFG 与二面角手性探针,3D stereochemistry & V3000/amide/axial fidelity,0.0,0.25,0.0,1.0,1.0,1.0,0.01631
+P1-05,P1,PDB/mmCIF 残基编号映射与配体上下文保留探针,Residue/chain indexing & ligand retention,0.0,0.25,0.0,1.0,1.0,1.0,0.01095
+P1-06,P1,跨引擎力场拓扑 CMAP、GAFF2 与元素截断探针,"Force-field CMAP, GAFF2 & element stoichiometry",0.0,0.0,0.0,1.0,1.0,1.0,0.01892
+P1-07,P1,互变异构骨架守恒、规范序逆置换与插入码探针,"Tautomer constitution, argsort rank & iCode fidelity",0.0,0.0,0.0,1.0,1.0,1.0,0.00214
+P2-01,P2,双阶段结构生成—亲和力重采样一致性探针,Two-stage pose-to-affinity stereochemical lock,0.0,0.0,0.0,1.0,1.0,1.0,0.00886
+P2-02,P2,金属/血红素辅因子完整性与配对权重掩码探针,Cofactor completeness & affinity pair-mask,0.0,0.0,0.0,1.0,1.0,1.0,0.00827
+P2-03,P2,有参考立体异构拦截 vs 无参考局部几何盲区探针,Reference-aware stereoisomer & interface check,0.0,0.0,0.0,1.0,1.0,1.0,0.00902
+P2-04,P2,界面 PAE Token 对齐、样本索引与多链归属探针,PAE token alignment & multi-chain binder spec,0.0,0.0,0.0,1.0,1.0,1.0,0.00396
+P2-05,P2,炼金术自由能手性原子映射与混合拓扑二面角探针,Alchemical atom-mapping & hybrid torsion hygiene,0.0,0.0,0.25,1.0,1.0,1.0,0.02566
+P2-06,P2,三维 RMSD/库仑度量维数、旋转不变性与权重掩码探针,RMSD/Coulomb norm invariance & metric weight masking,0.0,0.0,0.0,1.0,1.0,1.0,0.00187
+P3-01,P3,同批排队顺序与 Padding 掩码不变性探针,Batch-order & padding-mask invariance,0.0,0.0,0.0,1.0,1.0,1.0,0.01363
+P3-02,P3,多线程原子归约与虚拟筛选榜单复现性探针,Multi-thread reduction & ranking determinism,0.0,0.0,0.25,1.0,1.0,1.0,0.00961
+P3-03,P3,有状态计算器电荷残留、CUDA 流与参数选择器探针,"Stateful calculator, CUDA stream & CLI selector",0.0,0.0,0.0,1.0,1.0,1.0,0.004
+P3-04,P3,动力学 HMR 初态热冲击、PME 网格与周期占据探针,"MD HMR thermal shock, PME grid & PBC occupancy",0.0,0.0,0.0,1.0,1.0,1.0,0.01908
+P3-05,P3,多构象系综叠合隔离、多窗口去重与循环变量作用域探针,"Multi-model SASA, lambda-window dedup & loop-scope isolation",0.0,0.0,0.0,1.0,1.0,1.0,0.00126
+P4-01,P4,水合总能动态范围上限 (N_crit) 与 FP64 拆分读出探针,Dynamic-range N_crit & FP64-E0 split readout,0.25,0.25,0.25,1.0,1.0,1.0,0.01849
+P4-02,P4,多链低精度量化尾部滑脱与 NVE 能量漂移熔断探针,Low-precision tail collapse & NVE drift breaker,0.0,0.0,0.0,1.0,1.0,1.0,0.01234
+P4-03,P4,编译散射归约、三斜晶胞与 .gro 对角转置探针,Scatter reduction & triclinic/.gro box geometry,0.0,0.25,0.0,1.0,1.0,1.0,0.01364
+P4-04,P4,BAR 极值溢出归零、二分法零迭代与 QCP 机器精度 NaN 探针,"BAR overflow zeroing, bisection zero-exit & QCP residual NaN",0.5,0.5,0.5,1.0,1.0,1.0,0.00225
+B0-01,B0,公开基准同分子矛盾活性标签与 2D/3D 异构核验探针,Benchmark label consistency & 2D/3D isomorphism,0.0,0.0,0.0,1.0,1.0,1.0,0.00625
+B0-02,B0,公开基准预处理受体链倒序与二硫键撕裂探针,Benchmark receptor chain sequence & disulfide integrity,0.0,0.75,0.0,1.0,1.0,1.0,0.00212

@@ -190,11 +190,62 @@ def main(argv: list[str] | None = None) -> int:
                      help="Also clear MDL V2000 explicit zero-valence markers (vvv=15); preserved by default")
     summary = sub.add_parser("atlas-summary", help="Summarize the W1–W11 Atlas catalog")
     summary.add_argument("--root", type=Path, help="Repository containing evidence/atlas_catalog.json")
-    for command in (boundary, mdp, top, sdf, summary):
+    bench = sub.add_parser(
+        "benchmark",
+        help="Run AtlasProbeBench (20 probe families, 160 paired cases across Principles 1–4 & B0)",
+    )
+    bench.add_argument(
+        "--principle",
+        default="all",
+        choices=("all", "P1", "P2", "P3", "P4", "B0"),
+        help="Filter benchmark to a specific principle (default: all)",
+    )
+    bench.add_argument(
+        "--live",
+        action="store_true",
+        help="Also run live canary probes against AIDD tools installed in the current environment",
+    )
+    bench.add_argument("--out", type=Path, default=None, help="Optional JSON output report path")
+    for command in (boundary, mdp, top, sdf, summary, bench):
         command.add_argument("--json", action="store_true", help="Emit machine-readable JSON")
     args = parser.parse_args(argv)
     if args.command == "doctor":
         return cmd_doctor(args.out)
+    if args.command == "benchmark":
+        from .benchmark import run_live_toolchain_probes, run_probe_benchmark
+
+        payload = run_probe_benchmark(principle_filter=args.principle)
+        if args.live:
+            payload["live_environment_probes"] = run_live_toolchain_probes()
+        if args.out is not None:
+            args.out.parent.mkdir(parents=True, exist_ok=True)
+            args.out.write_text(json.dumps(payload, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+        if args.json:
+            print(json.dumps(payload, ensure_ascii=False))
+        else:
+            comp = payload["overall_comparison"]
+            ab = comp["atlas_probe_bench"]
+            ex = comp["exit_and_finite"]
+            rf = comp["ref_free_geometry"]
+            sc = comp["self_confidence"]
+            lat = payload["latency_summary_ms"]
+            print(
+                f"AtlasProbeBench v{payload['schema_version']} :: {payload['n_families']} probe families :: "
+                f"{payload['n_cases_total']} cases ({payload['n_fault_positives']} faults, {payload['n_clean_negatives']} clean controls)"
+            )
+            print(f"  Exit & Finite Check        : Recall={ex['recall']:.1%}  Specificity={ex['specificity']:.1%}  MCC={ex['mcc']:.3f}")
+            print(f"  Ref-Free Local Geometry    : Recall={rf['recall']:.1%}  Specificity={rf['specificity']:.1%}  MCC={rf['mcc']:.3f}")
+            print(f"  Self-Confidence Filter     : Recall={sc['recall']:.1%}  Specificity={sc['specificity']:.1%}  MCC={sc['mcc']:.3f}")
+            print(f"  AtlasProbeBench (Ours)     : Recall={ab['recall']:.1%}  Specificity={ab['specificity']:.1%}  MCC={ab['mcc']:.3f}")
+            print(f"  Latency                    : median={lat['median_per_case_ms']:.4f} ms/case  total={lat['total_suite_ms']:.2f} ms")
+            if args.live and "live_environment_probes" in payload:
+                lv = payload["live_environment_probes"]
+                print(
+                    f"  Live Environment Canaries  : {lv['n_executed']}/{lv['n_total_live_probes']} executed, "
+                    f"{lv['n_live_silent_bugs_caught']} live bugs caught, {lv['n_uncaught']} uncaught"
+                )
+        ab_cm = payload["overall_comparison"]["atlas_probe_bench"]
+        return 0 if (ab_cm["recall"] == 1.0 and ab_cm["specificity"] == 1.0) else 1
     try:
         if args.command == "campaign":
             from .campaign import run_campaign

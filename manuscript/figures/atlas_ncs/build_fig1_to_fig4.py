@@ -25,23 +25,23 @@ def build_fig1(extra_dir: Path | None = None) -> None:
     fig = new_plate(184.0)
 
     # --- Panel a: 5-Layer Toolchain & Cross-Tool Seam Architecture ---
-    panel_tag(fig, 0.018, 0.985, "a", "早期 AI 药物设计五层计算工具链（34 个主流软件与公开基准）及两类静默失效交接缝")
+    panel_tag(fig, 0.018, 0.985, "a", "早期 AI 药物设计五层计算工具链（62 个主流软件、质检裁判与公开基准）及两类静默失效交接缝")
     ax_a = fig.add_axes([0.02, 0.725, 0.96, 0.235])
     ax_a.set_xlim(0, 100)
     ax_a.set_ylim(0, 34)
     ax_a.axis("off")
 
     stages = [
-        (0.6, 14.5, 20.4, 17.5, "1 · 分子对接与表征", "Uni-Dock · AutoDock Vina\nGNINA · RDKit · Meeko\nOpenBabel · Chemprop · ProLIF", "#F4F7FA", "#3B6E9C"),
-        (26.8, 14.5, 20.6, 17.5, "2 · 全原子共折叠与设计", "Boltz-2 · AlphaFold 3 · Chai-1\nProtenix · RoseTTAFold-3\nRFdiffusion3 · BindCraft · LigandMPNN", "#F8F3F8", "#7A4978"),
-        (53.2, 14.5, 20.2, 17.5, "3 · 量子化学与机器学习势", "MACE-OFF23 · MACE-OMOL-0\nAIMNet2 · FairChem UMA\nGPU4PySCF · TorchANI", "#F2F8F6", "#1F6E5F"),
-        (79.2, 14.5, 20.2, 17.5, "4 · 分子动力学与自由能", "GROMACS · OpenMM\nAmberTools · ParmEd\nOpenFF Interchange · OpenFE", "#FBF5EE", "#9A5518"),
+        (0.6, 14.5, 20.4, 17.5, "1 · 分子对接与配体表征", "Uni-Dock · Vina · Smina · GNINA\nRDKit · Meeko · MolScrub · OpenBabel\nChemprop · DeepChem · ProLIF · PLIP", "#F4F7FA", "#3B6E9C"),
+        (26.8, 14.5, 20.6, 17.5, "2 · 全原子共折叠与设计", "Boltz-2 · AlphaFold 3 · Chai-1\nProtenix · RF3 · RFdiffusion3\nProteinMPNN · LigandMPNN · BindCraft", "#F8F3F8", "#7A4978"),
+        (53.2, 14.5, 20.2, 17.5, "3 · 量子化学与机器学习势", "MACE-OFF23/OMOL · AIMNet2\nFairChem UMA · TorchANI · xTB\ntblite · GPU4PySCF · geomeTRIC", "#F2F8F6", "#1F6E5F"),
+        (79.2, 14.5, 20.2, 17.5, "4 · 动力学、采样与自由能", "GROMACS · OpenMM · PLUMED\nAmberTools · ParmEd · ACPYPE\nPDBFixer · Biotite · OpenFE · pymbar", "#FBF5EE", "#9A5518"),
     ]
     for x, y, w, h, title, tools, bg, edge in stages:
         ax_a.add_patch(FancyBboxPatch((x, y), w, h, boxstyle="round,pad=0.25,rounding_size=1.1", facecolor=bg, edgecolor=edge, lw=0.75))
-        ax_a.text(x + w / 2, y + h - 2.6, title, fontsize=6.2, fontweight="semibold", color=edge, ha="center", va="center")
+        ax_a.text(x + w / 2, y + h - 2.6, title, fontsize=6.1, fontweight="semibold", color=edge, ha="center", va="center")
         ax_a.plot([x + 1.3, x + w - 1.3], [y + h - 4.9, y + h - 4.9], color=edge, lw=0.4, alpha=0.45)
-        ax_a.text(x + w / 2, y + 6.2, tools, fontsize=5.35, color=INK, ha="center", va="center", linespacing=1.34)
+        ax_a.text(x + w / 2, y + 6.2, tools, fontsize=5.05, color=INK, ha="center", va="center", linespacing=1.32)
 
     # Seam connectors cleanly centered in the 5.8-unit open corridors
     seams = [
@@ -55,75 +55,76 @@ def build_fig1(extra_dir: Path | None = None) -> None:
 
     # Underlying Layer 5: Compiler, Low-Precision Arithmetic & Public Benchmarks
     ax_a.add_patch(FancyBboxPatch((1.0, 1.4), 98.0, 9.6, boxstyle="round,pad=0.3,rounding_size=1.0", facecolor="#F8FAFC", edgecolor="#64748B", lw=0.7))
-    ax_a.text(2.6, 7.8, "5 · 底层编译内核、低精度浮点与公开评测基准底座：", fontsize=6.1, fontweight="semibold", color=INK, ha="left", va="center")
-    ax_a.text(44.5, 7.8, "PyTorch Inductor · Triton · cuEquivariance  ｜  PoseBusters · LIT-PCBA · CycPeptMPDB-4D · TDC", fontsize=5.7, color=SLATE, ha="left", va="center")
-    ax_a.text(2.6, 3.8, "正面基线：单软件在原生输入与参考精度内 20/20 项对照全部通过（累计学术引用 >15.2 万次，月下载 950 万次）；静默失效集中于跨工具简化文件交接与多线程 / FP32–FP8 加速开关", fontsize=5.5, color=GREEN, fontweight="semibold", ha="left", va="center")
+    ax_a.text(2.4, 7.8, "5 · 编译内核、质检裁判与公开基准底座：", fontsize=6.0, fontweight="semibold", color=INK, ha="left", va="center")
+    ax_a.text(30.8, 7.8, "PyTorch Inductor · Triton · cuEquivariance ｜ PoseBusters · PoseCheck · DockQ v2 · spyrmsd · LIT-PCBA · TDC", fontsize=5.30, color=SLATE, ha="left", va="center")
+    ax_a.text(2.4, 3.8, "正面基线：单软件在原生契约内 77 项正/阴性对照全部通过（累计引用 >25 万次，月下载 >1,500 万次）；307 项静默失效集中于跨工具简化文件交接与多线程 / FP32–FP8 加速开关", fontsize=5.35, color=GREEN, fontweight="semibold", ha="left", va="center")
 
     for xc in (12.0, 37.5, 63.1, 88.2):
         ax_a.annotate("", xy=(xc, 14.3), xytext=(xc, 11.2), arrowprops=dict(arrowstyle="<->,head_width=0.2,head_length=0.28", color="#64748B", lw=0.65, ls="--"))
 
     # --- Panel b: Quantitative 4-Principle Atlas Landscape ---
-    panel_tag(fig, 0.018, 0.702, "b", "按分子流转路径归纳的四条静默失效原则、实测失真幅度与正面设计标杆对照")
-    ax_b = fig.add_axes([0.02, 0.025, 0.96, 0.650])
+    panel_tag(fig, 0.018, 0.702, "b", "按分子流转路径归纳的四条静默失效原则（带宽按 307 项实测分布定量缩放）与正面设计标杆对照")
+    ax_b = fig.add_axes([0.02, 0.022, 0.96, 0.653])
     ax_b.set_xlim(0, 100)
     ax_b.set_ylim(0, 100)
     ax_b.axis("off")
 
     # Column headers
-    ax_b.text(1.0, 97.5, "原则与所处流转环节", fontsize=6.0, fontweight="semibold", color=SLATE, va="center")
-    ax_b.text(24.0, 97.5, "代表性静默失效机制（34 组件实测标本）", fontsize=6.0, fontweight="semibold", color=SLATE, va="center")
-    ax_b.text(53.5, 97.5, "实测失真率 / 破坏幅度", fontsize=6.0, fontweight="semibold", color=SLATE, va="center")
-    ax_b.text(77.8, 97.5, "正面设计标杆与亚毫秒防范接口", fontsize=6.0, fontweight="semibold", color=SLATE, va="center")
-    ax_b.plot([0.5, 99.5], [95.2, 95.2], color=INK, lw=0.75)
+    ax_b.text(1.0, 97.6, "原则与所处流转环节（检出占比）", fontsize=5.9, fontweight="semibold", color=SLATE, va="center")
+    ax_b.text(24.0, 97.6, "代表性静默失效机制（62 组件全栈实测标本）", fontsize=5.9, fontweight="semibold", color=SLATE, va="center")
+    ax_b.text(53.5, 97.6, "实测失真率 / 破坏幅度", fontsize=5.9, fontweight="semibold", color=SLATE, va="center")
+    ax_b.text(77.8, 97.6, "正面设计标杆与亚毫秒防范接口", fontsize=5.9, fontweight="semibold", color=SLATE, va="center")
+    ax_b.plot([0.5, 99.5], [95.4, 95.4], color=INK, lw=0.75)
 
     principles = [
         {
-            "y_top": 94.2, "h": 22.8, "tint": P1_TINT, "accent": P1_ACCENT,
-            "name": "原则一\n跨软件信息无损",
-            "sub": "格式倒手不丢成键、\n净电荷、手性与力场表",
+            "y_top": 94.4, "h": 26.8, "tint": P1_TINT, "accent": P1_ACCENT,
+            "name": "原则一 · 125 项 (40.7%)\n跨软件信息无损",
+            "sub": "格式倒手不丢成键、净电荷、\n手性、残基键与力场修正表",
             "items": [
                 ("OpenBabel .sdf 异常价态列误导 GNINA", 92.9, "44.2% 离群 · 暴露 93%"),
-                ("ParmEd 压扁 ff19SB 13 张 CMAP 力场表", 92.1, "92.1% 失真 · Gly10 翻 119°"),
-                ("无键 .pdb / .pdbqt 拆环丢供体与闭环", 100.0, "100% 丢供体 · 断环 18.9 Å"),
-                ("FairChem UMA 丢电荷 / Chemprop 写法敏感", 66.0, "66% 归零 · 84% 榜单洗牌"),
+                ("ParmEd 压扁 CMAP / ACPYPE 删水分子键", 92.1, "Gly10 翻 119° · 水键归零"),
+                ("无键 .pdb / .pdbqt 拆环 / Biotite 清残基键", 100.0, "100% 丢供体 · 断环 18.9 Å"),
+                ("MolScrub 改写激素骨架 / PDBFixer 翻别异亮氨酸", 100.0, "10/10 激素异构 · 7/7 错手性"),
+                ("FairChem UMA 丢电荷 / Chemprop·DeepChem 乱序", 66.0, "66% 归零 · 48–84% 翻特征"),
             ],
-            "good": "正面标杆：\n• OpenFF Interchange (86/86 零差)\n• Meeko 模板还原 (50/50 完好)\n防范接口 (<0.45 ms/分子)：\n模板交接 + 清价态列 + 验电荷奇偶",
+            "good": "正面标杆 (77 项对照之一)：\n• OpenFF Interchange (86/86 零差)\n• Meeko / Gemmi 58/58 无损往返\n防范接口 (<0.45 ms/分子)：\n模板交接 + 清价态列 + 验电荷奇偶",
         },
         {
-            "y_top": 70.2, "h": 22.8, "tint": P2_TINT, "accent": P2_ACCENT,
-            "name": "原则二\n生成与打分对齐",
-            "sub": "前后模块守住同一构型\n且质检需核对真实结合",
+            "y_top": 66.4, "h": 22.0, "tint": P2_TINT, "accent": P2_ACCENT,
+            "name": "原则二 · 70 项 (22.8%)\n生成与打分对齐",
+            "sub": "前后模块守住同一构型，\n且裁判指标与结合物理对齐",
             "items": [
-                ("PoseBusters 0.7.1 无参考 mol 漏放错手性", 100.0, "21/21 (100%) 绿灯漏放"),
-                ("Boltz-2 亲和力屏蔽金属/血红素直接配对", 100.0, "11/11 零权重 · 虚高 2.97×"),
-                ("Boltz-2 第二步关势引导重采样翻回镜像", 60.0, "60% 翻回 · 药效序跌至 42%"),
-                ("全局 ipTM 放过假诱饵 / 耐药突变药效倒挂", 60.0, "60% 误放 · BTK 颠倒 21×"),
+                ("PoseBusters 0.7.1 无参考漏放错手性 & 旋转变号", 100.0, "100% 漏镜像 · 34/50 随旋转变"),
+                ("Boltz-2 亲和力屏蔽金属/血红素且重采样翻回镜像", 100.0, "11/11 零权重 · 60% 翻回镜像"),
+                ("PoseCheck 低估 RMSD √3 倍 / DockQ v2 飞离仍及格", 100.0, "3.41→1.97 Å 假过 · 707 Å 及格"),
+                ("全局 ipTM 放过假诱饵 / 临床耐药突变药效倒挂", 60.0, "60% 误放 · BTK 颠倒 21×"),
             ],
             "good": "正面标杆：\n• Boltz-2 第一步势引导 (0/120 翻转)\n• PoseBusters 有参考 redock (100%)\n防范接口 (<0.18 ms/分子)：\n锁第一步构型 + 核对 SMILES + ipSAE",
         },
         {
-            "y_top": 46.2, "h": 22.8, "tint": P3_TINT, "accent": P3_ACCENT,
-            "name": "原则三\n并行与初态独立",
-            "sub": "多线程与启动不混入\n顺序洗牌、残渣与热冲击",
+            "y_top": 43.2, "h": 20.4, "tint": P3_TINT, "accent": P3_ACCENT,
+            "name": "原则三 · 55 项 (17.9%)\n并行与初态独立",
+            "sub": "多线程与启动不混入顺序\n洗牌、残渣、串帧与热冲击",
             "items": [
-                ("Uni-Dock 默认 6 线程抢队列致前 25 洗牌", 95.0, "95% 漂移 · 暴露 100%"),
-                ("Boltz-2 / RF3 同批次共用随机流跳偏", 96.7, "29/30 偏移 · 索磷布韦 10.4 Å"),
-                ("GROMACS 内置 HMR 先赋速后乘质量飙高温", 100.0, "12/12 飙 618 K · 裂为 4 网格"),
-                ("parmchk2 -s gaff2 栈碰撞 / 电荷残留", 24.6, "24.6% (精确 1/4) 退 GAFF1"),
+                ("Uni-Dock 默认 6 线程抢队列致 8 靶标前 25 洗牌", 95.0, "95% 漂移 · 暴露 100%"),
+                ("Boltz-2 / RF3 批次跳偏 / ProteinMPNN 变量串链", 96.7, "索磷布韦 10.4 Å · 42.5% 篡改"),
+                ("GROMACS 内置 HMR 飙高温 / BioPython 多模串树", 100.0, "12/12 飙 618 K · SASA 跌 98%"),
+                ("parmchk2 栈碰撞退 GAFF1 / alchemlyb 删 4/5 窗口", 80.0, "1/4 退旧力场 · 删 80% 窗口"),
             ],
-            "good": "正面标杆：\n• AutoDock Vina (180/180 跨核一致)\n• GNINA 重打分 (2,560/2,560 复现)\n防范接口 (<0.02 ms/分子)：\n分子哈希设种 + OMP=1 配 4×MPS",
+            "good": "正面标杆：\n• AutoDock Vina / Smina 跨核一致\n• GNINA 重打分 (2,560/2,560 复现)\n防范接口 (<0.02 ms/分子)：\n分子哈希设种 + OMP=1 配 4×MPS",
         },
         {
-            "y_top": 22.2, "h": 21.8, "tint": P4_TINT, "accent": P4_ACCENT,
-            "name": "原则四\n数值精度够分辨",
-            "sub": "低精度与分块求和不抹掉\n大底数上的微小能量差",
+            "y_top": 21.6, "h": 20.0, "tint": P4_TINT, "accent": P4_ACCENT,
+            "name": "原则四 · 53 项 (17.3%)\n数值精度够分辨",
+            "sub": "低精度、分块求和与统计\n估计不吞没微小能量差",
             "items": [
-                ("MACE 水合大底数吃光 FP32 成 1.44 台阶", 81.2, "39/48 超标 · 480 步卡台阶"),
-                ("内层 BF16 在安全原子上限内累积越界", 100.0, "48/48 越界 (36.5% 假安全)"),
-                ("PyTorch 2.11 单槽求和漏掩码 (力误差为 0)", 65.0, "8–13/20 非抵消 · 跨卡块异"),
+                ("MACE / TorchANI 2 水合大底数吃光 FP32 成台阶", 81.2, "1.44–4.90 台阶 · 力归零"),
+                ("内层 BF16 累积越界 / pymbar·alchemlyb 假收敛", 100.0, "48/48 越界 · 阶跃报 R_c=0"),
+                ("PyTorch 2.8–2.11 单槽散射漏掩码 (力误差为 0)", 65.0, "8–13/20 非抵消 · 跨卡块异"),
                 ("多链 FP8 中位数掩盖滑脱且跨显卡翻榜", 66.7, "9–10/15 翻榜 · 滑脱 64.3 Å"),
             ],
-            "good": "正面标杆：\n• AIMNet2 末端 FP64 累加 (0 超标)\n• OpenMM 混合精度 (降漂移 126×)\n防范接口与禁区：\nFP64 拆分读出；多链 FP8 需锚定",
+            "good": "正面标杆：\n• AIMNet2 末端 FP64 累加 (0 超标)\n• PLUMED 56/56 CV · OpenMM mixed\n防范接口与禁区：\nFP64 拆分读出；多链 FP8 需锚定",
         },
     ]
 

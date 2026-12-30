@@ -608,6 +608,24 @@ EXPLICIT_NC_PRINCIPLE = {
     "ISS-04": "P4", "ISS-05": "P1", "ISS-06": "P3", "ISS-07": "P2", "ISS-08": "P2",
     "ISS-09": "P1", "ISS-10": "P4", "ISS-11": "P2", "ISS-12": "P2", "ISS-13": "P1",
     "INST-06": "P2", "INST-07": "P3", "INST-08": "P4", "INST-09": "P1",
+    # Round 4 Ecosystem Expansion explicit overrides (NC-229..NC-279, strictly deduplicated)
+    "NC-229": "P1", "NC-230": "P1", "NC-231": "P1",
+    "NC-232": "P1", "NC-233": "P2",
+    "NC-234": "P1", "NC-235": "P1",
+    "NC-236": "P2", "NC-237": "P2", "NC-238": "P2",
+    "NC-239": "P2", "NC-240": "P1", "NC-241": "P1", "NC-242": "P2", "NC-243": "P1",
+    "NC-244": "P1", "NC-245": "P1",
+    "NC-246": "P1", "NC-247": "P1", "NC-248": "P1",
+    "NC-249": "P2", "NC-250": "P4", "NC-251": "P2", "NC-252": "P1",
+    "NC-253": "P4", "NC-254": "P2",
+    "NC-255": "P3", "NC-256": "P1", "NC-257": "P2", "NC-258": "P3",
+    "NC-259": "P1", "NC-260": "P1", "NC-261": "P1", "NC-262": "P2",
+    "NC-263": "P1", "NC-264": "P2", "NC-265": "P2", "NC-266": "B0",
+    "NC-267": "P2", "NC-268": "P2", "NC-269": "P1", "NC-270": "P3",
+    "NC-271": "P4", "NC-272": "P1", "NC-273": "P4",
+    "NC-274": "P1", "NC-275": "P4", "NC-276": "P3",
+    "NC-277": "P4",
+    "NC-278": "P2", "NC-279": "P3",
 }
 
 STAGE_MAP_BY_TOOL = {
@@ -678,6 +696,15 @@ STAGE_MAP_BY_TOOL = {
     "PDB2PQR": "蛋白/配体质子化与 PQR 静电参数化",
     "PDB2PQR & PROPKA": "蛋白/配体质子化与 pKa 串联预处理",
     "ACPYPE": "Amber 至 GROMACS 拓扑转换",
+    "PoseCheck": "三维生成构象几何与应变能质检",
+    "ODDT": "分子对接相互作用描述符与重打分",
+    "ProDy": "蛋白质动力学叠合与接触网络分析",
+    "ProteinMPNN": "蛋白骨架序列逆折叠与多聚体设计",
+    "MolScrub": "配体互变异构、质子化与三维构象准备",
+    "DeepChem": "分子图特征化、拆分与活性筛选评测",
+    "Smina": "分子对接打分函数与局部能量最小化",
+    "TorchANI": "全电子神经网络势函数与电荷预测",
+    "tblite (GFN2-xTB)": "紧束缚半经验量子化学与周期性接口",
 }
 
 MECH_TAG_ZH = {
@@ -945,7 +972,9 @@ def compile_registry() -> dict:
 
 
 def _md_esc(text: str) -> str:
-    return text.replace("|", "\\|").replace("\n", " ")
+    s = text.replace("|", "\\|").replace("\n", " ")
+    s = re.sub(r"(\[[A-Za-z0-9@+\-:;,*]+\])\(", r"\1\\(", s)
+    return s
 
 
 def _md_esc_prose(text: str) -> str:

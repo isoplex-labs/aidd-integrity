@@ -38,10 +38,24 @@ def test_supplementary_registry_in_sync_and_evidence_paths_exist():
     hist = [r for r in records if r["category"] == "historical_or_open_issue"]
     sec = [r for r in records if r["category"] == "secondary_boundary"]
 
-    assert summary["active_verified_total"] == len(active) >= 160
-    assert summary["historical_or_open_issue_controls"] == len(hist) >= 8
+    assert summary["active_verified_total"] == len(active) >= 307
+    assert summary["historical_or_open_issue_controls"] == len(hist) >= 22
     assert summary["secondary_boundary_total"] == len(sec) >= 3
-    assert summary["positive_and_negative_controls_s2_total"] == len(controls) >= 55
+    assert summary["positive_and_negative_controls_s2_total"] == len(controls) >= 77
+
+    ncs_out = ROOT / "manuscript" / "figures" / "atlas_ncs" / "out"
+    for stem in (
+        "fig1_atlas_overview",
+        "fig2_principle1_lossless",
+        "fig3_principle2_alignment",
+        "fig4_principle3_determinism",
+        "fig5_principle4_precision",
+        "fig6_ecosystem_impact",
+        "fig7_prevention_and_funnel",
+        "fig8_probebench_and_ablation",
+    ):
+        assert (ncs_out / f"{stem}.pdf").is_file(), f"Missing NCS vector figure: {stem}.pdf"
+        assert (ncs_out / f"{stem}.png").is_file(), f"Missing NCS 600-DPI figure: {stem}.png"
 
     valid_principles = {"P1", "P2", "P3", "P4", "B0"}
     seen_ids: set[str] = set()

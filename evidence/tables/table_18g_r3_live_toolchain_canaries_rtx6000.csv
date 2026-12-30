@@ -1,0 +1,21 @@
+live_probe_id,principle,tool,version,status,upstream_silent_bug_active,guard_intercepted,observed_metric
+LIVE-P1-RDKIT-PDB-CHG-SIGN,P1,RDKit,2026.09.3,VULNERABLE_CAUGHT,True,True,"expected_q=-1, rdkit_parsed_q=1"
+LIVE-P1-RDKIT-MULTIMODEL-ALTLOC,P1,RDKit,2026.09.3,VULNERABLE_CAUGHT,True,True,MODEL2_CA_shift_A=16.353
+LIVE-P1-RDKIT-MMFF94-SULFONIUM,P1,RDKit MMFF94,2026.09.3,VULNERABLE_CAUGHT,True,True,"formal_q=+1, mmff94_sum_q=0.0000"
+LIVE-P1-OPENBABEL-V3000-STEREO,P1,OpenBabel,Open Babel 3.1.0 -- Nov 30 2023 -- 20:44:30,CLEAN_UPSTREAM,False,True,invalid_v3000_cfg=[]
+LIVE-P1-OPENBABEL-V2000-VALENCE,P1,OpenBabel,Open Babel 3.1.0 -- Nov 30 2023 -- 20:44:30,VULNERABLE_CAUGHT,True,True,n_valence_overrides=4
+LIVE-P2-POSEBUSTERS-MIRROR,P2,PoseBusters (mol mode),0.7.1,VULNERABLE_CAUGHT,True,True,"posebusters_mol_pass=True, signed_vol_ref=-1.413, mirror=+1.413"
+LIVE-P1-ASE-GRO-ELEMENT-TRANSMUTE,P1,ASE,3.30.0,VULNERABLE_CAUGHT,True,True,"expected=['C', 'Cl'], ase_parsed=['C', 'C']"
+LIVE-P1-MDTRAJ-GAFF2-LANTHANIDE,P1,MDTraj,1.11.2,CLEAN_UPSTREAM,False,True,"expected=['C', 'H'], mdtraj_parsed=['C', 'H']"
+LIVE-P4-BIOTITE-UNREDUCED-TRICLINIC-MIC,P4,Biotite,2.0.0,CLEAN_UPSTREAM,False,True,"true_mic_A=0.2828, biotite_mic_A=0.2828"
+LIVE-P1-OPENFF-VALENCE-ISOMER-COLLAPSE,P1,OpenFF Toolkit,,SKIPPED,,,No module named 'openff'
+LIVE-P1-DIMORPHITE-UREA-SEMICARBAZONE,P1,Dimorphite-DL,2.1.0,VULNERABLE_CAUGHT,True,True,"expected_ph74_q=0, dimorphite_top1_q=-1"
+LIVE-P3-BIOPYTHON-MULTIMODEL-SASA,P3,Biopython Bio.PDB,1.89,VULNERABLE_CAUGHT,True,True,"model0_true_sasa=120.76 A^2, struct_sasa=30.19 A^2"
+LIVE-P1-BIOTITE-GRO-ELEMENT-TRANSMUTE,P1,Biotite,2.0.0,VULNERABLE_CAUGHT,True,True,"expected=['C', 'CL', 'NA'], biotite_gro_parsed=['C', 'C', 'N']"
+LIVE-P2-SPYRMSD-WRAPPER-TOPOLOGY-HIJACK,P2,spyrmsd,0.9.0,VULNERABLE_CAUGHT,True,True,"true_symm_rmsd=0.0000 A, rmsdwrapper_cache_false=2.0461 A"
+LIVE-P2-DEEPCHEM-BEDROC-ONEHOT-ZIP,P2,DeepChem,2.5.0,VULNERABLE_CAUGHT,True,True,"perfect_ranker_true_bedroc=1.0000, deepchem_bedroc=0.4637"
+LIVE-P4-PYMBAR-BAR-INF-ZEROING,P4,pymbar,4.0.3,VULNERABLE_CAUGHT,True,True,"true_df~+4.0 kT, pymbar_with_1_inf_frame=0.000+/-0.000 kT"
+LIVE-P3-ALCHEMLYB-DECORRELATE-WINDOW-WIPEOUT,P3,alchemlyb,2.5.0,VULNERABLE_CAUGHT,True,True,"lambda_windows_in=3, after_decorrelate_u_nk=1"
+LIVE-P1-PROPKA-COL77-ELEMENT-IGNORE,P1,PROPKA,3.5.1,VULNERABLE_CAUGHT,True,True,"cols77_78='N' (atom 'NA1 '), propka_element='Na', clean_pdb_audit_passed=True"
+LIVE-P4-FP32-SOLVATED-STAIRCASE,P4,IEEE-754 FP32 MLIP Total-Energy Accumulator,NumPy 2.6.0,VULNERABLE_CAUGHT,True,True,"true_dE=-0.01845 kcal/mol, fp32_dE=+0.00000 kcal/mol, fp64_split_dE=-0.01845 kcal/mol"
+LIVE-P4-PYTORCH-INDUCTOR-SCATTER,P4,PyTorch Inductor,2.8.0+cu128,VULNERABLE_CAUGHT,True,True,Raw torch.compile silently corrupted non-block-aligned sums while keeping exact gradients; 2-slot guard eliminated all corruption.

@@ -33,11 +33,13 @@
    - [`W4_md_fep_dataset_hygiene.md`](W4_md_fep_dataset_hygiene.md) & [`W10_ff_conversion_openfe_datasets.md`](W10_ff_conversion_openfe_datasets.md)：`OpenFE` 凝血酶倒序肽键、`LIT-PCBA` 92 处同分子矛盾标签、`CycPeptMPDB-4D` 100 处位置异构错接与 `TDC` 阴性对照
    - [`W12_linked_end_to_end_campaign.md`](W12_linked_end_to_end_campaign.md)：同队列 `120` 个 `PKM2` 湿实验分子五步串联筛选与能耗实测
    - [`W14_atlas_sdk_and_cli.md`](W14_atlas_sdk_and_cli.md)：`aidd-integrity` 跨接口预检工具包说明
+   - [`W18_round4_ecosystem_expansion_and_probebench.md`](W18_round4_ecosystem_expansion_and_probebench.md)：第四轮工具链生态扩充、`AtlasProbeBench` 24 族通用诊断基准与 `RTX PRO 6000 Blackwell` 多药物修复消融实证
 
 ---
 
-## 二、持续扩充的底层源码与原生内核级取证池（`NC-01` – `NC-228`）
+## 二、持续扩充的底层源码与原生内核级取证池（`NC-01` – `NC-279`）
 
 - [`NATIVE_CORE_SILENT_FAILURE_CANDIDATES.md`](NATIVE_CORE_SILENT_FAILURE_CANDIDATES.md)：第一轮 31 项 C / C++ / Fortran / Cython 原生内核活体复现静默失效（`NC-01`–`NC-31` + `SEC-01`–`03`）与 16 项清白阴性对照。
 - [`NATIVE_CORE_ROUND2_CANDIDATES.md`](NATIVE_CORE_ROUND2_CANDIDATES.md)：第二轮 101 项全栈最新 `HEAD` 未修复源码级活体复现静默失效（`NC-32`–`NC-132`）与新增 19 项阴性对照（累计 `35` 项）。
 - [`NATIVE_CORE_ROUND3_CANDIDATES.md`](NATIVE_CORE_ROUND3_CANDIDATES.md)：第三轮 96 项权威质检裁判、结构预处理、增强采样/半经验量化与前沿管线最新 `HEAD` 未修复活体复现静默失效（`NC-133`–`NC-228`，另单列 `ISS-04`–`13` 与 `INST-06`–`09`）与新增 10 项阴性对照（含 `Dimorphite-DL 2.1.0` 全库零静默失效，累计 `45` 项）。
+- [`W18_round4_ecosystem_expansion_and_probebench.md`](W18_round4_ecosystem_expansion_and_probebench.md)：第四轮严格去重后的 51 项新增对接、构象评测、蛋白逆折叠、配体标准化、分子机器学习与神经势活体静默失效（`NC-229`–`NC-279`）与新增 12 项清白阴性对照（累计 `57` 项源码级对照 + `20` 项跨栈正面标杆 = `77` 项）。

@@ -1,0 +1,4 @@
+hardware_gpu,openmm_version,precision,n_atoms,sim_time_ps,drift_slope_kj_mol_ns,abs_drift_per_atom_kj_mol_ns,peak_to_peak_excursion_kj_mol,throughput_ns_per_day,nve_contract_passed
+NVIDIA RTX PRO 6000 Blackwell Workstation Edition,8.4,single,4511,20.0,560.2703,0.124201,11.3967,876.67,False
+NVIDIA RTX PRO 6000 Blackwell Workstation Edition,8.4,mixed,4511,20.0,-19.454,0.004313,2.0502,877.59,False
+NVIDIA RTX PRO 6000 Blackwell Workstation Edition,8.4,double,4511,20.0,-17.408,0.003859,2.245,79.78,False
