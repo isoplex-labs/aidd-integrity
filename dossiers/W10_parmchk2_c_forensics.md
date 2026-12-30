@@ -71,12 +71,14 @@ if (strcmp(argv[i], "-s") == 0) {
 
 ## 4. 上游修复状态与开源生态实查影响面（克制界定）
 
-- **上游状态**：扫描官方 `ambermd.org/bugfixes/AmberTools/`（`24.0/update.1–10`、`25.0/update.1–4`、`26.0/update.1–5`）、`conda-forge/ambertools-feedstock`（至 `#197`）与 `Amber-MD/AmberClassic`（`c75b36bfdb`），**均未修复且未见公开根因报告**（仅邮件列表存在经验性的 `-s 2` 建议）。
+- **上游状态与社区历史**：扫描官方 `ambermd.org/bugfixes/AmberTools/`（`24.0/update.1–10`、`25.0/update.1–4`、`26.0/update.1–5`）、`conda-forge/ambertools-feedstock`（至 `#197`）与 `Amber-MD/AmberClassic`（`bb75e833`），**均未修复且未见公开源码/ABI 根因报告**。AMBER 邮件列表档案中早在 [2016-08-04](http://archive.ambermd.org/201608/0088.html) 曾口头建议改用 `-s 2`，并于 [2023-07-06](http://archive.ambermd.org/202307/0035.html) 记录过 *"-s gaff2 occasionally grabs the original gaff parameters by mistake"* 的间歇现象，但十年来既未查明 `lowerstr` 漏 `\0` + `xsavec`/`xmm4` ASLR 25.00% 根因，也未修补代码或移除手册中的 `2 or gaff2` 声明，更未发现 `-p` 触发的 `gaff_set == 0` 次生缺陷。
 - **物理影响量级（W10 实测）**：在 74 个可区分 FDA 药物上，`582/2,368`（`24.58%`）静默退回 GAFF1；`55/74` 绝对能差超 `1 kcal/mol`（泼尼松 `-45.46 kcal/mol`、西罗莫司 `-50.14 kcal/mol`、索磷布韦最大原子力差 `1,941.56 kJ·mol⁻¹·nm⁻¹`）；`69/1,200` 对构象排序翻转，10 个代表药物中 `3` 个全局最低能构象改变。
-- **生态命中边界（按上游源码实核）**：
-  - **未踩 Bug 1（传数字 `-s`）**：`ACPYPE`（`src/acpype/topol.py:L1114` 传 `-s 2`）、`BioSimSpace`（`src/BioSimSpace/Parameters/_Protocol/_amber.py:L1170` 传 `-s %d`）、`BAT.py`（`BAT/lib/build.py:L189` 传 `-s 2`）。
-  - **命中 Bug 1（`-s gaff2` 文本标志）**：直接调用 CLI 的科研/生产脚本、教学文档、AI 生成 MD 准备流水线及透传字符串标志的封装（如 `choderalab/openmoltools` `amber.py:L378` `-s %s`；GitHub 公开代码检索 `"parmchk2" "-s gaff2"` 共 `142` 处）。
-  - **命中 Bug 2（`-p` 触发 `gaff_set == 0`）**：`openmm/openmmforcefields`（`GAFFTemplateGenerator`, `template_generators.py:L788–789`: `parmchk2 -i out.mol2 -f mol2 -p gaff.dat -o out.frcmod -s {self._gaff_major_version} -a Y`）及 GitHub 上 `554` 处同时使用 `parmchk2`、`-s 2` 与 `-p` 的公开代码。Bug 2 仅在分子触发 `empbond()`/`empangle()` 经验参数外推时生效，其跨药物量化偏差待后续专项消融核定。
+- **生态命中边界（按上游源码与活体复现核实）**：
+  - **未踩 Bug 1（传数字 `-s`）**：`ACPYPE`（`src/acpype/topol.py:L1114` 传 `-s 2`）、`BioSimSpace`（`src/BioSimSpace/Parameters/_Protocol/_amber.py:L1170` 传 `-s %d`）、`BAT.py`（`BAT/lib/build.py:L189` 传 `-s 2`）、Rutgers York Group Workshop、AMBER Tutorial 38、CP2K 官方文档。
+  - **命中 Bug 1（`-s gaff2` 文本标志）**：直接调用 CLI 的科研/生产脚本、高校/超算教学工作坊（如 BioExcel/爱丁堡 EPCC CP2K 教程、格拉茨大学 QM/MM 教程、香川大学 MD 教程、*JCIM* 2021 `making-it-rain` Colab 教程等）、部分顶级课题组公开力场评测脚本（`MobleyLab/off-ffcompare`、`MobleyLab/SMIRNOFF_paper_code`、`rinikerlab/macrocycle-ff-validation`、`ibmm-unibe-ch/SMILES_or_SELFIES` 等，注：触发率依赖具体 OS/glibc/ASLR，不据此断言历史论文结论失效），以及 GitHub 公开代码检索 `"parmchk2" "-s gaff2"` 的 `142` 处。
+  - **命中 Bug 2（`-p` 触发 `gaff_set == 0` — 已活体实测量化）**：`openmm/openmmforcefields 0.15.1`（`GAFFTemplateGenerator`, `template_generators.py:L843`: `parmchk2 -i out.mol2 -f mol2 -p gaff.dat -o out.frcmod -s {self._gaff_major_version} -a Y`）及 GitHub 上 `554` 处同时使用 `parmchk2`、`-s 2` 与 `-p` 的公开代码。对 172 个真实 FDA/临床药物态在 AT 24.8、AT 26.0.0 与活体 `GAFFTemplateGenerator` 上全量筛查确认：
+    - **`gaff-2.2.20.dat`（最新）**：命中 `5/92`（`5.4%`）扩展药物——**西他沙星（Sitafloxacin）** `f -cy-h1` 角力常数由真 GAFF2 `59.610` 跌至 GAFF1 `50.899 kcal/mol/rad²`（**`-14.61%`**，`300 K` MD 20 帧 `max|ΔE| = 0.1511 kcal/mol`、`max‖ΔF‖ = 119.97 kJ/mol/nm`）；另命中巴瑞替尼（Baricitinib `+0.96%`）、西美瑞韦（Simeprevir）、格佐匹韦（Grazoprevir）、Ceralasertib。
+    - **`gaff-2.11.dat`**：命中 `8/172`（`4.7%`）——**W10 法莫替丁（Famotidine `+2`）** `n8-s6-nu` 角力常数由 `115.906` 骤降至 `69.976 kcal/mol/rad²`（**`-39.63%`**），OpenMM Reference FP64 单点 **`ΔE = -3.0011 kcal/mol`**、**`max‖ΔF‖ = 942.61 kJ/mol/nm`**（`300 K` MD `max|ΔE| = 1.0055 kcal/mol`、`max‖ΔF‖ = 539.26 kJ/mol/nm`）；另命中马昔腾坦（Macitentan `-39.63%`）、安赛蜜（Acesulfame `-11.87%`）、丝裂霉素 C（Mitomycin C `+0.96%`）。
 
 ---
 
