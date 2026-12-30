@@ -36,7 +36,8 @@
 
 ---
 
-## 二、持续扩充的底层源码与原生内核级取证池（`NC-01` – `NC-132`）
+## 二、持续扩充的底层源码与原生内核级取证池（`NC-01` – `NC-228`）
 
 - [`NATIVE_CORE_SILENT_FAILURE_CANDIDATES.md`](NATIVE_CORE_SILENT_FAILURE_CANDIDATES.md)：第一轮 31 项 C / C++ / Fortran / Cython 原生内核活体复现静默失效（`NC-01`–`NC-31` + `SEC-01`–`03`）与 16 项清白阴性对照。
 - [`NATIVE_CORE_ROUND2_CANDIDATES.md`](NATIVE_CORE_ROUND2_CANDIDATES.md)：第二轮 101 项全栈最新 `HEAD` 未修复源码级活体复现静默失效（`NC-32`–`NC-132`）与新增 19 项阴性对照（累计 `35` 项）。
+- [`NATIVE_CORE_ROUND3_CANDIDATES.md`](NATIVE_CORE_ROUND3_CANDIDATES.md)：第三轮 96 项权威质检裁判、结构预处理、增强采样/半经验量化与前沿管线最新 `HEAD` 未修复活体复现静默失效（`NC-133`–`NC-228`，另单列 `ISS-04`–`13` 与 `INST-06`–`09`）与新增 10 项阴性对照（含 `Dimorphite-DL 2.1.0` 全库零静默失效，累计 `45` 项）。

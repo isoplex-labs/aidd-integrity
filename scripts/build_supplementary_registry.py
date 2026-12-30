@@ -23,6 +23,7 @@ import argparse
 import csv
 import hashlib
 import json
+import re
 import sys
 from collections import Counter
 from pathlib import Path
@@ -575,6 +576,38 @@ EXPLICIT_NC_PRINCIPLE = {
     "NC-127": "P2", "NC-128": "P4", "NC-129": "P3", "NC-130": "P1", "NC-131": "P3", "NC-132": "P2",
     "INST-01": "P1", "INST-02": "P3", "INST-03": "P1", "INST-04": "P1", "INST-05": "P3",
     "ISS-01": "P1", "ISS-02": "P4", "ISS-03": "P1",
+    # Round 3 explicit overrides (NC-133..NC-228, ISS-04..ISS-13, INST-06..INST-09)
+    # Prep & Core Structure Libraries (NC-133..NC-164)
+    "NC-133": "P1", "NC-134": "P3", "NC-135": "P1", "NC-136": "P1", "NC-137": "P1", "NC-138": "P1",
+    "NC-139": "P4", "NC-140": "P4", "NC-141": "P4", "NC-142": "P4", "NC-143": "P4", "NC-144": "P4",
+    "NC-145": "P4", "NC-146": "P1", "NC-147": "P1",
+    "NC-148": "P1", "NC-149": "P1", "NC-150": "P4", "NC-151": "P1", "NC-152": "P3", "NC-153": "P1",
+    "NC-154": "P1", "NC-155": "P1", "NC-156": "P3", "NC-157": "P1",
+    "NC-158": "P1", "NC-159": "P1", "NC-160": "P2", "NC-161": "P4", "NC-162": "P1", "NC-163": "P1",
+    "NC-164": "P3",
+    # Referees & Free-Energy Estimators (NC-165..NC-179)
+    "NC-165": "P2", "NC-166": "P2", "NC-167": "P2", "NC-168": "P3", "NC-169": "P2", "NC-170": "P3",
+    "NC-171": "P3", "NC-172": "P4", "NC-173": "P2", "NC-174": "P3", "NC-175": "P4", "NC-176": "P3",
+    "NC-177": "P1", "NC-178": "P3", "NC-179": "P3",
+    # Enhanced Sampling & Semi-Empirical QM (NC-180..NC-196)
+    "NC-180": "P4", "NC-181": "P4", "NC-182": "P4", "NC-183": "P4", "NC-184": "P4", "NC-185": "P4",
+    "NC-186": "P4",
+    "NC-187": "P3", "NC-188": "P4", "NC-189": "P2", "NC-190": "P3", "NC-191": "P4", "NC-192": "P4",
+    "NC-193": "P3", "NC-194": "P3", "NC-195": "P2", "NC-196": "P1",
+    # pKa / QM Opt / Neural Charges / 2025-2026 Flagships (NC-197..NC-228)
+    "NC-197": "P3", "NC-198": "P1", "NC-199": "P1", "NC-200": "P1", "NC-201": "P1",
+    "NC-202": "P1", "NC-203": "P4", "NC-204": "P4", "NC-205": "P1",
+    "NC-206": "P1", "NC-207": "P1",
+    "NC-208": "P4", "NC-209": "P1", "NC-210": "P1", "NC-211": "P1",
+    "NC-212": "P2", "NC-213": "P2",
+    "NC-214": "P2", "NC-215": "P2", "NC-216": "P1", "NC-217": "P2", "NC-218": "P2", "NC-219": "P2",
+    "NC-220": "P2",
+    "NC-221": "P1", "NC-222": "P2", "NC-223": "P1", "NC-224": "P1",
+    "NC-225": "P1", "NC-226": "P1", "NC-227": "P1", "NC-228": "P1",
+    # Round 3 Open Upstream Issues & Installed-Fixed Controls
+    "ISS-04": "P4", "ISS-05": "P1", "ISS-06": "P3", "ISS-07": "P2", "ISS-08": "P2",
+    "ISS-09": "P1", "ISS-10": "P4", "ISS-11": "P2", "ISS-12": "P2", "ISS-13": "P1",
+    "INST-06": "P2", "INST-07": "P3", "INST-08": "P4", "INST-09": "P1",
 }
 
 STAGE_MAP_BY_TOOL = {
@@ -621,6 +654,30 @@ STAGE_MAP_BY_TOOL = {
     "MDAnalysis": "动力学拓扑与轨迹解析",
     "MDTraj & MDAnalysis": "XTC 压缩轨迹底层读写",
     "MDAnalysis & Biotite": "三斜晶胞最小镜像距离计算",
+    "PDBFixer": "蛋白结构修复与突变建模",
+    "FreeSASA": "溶剂可及表面积计算",
+    "BioPython": "生物大分子结构解析与 SASA",
+    "Biotite": "蛋白结构解析与成键分析",
+    "Biotraj": "压缩轨迹底层读写与定位",
+    "alchemlyb": "自由能微扰收敛诊断与估计器",
+    "PoseBusters": "构象化学与几何合理性质检",
+    "DockQ v2": "蛋白–配体与多聚体复合物评分",
+    "pymbar": "多态自由能 MBAR 统计估计器",
+    "spyrmsd": "对称感知配体构象 RMSD 评测",
+    "PLUMED": "增强采样集合变量与偏置势",
+    "xTB": "半经验量子化学与溶剂化计算",
+    "mctc-lib (xTB)": "量子化学坐标与结构文件读写",
+    "OpenFF NAGL": "图神经网络小分子局部电荷预测",
+    "OpenFF Interchange": "跨引擎分子力场拓扑与虚拟位点转换",
+    "geomeTRIC": "内坐标几何优化与热力学频率",
+    "AlphaFold 3": "全原子共折叠模板对齐与 MSA 配对",
+    "AtomWorks": "全原子结构数据管线与特征工程",
+    "BindCraft": "从头蛋白结合体设计与自动筛选",
+    "PLIP": "蛋白–配体非共价相互作用解析",
+    "PROPKA": "蛋白残基表观 pKa 预测",
+    "PDB2PQR": "蛋白/配体质子化与 PQR 静电参数化",
+    "PDB2PQR & PROPKA": "蛋白/配体质子化与 pKa 串联预处理",
+    "ACPYPE": "Amber 至 GROMACS 拓扑转换",
 }
 
 MECH_TAG_ZH = {
@@ -658,6 +715,10 @@ def infer_stage_zh(tool: str, domain_layer: str = "") -> str:
         "L_md_fep": "分子动力学与自由能微扰",
         "L_mlip_ase": "机器学习势与原子模拟",
         "L_md_analysis": "动力学轨迹与结构分析",
+        "L_prep_struct": "蛋白结构预处理与底层解析",
+        "L_referees_stats": "质检裁判与自由能统计估计",
+        "L_plumed_xtb": "增强采样与半经验量子化学",
+        "L_pka_opt_design": "质子化、几何优化与前沿共折叠管线",
     }
     return dl_map.get(domain_layer, "早期药物设计工具链")
 
@@ -887,6 +948,10 @@ def _md_esc(text: str) -> str:
     return text.replace("|", "\\|").replace("\n", " ")
 
 
+def _md_esc_prose(text: str) -> str:
+    return re.sub(r"(?<!`)(\$[A-Za-z_][A-Za-z0-9_]*)(?!`)", r"`\1`", _md_esc(text))
+
+
 def render_markdown(db: dict) -> str:
     s = db["summary"]
     lines = [
@@ -936,9 +1001,9 @@ def render_markdown(db: dict) -> str:
             track_short = "跨工具主干" if r["track"] != "native_source_forensics" else ("边界核查" if r["category"] == "secondary_boundary" else "源码深挖")
             lines.append(
                 f"| `{r['atlas_id']}` | `{r['origin_id']}` | {track_short} | `{r['severity']}` | "
-                f"**{_md_esc(r['tool'])}**<br>`{_md_esc(r['tested_version'])}` | {_md_esc(r['stage_zh'])} | "
-                f"`{_md_esc(r['location'])}` | {_md_esc(r['mechanism_summary'])} | "
-                f"{_md_esc(r['quantitative_impact'])} | {_md_esc(r['upstream_status_zh'])} | {_md_esc(r['guard_or_fix'])} |"
+                f"**{_md_esc_prose(r['tool'])}**<br>`{_md_esc(r['tested_version'])}` | {_md_esc_prose(r['stage_zh'])} | "
+                f"`{_md_esc(r['location'])}` | {_md_esc_prose(r['mechanism_summary'])} | "
+                f"{_md_esc_prose(r['quantitative_impact'])} | {_md_esc_prose(r['upstream_status_zh'])} | {_md_esc_prose(r['guard_or_fix'])} |"
             )
         lines.append("")
 
@@ -952,27 +1017,29 @@ def render_markdown(db: dict) -> str:
         ])
         for r in hist:
             lines.append(
-                f"| `{r['atlas_id']}` | `{r['origin_id']}` | {_md_esc(r['principle_label_zh'])} | "
-                f"**{_md_esc(r['tool'])}** `{_md_esc(r['tested_version'])}` | `{_md_esc(r['location'])}` | "
-                f"{_md_esc(r['mechanism_summary'])} | {_md_esc(r['quantitative_impact'])} | {_md_esc(r['upstream_status_zh'])} |"
+                f"| `{r['atlas_id']}` | `{r['origin_id']}` | {_md_esc_prose(r['principle_label_zh'])} | "
+                f"**{_md_esc_prose(r['tool'])}** `{_md_esc(r['tested_version'])}` | `{_md_esc(r['location'])}` | "
+                f"{_md_esc_prose(r['mechanism_summary'])} | {_md_esc_prose(r['quantitative_impact'])} | {_md_esc_prose(r['upstream_status_zh'])} |"
             )
         lines.append("")
 
+    pos_cnt = sum(1 for c in db["controls"] if c["control_id"].startswith("CTRL-POS-"))
+    neg_cnt = len(db["controls"]) - pos_cnt
     lines.extend([
         f"---",
         f"",
         f"## 三、补充表 S2（Supplementary Data 2）：正面工程标杆与实测清白阴性对照总表（共 `{len(db['controls'])}` 项）",
         f"",
-        f"为确保图谱客观公允、明确标定主流开源软件在原生设计契约内的可靠区间，下表完整记录已通过严格定量核验的 `20` 项跨栈正面标杆与 `35` 项底层内核阴性对照：",
+        f"为确保图谱客观公允、明确标定主流开源软件在原生设计契约内的可靠区间，下表完整记录已通过严格定量核验的 `{pos_cnt}` 项跨栈正面标杆与 `{neg_cnt}` 项底层内核阴性对照：",
         f"",
         f"| 对照编号 | 类型 | 工具名称 | 版本 / 轮次 | 核验路径与测试范围 | 实测通过指标与精度界 | 原始证据路径 |",
         f"| :--- | :--- | :--- | :--- | :--- | :--- | :--- |",
     ])
     for c in db["controls"]:
         lines.append(
-            f"| `{c['control_id']}` | {_md_esc(c['control_type_zh'])} | **{_md_esc(c['tool'])}** | "
-            f"`{_md_esc(c['tested_version'])}` | {_md_esc(c['audited_scope'])} | "
-            f"{_md_esc(c['verified_result'])} | `{_md_esc(c['evidence_path'])}` |"
+            f"| `{c['control_id']}` | {_md_esc_prose(c['control_type_zh'])} | **{_md_esc_prose(c['tool'])}** | "
+            f"`{_md_esc(c['tested_version'])}` | {_md_esc_prose(c['audited_scope'])} | "
+            f"{_md_esc_prose(c['verified_result'])} | `{_md_esc(c['evidence_path'])}` |"
         )
     lines.append("")
     return "\n".join(lines)

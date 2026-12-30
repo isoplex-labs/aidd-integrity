@@ -203,7 +203,7 @@ $$
 
 ## 数据与代码可用性
 
-所有实验均基于公开蛋白质结构数据库（RCSB PDB）、已批准药物公开结构与公开生物活性基准（`LIT-PCBA`、`CycPeptMPDB-4D`、`Therapeutics Data Commons`、`OpenFE IndustryBenchmarks2024`）开展。开源跨接口预检工具包 `aidd-integrity`、可持续扩充的**补充材料全量明细总表**（`manuscript/SUPPLEMENTARY_MASTER_REGISTRY.md` 及机器可读 `Supplementary Data 1 / 2` CSV：收录按四条原则分类的 `160` 项活体实测静默失效明细、`3` 项边界核查、`8` 项历史已修/已登记版本对照，以及 `55` 项正面设计标杆与清白阴性对照）、分专题汇总表（`TABLE_00`–`TABLE_15`）、补充实验数据集、`162` 份顶层原始证据与跨硬件构件的 SHA-256 校验表及复现脚本均在代码仓库（https://github.com/isoplex-labs/aidd-integrity）公开；针对上游软件包的最小复现脚本按负责任披露流程同步公开。
+所有实验均基于公开蛋白质结构数据库（RCSB PDB）、已批准药物公开结构与公开生物活性基准（`LIT-PCBA`、`CycPeptMPDB-4D`、`Therapeutics Data Commons`、`OpenFE IndustryBenchmarks2024`）开展。开源跨接口预检工具包 `aidd-integrity`、可持续扩充的**补充材料全量明细总表**（`manuscript/SUPPLEMENTARY_MASTER_REGISTRY.md` 及机器可读 `Supplementary Data 1 / 2` CSV：收录按四条原则分类的 `256` 项活体实测静默失效明细、`3` 项边界核查、`22` 项历史已修/已登记版本对照，以及 `65` 项正面设计标杆与清白阴性对照）、分专题汇总表（`TABLE_00`–`TABLE_15`）、补充实验数据集、`162` 份顶层原始证据与跨硬件构件的 SHA-256 校验表及复现脚本均在代码仓库（https://github.com/isoplex-labs/aidd-integrity）公开；针对上游软件包的最小复现脚本按负责任披露流程同步公开。
 
 ---
 
