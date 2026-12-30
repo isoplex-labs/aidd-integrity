@@ -1,7 +1,9 @@
-# Manuscript Blueprint — *Nature Computational Science* (Atlas / Article)
+# Manuscript Blueprint — *Nature Computational Science* (Analysis / Atlas)
 
-**中文题目**：现代 AI 药物研发工具链的静默故障图谱与安全加速边界  
-**English Title**: An Atlas of Silent Failure Modes and Safe Acceleration Boundaries in Modern AI Drug Discovery Toolchains  
+> **最新定稿索引（2026-12-30）**：多轮打磨后的正式标题、五条反成果通胀与去 AI 味设计标尺、四条完备原则的新排序及七张主图定稿分镜见 [`EDITORIAL_DESIGN_AND_STORYBOARD.md`](EDITORIAL_DESIGN_AND_STORYBOARD.md)；完整中文精磨正文草稿见 [`MANUSCRIPT_DRAFT_ZH.md`](MANUSCRIPT_DRAFT_ZH.md)；2025–2026 同期文献切割清单见 [`SUBMISSION_RISKS_AND_2026_COLLISION_MAP.md`](SUBMISSION_RISKS_AND_2026_COLLISION_MAP.md)。
+
+**中文题目**：现代 AI 药物设计计算工具链的静默失效图谱  
+**English Title**: An atlas of silent failures in modern AI drug design toolchains  
 **文体定位**：*Nature Computational Science* **`Analysis`**（兼容 `Article`；以 **Pathology Atlas + Predictable Safety Boundaries + Constructive Safe Prescriptions** 为核心范式贡献；配套开源轻量级运行时契约库与 Code Ocean 离线复现胶囊）  
 **配套审稿攻防与 2026 年底同期文献防撞车手册**：[SUBMISSION_RISKS_AND_2026_COLLISION_MAP.md](SUBMISSION_RISKS_AND_2026_COLLISION_MAP.md)
 

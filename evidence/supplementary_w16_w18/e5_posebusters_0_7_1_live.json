@@ -1,0 +1,138 @@
+{
+  "package": "posebusters",
+  "version": "0.7.1",
+  "release_date": "2026-12-28",
+  "cohort": "W13_unseen_chiral_ligands_inverted_3D",
+  "n_tested": 21,
+  "prospective_mol_false_pass": 21,
+  "prospective_dock_false_pass": 0,
+  "reference_redock_caught": 21,
+  "records": [
+    {
+      "name": "Nirmatrelvir",
+      "mol_pass": true,
+      "dock_pass": false,
+      "redock_pass": false
+    },
+    {
+      "name": "Colchicine",
+      "mol_pass": true,
+      "dock_pass": false,
+      "redock_pass": false
+    },
+    {
+      "name": "Canagliflozin",
+      "mol_pass": true,
+      "dock_pass": false,
+      "redock_pass": false
+    },
+    {
+      "name": "Ezetimibe",
+      "mol_pass": true,
+      "dock_pass": false,
+      "redock_pass": false
+    },
+    {
+      "name": "Linezolid",
+      "mol_pass": true,
+      "dock_pass": false,
+      "redock_pass": false
+    },
+    {
+      "name": "Fosinopril",
+      "mol_pass": true,
+      "dock_pass": false,
+      "redock_pass": false
+    },
+    {
+      "name": "Dexlansoprazole",
+      "mol_pass": true,
+      "dock_pass": false,
+      "redock_pass": false
+    },
+    {
+      "name": "Clarithromycin",
+      "mol_pass": true,
+      "dock_pass": false,
+      "redock_pass": false
+    },
+    {
+      "name": "Fidaxomicin",
+      "mol_pass": true,
+      "dock_pass": false,
+      "redock_pass": false
+    },
+    {
+      "name": "Isotretinoin",
+      "mol_pass": true,
+      "dock_pass": false,
+      "redock_pass": false
+    },
+    {
+      "name": "Montelukast",
+      "mol_pass": true,
+      "dock_pass": false,
+      "redock_pass": false
+    },
+    {
+      "name": "Escitalopram",
+      "mol_pass": true,
+      "dock_pass": false,
+      "redock_pass": false
+    },
+    {
+      "name": "Paroxetine",
+      "mol_pass": true,
+      "dock_pass": false,
+      "redock_pass": false
+    },
+    {
+      "name": "Saxagliptin",
+      "mol_pass": true,
+      "dock_pass": false,
+      "redock_pass": false
+    },
+    {
+      "name": "Pemetrexed",
+      "mol_pass": true,
+      "dock_pass": false,
+      "redock_pass": false
+    },
+    {
+      "name": "Cefadroxil",
+      "mol_pass": true,
+      "dock_pass": false,
+      "redock_pass": false
+    },
+    {
+      "name": "Fexofenadine",
+      "mol_pass": true,
+      "dock_pass": false,
+      "redock_pass": false
+    },
+    {
+      "name": "Cetirizine",
+      "mol_pass": true,
+      "dock_pass": false,
+      "redock_pass": false
+    },
+    {
+      "name": "Afatinib",
+      "mol_pass": true,
+      "dock_pass": false,
+      "redock_pass": false
+    },
+    {
+      "name": "Ibrutinib",
+      "mol_pass": true,
+      "dock_pass": false,
+      "redock_pass": false
+    },
+    {
+      "name": "Brinzolamide",
+      "mol_pass": true,
+      "dock_pass": false,
+      "redock_pass": false
+    }
+  ]
+}

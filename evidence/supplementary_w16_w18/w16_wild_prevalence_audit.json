@@ -1,0 +1,2372 @@
+{
+  "study": "W16_in_the_wild_public_codebase_prevalence_audit",
+  "timestamp_utc": "2026-12-30T06:29:31Z",
+  "unique_independent_repos_audited": 268,
+  "total_repo_pattern_evaluations": 282,
+  "total_vulnerable_evaluations": 194,
+  "overall_pooled_vulnerable_rate": 0.6879,
+  "summary_by_pattern": [
+    {
+      "audit_id": "W16-P1-MACE-FP32",
+      "pathology": "P1",
+      "label_zh": "MACE 计算器显式指定 FP32 单精度（水合大体系越界隐患）",
+      "label_en": "MACE calculator explicit default_dtype='float32' vs 'float64'",
+      "query": "mace_off default_dtype language:Python",
+      "n_repos_evaluated": 40,
+      "n_vulnerable": 1,
+      "n_guarded": 39,
+      "vulnerable_rate": 0.025,
+      "wilson_95_lo": 0.0044,
+      "wilson_95_hi": 0.1288
+    },
+    {
+      "audit_id": "W16-P2-PARMCHK2-GAFF2",
+      "pathology": "P4",
+      "label_zh": "AmberTools parmchk2 传字符串 -s gaff2（24.6% 随机退回 GAFF1）",
+      "label_en": "AmberTools parmchk2 -s gaff2 string flag vs numeric -s 2",
+      "query": "\"parmchk2\" \"-i\"",
+      "n_repos_evaluated": 5,
+      "n_vulnerable": 3,
+      "n_guarded": 2,
+      "vulnerable_rate": 0.6,
+      "wilson_95_lo": 0.2307,
+      "wilson_95_hi": 0.8824
+    },
+    {
+      "audit_id": "W16-P2-UMA-CHARGE",
+      "pathology": "P2",
+      "label_zh": "FairChem UMA 调用未显式写入 atoms.info['charge']/['spin']",
+      "label_en": "FairChem UMA calculator without atoms.info charge/spin",
+      "query": "FAIRChemCalculator language:Python",
+      "n_repos_evaluated": 45,
+      "n_vulnerable": 29,
+      "n_guarded": 16,
+      "vulnerable_rate": 0.6444,
+      "wilson_95_lo": 0.4984,
+      "wilson_95_hi": 0.7678
+    },
+    {
+      "audit_id": "W16-P2-GNINA-SEAM",
+      "pathology": "P2",
+      "label_zh": "GNINA 重打分直接喂裸 PDBQT 或 OpenBabel 转换（未用 Meeko 模板还原）",
+      "label_en": "GNINA rescoring fed raw PDBQT or OpenBabel SDF without Meeko template",
+      "query": "gnina score_only pdbqt",
+      "n_repos_evaluated": 42,
+      "n_vulnerable": 39,
+      "n_guarded": 3,
+      "vulnerable_rate": 0.9286,
+      "wilson_95_lo": 0.8099,
+      "wilson_95_hi": 0.9754
+    },
+    {
+      "audit_id": "W16-P3-POSEBUSTERS-PROSPECTIVE",
+      "pathology": "P3",
+      "label_zh": "PoseBusters 前瞻 mol/dock 模式未附加输入 SMILES 立体构型核验",
+      "label_en": "PoseBusters prospective mol/dock without input-SMILES stereo check",
+      "query": "PoseBusters config dock language:Python",
+      "n_repos_evaluated": 41,
+      "n_vulnerable": 18,
+      "n_guarded": 23,
+      "vulnerable_rate": 0.439,
+      "wilson_95_lo": 0.2989,
+      "wilson_95_hi": 0.5896
+    },
+    {
+      "audit_id": "W16-P3-BOLTZ-POTENTIALS",
+      "pathology": "P3",
+      "label_zh": "Boltz 共折叠推理未开启 --use_potentials 物理势引导",
+      "label_en": "boltz predict invoked without --use_potentials stereo guidance",
+      "query": "\"boltz predict\"",
+      "n_repos_evaluated": 29,
+      "n_vulnerable": 26,
+      "n_guarded": 3,
+      "vulnerable_rate": 0.8966,
+      "wilson_95_lo": 0.7361,
+      "wilson_95_hi": 0.9642
+    },
+    {
+      "audit_id": "W16-P4-UNIDOCK-OMP",
+      "pathology": "P4",
+      "label_zh": "Uni-Dock 批处理脚本未锁定 OMP_NUM_THREADS=1（多线程竞态）",
+      "label_en": "Uni-Dock CLI workflow without OMP_NUM_THREADS=1 lock",
+      "query": "\"unidock\" \"--receptor\"",
+      "n_repos_evaluated": 40,
+      "n_vulnerable": 40,
+      "n_guarded": 0,
+      "vulnerable_rate": 1.0,
+      "wilson_95_lo": 0.9124,
+      "wilson_95_hi": 1.0
+    },
+    {
+      "audit_id": "W16-P4-GROMACS-TUNEPME",
+      "pathology": "P4",
+      "label_zh": "GROMACS mdrun GPU 运行未显式指定 -notunepme 锁定 PME 网格",
+      "label_en": "gmx mdrun GPU workflow without explicit -notunepme Hamiltonian lock",
+      "query": "\"gmx mdrun\" \"-nb gpu\"",
+      "n_repos_evaluated": 40,
+      "n_vulnerable": 38,
+      "n_guarded": 2,
+      "vulnerable_rate": 0.95,
+      "wilson_95_lo": 0.835,
+      "wilson_95_hi": 0.9862
+    }
+  ],
+  "records": [
+    {
+      "audit_id": "W16-P2-UMA-CHARGE",
+      "pathology": "P2",
+      "repo": "erwallace/neural-optimiser",
+      "path": "src/neural_optimiser/calculators/_fairchem.py",
+      "verdict": "guarded",
+      "content_sha256": "aa1f6cb8d625743939e777010b657f73b350dd57a6b571dab83cc3c308c65f6d"
+    },
+    {
+      "audit_id": "W16-P2-UMA-CHARGE",
+      "pathology": "P2",
+      "repo": "onescience-ai/OneScience",
+      "path": "src/onescience/utils/uma/calculate/ase_calculator.py",
+      "verdict": "guarded",
+      "content_sha256": "7f43bfd3d1b2494fad4f46680e957ec7a4938a251659507f058a57cb6e9ab384"
+    },
+    {
+      "audit_id": "W16-P2-UMA-CHARGE",
+      "pathology": "P2",
+      "repo": "M3RG-IITD/UniFFBench",
+      "path": "fairchem/src/fairchem/core/calculate/ase_calculator.py",
+      "verdict": "guarded",
+      "content_sha256": "961ae3ab71e49e70ac6196be5cd882963823b1804114e3dfdd288f3507ee40e8"
+    },
+    {
+      "audit_id": "W16-P2-UMA-CHARGE",
+      "pathology": "P2",
+      "repo": "raffaelecheula/mlps_finetuning",
+      "path": "mlps_finetuning/fairchem.py",
+      "verdict": "vulnerable",
+      "content_sha256": "3d545a70efd2d03fd8b3439e301d44065be582726475ab3e29a8819c476b1fcf"
+    },
+    {
+      "audit_id": "W16-P2-UMA-CHARGE",
+      "pathology": "P2",
+      "repo": "hchenglab/CG-NET",
+      "path": "src/fairchem/core/calculate/ase_calculator.py",
+      "verdict": "vulnerable",
+      "content_sha256": "66a7a05860704e16504ef78133a743b5e6df6a6e51d626e5adcad28492744b81"
+    },
+    {
+      "audit_id": "W16-P2-UMA-CHARGE",
+      "pathology": "P2",
+      "repo": "SimonNir/fairchem-esen",
+      "path": "src/fairchem/core/calculate/ase_calculator.py",
+      "verdict": "guarded",
+      "content_sha256": "c994564e35de13438fc48c8b7c10d2a3b0bc68edbde59bfe0b04d14bf1faddf9"
+    },
+    {
+      "audit_id": "W16-P2-UMA-CHARGE",
+      "pathology": "P2",
+      "repo": "Bartel-Group/pydmclab",
+      "path": "pydmclab/mlp/fairchem/dynamics.py",
+      "verdict": "guarded",
+      "content_sha256": "6899760b1cb932fc4da5a2745ffad5e4c1f71d3ce1ccbc50533f55ac125afa25"
+    },
+    {
+      "audit_id": "W16-P2-UMA-CHARGE",
+      "pathology": "P2",
+      "repo": "raghavendram3/agent_materials_science",
+      "path": "agent_materials_science/tools/fairchem_calc.py",
+      "verdict": "vulnerable",
+      "content_sha256": "821b89340b08679482c3f5d8c05307608985acc38d21cc187e67f5322fc3ff54"
+    },
+    {
+      "audit_id": "W16-P2-UMA-CHARGE",
+      "pathology": "P2",
+      "repo": "ahmxdd/UnvertaintyEvalUMA",
+      "path": "src/fairchem/core/calculate/ase_calculator.py",
+      "verdict": "guarded",
+      "content_sha256": "b21a17e69af940d7d4d56ff717d3d39f3ec2378c2edc62bf2687dab8a742ecd8"
+    },
+    {
+      "audit_id": "W16-P2-UMA-CHARGE",
+      "pathology": "P2",
+      "repo": "TRACER-LULab/jfchemistry",
+      "path": "jfchemistry/calculators/ase/fairchem_calculator.py",
+      "verdict": "guarded",
+      "content_sha256": "c75d5de301948fd49402718c9a3026e812a830bce23a941ef81637814c8b120c"
+    },
+    {
+      "audit_id": "W16-P2-UMA-CHARGE",
+      "pathology": "P2",
+      "repo": "jt577/FAIRChem_EAT",
+      "path": "fairchem/core/calculate/ase_calculator.py",
+      "verdict": "guarded",
+      "content_sha256": "cde29036f7898c9d99a949a690850865f939ac51318918832c4373784bab8e86"
+    },
+    {
+      "audit_id": "W16-P2-UMA-CHARGE",
+      "pathology": "P2",
+      "repo": "MolSSI/QCEngine",
+      "path": "qcengine/programs/fairchem.py",
+      "verdict": "vulnerable",
+      "content_sha256": "e06e0de5c8f2bd8e31f32a08fce7c29b7657a6a9c88fa25c806814d973bdf68b"
+    },
+    {
+      "audit_id": "W16-P2-UMA-CHARGE",
+      "pathology": "P2",
+      "repo": "MaterSim/PyXtal",
+      "path": "pyxtal/interface/ase_opt2.py",
+      "verdict": "vulnerable",
+      "content_sha256": "ec92a4b11de18f0244bab0b5f512c013a9e60f42c17180f71fe5e628d4cadf85"
+    },
+    {
+      "audit_id": "W16-P2-UMA-CHARGE",
+      "pathology": "P2",
+      "repo": "Quantum-Accelerators/quacc",
+      "path": "src/quacc/recipes/mlip/_base.py",
+      "verdict": "vulnerable",
+      "content_sha256": "777740f1c9ec8a144da111550e4a42b26fcdfc2fe218ae894b3eec7262fc4330"
+    },
+    {
+      "audit_id": "W16-P2-UMA-CHARGE",
+      "pathology": "P2",
+      "repo": "jule-c/flowr_root",
+      "path": "flowr/util/ase_util.py",
+      "verdict": "guarded",
+      "content_sha256": "891acb9f0e33dbe515384ae3e63f994c89e05180a90670b3fa74d9ee342581b4"
+    },
+    {
+      "audit_id": "W16-P2-UMA-CHARGE",
+      "pathology": "P2",
+      "repo": "qrefine/qrefine",
+      "path": "plugin/ase/fairchem.py",
+      "verdict": "guarded",
+      "content_sha256": "9a197f832768b35807e8b6b14e32a331d4ad139a9a3c8d7157d6ee81b1c18e52"
+    },
+    {
+      "audit_id": "W16-P2-UMA-CHARGE",
+      "pathology": "P2",
+      "repo": "zadorlab/KinBot",
+      "path": "kinbot/tpl/ase_fc_irc.tpl.py",
+      "verdict": "guarded",
+      "content_sha256": "60554a37f2d85b0766e653ab28f2e6283da4099c04b2445555c5e843670ef0f1"
+    },
+    {
+      "audit_id": "W16-P2-UMA-CHARGE",
+      "pathology": "P2",
+      "repo": "argonne-lcf/ChemGraph",
+      "path": "src/chemgraph/schemas/calculators/fairchem_calc.py",
+      "verdict": "vulnerable",
+      "content_sha256": "8fd20ea8f22cf416ac84652f2933aaa803181d7c962134c9c5dd52d7279beab2"
+    },
+    {
+      "audit_id": "W16-P2-UMA-CHARGE",
+      "pathology": "P2",
+      "repo": "RagnarB83/ash",
+      "path": "ash/interfaces/interface_fairchem.py",
+      "verdict": "guarded",
+      "content_sha256": "56b7adcff7563f0d738b8877e094570020583c84e3e92398327d0361b0ccbb82"
+    },
+    {
+      "audit_id": "W16-P2-UMA-CHARGE",
+      "pathology": "P2",
+      "repo": "Yi5817/Genarris",
+      "path": "gnrs/energy/uma.py",
+      "verdict": "vulnerable",
+      "content_sha256": "aacc7e8ee449c38d508bff4411aa0a93e85b316cf99757f9e83ae6b683096e66"
+    },
+    {
+      "audit_id": "W16-P2-UMA-CHARGE",
+      "pathology": "P2",
+      "repo": "LopezGroup-ICIQ/care",
+      "path": "src/care/evaluators/fairchemv2/interface.py",
+      "verdict": "vulnerable",
+      "content_sha256": "55c89f81dbf14f14b09cb74041efa43300c6158f95016c90a8407cd502f6a850"
+    },
+    {
+      "audit_id": "W16-P2-UMA-CHARGE",
+      "pathology": "P2",
+      "repo": "AegisIK/DistMLIP",
+      "path": "DistMLIP/implementations/uma/ase_calculator.py",
+      "verdict": "vulnerable",
+      "content_sha256": "9094e895e2824999aae91ff7405a01e6e60d3466077c35bfb66fc5f6200f770e"
+    },
+    {
+      "audit_id": "W16-P2-UMA-CHARGE",
+      "pathology": "P2",
+      "repo": "ReactionMechanismGenerator/ARC",
+      "path": "arc/job/adapters/scripts/kinbot_script.py",
+      "verdict": "guarded",
+      "content_sha256": "4357ea32a431bf109516ab5a89978de846ae3fcb87dbfdae0be1aba26c45866f"
+    },
+    {
+      "audit_id": "W16-P2-UMA-CHARGE",
+      "pathology": "P2",
+      "repo": "hsulab/GDPy",
+      "path": "src/gdpx/providers/fairchem/manager.py",
+      "verdict": "vulnerable",
+      "content_sha256": "7c9936df49e6565c20cda45cf140992e1ea354d0573d55096043aafa39e2c72a"
+    },
+    {
+      "audit_id": "W16-P2-UMA-CHARGE",
+      "pathology": "P2",
+      "repo": "materialsproject/atomate2",
+      "path": "src/atomate2/forcefields/utils.py",
+      "verdict": "vulnerable",
+      "content_sha256": "12086a738a92d54a855fc137fb08b68a5203b3eb3d571046ac1f0f47bcba8ff6"
+    },
+    {
+      "audit_id": "W16-P2-UMA-CHARGE",
+      "pathology": "P2",
+      "repo": "lamm-mit/scienceclaw",
+      "path": "skills/uma/scripts/uma_relax.py",
+      "verdict": "vulnerable",
+      "content_sha256": "c66c805c61f27cb0611516baf8f40f7bbb72cf608e14ec02cadde5f57b1ba602"
+    },
+    {
+      "audit_id": "W16-P2-UMA-CHARGE",
+      "pathology": "P2",
+      "repo": "khegazy/popcornn",
+      "path": "popcornn/potential/uma.py",
+      "verdict": "guarded",
+      "content_sha256": "45ffb8862158aaa5068a1e588367c56521178759c62376052350f66d60d33d81"
+    },
+    {
+      "audit_id": "W16-P2-UMA-CHARGE",
+      "pathology": "P2",
+      "repo": "Yangxinsix/curator",
+      "path": "curator/model/adapter/eqv2.py",
+      "verdict": "vulnerable",
+      "content_sha256": "dfbc3bd937a4f90352e18665ac5cf33f8774c94df68da39784b273f54cbd5231"
+    },
+    {
+      "audit_id": "W16-P2-UMA-CHARGE",
+      "pathology": "P2",
+      "repo": "NVIDIA/nvalchemi-toolkit",
+      "path": "nvalchemi/models/uma.py",
+      "verdict": "vulnerable",
+      "content_sha256": "88b5ce36e79f0f38aae28d6b8e6385d23814befa47ce4a4bdc254a862b01913d"
+    },
+    {
+      "audit_id": "W16-P2-UMA-CHARGE",
+      "pathology": "P2",
+      "repo": "PKU-YuanGroup/OpenAI4S",
+      "path": "skills/catalyst_sar_screening/kernel.py",
+      "verdict": "vulnerable",
+      "content_sha256": "449fbca06f276446595fb57f79507396f1084d9744ef643c6b052e65476db47c"
+    },
+    {
+      "audit_id": "W16-P2-UMA-CHARGE",
+      "pathology": "P2",
+      "repo": "dogusariturk/MaterialsFramework",
+      "path": "src/materialsframework/calculators/uma.py",
+      "verdict": "vulnerable",
+      "content_sha256": "96642f06737da4bc481a6364c4a305afb653dd685c0290e103f2e52fe76dee8d"
+    },
+    {
+      "audit_id": "W16-P2-UMA-CHARGE",
+      "pathology": "P2",
+      "repo": "peastman/mlipbenchmarks",
+      "path": "models.py",
+      "verdict": "guarded",
+      "content_sha256": "9ecdaeacfbc818df1b57bf69e083bcfd6115b2701f4ae702fe7af7e4de6ca55c"
+    },
+    {
+      "audit_id": "W16-P2-UMA-CHARGE",
+      "pathology": "P2",
+      "repo": "faccts/orca-external-tools",
+      "path": "src/oet/calculator/uma.py",
+      "verdict": "vulnerable",
+      "content_sha256": "1df7dea3da0d73b6ea0b90768c4c0e064dea7e5fd0cce19e0d3a8f0a3b6c276f"
+    },
+    {
+      "audit_id": "W16-P2-UMA-CHARGE",
+      "pathology": "P2",
+      "repo": "nayoung10/MOFFlow-2",
+      "path": "evaluation/mlff.py",
+      "verdict": "vulnerable",
+      "content_sha256": "7abc57f0629ad03c1c8554b566538c4d80895df0ec139b59503cef2147a5372b"
+    },
+    {
+      "audit_id": "W16-P2-UMA-CHARGE",
+      "pathology": "P2",
+      "repo": "LeMaterial/lemat-genbench",
+      "path": "src/lemat_genbench/models/uma/calculator.py",
+      "verdict": "vulnerable",
+      "content_sha256": "875643c05c10b9743cf39f9399315847fa17e05afcd91caa80258ea489cc3f12"
+    },
+    {
+      "audit_id": "W16-P2-UMA-CHARGE",
+      "pathology": "P2",
+      "repo": "heid-lab/grace-off",
+      "path": "scripts/ase_gas.py",
+      "verdict": "vulnerable",
+      "content_sha256": "10c54fc983913777e7d2d7a15004240c98f833e266c63bf105bacba8e3dbfcca"
+    },
+    {
+      "audit_id": "W16-P2-UMA-CHARGE",
+      "pathology": "P2",
+      "repo": "basf/mlipx-hub",
+      "path": "relax/mp-1143/models.py",
+      "verdict": "vulnerable",
+      "content_sha256": "c99a73dcc952479b709b41317b7df9ccf0a6f1e3b1f3de1d8dd6bbda2a498eb0"
+    },
+    {
+      "audit_id": "W16-P2-UMA-CHARGE",
+      "pathology": "P2",
+      "repo": "Open-Catalyst-Project/om-data",
+      "path": "reactivity/ocat_reactivity.py",
+      "verdict": "guarded",
+      "content_sha256": "bf0ded9600b8104953ed436ced9168731972ba5fa45813591e20fe9e42cc499e"
+    },
+    {
+      "audit_id": "W16-P2-UMA-CHARGE",
+      "pathology": "P2",
+      "repo": "nayoung10/AtomMOF",
+      "path": "src/evaluation/mlip_energy.py",
+      "verdict": "vulnerable",
+      "content_sha256": "af5eabcc3bb599f390c5de323c9e028e313bdd15fb7458e03a3e6b241ec1ca50"
+    },
+    {
+      "audit_id": "W16-P2-UMA-CHARGE",
+      "pathology": "P2",
+      "repo": "learningmatter-mit/AtomisticSkills",
+      "path": "src/utils/mlips/fairchem/fairchem_wrapper.py",
+      "verdict": "vulnerable",
+      "content_sha256": "b31d579bff648f15049b1c6d6696ac2fc9f800ffa02e6c29c8413a574d3d28ce"
+    },
+    {
+      "audit_id": "W16-P2-UMA-CHARGE",
+      "pathology": "P2",
+      "repo": "ntampellini/FIRECODE",
+      "path": "firecode/calculators/ase_uma.py",
+      "verdict": "vulnerable",
+      "content_sha256": "0b6886c5f1ae80882229065116f970047550c0a976c75d73c2c6d49801fcf37c"
+    },
+    {
+      "audit_id": "W16-P2-UMA-CHARGE",
+      "pathology": "P2",
+      "repo": "ineporozhnii/uma-dock",
+      "path": "scripts/download_model.py",
+      "verdict": "vulnerable",
+      "content_sha256": "268bc1e23157e6d1a798abf7bde8e716979cd34e69aa2f75b818c3fdc7e54ac0"
+    },
+    {
+      "audit_id": "W16-P2-UMA-CHARGE",
+      "pathology": "P2",
+      "repo": "Fung-Lab/MatterTune",
+      "path": "src/mattertune/pretrained.py",
+      "verdict": "vulnerable",
+      "content_sha256": "f3aceabaf0a3eba51ee96762a523bedf06b327818c655e99842707e3a2159560"
+    },
+    {
+      "audit_id": "W16-P2-UMA-CHARGE",
+      "pathology": "P2",
+      "repo": "Trebonius91/Caracal",
+      "path": "src/C_API/call_uma.py",
+      "verdict": "vulnerable",
+      "content_sha256": "5a3cef450f6e0f7eb8f3f09db4a9a8a7d180fdab701f786048de70598731f4ce"
+    },
+    {
+      "audit_id": "W16-P2-UMA-CHARGE",
+      "pathology": "P2",
+      "repo": "MauricioCafiero/UMADock",
+      "path": "CLI_version/3np_md.py",
+      "verdict": "vulnerable",
+      "content_sha256": "86be5f32db139c6e48a616becaef18073bf7e66885533939db11c56276256077"
+    },
+    {
+      "audit_id": "W16-P2-GNINA-SEAM",
+      "pathology": "P2",
+      "repo": "locbp-uzh/biopipelines",
+      "path": "biopipelines/gnina.py",
+      "verdict": "vulnerable",
+      "content_sha256": "c4b6e73d3f2ed8e66e702ab79ad6ea405b59acb0b1139c7a29564e457a67b241"
+    },
+    {
+      "audit_id": "W16-P2-GNINA-SEAM",
+      "pathology": "P2",
+      "repo": "sorui-qin/TarPass",
+      "path": "dock/docking_gnina.py",
+      "verdict": "vulnerable",
+      "content_sha256": "2a554fbc7676e9d3aa7413da3cb9074c08d7855377537dcf52134fdf64fcbe4a"
+    },
+    {
+      "audit_id": "W16-P2-GNINA-SEAM",
+      "pathology": "P2",
+      "repo": "bjing2016/scalar-fields",
+      "path": "gnina_inference.py",
+      "verdict": "vulnerable",
+      "content_sha256": "d141053fc228d0efd49943e2ca71cd2c790a107100a98da61a157d74d377969e"
+    },
+    {
+      "audit_id": "W16-P2-GNINA-SEAM",
+      "pathology": "P2",
+      "repo": "QuantumAI4Bio/Shoal",
+      "path": "shoal/gnina.py",
+      "verdict": "vulnerable",
+      "content_sha256": "50766f662735891b030838f51ddf32ece861597183753a6134965b1e705bc58b"
+    },
+    {
+      "audit_id": "W16-P2-GNINA-SEAM",
+      "pathology": "P2",
+      "repo": "hunterp5/chemsuite",
+      "path": "chemsuite/apps/viewer/dock/vina.py",
+      "verdict": "vulnerable",
+      "content_sha256": "16a3af980c77ac30c12ee825bd3b9189bad624846228b6048a34423272296dc8"
+    },
+    {
+      "audit_id": "W16-P2-GNINA-SEAM",
+      "pathology": "P2",
+      "repo": "omicscodeathon/cancerag",
+      "path": "src/cancerag/preprocessing/gnina_rescore.py",
+      "verdict": "vulnerable",
+      "content_sha256": "cd099ed926486a263d6248374e3064b6c6758dc023eb408de76228e874df903e"
+    },
+    {
+      "audit_id": "W16-P2-GNINA-SEAM",
+      "pathology": "P2",
+      "repo": "jetyue04/af3-pipeline",
+      "path": "src/docking/gnina.py",
+      "verdict": "vulnerable",
+      "content_sha256": "e9a20ea4bdc75b09f655bab228ebc814fee1d8c3004ae781d569742c730f97dd"
+    },
+    {
+      "audit_id": "W16-P2-GNINA-SEAM",
+      "pathology": "P2",
+      "repo": "Liatir/liatir-app",
+      "path": "scripts/validate-gnina-runtime.mjs",
+      "verdict": "vulnerable",
+      "content_sha256": "65e8ec99caf6e311bbf41ca29694283ba27221dc3504a57f95b422fce835497e"
+    },
+    {
+      "audit_id": "W16-P2-GNINA-SEAM",
+      "pathology": "P2",
+      "repo": "Jiinwon/obp-kd-enose",
+      "path": "docking/scripts/gnina_smoke.sbatch",
+      "verdict": "vulnerable",
+      "content_sha256": "70bd7caa82eb2edab3f65bbf265a5dfdfc0f5cdf89c8e46bf04de5c099256fce"
+    },
+    {
+      "audit_id": "W16-P2-GNINA-SEAM",
+      "pathology": "P2",
+      "repo": "bioexcel/biobb_vs",
+      "path": "biobb_vs/gnina/gnina_run.py",
+      "verdict": "vulnerable",
+      "content_sha256": "c9c9620fc9167b71891555b36c7ab46e15c6f21eae4c98fc8f8a327bbbcd4aef"
+    },
+    {
+      "audit_id": "W16-P2-GNINA-SEAM",
+      "pathology": "P2",
+      "repo": "Medicine-Artificial-Intelligence/ProDock",
+      "path": "prodock/postprocess/gnina_rescore.py",
+      "verdict": "vulnerable",
+      "content_sha256": "c144fe4810a38f7140405e4581c431351ec5b6ee93624409c1dd4c724d4e50cd"
+    },
+    {
+      "audit_id": "W16-P2-GNINA-SEAM",
+      "pathology": "P2",
+      "repo": "mpiress/BioMolExplorer",
+      "path": "src/wrappers/gnina.py",
+      "verdict": "vulnerable",
+      "content_sha256": "f4eb78ab7a07d93a91962f5aee98a80a6830126c21047751dad9c164a4adcb32"
+    },
+    {
+      "audit_id": "W16-P2-GNINA-SEAM",
+      "pathology": "P2",
+      "repo": "enveda/guild",
+      "path": "guild/docking/gnina.py",
+      "verdict": "vulnerable",
+      "content_sha256": "13e60071a7abb475617665ab4978f8a378e558b84d2fcecbb2721fd59bb6d9aa"
+    },
+    {
+      "audit_id": "W16-P2-GNINA-SEAM",
+      "pathology": "P2",
+      "repo": "zduzgun/kite-judge",
+      "path": "bench_f/revision/step5_gnina_vina14/gnina_vina14.py",
+      "verdict": "vulnerable",
+      "content_sha256": "2edc947716107929c8b8d5b2d9c609f0d9b4cde35fd7db2f3e0e73170db8dcb8"
+    },
+    {
+      "audit_id": "W16-P2-GNINA-SEAM",
+      "pathology": "P2",
+      "repo": "luxiangze/protein_docking",
+      "path": "protein_docking/rescore_top_hits_gnina.py",
+      "verdict": "vulnerable",
+      "content_sha256": "c2915e07d85d768d7e89c9f5147632f50d2cff235f5ba9c0429aac12d1f4c024"
+    },
+    {
+      "audit_id": "W16-P2-GNINA-SEAM",
+      "pathology": "P2",
+      "repo": "zduzgun/kite-suite",
+      "path": "kite-judge/bench_f/revision/step5_gnina_vina14/gnina_vina14.py",
+      "verdict": "vulnerable",
+      "content_sha256": "2edc947716107929c8b8d5b2d9c609f0d9b4cde35fd7db2f3e0e73170db8dcb8"
+    },
+    {
+      "audit_id": "W16-P2-GNINA-SEAM",
+      "pathology": "P2",
+      "repo": "AaronXu9/CSCI653_Project",
+      "path": "rescoring/gnina.py",
+      "verdict": "vulnerable",
+      "content_sha256": "6b99e230f9395b35382c76543f04faf7be1082ec32f4d5f7ce04c8d540490500"
+    },
+    {
+      "audit_id": "W16-P2-GNINA-SEAM",
+      "pathology": "P2",
+      "repo": "m00zu/Synapse-Plugins",
+      "path": "rdkit_nodes/gnina_scorer.py",
+      "verdict": "vulnerable",
+      "content_sha256": "8235266aa034084da69952d9d3eb92cf925f1c4229bfd61d2b7676ca51cf1eef"
+    },
+    {
+      "audit_id": "W16-P2-GNINA-SEAM",
+      "pathology": "P2",
+      "repo": "silverenternal/pocket_diffusion",
+      "path": "tools/gnina_score_backend.py",
+      "verdict": "vulnerable",
+      "content_sha256": "75ef260f7afb6547f16c7032704c9182cd7b273f81cbb034162cfc01f80128e9"
+    },
+    {
+      "audit_id": "W16-P2-GNINA-SEAM",
+      "pathology": "P2",
+      "repo": "keyanzhu333-spec/ZY-AI4Bio-Skill",
+      "path": "skills/gnina-dock/scripts/run_gnina_pipeline.py",
+      "verdict": "vulnerable",
+      "content_sha256": "a4f5726949bae4b1f5f8ac696bcf0f35e39fc6b05975d62d0443862180a738cc"
+    },
+    {
+      "audit_id": "W16-P2-GNINA-SEAM",
+      "pathology": "P2",
+      "repo": "Arturossi/OCDocker",
+      "path": "OCDocker/Docking/Gnina.py",
+      "verdict": "vulnerable",
+      "content_sha256": "c3ef2c8b0e7d140ef1b64c783dd0358de7ca1b6d0e6882296ced4064ef8bd67c"
+    },
+    {
+      "audit_id": "W16-P2-GNINA-SEAM",
+      "pathology": "P2",
+      "repo": "zyc6665/cnpharm-aidd",
+      "path": "deploy/model-images/k8s/gnina/gnina_platform.py",
+      "verdict": "vulnerable",
+      "content_sha256": "936249fca7b464612a5af550c0465fd6a34c0ace271f0a198b2e1667a028c335"
+    },
+    {
+      "audit_id": "W16-P2-GNINA-SEAM",
+      "pathology": "P2",
+      "repo": "GuilhermeGraeff/Docking-Input",
+      "path": "desenvolvimento/Gnina_gninatypes.ipynb",
+      "verdict": "vulnerable",
+      "content_sha256": "00d369f0306bbaa1e085f2eb40cc99560422d4d8099a543ad675818f44b21a2b"
+    },
+    {
+      "audit_id": "W16-P2-GNINA-SEAM",
+      "pathology": "P2",
+      "repo": "NVIDIA-BioNeMo/agent-for-lifesciences",
+      "path": "services/gnina/app/scoring.py",
+      "verdict": "vulnerable",
+      "content_sha256": "6fbc3d3279d20e93b89b8ac8f4c0f4ea7e8900c3febb4d21aa97b698ef5aef27"
+    },
+    {
+      "audit_id": "W16-P2-GNINA-SEAM",
+      "pathology": "P2",
+      "repo": "paulshamrat/ColabMDA",
+      "path": "src/colabmda/screen/dock.py",
+      "verdict": "vulnerable",
+      "content_sha256": "d6b9dff1f46a1f3ba49ef0ce7c7f93667eb757d0361b4473702235ad4f7993db"
+    },
+    {
+      "audit_id": "W16-P2-GNINA-SEAM",
+      "pathology": "P2",
+      "repo": "VirtualFlow/VFU",
+      "path": "scoring_functions.py",
+      "verdict": "vulnerable",
+      "content_sha256": "c9eebf91a1c9784a6676ca0f1740bd55129cb6a0535765aba3502f42e1cacb26"
+    },
+    {
+      "audit_id": "W16-P2-GNINA-SEAM",
+      "pathology": "P2",
+      "repo": "Zhang-Runze/PackDock",
+      "path": "utils/utils.py",
+      "verdict": "vulnerable",
+      "content_sha256": "49c15a762ca99a3e18d1335a2dd6b535323000f6a392b5cb412a8c540ddcd63b"
+    },
+    {
+      "audit_id": "W16-P2-GNINA-SEAM",
+      "pathology": "P2",
+      "repo": "zyc6665/aidd-agent-platform",
+      "path": "apps/api/app/tool_templates/drug_discovery/gnina-docking.yaml",
+      "verdict": "vulnerable",
+      "content_sha256": "2698433d3d64efa75402934bbdf741338be89919b499e1be9d65be92c1e5d673"
+    },
+    {
+      "audit_id": "W16-P2-GNINA-SEAM",
+      "pathology": "P2",
+      "repo": "PKU-YuanGroup/OpenAI4S",
+      "path": "skills/bioskills/bio-chemoinformatics-ml-docking-rescoring/scripts/ml_hybrid_dock.sh",
+      "verdict": "vulnerable",
+      "content_sha256": "03d5c90de8a5c6371b2bb3d79a9e64f982420e66994979c26b816e37265ebf6e"
+    },
+    {
+      "audit_id": "W16-P2-GNINA-SEAM",
+      "pathology": "P2",
+      "repo": "AMDockVS/AMDockVS",
+      "path": "src/amdockvs/docking/rescoring.py",
+      "verdict": "vulnerable",
+      "content_sha256": "e3bd11e83662afeb2e54ffe0574ac43c3bfca288798ecc5c178c983a7dfb71fc"
+    },
+    {
+      "audit_id": "W16-P2-GNINA-SEAM",
+      "pathology": "P2",
+      "repo": "pablo-arantes/Cloud-Bind",
+      "path": "Uni_Dock+MD.ipynb",
+      "verdict": "vulnerable",
+      "content_sha256": "c34f97c5f6bdd203c9f0cb0d66ada167a20a1212a03ccfdf8296576bd0f2fdaa"
+    },
+    {
+      "audit_id": "W16-P2-GNINA-SEAM",
+      "pathology": "P2",
+      "repo": "bio-hpc/metascreener",
+      "path": "MetaScreener/cluster_nodes/execute_scripts/scriptGN.sh",
+      "verdict": "vulnerable",
+      "content_sha256": "727c9904f39cd9e1877ce43f7c4ef7ceaec29f76320cf5d64eae5e85f2f9f3c3"
+    },
+    {
+      "audit_id": "W16-P2-GNINA-SEAM",
+      "pathology": "P2",
+      "repo": "PKUGaoGroup/DSDPFlex",
+      "path": "DSDPFlex_pyTools/DSDP_Tools/DSDPFlex.py",
+      "verdict": "vulnerable",
+      "content_sha256": "fbbd31a2a83b4401053bbeac686d8007256601d9646e1f2ea7c667fa077acd9c"
+    },
+    {
+      "audit_id": "W16-P2-GNINA-SEAM",
+      "pathology": "P2",
+      "repo": "a1murt/alfadiscovery-",
+      "path": "dock_worker/worker.py",
+      "verdict": "guarded",
+      "content_sha256": "2fb177200f9729bd02e6f7d9387a375b2d6797c136190699a7c45fab6dbddb5b"
+    },
+    {
+      "audit_id": "W16-P2-GNINA-SEAM",
+      "pathology": "P2",
+      "repo": "volkamerlab/MolDockLab",
+      "path": "src/rescoring.py",
+      "verdict": "vulnerable",
+      "content_sha256": "1637ece1396fa78c567a191c98476e6acd73f4f2bbf69e1184284b544804a803"
+    },
+    {
+      "audit_id": "W16-P2-GNINA-SEAM",
+      "pathology": "P2",
+      "repo": "satishgaurav/MoLD",
+      "path": "gninaworkshop.ipynb",
+      "verdict": "vulnerable",
+      "content_sha256": "03f3feba773701a43b84d1228f350a6b38bb7110528e462f8d06036cec3cd11e"
+    },
+    {
+      "audit_id": "W16-P2-GNINA-SEAM",
+      "pathology": "P2",
+      "repo": "Hong-Lavi/evida-submission-2026",
+      "path": "evida/binding_pose.py",
+      "verdict": "guarded",
+      "content_sha256": "171fe52d9085a094498c01948b7c25b86cdbde48da4d4c40bcc715c5dd4437e9"
+    },
+    {
+      "audit_id": "W16-P2-GNINA-SEAM",
+      "pathology": "P2",
+      "repo": "QuantumAI4Bio/AdaptiveFlow-VS",
+      "path": "tools/templates/afvs_run.py",
+      "verdict": "vulnerable",
+      "content_sha256": "287c045f5d6b0b3d83ae9684c11d8ad3bcd062702c194131c74bdf7ce077eb1a"
+    },
+    {
+      "audit_id": "W16-P2-GNINA-SEAM",
+      "pathology": "P2",
+      "repo": "satishgaurav/PDC",
+      "path": "biomodals/MD_protein_ligand/simulate.py",
+      "verdict": "vulnerable",
+      "content_sha256": "dc0b28e4094dba38363f5026716ef950e568413db8e09ab83d79afdc9e9a2739"
+    },
+    {
+      "audit_id": "W16-P2-GNINA-SEAM",
+      "pathology": "P2",
+      "repo": "ci-lab-cz/crem-opt",
+      "path": "get_atom_contribution.py",
+      "verdict": "guarded",
+      "content_sha256": "6dab52d5db56c7fd89540c9215c61c4a65a1082f07a1593203ca32389fc276d3"
+    },
+    {
+      "audit_id": "W16-P2-GNINA-SEAM",
+      "pathology": "P2",
+      "repo": "IbraHepishy/CarbonDock",
+      "path": "src/carbondock/engines/smina_engine.py",
+      "verdict": "vulnerable",
+      "content_sha256": "85ae26d53795f62014ad3cffc8c38393b80a98194781c6bc774b0d44d83300a4"
+    },
+    {
+      "audit_id": "W16-P2-GNINA-SEAM",
+      "pathology": "P2",
+      "repo": "Myself-Praveen/3D-Molecule-Diffusion",
+      "path": "FedCNS-Flow/src/fedcns_flow/eval/docking_md.py",
+      "verdict": "vulnerable",
+      "content_sha256": "7fd602b3041ba34e10988d3fd2d99e24a7d504288c89fae49b48d6c7259e36b2"
+    },
+    {
+      "audit_id": "W16-P3-POSEBUSTERS-PROSPECTIVE",
+      "pathology": "P3",
+      "repo": "jule-c/flowr_root",
+      "path": "posebusters/posebusters.py",
+      "verdict": "guarded",
+      "content_sha256": "a054d78eddd79b70b18d960aeb518f1e797421ea0f62119efe4894e0235d72b0"
+    },
+    {
+      "audit_id": "W16-P3-POSEBUSTERS-PROSPECTIVE",
+      "pathology": "P3",
+      "repo": "locbp-uzh/biopipelines",
+      "path": "biopipelines/posebusters.py",
+      "verdict": "guarded",
+      "content_sha256": "0eb11f95aefed0d19a0a81e985d89034b087f81a6ab42b33f17a79c49acc57a0"
+    },
+    {
+      "audit_id": "W16-P3-POSEBUSTERS-PROSPECTIVE",
+      "pathology": "P3",
+      "repo": "pfizer-opensource/e3moldiffusion",
+      "path": "posebusters/posebusters.py",
+      "verdict": "guarded",
+      "content_sha256": "ec75f459212cd7f01434ae3351852236f3b241104d3617749a424fbc3f03f410"
+    },
+    {
+      "audit_id": "W16-P3-POSEBUSTERS-PROSPECTIVE",
+      "pathology": "P3",
+      "repo": "deargen/Pocket2Mol_RL_public",
+      "path": "pocket2mol_rl/evaluation/metric/posebusters/posebusters.py",
+      "verdict": "guarded",
+      "content_sha256": "e8933a72a06e11c8152c52021a85d381327a9ec833cdf7308294efb48d79e798"
+    },
+    {
+      "audit_id": "W16-P3-POSEBUSTERS-PROSPECTIVE",
+      "pathology": "P3",
+      "repo": "gradient-1024/MolDuet",
+      "path": "upstream/flowr_root/posebusters/posebusters.py",
+      "verdict": "guarded",
+      "content_sha256": "a054d78eddd79b70b18d960aeb518f1e797421ea0f62119efe4894e0235d72b0"
+    },
+    {
+      "audit_id": "W16-P3-POSEBUSTERS-PROSPECTIVE",
+      "pathology": "P3",
+      "repo": "jongbin99/cofold-em",
+      "path": "scripts/postprocessing/posebusters.py",
+      "verdict": "guarded",
+      "content_sha256": "d64e801ddd93adce6cd9c5766d614ff733f7e3e34624b01c895e8716995b405a"
+    },
+    {
+      "audit_id": "W16-P3-POSEBUSTERS-PROSPECTIVE",
+      "pathology": "P3",
+      "repo": "Tenzo-0/SBProbMol3",
+      "path": "model/posebusters/posebusters.py",
+      "verdict": "guarded",
+      "content_sha256": "a054d78eddd79b70b18d960aeb518f1e797421ea0f62119efe4894e0235d72b0"
+    },
+    {
+      "audit_id": "W16-P3-POSEBUSTERS-PROSPECTIVE",
+      "pathology": "P3",
+      "repo": "ala1705/MacroGuide",
+      "path": "src/macroguide/metrics/pose_busters.py",
+      "verdict": "vulnerable",
+      "content_sha256": "88796e4415a68f3361950ac98e87362089bb7ee28db21e75793572508a22a936"
+    },
+    {
+      "audit_id": "W16-P3-POSEBUSTERS-PROSPECTIVE",
+      "pathology": "P3",
+      "repo": "Rockman6/CellSim",
+      "path": "cellsim/dock/validity.py",
+      "verdict": "guarded",
+      "content_sha256": "75a0c24d01e6875e6a5601bb2ed4253239d0bf52ff2192ad6f0d510c8f7ff6b9"
+    },
+    {
+      "audit_id": "W16-P3-POSEBUSTERS-PROSPECTIVE",
+      "pathology": "P3",
+      "repo": "Ui-Seok/DIRMO-3D",
+      "path": "src/dirmo/evaluation/metrics.py",
+      "verdict": "guarded",
+      "content_sha256": "7e83ee6cd77c49a7fd82aa483a9d15b6c4e5c103af01895710614a900b21fefc"
+    },
+    {
+      "audit_id": "W16-P3-POSEBUSTERS-PROSPECTIVE",
+      "pathology": "P3",
+      "repo": "genesistherapeutics/decaf",
+      "path": "scripts/eval/run_posebusters.py",
+      "verdict": "guarded",
+      "content_sha256": "e1ec261a3339259462bfc3a5bbedc893a569b2d1ad3d6ce8b65fdf813db71129"
+    },
+    {
+      "audit_id": "W16-P3-POSEBUSTERS-PROSPECTIVE",
+      "pathology": "P3",
+      "repo": "costbio/egfr_analysis_pipeline_withRosetta",
+      "path": "atomfrust/dock/posebusters.py",
+      "verdict": "guarded",
+      "content_sha256": "1f94a0ff092d933b27246da7a7ba241354dfc9448999fa6c97aad0bce7769bab"
+    },
+    {
+      "audit_id": "W16-P3-POSEBUSTERS-PROSPECTIVE",
+      "pathology": "P3",
+      "repo": "oxpig/core-score",
+      "path": "src/core_score/analysis/posebusters.py",
+      "verdict": "vulnerable",
+      "content_sha256": "78cef283f2f3bf97faaa9900e6a12b85b7ab5dc4f96c7667639955cdcc4533dc"
+    },
+    {
+      "audit_id": "W16-P3-POSEBUSTERS-PROSPECTIVE",
+      "pathology": "P3",
+      "repo": "KUL-LBMD/CROWN",
+      "path": "src/utils/run_posebusters.py",
+      "verdict": "guarded",
+      "content_sha256": "d015643b39dedc0b9b006f2714072d5a145fc9aea9567522ba286c2cc0b21217"
+    },
+    {
+      "audit_id": "W16-P3-POSEBUSTERS-PROSPECTIVE",
+      "pathology": "P3",
+      "repo": "prithvirajanR/StrataDock_v2",
+      "path": "src/stratadock/benchmark/posebusters.py",
+      "verdict": "vulnerable",
+      "content_sha256": "ead1f463d061679bac99137e19d9cff452469fa3515f799cfc9d32420ea293ee"
+    },
+    {
+      "audit_id": "W16-P3-POSEBUSTERS-PROSPECTIVE",
+      "pathology": "P3",
+      "repo": "crazat/genesis_medicine",
+      "path": "scripts/cpu_posebusters_v2.py",
+      "verdict": "vulnerable",
+      "content_sha256": "8279074ac36454327a10632c9af74cea4c495f612d97b47a4726367ce1bcbb90"
+    },
+    {
+      "audit_id": "W16-P3-POSEBUSTERS-PROSPECTIVE",
+      "pathology": "P3",
+      "repo": "quentin-fuchs/MasterThesis",
+      "path": "eval_diffdock/scripts/run_pb_eval_posebusters.py",
+      "verdict": "vulnerable",
+      "content_sha256": "c448059d5ed1d9d1d7f697fe235d918d4049f5af2abf2d01efa22df1a5ba34b1"
+    },
+    {
+      "audit_id": "W16-P3-POSEBUSTERS-PROSPECTIVE",
+      "pathology": "P3",
+      "repo": "chang-en-chiang/PoseRefineLab",
+      "path": "src/eval_posebusters.py",
+      "verdict": "vulnerable",
+      "content_sha256": "e993c8010ba21f88dc05927806648c4ad8b164ada412876abbf1b57ee696cd94"
+    },
+    {
+      "audit_id": "W16-P3-POSEBUSTERS-PROSPECTIVE",
+      "pathology": "P3",
+      "repo": "SamDevlab/molecule-generation-suite",
+      "path": "scripts/run_posebusters_redock_validation.py",
+      "verdict": "guarded",
+      "content_sha256": "64807c340ed7889a2f64fa9525f3e16bf895872fa7dcb85e25038e5c0cadd010"
+    },
+    {
+      "audit_id": "W16-P3-POSEBUSTERS-PROSPECTIVE",
+      "pathology": "P3",
+      "repo": "fakenice/boltz2-eval",
+      "path": "scripts/check_posebusters.py",
+      "verdict": "vulnerable",
+      "content_sha256": "a2ea0da90e58d7893c22740adced23da1b06b60681b0a77225cac177b7f978f1"
+    },
+    {
+      "audit_id": "W16-P3-POSEBUSTERS-PROSPECTIVE",
+      "pathology": "P3",
+      "repo": "shaharnav/Ensemble-DiffAudit",
+      "path": "trials/phase7_posebusters.py",
+      "verdict": "vulnerable",
+      "content_sha256": "f865785963b2dddde947d5ee6d79a080afe9262b539bd554a6f6b59d5878ef5a"
+    },
+    {
+      "audit_id": "W16-P3-POSEBUSTERS-PROSPECTIVE",
+      "pathology": "P3",
+      "repo": "Rebell-Leader/openbind-blind-challenge-1",
+      "path": "scripts/verify_posebusters.py",
+      "verdict": "guarded",
+      "content_sha256": "f2f407df10059008abc2b59d5bbafbcbb3f8b6e7370cf27e64f9f25903463d22"
+    },
+    {
+      "audit_id": "W16-P3-POSEBUSTERS-PROSPECTIVE",
+      "pathology": "P3",
+      "repo": "enveda/guild",
+      "path": "guild/constants/posebusters.py",
+      "verdict": "guarded",
+      "content_sha256": "31f278d4efc56edbba494f06e3fb66e8f90b8d3e8688826ee1c2494a5bd53662"
+    },
+    {
+      "audit_id": "W16-P3-POSEBUSTERS-PROSPECTIVE",
+      "pathology": "P3",
+      "repo": "tacclab/LLMsFold",
+      "path": "src/evaluators/posebusters.py",
+      "verdict": "guarded",
+      "content_sha256": "7c4e1193683e5deb6476341a3f851eb2a0edd6ffa71471df8ae362ddbaf0361d"
+    },
+    {
+      "audit_id": "W16-P3-POSEBUSTERS-PROSPECTIVE",
+      "pathology": "P3",
+      "repo": "LPDI-EPFL/lddm",
+      "path": "lddm/sbdd_metrics/posebusters_loc.py",
+      "verdict": "guarded",
+      "content_sha256": "46be71616ecb308ff6633da92965c74f1a7d237fac9451673d20750671c6b2d2"
+    },
+    {
+      "audit_id": "W16-P3-POSEBUSTERS-PROSPECTIVE",
+      "pathology": "P3",
+      "repo": "OmeirK/cofolding_evaluation",
+      "path": "util01b_Py_calc_posebusters.py",
+      "verdict": "vulnerable",
+      "content_sha256": "790b107de139040aa606e1fa150ae5d6b04d42824d83307d5d4924cdacd80fab"
+    },
+    {
+      "audit_id": "W16-P3-POSEBUSTERS-PROSPECTIVE",
+      "pathology": "P3",
+      "repo": "xX-its-amit-Xx/openadmet-cyp-structure",
+      "path": "scripts/atlas/s5b_posebusters.py",
+      "verdict": "vulnerable",
+      "content_sha256": "c0bae75860cfe0c90b7cd984d984e987c8bcdeb9603a7d50a5490140ea184405"
+    },
+    {
+      "audit_id": "W16-P3-POSEBUSTERS-PROSPECTIVE",
+      "pathology": "P3",
+      "repo": "stef41/sentience2vec",
+      "path": "md_simulations/run_posebusters.py",
+      "verdict": "vulnerable",
+      "content_sha256": "a6e28b4bfd696208133e63e1a16f6da6674a378e03a995f43aea09e4b9e93a90"
+    },
+    {
+      "audit_id": "W16-P3-POSEBUSTERS-PROSPECTIVE",
+      "pathology": "P3",
+      "repo": "quentin-fuchs/SigmaDock-DiffDock-Eval",
+      "path": "eval_diffdock/scripts/run_posebusters.py",
+      "verdict": "vulnerable",
+      "content_sha256": "aeef46588238c78db4f2a242939c5a5ca7a4d7a37290579dbeb47d279252e028"
+    },
+    {
+      "audit_id": "W16-P3-POSEBUSTERS-PROSPECTIVE",
+      "pathology": "P3",
+      "repo": "seonghyun26/CoDE",
+      "path": "task2-ligand_generation/evaluation/posebusters.py",
+      "verdict": "vulnerable",
+      "content_sha256": "c89f80b45d4b8562165d44bf158e733037fbd226510cac216b2cc29dfb2eb918"
+    },
+    {
+      "audit_id": "W16-P3-POSEBUSTERS-PROSPECTIVE",
+      "pathology": "P3",
+      "repo": "N283T/pxr-iduction-challenge",
+      "path": "track1_activity/boltz2/scripts/boltz2_posebusters.py",
+      "verdict": "vulnerable",
+      "content_sha256": "8845c37dae2232ef8f03c582fd2fd410c0caa498c2c398fbeb938a60acd649e1"
+    },
+    {
+      "audit_id": "W16-P3-POSEBUSTERS-PROSPECTIVE",
+      "pathology": "P3",
+      "repo": "silverenternal/mol-metal",
+      "path": "molmetal/validation/posebusters_runner.py",
+      "verdict": "guarded",
+      "content_sha256": "216dd32c2cf8cb25a277db2a119051f711ed65650b5a9b860ec97bf7bfdf29d0"
+    },
+    {
+      "audit_id": "W16-P3-POSEBUSTERS-PROSPECTIVE",
+      "pathology": "P3",
+      "repo": "plinder-org/plinder",
+      "path": "src/plinder/eval/commands.py",
+      "verdict": "vulnerable",
+      "content_sha256": "7ea7868c3505e888633af4bc44828d4f254853b171ebb1d2c2365121e3563b45"
+    },
+    {
+      "audit_id": "W16-P3-POSEBUSTERS-PROSPECTIVE",
+      "pathology": "P3",
+      "repo": "srcacahuate619/moldesign-app",
+      "path": "scripts/posebusters_metrica.py",
+      "verdict": "guarded",
+      "content_sha256": "e4e17593b77b82c7c9d0b56d7dc0e87de2a1aea4b637e477cbdefdacc7f25213"
+    },
+    {
+      "audit_id": "W16-P3-POSEBUSTERS-PROSPECTIVE",
+      "pathology": "P3",
+      "repo": "Lingwcy/eta",
+      "path": "extensions/mol-docking/worker/docking.py",
+      "verdict": "vulnerable",
+      "content_sha256": "0aef193d13bb9dd93f4dd5843591d1ff013591f8d14d5dc82e2a8f26a398b8ff"
+    },
+    {
+      "audit_id": "W16-P3-POSEBUSTERS-PROSPECTIVE",
+      "pathology": "P3",
+      "repo": "dthemann/master_dev",
+      "path": "Scripts/Docking/Posebusters/rebust_hydrogen_normalised.py",
+      "verdict": "vulnerable",
+      "content_sha256": "b54342c5adfa8df5e1d531c6fe04e94153159c674f40bafb4e1fb949321c04d4"
+    },
+    {
+      "audit_id": "W16-P3-POSEBUSTERS-PROSPECTIVE",
+      "pathology": "P3",
+      "repo": "eightmm/EFF-Dock",
+      "path": "src/effdock/workflows/guidance_budget_posebusters_report.py",
+      "verdict": "guarded",
+      "content_sha256": "3f2d7a7a806d88011ba106718ccbc9df0f378e4f502a5fbc6c4691cdeadb6293"
+    },
+    {
+      "audit_id": "W16-P3-POSEBUSTERS-PROSPECTIVE",
+      "pathology": "P3",
+      "repo": "fuyu-myk/pixelfold",
+      "path": "benchmarks/tools/generate_posebusters.py",
+      "verdict": "guarded",
+      "content_sha256": "8e8eb955701fabbb1fde8b0242cc0452f784897e1e4135b59371471966887e17"
+    },
+    {
+      "audit_id": "W16-P3-POSEBUSTERS-PROSPECTIVE",
+      "pathology": "P3",
+      "repo": "amd-enterprise-ai/solution-blueprints",
+      "path": "solution-blueprints/cofolding-agent/services/posebusters/app.py",
+      "verdict": "guarded",
+      "content_sha256": "fcc45b88ebda42206af2d32cb7b69628362460b4a4df75a3b9e43f8fe59673fa"
+    },
+    {
+      "audit_id": "W16-P3-POSEBUSTERS-PROSPECTIVE",
+      "pathology": "P3",
+      "repo": "silogen/AMD-Cofolding-agent",
+      "path": "services/posebusters/app.py",
+      "verdict": "guarded",
+      "content_sha256": "3c1a93e50930925193440d64b897115b2622e04d0b99e5b8a99ce5103c4a5c9f"
+    },
+    {
+      "audit_id": "W16-P3-POSEBUSTERS-PROSPECTIVE",
+      "pathology": "P3",
+      "repo": "rkakamilan/md-analysis-tools-public",
+      "path": "src/mdatools/posebusters/batch_validator.py",
+      "verdict": "vulnerable",
+      "content_sha256": "81872140c3fc4e6a66aee6974b08704a5b7b7ec7fd702d31453c12bcc4c9036d"
+    },
+    {
+      "audit_id": "W16-P3-BOLTZ-POTENTIALS",
+      "pathology": "P3",
+      "repo": "nf-core/proteinfold",
+      "path": "modules/local/run_boltz/main.nf",
+      "verdict": "vulnerable",
+      "content_sha256": "317f8cebd410fafacaec73e9927575174a44cd71844cbf4f4d0afd3f9e796db5"
+    },
+    {
+      "audit_id": "W16-P3-BOLTZ-POTENTIALS",
+      "pathology": "P3",
+      "repo": "hgbrian/biomodals",
+      "path": "modal_boltz.py",
+      "verdict": "vulnerable",
+      "content_sha256": "0a9704481ff74f9a7a6cd2b8f3f2732f97b73fc3dbcb17daf2f5dcb98f317d45"
+    },
+    {
+      "audit_id": "W16-P3-BOLTZ-POTENTIALS",
+      "pathology": "P3",
+      "repo": "omicverse/omicverse",
+      "path": "omicverse/synbio/_boltz.py",
+      "verdict": "vulnerable",
+      "content_sha256": "a5dca14da775177c6295e65a1efa1b7db33b176c5d8b27fd1381387c55d85c90"
+    },
+    {
+      "audit_id": "W16-P3-BOLTZ-POTENTIALS",
+      "pathology": "P3",
+      "repo": "plinder-org/runs-n-poses",
+      "path": "examples/utils/run_boltz.sh",
+      "verdict": "vulnerable",
+      "content_sha256": "bdf67b022c31dbd2630d237b24810a99d0171795353d767436d1863ccb792ea6"
+    },
+    {
+      "audit_id": "W16-P3-BOLTZ-POTENTIALS",
+      "pathology": "P3",
+      "repo": "escalante-bio/mosaic",
+      "path": "src/mosaic/models/boltz2.py",
+      "verdict": "vulnerable",
+      "content_sha256": "c77bd36926a2098dc05ff7f0d0bfbf01960d7f3d06628cbf21b052fee3353885"
+    },
+    {
+      "audit_id": "W16-P3-BOLTZ-POTENTIALS",
+      "pathology": "P3",
+      "repo": "aws-samples/drug-discovery-workflows",
+      "path": "assets/workflows/boltz/main.nf",
+      "verdict": "vulnerable",
+      "content_sha256": "ee692be6340ec474602c44db48f905e79229261f6dce2880eec21432ab80923f"
+    },
+    {
+      "audit_id": "W16-P3-BOLTZ-POTENTIALS",
+      "pathology": "P3",
+      "repo": "moritztng/tt-bio",
+      "path": "scripts/boltz2_ref_layout.py",
+      "verdict": "vulnerable",
+      "content_sha256": "9e87888422cbc6740e816fcde441f51121a785f337aac697eea31e5ecc451fec"
+    },
+    {
+      "audit_id": "W16-P3-BOLTZ-POTENTIALS",
+      "pathology": "P3",
+      "repo": "IntelLabs/Open-Omics-Acceleration-Framework",
+      "path": "applications/boltz/entrypoint.sh",
+      "verdict": "vulnerable",
+      "content_sha256": "3c152b129602a55fbd827a1ab9bef0b13b1c2f78e4392c7b9e83ee495fe3ce2f"
+    },
+    {
+      "audit_id": "W16-P3-BOLTZ-POTENTIALS",
+      "pathology": "P3",
+      "repo": "CataAI/PoseX",
+      "path": "scripts/run_boltz/run_boltz.sh",
+      "verdict": "vulnerable",
+      "content_sha256": "770476a74fb7be25a95cbe9a2f03feedc2ab8158cc29a1810d045fdc243fd274"
+    },
+    {
+      "audit_id": "W16-P3-BOLTZ-POTENTIALS",
+      "pathology": "P3",
+      "repo": "RBVI/ChimeraX",
+      "path": "src/bundles/boltz/src/predict.py",
+      "verdict": "guarded",
+      "content_sha256": "0c6a846eb2a6bddedac66f5e347dc42670999fe92bd0fcbc22efcae7c02d49c6"
+    },
+    {
+      "audit_id": "W16-P3-BOLTZ-POTENTIALS",
+      "pathology": "P3",
+      "repo": "MSDLLCpapers/ovo",
+      "path": "ovo/pipelines/boltz/main.nf",
+      "verdict": "vulnerable",
+      "content_sha256": "7bbbc57262d727db90e295e8691069f120da7e0c4cdd8a13adc80ca4f10e85a2"
+    },
+    {
+      "audit_id": "W16-P3-BOLTZ-POTENTIALS",
+      "pathology": "P3",
+      "repo": "jasperzuallaert/VIBFold",
+      "path": "boltz_job_script.sh",
+      "verdict": "vulnerable",
+      "content_sha256": "468524245e84ec3e8b8a503722cc00c064da5c336a5dc60df24527752fa0af1e"
+    },
+    {
+      "audit_id": "W16-P3-BOLTZ-POTENTIALS",
+      "pathology": "P3",
+      "repo": "Greenstone-Biosciences/boltz2-hpc-tools",
+      "path": "Nutz.sh",
+      "verdict": "vulnerable",
+      "content_sha256": "c47eb4019b3c30b858f26b0fb05515edd2e0d1536d3e387dcae4c4beb3252aee"
+    },
+    {
+      "audit_id": "W16-P3-BOLTZ-POTENTIALS",
+      "pathology": "P3",
+      "repo": "yehlincho/BoltzDesign1",
+      "path": "Boltzdesign1.ipynb",
+      "verdict": "vulnerable",
+      "content_sha256": "b2d02594d17b482d2bbf8e6f7ee0d24417ae7062ac76d25b162a863c2c1576f2"
+    },
+    {
+      "audit_id": "W16-P3-BOLTZ-POTENTIALS",
+      "pathology": "P3",
+      "repo": "jasonkim8652/protein-design-mcp",
+      "path": "Dockerfile.full",
+      "verdict": "vulnerable",
+      "content_sha256": "f8239b6418eea04211911ebf284eb12715ceb25cabcc7ea6ec793f5af4d00ee2"
+    },
+    {
+      "audit_id": "W16-P3-BOLTZ-POTENTIALS",
+      "pathology": "P3",
+      "repo": "bjing2016/switchcraft",
+      "path": "boltz/src/boltz.egg-info/PKG-INFO",
+      "verdict": "vulnerable",
+      "content_sha256": "00214fa768039918e86731233feaed4a9c994d98338220eb6f4c059ff729aaa0"
+    },
+    {
+      "audit_id": "W16-P3-BOLTZ-POTENTIALS",
+      "pathology": "P3",
+      "repo": "AtharvaTilewale/boltz2-notebook",
+      "path": "boltz2nb/paths.py",
+      "verdict": "vulnerable",
+      "content_sha256": "9f4f5c1dec65e23c3152a275156d8afed881a5f2107eecfd4e7116b2991e9ca0"
+    },
+    {
+      "audit_id": "W16-P3-BOLTZ-POTENTIALS",
+      "pathology": "P3",
+      "repo": "imbforge/fold2go",
+      "path": "modules/boltz/main.nf",
+      "verdict": "vulnerable",
+      "content_sha256": "c08d1801503d92d1e227db875659b48b3b6ae1d18a2ba6d158ac1e40d8498ca4"
+    },
+    {
+      "audit_id": "W16-P3-BOLTZ-POTENTIALS",
+      "pathology": "P3",
+      "repo": "genesistherapeutics/decaf",
+      "path": "scripts/merge_decaf_confidence.py",
+      "verdict": "vulnerable",
+      "content_sha256": "d1776380ddcda7c4ad3897a9db08b8d7c502f19488b194830c1508f04e5721a7"
+    },
+    {
+      "audit_id": "W16-P3-BOLTZ-POTENTIALS",
+      "pathology": "P3",
+      "repo": "ohuelab/boltzina",
+      "path": "boltzina/boltz_setup.py",
+      "verdict": "guarded",
+      "content_sha256": "080328091776f33258a3d079d7218cbf184315a8def57a15c9ae6dcc40f4b9c8"
+    },
+    {
+      "audit_id": "W16-P3-BOLTZ-POTENTIALS",
+      "pathology": "P3",
+      "repo": "suzuki-2001/pair-representation-scaling",
+      "path": "src/prs/cli.py",
+      "verdict": "vulnerable",
+      "content_sha256": "1b0dcde85814d6b933b288a26decc0e210f58fb4d24af5fa3d1cfff00f04f6c6"
+    },
+    {
+      "audit_id": "W16-P3-BOLTZ-POTENTIALS",
+      "pathology": "P3",
+      "repo": "pablo-arantes/Cloud-Bind",
+      "path": "Boltz+GNINA.ipynb",
+      "verdict": "vulnerable",
+      "content_sha256": "7091288be80ebacf5397d1326a5cd9e2b8ab80f4cd16e1fadb087d5f14001fb7"
+    },
+    {
+      "audit_id": "W16-P3-BOLTZ-POTENTIALS",
+      "pathology": "P3",
+      "repo": "cddlab/rgi_toolkit",
+      "path": "examples/rmsd/boltz-2/run.sh",
+      "verdict": "vulnerable",
+      "content_sha256": "3290361b1219c7bd11497681d81f19680a3dbbc71058d08297861e30762ad8d7"
+    },
+    {
+      "audit_id": "W16-P3-BOLTZ-POTENTIALS",
+      "pathology": "P3",
+      "repo": "nopsinth-willvith/boltz-finetune",
+      "path": "slurm_scripts/run_inference.sbatch",
+      "verdict": "vulnerable",
+      "content_sha256": "e31cfe7ed726b9fcb622e5d46a4e290e858d91883eb8b2b9480462d41318c047"
+    },
+    {
+      "audit_id": "W16-P3-BOLTZ-POTENTIALS",
+      "pathology": "P3",
+      "repo": "locbp-uzh/biopipelines",
+      "path": "biopipelines/boltz2.py",
+      "verdict": "guarded",
+      "content_sha256": "98b325d2845d9e0e53ad177fab7062359bd9d4ae4102ec1d3d912c54ccd599ee"
+    },
+    {
+      "audit_id": "W16-P3-BOLTZ-POTENTIALS",
+      "pathology": "P3",
+      "repo": "ajasja/prosculpt",
+      "path": "dashboard/parser.py",
+      "verdict": "vulnerable",
+      "content_sha256": "0adb358b901305c7eb4d924beb56398443d9481b9db1d622d5e43ed0f01d1742"
+    },
+    {
+      "audit_id": "W16-P3-BOLTZ-POTENTIALS",
+      "pathology": "P3",
+      "repo": "lich-uct/cdd2026",
+      "path": "dominule/project/prepare_data/submit_boltz.sh",
+      "verdict": "vulnerable",
+      "content_sha256": "5327d86a30785bbde586523ab3037c9c1d90f50c0a39ebf1e5f977d6a176257a"
+    },
+    {
+      "audit_id": "W16-P3-BOLTZ-POTENTIALS",
+      "pathology": "P3",
+      "repo": "hsjang0/boltz-as-FM",
+      "path": "MOLGEN/data/get_emb.sh",
+      "verdict": "vulnerable",
+      "content_sha256": "c41864ed92468b11b27db0f1a75f89385f6f7bdde87ecf80fda821f1565cf4f9"
+    },
+    {
+      "audit_id": "W16-P3-BOLTZ-POTENTIALS",
+      "pathology": "P3",
+      "repo": "seqeralabs/nf-proteindesign",
+      "path": "bin/boltz_predict_wrapper.py",
+      "verdict": "vulnerable",
+      "content_sha256": "33996503fa2b1ab9b750a12c17a7b33afe453bae2be2badad66f7b9f2f8ca5dd"
+    },
+    {
+      "audit_id": "W16-P4-GROMACS-TUNEPME",
+      "pathology": "P4",
+      "repo": "unlhcc/job-examples",
+      "path": "gromacs/gromacs_mpi_gpu.submit",
+      "verdict": "vulnerable",
+      "content_sha256": "af0ec75474f36769c5e830dadc23b3c94ef2e1f3301439a700ebc1690dfc0349"
+    },
+    {
+      "audit_id": "W16-P4-GROMACS-TUNEPME",
+      "pathology": "P4",
+      "repo": "skblnw/mkrun",
+      "path": "Clusters/ZJU/slurm/md_gmx.slurm",
+      "verdict": "vulnerable",
+      "content_sha256": "1ebc3c1e271dc3fb9ea042659e77781bc997d7785e809b8f8fa7097923bea78a"
+    },
+    {
+      "audit_id": "W16-P4-GROMACS-TUNEPME",
+      "pathology": "P4",
+      "repo": "jayunruh/Jay_mdtools",
+      "path": "run_gmx_md_gpu.sh",
+      "verdict": "vulnerable",
+      "content_sha256": "0d340f3f901626202316dc0016deada86b3424324074bf088ff41adf23645f4c"
+    },
+    {
+      "audit_id": "W16-P4-GROMACS-TUNEPME",
+      "pathology": "P4",
+      "repo": "CliffVale/GROMACS_NA53_v2",
+      "path": "Snakefile",
+      "verdict": "vulnerable",
+      "content_sha256": "46e2982d3509eeae6138bd13994b1e2c5a717da0c1daae25abd37846af234f89"
+    },
+    {
+      "audit_id": "W16-P4-GROMACS-TUNEPME",
+      "pathology": "P4",
+      "repo": "mscordes/simESI",
+      "path": "scripts/gmx.py",
+      "verdict": "vulnerable",
+      "content_sha256": "7d750c7032339aa2655b8335acd4fb486d5d1980ec65d7719151ecda53fa09df"
+    },
+    {
+      "audit_id": "W16-P4-GROMACS-TUNEPME",
+      "pathology": "P4",
+      "repo": "cedana/cedana-samples",
+      "path": "gpu_smr/compbio/gromacs/example/run_gromacs.sh",
+      "verdict": "vulnerable",
+      "content_sha256": "5fbeb218bd36655cfd5446ee423afa110d5ac8be82f284b59e031d76f3dd9a11"
+    },
+    {
+      "audit_id": "W16-P4-GROMACS-TUNEPME",
+      "pathology": "P4",
+      "repo": "KrzysztofMularski/ProProtein",
+      "path": "gromacs_api/app/src/app.js",
+      "verdict": "vulnerable",
+      "content_sha256": "428e72b1fce4b9ae480340a2a8b57dc3f37404075c2ac95c95f93c5b988a10a1"
+    },
+    {
+      "audit_id": "W16-P4-GROMACS-TUNEPME",
+      "pathology": "P4",
+      "repo": "FC-Andrade/Gromacs-Step-by-step-tutorial",
+      "path": "GROMACS step by step",
+      "verdict": "vulnerable",
+      "content_sha256": "b64950286a92e6f202f5c1ed4f42fcd623031bf960d4051d03e0e54c5d2bb83a"
+    },
+    {
+      "audit_id": "W16-P4-GROMACS-TUNEPME",
+      "pathology": "P4",
+      "repo": "phoronix-test-suite/test-profiles",
+      "path": "pts/gromacs-1.8.0/install.sh",
+      "verdict": "guarded",
+      "content_sha256": "e641aa25cd2646c0b56f42976ed24faa03682d2e493f2fc07f1ae15397f32c69"
+    },
+    {
+      "audit_id": "W16-P4-GROMACS-TUNEPME",
+      "pathology": "P4",
+      "repo": "liu1441452945/BNAB",
+      "path": "gromacs.sh",
+      "verdict": "vulnerable",
+      "content_sha256": "a29e842ee44b21d6c4dc581b1a1d40666cc18f3d76ab00027e6524a021855798"
+    },
+    {
+      "audit_id": "W16-P4-GROMACS-TUNEPME",
+      "pathology": "P4",
+      "repo": "PawseySC/singularity-containers",
+      "path": "demos/gromacs/gpu.sh",
+      "verdict": "vulnerable",
+      "content_sha256": "503bcd529a1057e7af16568b58b317983847fc836ce1d2a502b94861c8bfa15b"
+    },
+    {
+      "audit_id": "W16-P4-GROMACS-TUNEPME",
+      "pathology": "P4",
+      "repo": "UW-Madison-CBML/SPINET",
+      "path": "md_simulations/gromacs_pipeline.sh",
+      "verdict": "vulnerable",
+      "content_sha256": "3bdb384dec9ccb3dd6d73edc128cfad1fd2cff216622768b5e73b6ce43b52e36"
+    },
+    {
+      "audit_id": "W16-P4-GROMACS-TUNEPME",
+      "pathology": "P4",
+      "repo": "mtjkzc/GMX_train",
+      "path": "MD_engine/md_script.sh",
+      "verdict": "vulnerable",
+      "content_sha256": "a99c2a9b6358bbb2a0ae5b5d11eca1dc360118484d8adb6cb3b485e6a30ae2ab"
+    },
+    {
+      "audit_id": "W16-P4-GROMACS-TUNEPME",
+      "pathology": "P4",
+      "repo": "GoogleCloudPlatform/scientific-computing-examples",
+      "path": "hcls/gromacs-on-slurm/gromacs_stmv.job",
+      "verdict": "vulnerable",
+      "content_sha256": "3f4210866f8f5f4e3633898790890e0acb74039a343af732fdcee02e648812fb"
+    },
+    {
+      "audit_id": "W16-P4-GROMACS-TUNEPME",
+      "pathology": "P4",
+      "repo": "spectral-compute/scale-validation",
+      "path": "gromacs/04-bench-short.sh",
+      "verdict": "vulnerable",
+      "content_sha256": "7cbdccfa0fecc5dc7fb4c7c40eb1953547e9b87a589e60c3ca1c22c6b8554243"
+    },
+    {
+      "audit_id": "W16-P4-GROMACS-TUNEPME",
+      "pathology": "P4",
+      "repo": "pb3lab/ibm3202",
+      "path": "tutorials/lab07_MDsims.ipynb",
+      "verdict": "vulnerable",
+      "content_sha256": "a3e105a70feec66bb419fd6f50596a77360c1ca130780a6a2380fec1dc7cdfae"
+    },
+    {
+      "audit_id": "W16-P4-GROMACS-TUNEPME",
+      "pathology": "P4",
+      "repo": "tubiana/protocolGromacs",
+      "path": "runGromacs.sh",
+      "verdict": "vulnerable",
+      "content_sha256": "cbe8c000057a069dfa69da4a39fdaf27e1032ec82a98d3c4610f496c1399c5b6"
+    },
+    {
+      "audit_id": "W16-P4-GROMACS-TUNEPME",
+      "pathology": "P4",
+      "repo": "PawseySC/sc19-containers",
+      "path": "demos/05_gromacs/gpu.sh",
+      "verdict": "vulnerable",
+      "content_sha256": "880f13cd475017fa1833f8efb5c5590889231499db37b7a008e58502c39a0dd8"
+    },
+    {
+      "audit_id": "W16-P4-GROMACS-TUNEPME",
+      "pathology": "P4",
+      "repo": "hariseldon99/gromacs_sims",
+      "path": "zeb_hb/pbs_runscripts/rungmx_extend.pbs",
+      "verdict": "vulnerable",
+      "content_sha256": "e5efeee13f0ab40acb00e04c4432d5787e53b4eee96d45502f5b30e89d694dd3"
+    },
+    {
+      "audit_id": "W16-P4-GROMACS-TUNEPME",
+      "pathology": "P4",
+      "repo": "quantaosun/notebook",
+      "path": "gromacs_abf_run.sh",
+      "verdict": "vulnerable",
+      "content_sha256": "9b0f8bb229a16df3e197e4ecbb0e31c721981b0315efe853094ea712fb882522"
+    },
+    {
+      "audit_id": "W16-P4-GROMACS-TUNEPME",
+      "pathology": "P4",
+      "repo": "karakaplanm/bio-mmo",
+      "path": "work_protein_gmx/calistir.sh",
+      "verdict": "vulnerable",
+      "content_sha256": "082631ea094943d0ab846979c9b22db0ff4303d47d93de3ef456d58aaf4f0ed6"
+    },
+    {
+      "audit_id": "W16-P4-GROMACS-TUNEPME",
+      "pathology": "P4",
+      "repo": "LittleCoinCoin/usd-bio",
+      "path": "examples/p53_mdm2/cluster/Dockerfile",
+      "verdict": "vulnerable",
+      "content_sha256": "0caf96dfc4136c0fd0ecdf4a5d42d958eeda9895d92ae89a71ba0d7836f4e6ea"
+    },
+    {
+      "audit_id": "W16-P4-GROMACS-TUNEPME",
+      "pathology": "P4",
+      "repo": "sbhakat/AF-cryptic-pocket",
+      "path": "af-md.sh",
+      "verdict": "vulnerable",
+      "content_sha256": "fc6a768951c1f89b38d74f759722112e72d5d047ed44b53e57fbeb4effa8d1a1"
+    },
+    {
+      "audit_id": "W16-P4-GROMACS-TUNEPME",
+      "pathology": "P4",
+      "repo": "supercontainers/isc-tutorial",
+      "path": "exercises/gromacs/gpu_pawsey.sh",
+      "verdict": "vulnerable",
+      "content_sha256": "4f7661b861d939e80b38cc9a8f201e75cbdd963dfeb569d5f3237371b9acbe32"
+    },
+    {
+      "audit_id": "W16-P4-GROMACS-TUNEPME",
+      "pathology": "P4",
+      "repo": "skblnw/mkfep",
+      "path": "run",
+      "verdict": "vulnerable",
+      "content_sha256": "4318dd5db09960d23e70852067f16f636a25084510e0bd2d7698d2c656cc5320"
+    },
+    {
+      "audit_id": "W16-P4-GROMACS-TUNEPME",
+      "pathology": "P4",
+      "repo": "supercontainers/sc-tutorials",
+      "path": "exercises/gromacs/gpu_pawsey.sh",
+      "verdict": "vulnerable",
+      "content_sha256": "981d2d1de4eb9dff389d08cde75aafe31f135fe331629cab342f55dca33637ea"
+    },
+    {
+      "audit_id": "W16-P4-GROMACS-TUNEPME",
+      "pathology": "P4",
+      "repo": "pritampanda15/Molecular-Dynamics",
+      "path": "hpc/nvidia-gpu/run_ngc_gromacs.sh",
+      "verdict": "vulnerable",
+      "content_sha256": "90dcce29fa5a12d7e0ab4bbdde9e9034e16b572019913f3ca5274b0baa19620b"
+    },
+    {
+      "audit_id": "W16-P4-GROMACS-TUNEPME",
+      "pathology": "P4",
+      "repo": "mummi-framework/mummi-ras",
+      "path": "scripts_gromacs/run_cgsims_gromacs.sh",
+      "verdict": "vulnerable",
+      "content_sha256": "1bf7a8831780c3c62c01e661e7413b19d68cd0fc0d0bc50660af9e7854ea9eae"
+    },
+    {
+      "audit_id": "W16-P4-GROMACS-TUNEPME",
+      "pathology": "P4",
+      "repo": "ZontaLab/ANUBI",
+      "path": "FUNCTION/MD.py",
+      "verdict": "vulnerable",
+      "content_sha256": "600a3a6de8cd9c1586488ba68951601287d416a68c01c901b6f81bcae92eb880"
+    },
+    {
+      "audit_id": "W16-P4-GROMACS-TUNEPME",
+      "pathology": "P4",
+      "repo": "CharlesHahn/DuIvy",
+      "path": "sources/other/gmx_shell.log.sh",
+      "verdict": "vulnerable",
+      "content_sha256": "08ec7efe6220a4078219f4d2879fb9bb8108516dc90c4b593d57c94eb25cb9f7"
+    },
+    {
+      "audit_id": "W16-P4-GROMACS-TUNEPME",
+      "pathology": "P4",
+      "repo": "gpubench/cactus",
+      "path": "workloads/GMS/runme.sh",
+      "verdict": "guarded",
+      "content_sha256": "555e0fafa8bb8f836b37eed8f9de8ede51d215500ce4c64456780c540e7338ed"
+    },
+    {
+      "audit_id": "W16-P4-GROMACS-TUNEPME",
+      "pathology": "P4",
+      "repo": "Hugo-Wan/Nanopolysaccharide-Builder",
+      "path": "simulation/gmx/README",
+      "verdict": "vulnerable",
+      "content_sha256": "6606bbba8651d87849627f3cf4ce597fdc5e82c8eb225dc7ec1f925586ff90b2"
+    },
+    {
+      "audit_id": "W16-P4-GROMACS-TUNEPME",
+      "pathology": "P4",
+      "repo": "karakaplanm/bio-ai",
+      "path": "examples/week6/md/run_equil.log",
+      "verdict": "vulnerable",
+      "content_sha256": "5a97fab5c0b385fb2d93a4a9c0cfc2a262eeb09ae70550d5f2307629f003af96"
+    },
+    {
+      "audit_id": "W16-P4-GROMACS-TUNEPME",
+      "pathology": "P4",
+      "repo": "omicscodeathon/denguedrug",
+      "path": "output/MD_and_MMPBSA/MD/md.job",
+      "verdict": "vulnerable",
+      "content_sha256": "f2a805a576183d3e19e4ea90b01806022ec6f6b8877b9d1ed0ba72a6ba4239e4"
+    },
+    {
+      "audit_id": "W16-P4-GROMACS-TUNEPME",
+      "pathology": "P4",
+      "repo": "PawseySC/Overview-of-Containers-in-HPC",
+      "path": "Solutions/gromacs_ex/job_shifter_run.sh",
+      "verdict": "vulnerable",
+      "content_sha256": "1b95f2e7420b442712988ca39af3a0a6df1e94e598631042a61d36d34e30e9b8"
+    },
+    {
+      "audit_id": "W16-P4-GROMACS-TUNEPME",
+      "pathology": "P4",
+      "repo": "zhouqt0/AptamerTarget_VS",
+      "path": "2.1 MD_Simulation/README",
+      "verdict": "vulnerable",
+      "content_sha256": "b1041dc1b4f6cc6adcf1c9b339dc7d43685e17ef6b246082a1622f34dd1b48f1"
+    },
+    {
+      "audit_id": "W16-P4-GROMACS-TUNEPME",
+      "pathology": "P4",
+      "repo": "hpc2n/CourseEfficientMD",
+      "path": "benchmark/GROMACS/GPU/job_gpu.sh",
+      "verdict": "vulnerable",
+      "content_sha256": "1014a68c933fc7d16e0b7ef001869c065419a329fdb0a6870184be4ed83fe7d7"
+    },
+    {
+      "audit_id": "W16-P4-GROMACS-TUNEPME",
+      "pathology": "P4",
+      "repo": "HECBioSim/hpcbench",
+      "path": "hpcbench/job_scripts/jade_gromacs_gpu.sh",
+      "verdict": "vulnerable",
+      "content_sha256": "975bd316ba2978450efcf96ab3de40856a53945ac206398665df075f2d9eb091"
+    },
+    {
+      "audit_id": "W16-P4-GROMACS-TUNEPME",
+      "pathology": "P4",
+      "repo": "AIB001/PRISM",
+      "path": "prism/builder/pmf.py",
+      "verdict": "vulnerable",
+      "content_sha256": "22a5523675d1e6188db4080a8737e80cf9f1f7595be88e2756c23e2fb7b7d0ee"
+    },
+    {
+      "audit_id": "W16-P4-GROMACS-TUNEPME",
+      "pathology": "P4",
+      "repo": "JMLab-tifrh/ecoli_finer",
+      "path": "G1.0/autorun.sh",
+      "verdict": "vulnerable",
+      "content_sha256": "613847a8cc7e5ec42d780d4e3a26a03b227f0681deae691c0b9e91ee280fe614"
+    },
+    {
+      "audit_id": "W16-P1-MACE-FP32",
+      "pathology": "P1",
+      "repo": "QuantumLab-ZY/HamGNN",
+      "path": "hamgnn/toolbox/mace/calculators/foundations_models.py",
+      "verdict": "guarded",
+      "content_sha256": "a72f3eb3f2dcad7f9de26a41a6f0c52f656f5e7fe5e73a39177cec1d176a1ac5"
+    },
+    {
+      "audit_id": "W16-P1-MACE-FP32",
+      "pathology": "P1",
+      "repo": "yuanyue-liu-group/CP-MACE",
+      "path": "mace/calculators/foundations_models.py",
+      "verdict": "guarded",
+      "content_sha256": "a6cd82b8d3a03c0c4dab066f3fc94a26a8937d9f51e311ecad08669e0d6c082f"
+    },
+    {
+      "audit_id": "W16-P1-MACE-FP32",
+      "pathology": "P1",
+      "repo": "rfhari/reciprocal_space_attention",
+      "path": "mace/calculators/foundations_models.py",
+      "verdict": "guarded",
+      "content_sha256": "240b8441d42b99bbcf8d477d7c9c161a3f62a3afeef4247dd82e19743b7d5d2b"
+    },
+    {
+      "audit_id": "W16-P1-MACE-FP32",
+      "pathology": "P1",
+      "repo": "rhyan10/X-MACE",
+      "path": "mace/calculators/foundations_models.py",
+      "verdict": "guarded",
+      "content_sha256": "9991e6c6b36ace2a64e7f33f1c788751493b80a9f8ce7111d1d911b1fa291a1d"
+    },
+    {
+      "audit_id": "W16-P1-MACE-FP32",
+      "pathology": "P1",
+      "repo": "onescience-ai/OneScience",
+      "path": "src/onescience/utils/mace/calculators/foundations_models.py",
+      "verdict": "guarded",
+      "content_sha256": "240b8441d42b99bbcf8d477d7c9c161a3f62a3afeef4247dd82e19743b7d5d2b"
+    },
+    {
+      "audit_id": "W16-P1-MACE-FP32",
+      "pathology": "P1",
+      "repo": "xke123502/PE_MACE",
+      "path": "mace/calculators/foundations_models.py",
+      "verdict": "guarded",
+      "content_sha256": "e6b5973418925c5fdc43fd5bfe50e646e78c5a14949a43fa1dc38b09a4f1f066"
+    },
+    {
+      "audit_id": "W16-P1-MACE-FP32",
+      "pathology": "P1",
+      "repo": "rhyan10/FieldMACE",
+      "path": "mace/calculators/foundations_models.py",
+      "verdict": "guarded",
+      "content_sha256": "ef55fbb6fbdaa836126c3773c76e00b1faa2d790a70ff520748b0ecace723612"
+    },
+    {
+      "audit_id": "W16-P1-MACE-FP32",
+      "pathology": "P1",
+      "repo": "deepprinciple/ReactBench",
+      "path": "ReactBench/MLIP/mace/mace/calculators/foundations_models.py",
+      "verdict": "guarded",
+      "content_sha256": "11cda236750f412d9a14d1328c220971dbc8c2b43be20a286965951046048c72"
+    },
+    {
+      "audit_id": "W16-P1-MACE-FP32",
+      "pathology": "P1",
+      "repo": "Mastreina/mace-mlx",
+      "path": "mace_mlx/calculators.py",
+      "verdict": "vulnerable",
+      "content_sha256": "50556e502c7f528b048a5c9bdc34734dea26f8d0b2eef7a1ee2b56dfc6b8d678"
+    },
+    {
+      "audit_id": "W16-P1-MACE-FP32",
+      "pathology": "P1",
+      "repo": "AegisIK/smooth-dynamic-cutoff",
+      "path": "mace/mace/calculators/foundations_models.py",
+      "verdict": "guarded",
+      "content_sha256": "826cccb46425fd68505ecab3fbd07430bb618e5cc6fe5ad7646fd61d8178a0be"
+    },
+    {
+      "audit_id": "W16-P1-MACE-FP32",
+      "pathology": "P1",
+      "repo": "CLaSLoVe/MMEA",
+      "path": "mace/calculators/foundations_models.py",
+      "verdict": "guarded",
+      "content_sha256": "2f984576a889c8804177ce716dd86a1c2f8c5bf35a42828c9fcb10fd8432291a"
+    },
+    {
+      "audit_id": "W16-P1-MACE-FP32",
+      "pathology": "P1",
+      "repo": "Songze1019/mace_multi_gpu",
+      "path": "calculators/foundations_models.py",
+      "verdict": "guarded",
+      "content_sha256": "060ba8a59f1dd7dfa951c177854408fa7841855dd5ab22cb37caf231abac3747"
+    },
+    {
+      "audit_id": "W16-P1-MACE-FP32",
+      "pathology": "P1",
+      "repo": "GiuliaGiugliano/X-MACE_photo",
+      "path": "mace/calculators/foundations_models.py",
+      "verdict": "guarded",
+      "content_sha256": "e66dd6e3ac049f95c501db03345163b9f76acfa351dec87761610a343329aa84"
+    },
+    {
+      "audit_id": "W16-P1-MACE-FP32",
+      "pathology": "P1",
+      "repo": "rfhari/fourier_attention_mace",
+      "path": "mace/mace/calculators/foundations_models.py",
+      "verdict": "guarded",
+      "content_sha256": "e6b5973418925c5fdc43fd5bfe50e646e78c5a14949a43fa1dc38b09a4f1f066"
+    },
+    {
+      "audit_id": "W16-P1-MACE-FP32",
+      "pathology": "P1",
+      "repo": "vbharadwaj-bk/mace_oeq",
+      "path": "mace/calculators/foundations_models.py",
+      "verdict": "guarded",
+      "content_sha256": "8f188d84c7a1c87d154d3b4070c60a858e1292bd464b9fe3146762504800c339"
+    },
+    {
+      "audit_id": "W16-P1-MACE-FP32",
+      "pathology": "P1",
+      "repo": "liaohui66/MACELES-MP",
+      "path": "mace/calculators/foundations_models.py",
+      "verdict": "guarded",
+      "content_sha256": "6cf99732c37a03fe6b8a791cb2d932fd99091b745889f33efa0df3275befb422"
+    },
+    {
+      "audit_id": "W16-P1-MACE-FP32",
+      "pathology": "P1",
+      "repo": "alvarovm/maceewald",
+      "path": "mace/calculators/foundations_models.py",
+      "verdict": "guarded",
+      "content_sha256": "9955b17f0daf3be2938c8ce6e5eb2c0ee9570e6729ffe75b97b95918e7049c5e"
+    },
+    {
+      "audit_id": "W16-P1-MACE-FP32",
+      "pathology": "P1",
+      "repo": "ilyes319/mace-cueq-merge",
+      "path": "mace/calculators/foundations_models.py",
+      "verdict": "guarded",
+      "content_sha256": "6d35064a665dceb8cf79f7d8775ed78775567b36c208cfa86dca5638d93ed82c"
+    },
+    {
+      "audit_id": "W16-P1-MACE-FP32",
+      "pathology": "P1",
+      "repo": "birdyLinch/mace",
+      "path": "mace/calculators/foundations_models.py",
+      "verdict": "guarded",
+      "content_sha256": "a7c2864831c4fceb91a2b2086e14b79bab69014935990451ee813cab6dd3b7d3"
+    },
+    {
+      "audit_id": "W16-P1-MACE-FP32",
+      "pathology": "P1",
+      "repo": "birdyLinch/mace-opt",
+      "path": "mace/calculators/foundations_models.py",
+      "verdict": "guarded",
+      "content_sha256": "ea09e056e05b3fc98c75d9fa58c35899589f9cb27446d7971cb09c0108ca05c5"
+    },
+    {
+      "audit_id": "W16-P1-MACE-FP32",
+      "pathology": "P1",
+      "repo": "JIABI/mace_librakan",
+      "path": "mace/calculators/foundations_models.py",
+      "verdict": "guarded",
+      "content_sha256": "b294ee5d94bb8cb05b24c448cfdf5fdf894cbeb5992035656692260fe3df9f38"
+    },
+    {
+      "audit_id": "W16-P1-MACE-FP32",
+      "pathology": "P1",
+      "repo": "malixian/mace",
+      "path": "mace/calculators/foundations_models.py",
+      "verdict": "guarded",
+      "content_sha256": "a2f7f9ee4c6a473eebf4ee874ad312f1889caf9f759a29aaea5ba0fa19a5666f"
+    },
+    {
+      "audit_id": "W16-P1-MACE-FP32",
+      "pathology": "P1",
+      "repo": "yecaichao/mPFDNN",
+      "path": "fams_dnn/calculators/foundations_models.py",
+      "verdict": "guarded",
+      "content_sha256": "7520ad6c47752b5f8dece054d4eb41c4310b990cfb3b7d7e64c5de575cd1e223"
+    },
+    {
+      "audit_id": "W16-P1-MACE-FP32",
+      "pathology": "P1",
+      "repo": "amgb20/MLMI-MPhil-Thesis-MACE",
+      "path": "mace/mace/calculators/foundations_models.py",
+      "verdict": "guarded",
+      "content_sha256": "015c3e4500f8e521ddf917cb1bc8f35305a398bc5163c9c59d55656f4d096880"
+    },
+    {
+      "audit_id": "W16-P1-MACE-FP32",
+      "pathology": "P1",
+      "repo": "Neutrino155/PI-GNN",
+      "path": "mace/mace/calculators/foundations_models.py",
+      "verdict": "guarded",
+      "content_sha256": "6215e2546740dd5bf2c76c10827919487b5c7f2584f149c6b9c10526a778d09c"
+    },
+    {
+      "audit_id": "W16-P1-MACE-FP32",
+      "pathology": "P1",
+      "repo": "rfhari/MACE_LR",
+      "path": "mace_md_lr/mace/calculators/foundations_models.py",
+      "verdict": "guarded",
+      "content_sha256": "9955b17f0daf3be2938c8ce6e5eb2c0ee9570e6729ffe75b97b95918e7049c5e"
+    },
+    {
+      "audit_id": "W16-P1-MACE-FP32",
+      "pathology": "P1",
+      "repo": "GSLab2025/RSGA_MACE_OPT",
+      "path": "mace/mace/calculators/foundations_models.py",
+      "verdict": "guarded",
+      "content_sha256": "a2f7f9ee4c6a473eebf4ee874ad312f1889caf9f759a29aaea5ba0fa19a5666f"
+    },
+    {
+      "audit_id": "W16-P1-MACE-FP32",
+      "pathology": "P1",
+      "repo": "ZeHeru/maceles-gnb-p-gap20",
+      "path": "mace/calculators/foundations_models.py",
+      "verdict": "guarded",
+      "content_sha256": "a67fe4e8df71526797edf8e05297f2ead04625218470f2567e6e8ca4e94eaffa"
+    },
+    {
+      "audit_id": "W16-P1-MACE-FP32",
+      "pathology": "P1",
+      "repo": "xyc2718/HamGNN-Flow",
+      "path": "core/HamGNN/models/Toolbox/mace/calculators/foundations_models.py",
+      "verdict": "guarded",
+      "content_sha256": "536d3977a941657f73f2bb280e59bb13ba2dee14dae3918f996e14f2a1b322ad"
+    },
+    {
+      "audit_id": "W16-P1-MACE-FP32",
+      "pathology": "P1",
+      "repo": "Senppoa/mace-mhc",
+      "path": "mace/calculators/foundations_models.py",
+      "verdict": "guarded",
+      "content_sha256": "f1cccbbb74176b3f0bf6c2c9c320856c8746c12c68924162656573ef9a7829bc"
+    },
+    {
+      "audit_id": "W16-P1-MACE-FP32",
+      "pathology": "P1",
+      "repo": "stenczelt/CASTEP-ML-demo2024",
+      "path": "code/mace/mace/calculators/foundations_models.py",
+      "verdict": "guarded",
+      "content_sha256": "3d06d60a9ad312c5d736651faa6a47180c9ef1612397cc979aaed09727cd47dd"
+    },
+    {
+      "audit_id": "W16-P1-MACE-FP32",
+      "pathology": "P1",
+      "repo": "HaokaiHong/ICLR2026-GGND",
+      "path": "mace/calculators/foundations_models.py",
+      "verdict": "guarded",
+      "content_sha256": "015c3e4500f8e521ddf917cb1bc8f35305a398bc5163c9c59d55656f4d096880"
+    },
+    {
+      "audit_id": "W16-P1-MACE-FP32",
+      "pathology": "P1",
+      "repo": "VoicuTomut/Hforge",
+      "path": "src/hforge/mace/calculators/foundations_models.py",
+      "verdict": "guarded",
+      "content_sha256": "738c3d65c04b0669c53eab970f0408bf02c4ab21ab0381dfaf4fafec5731910c"
+    },
+    {
+      "audit_id": "W16-P1-MACE-FP32",
+      "pathology": "P1",
+      "repo": "maitreyo18/MACEDefect",
+      "path": "mace/calculators/foundations_models.py",
+      "verdict": "guarded",
+      "content_sha256": "233d2e6f7eee003a5724d6b1aacf22c33761feb5d9f5bb4a10e9e3862ed9d621"
+    },
+    {
+      "audit_id": "W16-P1-MACE-FP32",
+      "pathology": "P1",
+      "repo": "Tonylmz/mace",
+      "path": "mace/mace/calculators/foundations_models.py",
+      "verdict": "guarded",
+      "content_sha256": "9955b17f0daf3be2938c8ce6e5eb2c0ee9570e6729ffe75b97b95918e7049c5e"
+    },
+    {
+      "audit_id": "W16-P1-MACE-FP32",
+      "pathology": "P1",
+      "repo": "pic-ai-robotic-chemistry/FAMs-for-polymorphic-transformations",
+      "path": "ELoRA-MACE_ELoRA/mace/calculators/foundations_models.py",
+      "verdict": "guarded",
+      "content_sha256": "9955b17f0daf3be2938c8ce6e5eb2c0ee9570e6729ffe75b97b95918e7049c5e"
+    },
+    {
+      "audit_id": "W16-P1-MACE-FP32",
+      "pathology": "P1",
+      "repo": "mott91/mace_gaussian_interface",
+      "path": "mace_ML_pkg/mace/calculators/foundations_models.py",
+      "verdict": "guarded",
+      "content_sha256": "8f188d84c7a1c87d154d3b4070c60a858e1292bd464b9fe3146762504800c339"
+    },
+    {
+      "audit_id": "W16-P1-MACE-FP32",
+      "pathology": "P1",
+      "repo": "shubhamdongriyal/MACE_intermol",
+      "path": "mace-intermol/mace/calculators/foundations_models.py",
+      "verdict": "guarded",
+      "content_sha256": "6cf99732c37a03fe6b8a791cb2d932fd99091b745889f33efa0df3275befb422"
+    },
+    {
+      "audit_id": "W16-P1-MACE-FP32",
+      "pathology": "P1",
+      "repo": "zaforf/mace_dropout",
+      "path": "calculators/foundations_models.py",
+      "verdict": "guarded",
+      "content_sha256": "a6cd82b8d3a03c0c4dab066f3fc94a26a8937d9f51e311ecad08669e0d6c082f"
+    },
+    {
+      "audit_id": "W16-P1-MACE-FP32",
+      "pathology": "P1",
+      "repo": "Berwyn19/MatREU",
+      "path": "local_mace/mace/mace/calculators/foundations_models.py",
+      "verdict": "guarded",
+      "content_sha256": "9955b17f0daf3be2938c8ce6e5eb2c0ee9570e6729ffe75b97b95918e7049c5e"
+    },
+    {
+      "audit_id": "W16-P4-UNIDOCK-OMP",
+      "pathology": "P4",
+      "repo": "THGLab/SmileyLlama",
+      "path": "src/smileyllama/score/vina.py",
+      "verdict": "vulnerable",
+      "content_sha256": "1f1679a8987c23a1f79c89a6bc3a702661d310a0ef838d1be30175d4f8c51f33"
+    },
+    {
+      "audit_id": "W16-P4-UNIDOCK-OMP",
+      "pathology": "P4",
+      "repo": "molecularmodelinglab/lfm",
+      "path": "common/unidock.py",
+      "verdict": "vulnerable",
+      "content_sha256": "7632ed12eaf9e7e233285f22dc6a8fb545638e214b383dcde95f7a587dae0a3d"
+    },
+    {
+      "audit_id": "W16-P4-UNIDOCK-OMP",
+      "pathology": "P4",
+      "repo": "dp-yuanyn/virtual-screening-workflow",
+      "path": "ops/op_unidock.py",
+      "verdict": "vulnerable",
+      "content_sha256": "f2b1f8d5c0054e74cd400423abfce17b5bd27ba399850d880707d0726aec50bf"
+    },
+    {
+      "audit_id": "W16-P4-UNIDOCK-OMP",
+      "pathology": "P4",
+      "repo": "rohan-patankar/abc",
+      "path": "unidock/unidock.sh",
+      "verdict": "vulnerable",
+      "content_sha256": "84823ab3fff46c4c747debef54436df82f5de36d47a2da77dfeed8a5846ceee3"
+    },
+    {
+      "audit_id": "W16-P4-UNIDOCK-OMP",
+      "pathology": "P4",
+      "repo": "KeenThera/SECSE",
+      "path": "secse/evaluate/ligprep_unidock.sh",
+      "verdict": "vulnerable",
+      "content_sha256": "215ea89ba91b73067e562567b75d1bec3179079c35fb3eea5af13b5a94490831"
+    },
+    {
+      "audit_id": "W16-P4-UNIDOCK-OMP",
+      "pathology": "P4",
+      "repo": "ersilia-os/mtb-trna-synthetases-screening",
+      "path": "scripts/22_unidock_docking.py",
+      "verdict": "vulnerable",
+      "content_sha256": "5f98f8ae6012c816a9a19c15c2803e1c57e4f71d42481a2ec5c96cd432e3f9da"
+    },
+    {
+      "audit_id": "W16-P4-UNIDOCK-OMP",
+      "pathology": "P4",
+      "repo": "THGLab/LinkLlama",
+      "path": "linkllama/benchmark/unidock_benchmark.py",
+      "verdict": "vulnerable",
+      "content_sha256": "4968c5b2f1f40c9682e96c9d204aae7f9617e8a42ab59e29e42583bdeba1fa9c"
+    },
+    {
+      "audit_id": "W16-P4-UNIDOCK-OMP",
+      "pathology": "P4",
+      "repo": "ohuelab/AF2_exploration",
+      "path": "scripts/unidock_all.sh",
+      "verdict": "vulnerable",
+      "content_sha256": "17dc4ffca2a035f4b48ea78e60f609ce29359da778d7b99c8293913c1fac8906"
+    },
+    {
+      "audit_id": "W16-P4-UNIDOCK-OMP",
+      "pathology": "P4",
+      "repo": "keyanzhu333-spec/ZY-AI4Bio-Skill",
+      "path": "skills/unidock-vscreen/scripts/run_unidock_screen.py",
+      "verdict": "vulnerable",
+      "content_sha256": "2e2377801444b6c13830558907113acd6e3a4b4327eb64f3b732b2a0c33ab8d1"
+    },
+    {
+      "audit_id": "W16-P4-UNIDOCK-OMP",
+      "pathology": "P4",
+      "repo": "Nudge92/molgen-benchmark-egfr-t790m",
+      "path": "src/unidock_dock.py",
+      "verdict": "vulnerable",
+      "content_sha256": "d39641a4400ce4b2ec32810c001e5d623900823d0ffc9beb15884ef1c2695efc"
+    },
+    {
+      "audit_id": "W16-P4-UNIDOCK-OMP",
+      "pathology": "P4",
+      "repo": "pablo-arantes/Cloud-Bind",
+      "path": "Uni_Dock+MD.ipynb",
+      "verdict": "vulnerable",
+      "content_sha256": "c34f97c5f6bdd203c9f0cb0d66ada167a20a1212a03ccfdf8296576bd0f2fdaa"
+    },
+    {
+      "audit_id": "W16-P4-UNIDOCK-OMP",
+      "pathology": "P4",
+      "repo": "Gumgo91/jev-like-screening",
+      "path": "scripts/run_unidock.py",
+      "verdict": "vulnerable",
+      "content_sha256": "1da4dba6ea003bb8481895722bfc0afbe33fca0ffe05fc75d683fb368da0426d"
+    },
+    {
+      "audit_id": "W16-P4-UNIDOCK-OMP",
+      "pathology": "P4",
+      "repo": "EmilioVenegas/interaction-fm-transfer",
+      "path": "scripts/validate_unidock.py",
+      "verdict": "vulnerable",
+      "content_sha256": "f57d38d66cbf7f439187b574dc7869e6833409ec80cc075fe2ce06e7583d0302"
+    },
+    {
+      "audit_id": "W16-P4-UNIDOCK-OMP",
+      "pathology": "P4",
+      "repo": "preislet/TrmD_project",
+      "path": "screening/run_unidock.py",
+      "verdict": "vulnerable",
+      "content_sha256": "d90efdac36096d629211142a4904ecd634de920a27a5e4e4d945b38c09dac0b8"
+    },
+    {
+      "audit_id": "W16-P4-UNIDOCK-OMP",
+      "pathology": "P4",
+      "repo": "soulong/myScript",
+      "path": "bash/run_unidock.sh",
+      "verdict": "vulnerable",
+      "content_sha256": "fb2dcd698397f0fe6ef9c8754380c270e348b5c17916e9d0d74ca64489dc572e"
+    },
+    {
+      "audit_id": "W16-P4-UNIDOCK-OMP",
+      "pathology": "P4",
+      "repo": "makabaka007x/cadd-skill",
+      "path": "skills/unidock-pro/scripts/run_unidock_case.py",
+      "verdict": "vulnerable",
+      "content_sha256": "5ad8454af67e6345b6b744eda75fe2857c012c09d76fcf86a835031ef5d5f733"
+    },
+    {
+      "audit_id": "W16-P4-UNIDOCK-OMP",
+      "pathology": "P4",
+      "repo": "jmcavanagh/docking-reward",
+      "path": "src/docking_reward/unidock.py",
+      "verdict": "vulnerable",
+      "content_sha256": "68bf64aad6e71c87429043e0a133d5e248e61528522bdb4d4149721e57f51a9f"
+    },
+    {
+      "audit_id": "W16-P4-UNIDOCK-OMP",
+      "pathology": "P4",
+      "repo": "AtharvaTilewale/AMR_Dock",
+      "path": "unidock_multi.py",
+      "verdict": "vulnerable",
+      "content_sha256": "38301b01c484453fcb1f3b6c8b155e4f7670d33e2aa1929b829c5cc3a399e1d3"
+    },
+    {
+      "audit_id": "W16-P4-UNIDOCK-OMP",
+      "pathology": "P4",
+      "repo": "Nudge92/insilico-pipeline-egfr-t790m",
+      "path": "src/docking/probe_unidock_support.py",
+      "verdict": "vulnerable",
+      "content_sha256": "20badf24540ee4c1309950bd80b3e686c8c4b3d2c44b78aab1f6515db4f9ab63"
+    },
+    {
+      "audit_id": "W16-P4-UNIDOCK-OMP",
+      "pathology": "P4",
+      "repo": "hamburtab/PepALD",
+      "path": "pepar_diff/vina/unidock_backend.py",
+      "verdict": "vulnerable",
+      "content_sha256": "6a8a949f6d7b6678d8fb22c16222faac168e068dd18c19e2ee4d71553c27669e"
+    },
+    {
+      "audit_id": "W16-P4-UNIDOCK-OMP",
+      "pathology": "P4",
+      "repo": "b182755/MgrA-Dissertation",
+      "path": "Docking/Unidock_feeding.py",
+      "verdict": "vulnerable",
+      "content_sha256": "2686ed04bf45156737a577d34cb926f854f41b56b57820b4d2f3839d43b93e67"
+    },
+    {
+      "audit_id": "W16-P4-UNIDOCK-OMP",
+      "pathology": "P4",
+      "repo": "X-east/diffb110",
+      "path": "scripts/run_unidock_box_8GJL.sh",
+      "verdict": "vulnerable",
+      "content_sha256": "c0d6ca6d24062ffb7179db4b183c734a32a7d36b96737da0a5c2ffdef911e883"
+    },
+    {
+      "audit_id": "W16-P4-UNIDOCK-OMP",
+      "pathology": "P4",
+      "repo": "rafwiewiora/ebolathon",
+      "path": "synthon_ts/slurm/gpu_unidock.sbatch",
+      "verdict": "vulnerable",
+      "content_sha256": "73fb988d6b867f143d03ce56b8ccb45595952c344815582c8a82c7f4f46d19d4"
+    },
+    {
+      "audit_id": "W16-P4-UNIDOCK-OMP",
+      "pathology": "P4",
+      "repo": "Eventide-Knight/CryoDyna-10177",
+      "path": "scripts/trackb_step3_run_unidock.py",
+      "verdict": "vulnerable",
+      "content_sha256": "1d677c7ff9b253376375966e538afd23e39b632d6b5bc48ce6ff30d97893a165"
+    },
+    {
+      "audit_id": "W16-P4-UNIDOCK-OMP",
+      "pathology": "P4",
+      "repo": "mmicatka/lynceus",
+      "path": "projects/lynceus-dock/src/lynceus_dock/registry/unidock_gpu.py",
+      "verdict": "vulnerable",
+      "content_sha256": "469b362ae095ff2fe3235bb635524bae3491a21fc34bf62d1394de72fa67105b"
+    },
+    {
+      "audit_id": "W16-P4-UNIDOCK-OMP",
+      "pathology": "P4",
+      "repo": "arvinhm/MassDock",
+      "path": "cross_dock.py",
+      "verdict": "vulnerable",
+      "content_sha256": "5effcba8644c9bccf1451ef17c3f6c0a7e44ecc05ce065b76674d5534c2f6147"
+    },
+    {
+      "audit_id": "W16-P4-UNIDOCK-OMP",
+      "pathology": "P4",
+      "repo": "costbio/bioinf_polyphar_workflow",
+      "path": "polyphar/stages/dock_unidock.py",
+      "verdict": "vulnerable",
+      "content_sha256": "76881ca06f303fd09b6b79a560eae2833242fda9e71157df56ffc80113d8df9c"
+    },
+    {
+      "audit_id": "W16-P4-UNIDOCK-OMP",
+      "pathology": "P4",
+      "repo": "SoggyChinchilla/Unidock-processer",
+      "path": "virtual_screening.sh",
+      "verdict": "vulnerable",
+      "content_sha256": "a72d2ae1e8fc50f69de9ff34ed01a50cf7e270ccea57dfd94620fb75f825112b"
+    },
+    {
+      "audit_id": "W16-P4-UNIDOCK-OMP",
+      "pathology": "P4",
+      "repo": "AHmedaf123/curriculum-rl-ligand-design",
+      "path": "unidock_check.py",
+      "verdict": "vulnerable",
+      "content_sha256": "3a4c4a79c64e605c2b62254d60d57fa2c2c4ca909e39c4159a2bc1768cc62714"
+    },
+    {
+      "audit_id": "W16-P4-UNIDOCK-OMP",
+      "pathology": "P4",
+      "repo": "AMDockVS/AMDockVS",
+      "path": "src/amdockvs/docking/engines/unidock.py",
+      "verdict": "vulnerable",
+      "content_sha256": "8b3875fa557636894522579fb4bd2ff930e1042a1b5813e62308150d1c5dc8ec"
+    },
+    {
+      "audit_id": "W16-P4-UNIDOCK-OMP",
+      "pathology": "P4",
+      "repo": "kangk1204/SkinPipe_public",
+      "path": "skinpipe/skinpipe/dock/unidock.py",
+      "verdict": "vulnerable",
+      "content_sha256": "cadc9ca692ff7e20f3e2d308f451c894c008b0a5ac2c33cd81f619d9215ead39"
+    },
+    {
+      "audit_id": "W16-P4-UNIDOCK-OMP",
+      "pathology": "P4",
+      "repo": "dthemann/master_dev",
+      "path": "Scripts/Docking/run_unidock_tiled.py",
+      "verdict": "vulnerable",
+      "content_sha256": "7f06512086fbf25b80263eaa9f2ce1fb74113b979501e68a072eeb1ff10b5850"
+    },
+    {
+      "audit_id": "W16-P4-UNIDOCK-OMP",
+      "pathology": "P4",
+      "repo": "YerevaNN/unidock-gnina-fast",
+      "path": "unidock_gnina/cli.py",
+      "verdict": "vulnerable",
+      "content_sha256": "c205536f56a878d7718d3c7ac95a27d8678791cf34505c037c825a9ca74cb511"
+    },
+    {
+      "audit_id": "W16-P4-UNIDOCK-OMP",
+      "pathology": "P4",
+      "repo": "ilkwonch/MolbitAL",
+      "path": "phase_1/run_docking.py",
+      "verdict": "vulnerable",
+      "content_sha256": "dfe633a45e1bcda217cd62aa3d385748066400a61bbf485c8cc8b06dfd897202"
+    },
+    {
+      "audit_id": "W16-P4-UNIDOCK-OMP",
+      "pathology": "P4",
+      "repo": "coreytaylorcompchem/the_kitbag",
+      "path": "pipelines/docking/backends/unidock.py",
+      "verdict": "vulnerable",
+      "content_sha256": "d5875fa93e1a5bde836a9a278c25dafc4e1214203ece0f35c1549013e5f961a7"
+    },
+    {
+      "audit_id": "W16-P4-UNIDOCK-OMP",
+      "pathology": "P4",
+      "repo": "IDEA-XL/SGRPO",
+      "path": "src/genmol/mm/utils/unidock.py",
+      "verdict": "vulnerable",
+      "content_sha256": "5a8b4efbe224eeb4ae573b835b6e5f8d561f9fbdfde8ec218ff654c8921b912d"
+    },
+    {
+      "audit_id": "W16-P4-UNIDOCK-OMP",
+      "pathology": "P4",
+      "repo": "ersilia-os/ai2050-compute-fund",
+      "path": "scripts/docking_scripts/time-docking.sh",
+      "verdict": "vulnerable",
+      "content_sha256": "de3521c6eb06b9b89b567820bf2782228c378b0f9c913d81a2d8018f6d51baf2"
+    },
+    {
+      "audit_id": "W16-P4-UNIDOCK-OMP",
+      "pathology": "P4",
+      "repo": "jborzunova/vina-scoring-rmsd-optimizer",
+      "path": "app/customize_scoring_function.py",
+      "verdict": "vulnerable",
+      "content_sha256": "7b5890e48a5a39227b1e1f357a42020d2cceaec04da6627651b7234f58409f3b"
+    },
+    {
+      "audit_id": "W16-P4-UNIDOCK-OMP",
+      "pathology": "P4",
+      "repo": "AaronXu9/CSCI653_Project",
+      "path": "docking/unidock.py",
+      "verdict": "vulnerable",
+      "content_sha256": "85488444d25c919ad9c1e76a05b72f42a633b0e852f173d7163a685da5ee8c3b"
+    },
+    {
+      "audit_id": "W16-P4-UNIDOCK-OMP",
+      "pathology": "P4",
+      "repo": "pablo-arantes/EGB_2023",
+      "path": "Uni_Dock_EGB.ipynb",
+      "verdict": "vulnerable",
+      "content_sha256": "c7c021b66875a29311e75e1b5b211dbd948a57e39c6b0bd66df5ce026050f1c7"
+    },
+    {
+      "audit_id": "W16-P2-PARMCHK2-GAFF2",
+      "pathology": "P4",
+      "repo": "kojioku/ambertools-windows-subset",
+      "path": "smoke/run.sh",
+      "verdict": "vulnerable",
+      "content_sha256": "d44ed4e6f166af23c4f6725911c9f265c6a3f23b8804d17a892708873481f989"
+    },
+    {
+      "audit_id": "W16-P2-PARMCHK2-GAFF2",
+      "pathology": "P4",
+      "repo": "crazat/genesis_medicine",
+      "path": "pilot/abfe_benchmark_chembl/CHEMBL94487/parmchk2.log",
+      "verdict": "guarded",
+      "content_sha256": "372c3f7f1b8be36c59912702a2c90d4dc334416ab6fabbc657abf7057b5f51ed"
+    },
+    {
+      "audit_id": "W16-P2-PARMCHK2-GAFF2",
+      "pathology": "P4",
+      "repo": "GHeinzelmann/BAT.py",
+      "path": "BAT/lib/build.py",
+      "verdict": "guarded",
+      "content_sha256": "ce3def20d460769c7a82bdd846c0d83fc4b56f82de2a714d93d5039b492473bd"
+    },
+    {
+      "audit_id": "W16-P2-PARMCHK2-GAFF2",
+      "pathology": "P4",
+      "repo": "pablo-arantes/making-it-rain",
+      "path": "MD_Small_Molecules.ipynb",
+      "verdict": "vulnerable",
+      "content_sha256": "a812af810cd733a8e6feaa5166034de095495cafd310d6ca737769c299900373"
+    },
+    {
+      "audit_id": "W16-P2-PARMCHK2-GAFF2",
+      "pathology": "P4",
+      "repo": "MobleyLab/off-ffcompare",
+      "path": "code/genMOL2.py",
+      "verdict": "vulnerable",
+      "content_sha256": "dfe90dac0f88c888d3fa3c33ebfa10042286cd438d8f2a44d4bb8863b4ccefc7"
+    }
+  ]
+}

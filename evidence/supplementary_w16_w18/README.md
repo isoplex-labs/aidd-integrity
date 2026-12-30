@@ -1,0 +1,12 @@
+# Supplementary Empirical Evidence (Wild Exposure, Paired Uplift, R&D Scenario Loss, 8-Target LIT-PCBA & Multi-Nanosecond Explicit-Solvent MD)
+
+This directory archives reproducible supplementary datasets supporting Figures 2, 3, 4, 6, and 7:
+
+- `w16_wild_prevalence_audit.json`: Static repository-deduplicated audit across `268` independent non-fork public GitHub repositories (`282` pattern evaluations across 8 configuration/seam patterns, with 95% Wilson CIs).
+- `e5_posebusters_0_7_1_live.json`: Prospective `mol` vs reference `redock` evaluation on `PoseBusters v0.7.1` (`2026-12-28`) across `21` unseen inverted chiral/E-Z ligands.
+- `w17a_paired_task_uplift.csv` / `.json`: Paired Before-vs-After scientific task fidelity and concordance across `10` core drug-design tasks with exact 95% Clopper-Pearson confidence intervals.
+- `w17b_montecarlo_rd_loss.json`: `50,000`-trial Monte Carlo scenario loss model anchored to published make-on-demand, CRO custom synthesis, recombinant binder + SPR, and cloud GPU unit-cost lower bounds, including a `6x6` 2D batch-size x corruption-rate sensitivity grid.
+- `w18_e1_5new_targets_results.json`: Live `Uni-Dock 1.2.0` (`OMP=6` vs `OMP=1`) and `GNINA 1.3.3` (`OpenBabel` raw vs `V2000` cols 48-51 valence-sanitized vs `Meeko` template) expansion across 5 additional `LIT-PCBA` wet-lab targets (`ESR1_ant`, `PPARG`, `MAPK1`, `ADRB2`, `VDR`; `2,486` scored ligands, expanding the wet-lab screening panel to 8 targets / `6,194` ligands).
+- `e4a_1ubq_10ns_cmap.json`: `2 x 10.0 ns` explicit-solvent (`5,899` waters) ubiquitin dynamics comparing `ParmEd`-collapsed `ff19SB` CMAP against restored residue-specific CMAP (`5-10 ns` circular-mean backbone dihedral statistics).
+- `e4b_p027_5ns.json` & `e4b_p043_2_5ns.json`: Extended explicit-solvent (`154,599` atoms) `GROMACS 2026.4` dynamics on `PKM2` wet-lab true actives `p027` (`5.02 ns`) and `p043` (`2.52 ns`), contrasting built-in `HMR + gen-vel=yes` (`618 K` initial thermal shock causing delayed irreversible `p027` ejection to `26.78 A`) against separated `300 K` HMR startup (`99.2%` frames `<= 4.0 A`, final-quarter mean `2.59 A`).
+- `w18_e4c_thrombin_openmm_500ps.json`: `36,554`-atom explicit-solvent `OpenMM` minimization + `500 ps` dynamics on the `OpenFE IndustryBenchmarks2024` `thrombin` receptor, comparing published reversed light-chain wiring (`CYS L 1` displaced `4.95 A`, `exit 0`, potential energy masked by solvent) against `2ZFF`-ordered wiring (`0.56 A`).

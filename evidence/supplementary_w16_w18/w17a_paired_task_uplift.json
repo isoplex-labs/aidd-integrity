@@ -1,0 +1,252 @@
+[
+  {
+    "task_id": "U01_VS_POSE_REPRO",
+    "pathology": "P4",
+    "stage": "超大规模虚拟筛选",
+    "label_zh": "Uni-Dock 跨运行精确姿态复现率 (3HTB, n=7,168)",
+    "metric_name": "Exact Pose Reproducibility (%)",
+    "k_before": 361,
+    "n_before": 7168,
+    "k_after": 7168,
+    "n_after": 7168,
+    "speedup_x": 2.66,
+    "source_table": "TABLE_01 / TABLE_04A",
+    "rate_before_pct": 5.04,
+    "ci95_before_pct": [
+      4.54,
+      5.57
+    ],
+    "rate_after_pct": 100.0,
+    "ci95_after_pct": [
+      99.95,
+      100.0
+    ],
+    "abs_uplift_pp": 94.96,
+    "rel_fold": 19.86
+  },
+  {
+    "task_id": "U02_RESCORE_ACTIVE_RETENTION",
+    "pathology": "P2",
+    "stage": "3D-CNN 重打分交接",
+    "label_zh": "GNINA+ProLIF 湿实验真阳性晋级率 (PKM2 Top-24, n=24)",
+    "metric_name": "Top-24 Wet-Lab True-Active Precision (%)",
+    "k_before": 8,
+    "n_before": 24,
+    "k_after": 13,
+    "n_after": 24,
+    "speedup_x": 1.01,
+    "source_table": "TABLE_13B / TABLE_13C",
+    "rate_before_pct": 33.33,
+    "ci95_before_pct": [
+      15.63,
+      55.32
+    ],
+    "rate_after_pct": 54.17,
+    "ci95_after_pct": [
+      32.82,
+      74.45
+    ],
+    "abs_uplift_pp": 20.83,
+    "rel_fold": 1.62
+  },
+  {
+    "task_id": "U03_IFP_HBDONOR_RECALL",
+    "pathology": "P2",
+    "stage": "蛋白–配体相互作用指纹",
+    "label_zh": "ProLIF 关键氢键供体药效团召回率 (n=11 供体复合物)",
+    "metric_name": "HBDonor Pharmacophore Recall (%)",
+    "k_before": 0,
+    "n_before": 11,
+    "k_after": 11,
+    "n_after": 11,
+    "speedup_x": 1.0,
+    "source_table": "TABLE_08C",
+    "rate_before_pct": 0.0,
+    "ci95_before_pct": [
+      0.0,
+      28.49
+    ],
+    "rate_after_pct": 100.0,
+    "ci95_after_pct": [
+      71.51,
+      100.0
+    ],
+    "abs_uplift_pp": 100.0,
+    "rel_fold": null
+  },
+  {
+    "task_id": "U04_COFOLD_STEREO_AFFINITY",
+    "pathology": "P3",
+    "stage": "共折叠与亲和力打分",
+    "label_zh": "Boltz-2 亲和力评估构型保真率 (12对同源对映体, n=120)",
+    "metric_name": "Affinity-Stage Stereochemical Fidelity (%)",
+    "k_before": 44,
+    "n_before": 120,
+    "k_after": 120,
+    "n_after": 120,
+    "speedup_x": 1.17,
+    "source_table": "TABLE_09B",
+    "rate_before_pct": 36.67,
+    "ci95_before_pct": [
+      28.06,
+      45.95
+    ],
+    "rate_after_pct": 100.0,
+    "ci95_after_pct": [
+      96.97,
+      100.0
+    ],
+    "abs_uplift_pp": 63.33,
+    "rel_fold": 2.73
+  },
+  {
+    "task_id": "U05_EUTOMER_POTENCY_ORDER",
+    "pathology": "P3",
+    "stage": "手性药物优/劣映体排序",
+    "label_zh": "湿实验优映体>劣映体活性方向一致率 (n=12 同测定对)",
+    "metric_name": "Eutomer > Distomer Potency Concordance (%)",
+    "k_before": 5,
+    "n_before": 12,
+    "k_after": 9,
+    "n_after": 12,
+    "speedup_x": 1.17,
+    "source_table": "TABLE_09B",
+    "rate_before_pct": 41.67,
+    "ci95_before_pct": [
+      15.17,
+      72.33
+    ],
+    "rate_after_pct": 75.0,
+    "ci95_after_pct": [
+      42.81,
+      94.51
+    ],
+    "abs_uplift_pp": 33.33,
+    "rel_fold": 1.8
+  },
+  {
+    "task_id": "U06_CHEMPROP_SMILES_INVARIANCE",
+    "pathology": "P2",
+    "stage": "图神经网络 ADMET 筛选",
+    "label_zh": "Chemprop 等价 SMILES Top-10 候选一致性 (MolLogP, n=25)",
+    "metric_name": "Equivalent-SMILES Top-10 Invariance (%)",
+    "k_before": 4,
+    "n_before": 25,
+    "k_after": 25,
+    "n_after": 25,
+    "speedup_x": 1.0,
+    "source_table": "TABLE_08 / W7",
+    "rate_before_pct": 16.0,
+    "ci95_before_pct": [
+      4.54,
+      36.08
+    ],
+    "rate_after_pct": 100.0,
+    "ci95_after_pct": [
+      86.28,
+      100.0
+    ],
+    "abs_uplift_pp": 84.0,
+    "rel_fold": 6.25
+  },
+  {
+    "task_id": "U07_ABAG_DECOY_REJECTION",
+    "pathology": "P3",
+    "stage": "抗体–抗原特异性初筛",
+    "label_zh": "非同源错配抗体诱饵剔除率 (ipTM>=0.70 vs ipSAE>=0.60, n=20)",
+    "metric_name": "Non-Cognate Decoy Rejection Rate (%)",
+    "k_before": 8,
+    "n_before": 20,
+    "k_after": 19,
+    "n_after": 20,
+    "speedup_x": 1.0,
+    "source_table": "TABLE_12B",
+    "rate_before_pct": 40.0,
+    "ci95_before_pct": [
+      19.12,
+      63.95
+    ],
+    "rate_after_pct": 95.0,
+    "ci95_after_pct": [
+      75.13,
+      99.87
+    ],
+    "abs_uplift_pp": 55.0,
+    "rel_fold": 2.37
+  },
+  {
+    "task_id": "U08_MLIP_WATER_RANKING",
+    "pathology": "P1",
+    "stage": "显式水合簇 MLIP 打分",
+    "label_zh": "MACE-OMOL 300水分子簇配对能量序一致率 (PKM2, n=66 对)",
+    "metric_name": "Pairwise Solvated Energy Concordance (%)",
+    "k_before": 47,
+    "n_before": 66,
+    "k_after": 66,
+    "n_after": 66,
+    "speedup_x": 23.62,
+    "source_table": "TABLE_07 / TABLE_13C",
+    "rate_before_pct": 71.21,
+    "ci95_before_pct": [
+      58.75,
+      81.7
+    ],
+    "rate_after_pct": 100.0,
+    "ci95_after_pct": [
+      94.56,
+      100.0
+    ],
+    "abs_uplift_pp": 28.79,
+    "rel_fold": 1.4
+  },
+  {
+    "task_id": "U09_UMA_PAULI_CHARGE_VALIDITY",
+    "pathology": "P2",
+    "stage": "生理 pH 量子/MLIP 评估",
+    "label_zh": "FairChem UMA 生理 pH 药物电荷与自旋合法率 (n=50 FDA 药物)",
+    "metric_name": "Valid Physiological Charge/Spin State (%)",
+    "k_before": 17,
+    "n_before": 50,
+    "k_after": 50,
+    "n_after": 50,
+    "speedup_x": 1.0,
+    "source_table": "TABLE_03E",
+    "rate_before_pct": 34.0,
+    "ci95_before_pct": [
+      21.21,
+      48.77
+    ],
+    "rate_after_pct": 100.0,
+    "ci95_after_pct": [
+      92.89,
+      100.0
+    ],
+    "abs_uplift_pp": 66.0,
+    "rel_fold": 2.94
+  },
+  {
+    "task_id": "U10_FF19SB_CMAP_FIDELITY",
+    "pathology": "P2",
+    "stage": "跨引擎力场拓扑移植",
+    "label_zh": "AMBER ff19SB→GROMACS 二面角 CMAP 精确保真率 (n=280 项)",
+    "metric_name": "Exact Residue-Specific CMAP Retention (%)",
+    "k_before": 22,
+    "n_before": 280,
+    "k_after": 280,
+    "n_after": 280,
+    "speedup_x": 1.68,
+    "source_table": "TABLE_10A",
+    "rate_before_pct": 7.86,
+    "ci95_before_pct": [
+      4.99,
+      11.65
+    ],
+    "rate_after_pct": 100.0,
+    "ci95_after_pct": [
+      98.69,
+      100.0
+    ],
+    "abs_uplift_pp": 92.14,
+    "rel_fold": 12.73
+  }
+]

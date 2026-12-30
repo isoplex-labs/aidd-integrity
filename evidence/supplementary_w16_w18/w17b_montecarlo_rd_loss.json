@@ -1,0 +1,362 @@
+{
+  "n_trials": 50000,
+  "seed": 20261230,
+  "archetypes": [
+    {
+      "id": "A1_VIRTUAL_SCREENING",
+      "name_zh": "虚拟筛选挑样采购 (200 化合物/轮)",
+      "scale_label": "200 make-on-demand compounds",
+      "unit_cost_lit_usd": "$100–$220 / 分子 (Enamine REAL + 初筛质控)",
+      "wild_exposure_prob": 1.0,
+      "wasted_slots_conditional": {
+        "mean": 76.13,
+        "median": 76.0,
+        "iqr": [
+          68.0,
+          84.0
+        ],
+        "ci90": [
+          57.0,
+          96.0
+        ]
+      },
+      "lost_true_actives_conditional": {
+        "mean": 6.05,
+        "median": 6.0,
+        "iqr": [
+          4.0,
+          8.0
+        ],
+        "ci90": [
+          2.0,
+          11.0
+        ]
+      },
+      "direct_loss_usd_conditional": {
+        "mean": 11672.65,
+        "median": 11429.34,
+        "iqr": [
+          9760.03,
+          13354.25
+        ],
+        "ci90": [
+          7782.49,
+          16361.81
+        ]
+      },
+      "expected_loss_usd_wild_weighted": {
+        "mean": 11672.65,
+        "median": 11429.34,
+        "iqr": [
+          9760.03,
+          13354.25
+        ],
+        "ci90": [
+          7782.49,
+          16361.81
+        ]
+      },
+      "delay_weeks_conditional": {
+        "mean": 0.26,
+        "median": 0.0,
+        "iqr": [
+          0.0,
+          0.0
+        ],
+        "ci90": [
+          0.0,
+          3.46
+        ]
+      },
+      "extra_cycle_prob": 0.07
+    },
+    {
+      "id": "A2_CHIRAL_LEAD_OPT",
+      "name_zh": "先导化合物手性/共价定制合成 (30 分子 DMTA)",
+      "scale_label": "30 custom-synthesized analogs",
+      "unit_cost_lit_usd": "$900–$2,600 / 分子 (CRO 定制合成 + 手性纯化测定)",
+      "wild_exposure_prob": 0.942,
+      "wasted_slots_conditional": {
+        "mean": 11.43,
+        "median": 11.0,
+        "iqr": [
+          9.0,
+          14.0
+        ],
+        "ci90": [
+          6.0,
+          17.0
+        ]
+      },
+      "direct_loss_usd_conditional": {
+        "mean": 19055.54,
+        "median": 18272.91,
+        "iqr": [
+          13937.45,
+          23366.72
+        ],
+        "ci90": [
+          8734.33,
+          32115.2
+        ]
+      },
+      "expected_loss_usd_wild_weighted": {
+        "mean": 17950.17,
+        "median": 17212.95,
+        "iqr": [
+          13128.97,
+          22011.28
+        ],
+        "ci90": [
+          8227.68,
+          30252.28
+        ]
+      },
+      "delay_weeks_conditional": {
+        "mean": 4.75,
+        "median": 5.04,
+        "iqr": [
+          4.6,
+          5.47
+        ],
+        "ci90": [
+          1.85,
+          6.04
+        ]
+      },
+      "extra_cycle_prob": 0.871
+    },
+    {
+      "id": "A3_DENOVO_BINDER_SPR",
+      "name_zh": "从头设计结合蛋白表达与 SPR 筛选 (64 序列/板)",
+      "scale_label": "64 clonal genes + expression + SPR",
+      "unit_cost_lit_usd": "$180–$450 / 序列 (Twist 克隆基因 + 表达 + SPR)",
+      "wild_exposure_prob": 0.65,
+      "wasted_slots_conditional": {
+        "mean": 16.87,
+        "median": 17.0,
+        "iqr": [
+          13.0,
+          20.0
+        ],
+        "ci90": [
+          9.0,
+          26.0
+        ]
+      },
+      "direct_loss_usd_conditional": {
+        "mean": 5172.38,
+        "median": 4968.05,
+        "iqr": [
+          3808.71,
+          6313.73
+        ],
+        "ci90": [
+          2479.74,
+          8555.85
+        ]
+      },
+      "expected_loss_usd_wild_weighted": {
+        "mean": 3362.04,
+        "median": 3229.23,
+        "iqr": [
+          2475.66,
+          4103.92
+        ],
+        "ci90": [
+          1611.83,
+          5561.3
+        ]
+      },
+      "delay_weeks_conditional": {
+        "mean": 2.79,
+        "median": 3.2,
+        "iqr": [
+          2.87,
+          3.49
+        ],
+        "ci90": [
+          0.0,
+          3.88
+        ]
+      },
+      "extra_cycle_prob": 0.846
+    },
+    {
+      "id": "A4_MD_RBFE_COMPUTE",
+      "name_zh": "高通量 MD/RBFE 物理验证算力 (1,200 GPU·h/项目)",
+      "scale_label": "1,200 GPU-hours (50 complexes/edges)",
+      "unit_cost_lit_usd": "$1.60–$3.50 / GPU·h (300 W 板卡功耗)",
+      "wild_exposure_prob": 0.98,
+      "wasted_gpu_hours_conditional": {
+        "mean": 514.39,
+        "median": 502.39,
+        "iqr": [
+          436.13,
+          588.84
+        ],
+        "ci90": [
+          357.54,
+          701.48
+        ]
+      },
+      "wasted_kwh_conditional": {
+        "mean": 154.32,
+        "median": 150.72,
+        "iqr": [
+          130.84,
+          176.65
+        ],
+        "ci90": [
+          107.26,
+          210.44
+        ]
+      },
+      "direct_loss_usd_conditional": {
+        "mean": 1286.35,
+        "median": 1248.43,
+        "iqr": [
+          1040.0,
+          1495.7
+        ],
+        "ci90": [
+          808.94,
+          1895.63
+        ]
+      },
+      "expected_loss_usd_wild_weighted": {
+        "mean": 1260.63,
+        "median": 1223.46,
+        "iqr": [
+          1019.2,
+          1465.79
+        ],
+        "ci90": [
+          792.76,
+          1857.72
+        ]
+      },
+      "conservative_stackB_excess_gpu_hours": 2520.0,
+      "conservative_stackB_excess_usd": {
+        "mean": 6301.51,
+        "median": 6243.66,
+        "iqr": [
+          5589.11,
+          6998.86
+        ],
+        "ci90": [
+          4724.57,
+          8015.96
+        ]
+      },
+      "conservative_stackB_excess_kwh": 756.0
+    }
+  ],
+  "full_small_molecule_program_summary": {
+    "description": "1 round VS (200 cmpds) + 2 DMTA chiral/covalent lead-opt cycles (2x30 analogs) + 1 MD/RBFE campaign (1,200 GPU-h)",
+    "conditional_direct_waste_usd": {
+      "mean": 51070.07,
+      "median": 49509.57,
+      "iqr": [
+        40674.65,
+        59862.26
+      ],
+      "ci90": [
+        29933.37,
+        77575.78
+      ]
+    },
+    "wild_weighted_expected_waste_usd": {
+      "mean": 48833.62,
+      "median": 47375.91,
+      "iqr": [
+        39035.44,
+        57147.97
+      ],
+      "ci90": [
+        28856.56,
+        73858.43
+      ]
+    },
+    "conditional_schedule_delay_weeks": {
+      "mean": 9.76,
+      "median": 10.17,
+      "iqr": [
+        9.24,
+        11.14
+      ],
+      "ci90": [
+        3.77,
+        12.96
+      ]
+    }
+  },
+  "sensitivity_2d_lead_opt_usd": {
+    "batch_sizes": [
+      10,
+      20,
+      30,
+      50,
+      75,
+      100
+    ],
+    "corruption_rates": [
+      0.05,
+      0.15,
+      0.25,
+      0.38,
+      0.5,
+      0.65
+    ],
+    "expected_wasted_usd_matrix": [
+      [
+        792.0,
+        2374.0,
+        3958.0,
+        6015.0,
+        7915.0,
+        10290.0
+      ],
+      [
+        1583.0,
+        4749.0,
+        7915.0,
+        12031.0,
+        15830.0,
+        20579.0
+      ],
+      [
+        2374.0,
+        7124.0,
+        11872.0,
+        18046.0,
+        23745.0,
+        30868.0
+      ],
+      [
+        3958.0,
+        11872.0,
+        19788.0,
+        30077.0,
+        39575.0,
+        51448.0
+      ],
+      [
+        5936.0,
+        17809.0,
+        29681.0,
+        45116.0,
+        59362.0,
+        77171.0
+      ],
+      [
+        7915.0,
+        23745.0,
+        39575.0,
+        60154.0,
+        79150.0,
+        102895.0
+      ]
+    ]
+  }
+}
