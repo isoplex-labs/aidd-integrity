@@ -74,7 +74,7 @@ N_{\text{crit}}(p, \bar{E}_0, \epsilon_{\text{chem}}) \approx \frac{2^{b_p}\,\ep
 
 ### 4.1 论文蓝图与十五张可读汇总主表
 
-- **NCS 论文架构与主图规划**：[manuscript/OUTLINE_ATLAS.md](manuscript/OUTLINE_ATLAS.md)（完整章节流、Fig 1–6 相图与边界曲线设计、Extended Data 映射及审稿人建设性回应预案）
+- **NCS 论文架构、审稿攻防与防撞车手册**：[manuscript/OUTLINE_ATLAS.md](manuscript/OUTLINE_ATLAS.md)（完整章节流、Fig 1–6 相图与边界曲线设计、Extended Data 映射） · [manuscript/SUBMISSION_RISKS_AND_2026_COLLISION_MAP.md](manuscript/SUBMISSION_RISKS_AND_2026_COLLISION_MAP.md)（三关概率评估、`Analysis` 栏目定位、审稿逆风封堵及 2026 年底 8 组同期文献逐篇差异化切割红线）
 - **总索引、统一 Atlas 目录与 SHA-256 原始数据总目**：[TABLE_00 总目与原始文件目录](evidence/tables/TABLE_00_INDEX_AND_RAW_CATALOG.md) · [evidence/atlas_catalog.json](evidence/atlas_catalog.json)（76 实例 / 20 正面对照 / 3 类边界）· [raw_table_manifest.csv](evidence/tables/raw_table_manifest.csv) · [RAW_TABLES_SHA256SUMS](evidence/tables/RAW_TABLES_SHA256SUMS)（`162/162 OK`）
 - **生态体量与 Wave 1–4 + W15 主汇总表（Markdown + 56 份 CSV）**：
   - [TABLE_01 · 12 类核心静默故障分类台账](evidence/tables/TABLE_01_MASTER_FAULT_TAXONOMY.md) · [TABLE_02 · L1/L2 编译器、MACE-OFF23、OpenFold3/cuEq 与 QM](evidence/tables/TABLE_02_L1_L2_COMPILER_MLIP_QM.md)
