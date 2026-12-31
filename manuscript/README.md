@@ -4,8 +4,14 @@
 
 ## 核心文档清单
 
-1. **[`MANUSCRIPT_DRAFT_ZH.md`](MANUSCRIPT_DRAFT_ZH.md)**  
-   抢先预印本 `v1` 单图中文定稿（已完成红队源码复核与主线校准）：涵盖精炼摘要、历史纵深引言、110 款组件事前纳入与单根因去重准则、图谱通用不变量定向筛查、`6 大类别 × 19 种具体错误模式`双维度独立展开结果、核心 `图 1` 与正文 `表 1–3`、一一对齐的 `G1–G6` 亚毫秒校验与分阶段全队列串联验证、讨论、方法及 50 篇核准主引文 + 26 篇方法引文。
+1. **[`MANUSCRIPT_BIORXIV_V1_EN.md`](MANUSCRIPT_BIORXIV_V1_EN.md)** & **[`biorxiv_v1/`](biorxiv_v1/)**  
+   **`bioRxiv v1` 全英文正式提交包（采用 `Isoplex Labs Technical Report Template v1.6` 编译）**：
+   - [`biorxiv_v1/Manuscript_bioRxiv_v1.pdf`](biorxiv_v1/Manuscript_bioRxiv_v1.pdf)（主手稿 PDF，含嵌入的全英文 `Figure 1`、`Table 1–3` 与 76 篇文献；署名：`Jianyu Lin, Zhengwang Luo, Binbin Su*`，`Isoplex Labs`）
+   - [`biorxiv_v1/Supplementary_Information_bioRxiv_v1.pdf`](biorxiv_v1/Supplementary_Information_bioRxiv_v1.pdf) & [`SUPPLEMENTARY_INFORMATION_EN.md`](SUPPLEMENTARY_INFORMATION_EN.md)（全英文补充材料 PDF 与 Markdown：双维度层级分布总表、`110` 款被测组件清单 `Table S0`、`610` 条静默失效全量明细 `Table S1`、`146` 项正阴性对照 `Table S2` 与 `[S1]–[S123]` 文献）
+   - [`biorxiv_v1/Supplementary_Data_0_Software_Inventory_110.csv`](biorxiv_v1/Supplementary_Data_0_Software_Inventory_110.csv) · [`biorxiv_v1/Supplementary_Data_1_Silent_Failures_610.csv`](biorxiv_v1/Supplementary_Data_1_Silent_Failures_610.csv) · [`biorxiv_v1/Supplementary_Data_2_Verified_Controls_146.csv`](biorxiv_v1/Supplementary_Data_2_Verified_Controls_146.csv)（纯英文机器可读补充数据表，已通过零中文字符校验）
+   - [`biorxiv_v1/BIORXIV_SUBMISSION_CHECKLIST.md`](biorxiv_v1/BIORXIV_SUBMISSION_CHECKLIST.md)（投稿门户一键复制元数据、摘要与上传清单）
+2. **[`MANUSCRIPT_DRAFT_ZH.md`](MANUSCRIPT_DRAFT_ZH.md)**  
+   与英文定稿严格一一对应的单图中文定稿：涵盖精炼摘要、历史纵深引言、110 款组件事前纳入与单根因去重准则、图谱通用不变量定向筛查、`6 大类别 × 19 种具体错误模式`双维度独立展开结果、核心 `图 1` 与正文 `表 1–3`、一一对齐的 `G1–G6` 亚毫秒校验与分阶段全队列串联验证、讨论、方法及 50 篇核准主引文 + 26 篇方法引文。
 2. **[`REDTEAM_AUDIT_AND_FIG1_SYNC_GUIDE.md`](REDTEAM_AUDIT_AND_FIG1_SYNC_GUIDE.md)**  
    **红队源码纠错来龙去脉与 `Figure 1 (a–d)` 逐面板新旧数字对齐指南**：详列相比 `commit c71787a` 的 3 项台账修正与 8 项正文纠偏，以及 `Figure 1` 四个子面板（`a / b / c / d`）所有发生微调的格子、柱高、气泡与桑基数值新旧对照表。
 3. **[`SUPPLEMENTARY_MASTER_REGISTRY.md`](SUPPLEMENTARY_MASTER_REGISTRY.md)**  
