@@ -53,8 +53,9 @@ CAT_COLORS = {
 def configure_nature_en_rc() -> None:
     mpl.rcParams.update({
         "font.family": "sans-serif",
-        "font.sans-serif": ["Arial", "Helvetica", "DejaVu Sans"],
-        "font.size": 6.2,
+        "font.sans-serif": ["DejaVu Sans", "Arial", "Helvetica"],
+        "mathtext.fontset": "dejavusans",
+        "font.size": 6.0,
         "axes.titlesize": 6.8,
         "axes.labelsize": 6.2,
         "xtick.labelsize": 5.7,
@@ -156,3 +157,45 @@ def save_plate(fig: plt.Figure, stem: str, extra_dir: Path | None = None) -> tup
         (extra_dir / f"{stem}.png").write_bytes(png_path.read_bytes())
     print(f"Saved {stem}: PDF {pdf_path.stat().st_size // 1024} KB | PNG {w}x{h} px @ {EXPORT_DPI} DPI ({png_path.stat().st_size // 1024} KB)")
     return pdf_path, png_path
+
+
+C = {
+    "ink": INK,
+    "slate": SLATE,
+    "gray": MUTED,
+    "grid": RULE,
+    "blue": BLUE,
+    "green": GREEN,
+    "orange": VERMILION,
+    "red": "#B23A2B",
+    "amber": AMBER,
+    "sky": SKY,
+    "purple": "#6E3E82",
+}
+
+
+def apply_ncs_style_en() -> None:
+    configure_nature_en_rc()
+
+
+def style_axes(ax: plt.Axes) -> None:
+    despine(ax, left=True, bottom=True)
+
+
+def add_panel_label(ax: plt.Axes, letter: str, title: str, x: float = -0.16, y: float = 1.08) -> None:
+    fig = ax.get_figure()
+    bbox = ax.get_position()
+    x_fig = max(0.008, bbox.x0 + x * bbox.width)
+    y_fig = min(0.992, bbox.y0 + y * bbox.height)
+    fig.text(x_fig, y_fig, letter, fontfamily="DejaVu Sans", fontsize=8.6, fontweight="bold",
+             color=INK, ha="left", va="bottom")
+    fig.text(x_fig + 0.020, y_fig + 0.001, title, fontfamily="DejaVu Sans", fontsize=6.1, fontweight="bold",
+             color=INK, ha="left", va="bottom")
+
+
+def load_json(rel_path: str) -> dict:
+    return json.loads((REPO_ROOT / rel_path).read_text(encoding="utf-8"))
+
+
+def save_dual_en(fig: plt.Figure, out_stem: Path, extra_dir: Path | None = None) -> tuple[Path, Path]:
+    return save_plate(fig, out_stem.name, extra_dir=extra_dir)
