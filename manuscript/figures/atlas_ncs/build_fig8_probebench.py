@@ -29,10 +29,36 @@ def build_fig8(extra_dir: Path | None = None) -> None:
     # Panel a: 24-Family Diagnostic Probe Suite Coverage Matrix
     # ==========================================================================
     panel_tag(fig, 0.018, 0.985, "a", "配套诊断探针集回归覆盖矩阵（针对 24 类静默失效模式的运行前自检）")
-    p_rank = {"P1": 0, "P2": 1, "P3": 2, "P4": 3, "B0": 4}
+    cat_map = {
+        "P1-01": ("C1", "C1 · 键级与价态列"),
+        "P1-02": ("C1", "C1 · 大环与共价边"),
+        "P1-03": ("C1", "C1 · 形式电荷与奇偶"),
+        "P1-04": ("C1", "C1 · 三维手性与V3000"),
+        "P1-05": ("C1", "C1 · 残基号与配体列"),
+        "P1-06": ("C1", "C1 · 多表CMAP与元素"),
+        "P1-07": ("C1", "C1 · 互变异构与写法"),
+        "P2-01": ("C2", "C2 · 双阶段构型一致"),
+        "P2-02": ("C2", "C2 · 金属与血红素"),
+        "P2-05": ("C2", "C2 · 自由能手性配对"),
+        "P3-01": ("C3", "C3 · 同批随机流独立"),
+        "P3-02": ("C3", "C3 · 多线程读取顺序"),
+        "P3-03": ("C3", "C3 · 残留状态与异步流"),
+        "P3-04": ("C3", "C3 · HMR初速与网格"),
+        "P3-05": ("C3", "C3 · 多构象遮挡与去重"),
+        "P4-01": ("C4", "C4 · 总能有效位数"),
+        "P4-02": ("C4", "C4 · 多链FP8与NVE"),
+        "P4-03": ("C4", "C4 · 编译求和与晶胞"),
+        "P4-04": ("C4", "C4 · BAR极值与旋转叠合"),
+        "P2-06": ("C5", "C5 · 评估公式与维数"),
+        "P2-03": ("C5", "C5 · 无参考手性核查"),
+        "P2-04": ("C5", "C5 · 界面接触对齐"),
+        "B0-01": ("C5", "C5 · 基准矛盾标签"),
+        "B0-02": ("C5", "C5 · 受体倒序连键"),
+    }
+    c_rank = {"C1": 0, "C2": 1, "C3": 2, "C4": 3, "C5": 4}
     fam_rows = sorted(
         _read_csv("table_18f_r3_atlas_probebench_24families.csv"),
-        key=lambda r: (p_rank.get(r["principle"], 9), r["probe_id"]),
+        key=lambda r: (c_rank.get(cat_map.get(r["probe_id"], ("C5", ""))[0], 9), r["probe_id"]),
     )
     live_rows = _read_csv("table_18g_r3_live_toolchain_canaries_rtx6000.csv")
     n_live_exec = sum(1 for r in live_rows if r["status"] != "SKIPPED")
@@ -42,40 +68,14 @@ def build_fig8(extra_dir: Path | None = None) -> None:
     n_fam = len(fam_rows)
     mat = np.zeros((n_fam, 4), dtype=np.float64)
     fam_labels = []
-    p_colors = {"P1": P1_ACCENT, "P2": P2_ACCENT, "P3": P3_ACCENT, "P4": P4_ACCENT, "B0": SLATE}
-    short_zh = {
-        "P1-01": "P1-01 键级与价态列",
-        "P1-02": "P1-02 大环与共价边",
-        "P1-03": "P1-03 净电荷与奇偶",
-        "P1-04": "P1-04 三维手性与CFG",
-        "P1-05": "P1-05 残基号与配体",
-        "P1-06": "P1-06 CMAP与元素列",
-        "P1-07": "P1-07 互变异构与序",
-        "P2-01": "P2-01 双阶段构型锁",
-        "P2-02": "P2-02 金属与血红素",
-        "P2-03": "P2-03 有参考镜像检",
-        "P2-04": "P2-04 界面Token对齐",
-        "P2-05": "P2-05 自由能手性映射",
-        "P2-06": "P2-06 度量维数与权重",
-        "P3-01": "P3-01 同批顺序掩码",
-        "P3-02": "P3-02 多线程榜单锁",
-        "P3-03": "P3-03 状态残留与流",
-        "P3-04": "P3-04 HMR初速与PME",
-        "P3-05": "P3-05 多模系综与去重",
-        "P4-01": "P4-01 动态范围N_crit",
-        "P4-02": "P4-02 多链低精与NVE",
-        "P4-03": "P4-03 散射归约与晶胞",
-        "P4-04": "P4-04 BAR极值与QCP",
-        "B0-01": "B0-01 基准矛盾标签",
-        "B0-02": "B0-02 受体倒序撕裂",
-    }
+    c_colors = {"C1": P1_ACCENT, "C2": P2_ACCENT, "C3": P3_ACCENT, "C4": P4_ACCENT, "C5": "#A23B2A"}
 
     for idx, r in enumerate(fam_rows):
         mat[idx, 0] = float(r["exit_finite_recall"]) * 100.0
         mat[idx, 1] = float(r["self_confidence_recall"]) * 100.0
         mat[idx, 2] = float(r["ref_free_geom_recall"]) * 100.0
         mat[idx, 3] = float(r["atlas_probe_recall"]) * 100.0
-        fam_labels.append(short_zh.get(r["probe_id"], r["probe_id"]))
+        fam_labels.append(cat_map.get(r["probe_id"], ("C5", r["probe_id"]))[1])
 
     # Custom colorblind-safe white -> sky -> deep blue colormap
     from matplotlib.colors import LinearSegmentedColormap
@@ -95,9 +95,9 @@ def build_fig8(extra_dir: Path | None = None) -> None:
     ax_a.set_yticks(range(n_fam))
     ax_a.set_yticklabels(fam_labels, fontsize=4.8)
     for tick_lbl, r in zip(ax_a.get_yticklabels(), fam_rows):
-        tick_lbl.set_color(p_colors.get(r["principle"], INK))
+        tick_lbl.set_color(c_colors.get(cat_map.get(r["probe_id"], ("C5", ""))[0], INK))
     for idx in range(1, n_fam):
-        if fam_rows[idx]["principle"] != fam_rows[idx - 1]["principle"]:
+        if cat_map.get(fam_rows[idx]["probe_id"], ("C5", ""))[0] != cat_map.get(fam_rows[idx - 1]["probe_id"], ("C5", ""))[0]:
             ax_a.axhline(idx - 0.5, color="#94A3B8", lw=0.75)
 
     for sp in ax_a.spines.values():
@@ -226,15 +226,15 @@ def build_fig8(extra_dir: Path | None = None) -> None:
     ax_d = fig.add_axes([0.675, 0.075, 0.295, 0.330])
 
     labels_d = [
-        "仅原则一有损",
-        "仅原则二脱节",
-        "仅原则三串扰",
-        "仅原则四越界",
-        "未设防四类叠加",
-        "+ 原则一检查",
-        "+ 原则一/二检查",
-        "+ 原则一/二/三",
-        "+ 全套四原则预检",
+        "仅结构与转换改写",
+        "仅生成与打分不一致",
+        "仅并行与状态残留",
+        "仅低精度与数值失真",
+        "未加校验多类叠加",
+        "+ 结构与格式校验",
+        "+ 生成与物理校验",
+        "+ 并行与初态校验",
+        "+ 全流程接口校验",
     ]
     bar_cols = [P1_ACCENT, P2_ACCENT, P3_ACCENT, P4_ACCENT, VERMILION, AMBER, SKY, BLUE, GREEN]
     meds = [float(r["wasted_cost_usd_median"]) / 1000.0 for r in r18e]

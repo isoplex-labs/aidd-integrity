@@ -46,34 +46,95 @@ TITLE_EN = "An atlas of silent failures in modern AI drug design toolchains"
 PRINCIPLES = {
     "P1": {
         "order": 1,
-        "name_zh": "原则一 · 跨软件信息无损",
-        "name_en": "Principle 1 · Lossless cross-software information transfer",
-        "desc_zh": "文件格式解析/写出与跨引擎拓扑转换不得静默丢失成键、单双键级、净电荷、手性或残基专属力场修正表。",
+        "name_zh": "文件读写、预处理与力场转换中的信息改写",
+        "name_en": "Structure I/O, preprocessing, and force-field conversion",
+        "desc_zh": "文件格式解析/写出、分子清洗修补与跨软件力场转换中改写元素、成键、净电荷、手性或二面角参数。",
     },
     "P2": {
         "order": 2,
-        "name_zh": "原则二 · 生成与打分对齐",
-        "name_en": "Principle 2 · Alignment across structure generation, geometry QC, and scoring",
-        "desc_zh": "结构生成、引导势/约束、几何质检、自由能原子映射与亲和力打分须核对同一分子构型与完整辅因子口袋，且不把局部无碰撞误判为真实结合。",
+        "name_zh": "多阶段建模物理条件不一致与评估指标失准",
+        "name_en": "Multi-stage physical inconsistency and evaluation metric errors",
+        "desc_zh": "结构生成、物理约束、质量评估、自由能原子配对与亲和力打分之间构象或物理环境不一致，或评估公式自身算错。",
     },
     "P3": {
         "order": 3,
-        "name_zh": "原则三 · 并行与初态独立",
-        "name_en": "Principle 3 · Concurrency, batch-order, and initialization independence",
-        "desc_zh": "多线程调度、同批排队、实例复用、未清零内存缓冲及动力学快捷启动不得混入顺序洗牌、跨样本残留状态或高温初态冲击。",
+        "name_zh": "并行运行、历史状态残留与模拟启动导致不可复现",
+        "name_en": "Parallel scheduling, state carryover, and initialization drift",
+        "desc_zh": "多线程读取顺序不固定、同批共用随机数、重复使用对象残留前序数据、未清空内存或动力学启动步骤顺序颠倒。",
     },
     "P4": {
         "order": 4,
-        "name_zh": "原则四 · 数值精度够分辨",
-        "name_en": "Principle 4 · Numerical resolution sufficient for physical energy scales",
-        "desc_zh": "低精度浮点、类型截断、编译分块归约与单位/晶胞算术的最小有效刻度不得粗于待分辨的化学能量差，且总体中位数不得掩盖单样本尾部崩塌。",
+        "name_zh": "低精度浮点数、底层编译器与数值边界引发精度失真",
+        "name_en": "Low-precision arithmetic, compiler lowering, and numerical boundary errors",
+        "desc_zh": "大体系总能量超出单精度有效位数、深度学习编译器合并步骤算错总能量、8 位低精度个别样本严重偏离或边界数值返回错误结果。",
     },
     "B0": {
         "order": 5,
-        "name_zh": "底座附录 · 公开评测基准与数据卫生",
-        "name_en": "Substrate Appendix · Public benchmark and dataset provenance hygiene",
-        "desc_zh": "社区通用活性与自由能基准库自身携带的预处理受体残基倒序、同分子活性矛盾标签与三维位置异构错接。",
+        "name_zh": "公开评测基准数据集自身结构与标签错误",
+        "name_en": "Public benchmark dataset structure and label defects",
+        "desc_zh": "公开活性与自由能基准库自身携带的受体残基顺序写反、同分子正负矛盾标签、三维位置异构错接与跨集数据泄漏。",
     },
+}
+
+MACRO_CATEGORIES = {
+    "C1": {
+        "order": 1,
+        "name_zh": "第一类 · 分子结构与力场参数在文件读写、预处理和转换中被改写",
+        "name_en": "Category 1 · Structure and force-field corruption during I/O, preprocessing, and conversion",
+        "desc_zh": "在数据入口处因旧格式列宽限制、自动清洗修补规则、力场/单位转换或等价写法差异改写分子结构与物理参数。",
+    },
+    "C2": {
+        "order": 2,
+        "name_zh": "第二类 · 结构生成与能量打分阶段的分子构象或物理环境不一致",
+        "name_en": "Category 2 · Conformation or physical-context mismatch across generation and scoring stages",
+        "desc_zh": "前后计算步骤未锁定同一配体构象，或在传递分子时丢失形式电荷、自旋、金属辅因子、周期维数及热力学积分顺序。",
+    },
+    "C3": {
+        "order": 3,
+        "name_zh": "第三类 · 并行运行、历史数据残留与模拟启动顺序导致结果不可复现",
+        "name_en": "Category 3 · Irreproducibility from parallel execution, state carryover, and initialization order",
+        "desc_zh": "连续处理多样本残留前序数据、多线程读取顺序不固定、同批共用随机流、未清空局部变量或动力学启动步骤写反。",
+    },
+    "C4": {
+        "order": 4,
+        "name_zh": "第四类 · 低精度浮点数、底层编译器与数值边界引发的精度失真",
+        "name_en": "Category 4 · Numerical distortion from low-precision floats, compiler lowering, and boundary math",
+        "desc_zh": "极端数值或舍入误差处理不当、大能量基数超出单精度有效位数、图编译器合并步骤算错能量且导数为零，或 FP8 个别样本严重脱位。",
+    },
+    "C5": {
+        "order": 5,
+        "name_zh": "第五类 · 质量评估指标自身算错与公开评测基准存在数据错误",
+        "name_en": "Category 5 · Formula defects in evaluation metrics and data errors in public benchmarks",
+        "desc_zh": "评估脚本写错几何/静电公式（旋转角度即改变合格结论）、无参考检查漏检手性翻转、打分数组截断或公开基准自身含矛盾标签与错误受体。",
+    },
+    "C6": {
+        "order": 6,
+        "name_zh": "第六类 · 软件依赖版本锁死、正式发行版滞后与版本升级引入退化",
+        "name_en": "Category 6 · Dependency version pinning, formal release lag, and version-upgrade regressions",
+        "desc_zh": "上游虽已修复但下游环境锁定旧版依赖、PyPI/Conda 正式版长期落后于开发主分支、大版本升级丢掉精度保护，或公开报告缺陷长期未合入。",
+    },
+}
+
+FAILURE_PATTERNS = {
+    "M01": ("C1", "模式 1.1 · 文件格式列宽限制或非标准字段导致元素、电荷与成键被读错"),
+    "M02": ("C1", "模式 1.2 · 结构标准化与蛋白修补工具在自动清理时生成非天然异构体"),
+    "M03": ("C1", "模式 1.3 · 力场参数与物理单位在跨软件转换时丢失或换算错误"),
+    "M04": ("C1", "模式 1.4 · 同一个手性分子换一种等价的字符串写法就得到不同特征与排名"),
+    "M05": ("C2", "模式 2.1 · 结构生成与亲和力打分两个阶段使用了不同的配体构象"),
+    "M06": ("C2", "模式 2.2 · 计算接口在传递分子时丢失净电荷、自旋状态、金属辅因子或周期边界设置"),
+    "M07": ("C2", "模式 2.3 · 相对结合自由能计算中的手性原子配对错误与多阶段积分顺序打乱"),
+    "M08": ("C3", "模式 3.1 · 连续处理多个分子或多帧结构时混入了前一个样本的数据"),
+    "M09": ("C3", "模式 3.2 · 多线程读取顺序不固定或同批次分子共用随机数序列"),
+    "M10": ("C3", "模式 3.3 · 底层局部变量未清空、显卡后台计算未等待完成或动力学启动步骤顺序写反"),
+    "M11": ("C4", "模式 4.1 · 几何叠合、周期边界与自由能统计函数在极端数值或舍入误差下给出错误结果"),
+    "M12": ("C4", "模式 4.2 · 体系总能量基数过大，超出了单精度浮点数的有效位数"),
+    "M13": ("C4", "模式 4.3 · 深度学习编译器合并计算步骤时算错总能量，且因导数为零绕过受力检查"),
+    "M14": ("C4", "模式 4.4 · 8 位低精度（FP8）推理整体中位数看似正常，但个别复合物严重偏离且不同显卡结果不一致"),
+    "M15": ("C5", "模式 5.1 · 评估指标写错几何或物理公式，甚至旋转分子角度就会改变合格结论"),
+    "M16": ("C5", "模式 5.2 · 无参考结构检查漏检手性翻转，或打分函数因数组截断、保底分给出虚假合格结果"),
+    "M17": ("C5", "模式 5.3 · 模型自评高置信度掩盖错误结合，且公开基准数据集自身包含错误结构与矛盾标签"),
+    "M18": ("C6", "模式 6.1 · 上游底层框架虽已修复，但下游软件锁定旧版依赖导致问题在生产环境中持续存在"),
+    "M19": ("C6", "模式 6.2 · 包管理器正式发行版长期落后于开发主分支，或版本升级丢掉精度保护及公开缺陷长期未合入"),
 }
 
 
@@ -760,10 +821,95 @@ STAGE_MAP_BY_TOOL = {
 }
 
 MECH_TAG_ZH = {
-    "M1_state_order": "[状态顺序/标志遮蔽]",
-    "M2_memory_oob": "[未清零内存/越界光标]",
-    "M3_typo_lut": "[符号索引/常数表错位]",
+    "M1_state_order": "[状态顺序或参数覆盖]",
+    "M2_memory_oob": "[未清空内存或越界访问]",
+    "M3_typo_lut": "[公式符号或索引偏差]",
 }
+
+
+def assign_hierarchy(rec: dict) -> tuple[str, str]:
+    """Assign (macro_category C1..C6, pattern_id M01..M19) to a registry record."""
+    oid = rec["origin_id"]
+    cat = rec["category"]
+    p = rec["principle"]
+    t = f"{rec['tool']} {rec['stage_zh']} {rec['location']} {rec['mechanism_summary']}".lower()
+
+    # Category 6: Ecosystem dependency pinning, formal release lag, and unmerged public issues
+    if oid == "CS-P4-02":
+        # PyTorch Inductor single-slot scatter bug is the flagship compiler-fusion specimen (M13),
+        # and also cross-referenced in prose under M18 (container PyTorch 2.8-2.11 pinning).
+        return "C4", "M13"
+    if cat == "historical_or_open_issue":
+        if oid.startswith("INST-") or "pin" in t or "lock" in t:
+            return "C6", "M18"
+        return "C6", "M19"
+
+    # Explicit flagship cross-stack mappings
+    explicit_cs = {
+        "CS-P1-01": "M01", "CS-P1-02": "M01", "CS-P1-03": "M01",
+        "CS-P1-04": "M03", "CS-P1-05": "M03", "CS-P1-06": "M06",
+        "CS-P1-07": "M04", "CS-P1-08": "M01", "CS-P1-09": "M01", "CS-P1-10": "M01",
+        "CS-P2-01": "M05", "CS-P2-02": "M06", "CS-P2-03": "M16",
+        "CS-P2-04": "M16", "CS-P2-05": "M17", "CS-P2-06": "M17",
+        "CS-P3-01": "M09", "CS-P3-02": "M09", "CS-P3-03": "M10",
+        "CS-P3-04": "M10", "CS-P3-05": "M08",
+        "CS-P4-01": "M12", "CS-P4-03": "M14", "CS-P4-04": "M12",
+        "CS-B0-01": "M17", "CS-B0-02": "M17", "CS-B0-03": "M17",
+    }
+    if oid in explicit_cs:
+        m = explicit_cs[oid]
+        return FAILURE_PATTERNS[m][0], m
+
+    # Compiler lowering / torch.compile / cuEquivariance kernel defects -> C4 / M13
+    if any(k in t for k in ("torch.compile", "inductor", "triton", "cuequivariance")):
+        return "C4", "M13"
+
+    # Benchmark & split hygiene -> C5 / M17
+    if p == "B0" or any(k in t for k in ("scaffoldsplitter", "create_fold_time", "lit-pcba", "cycpept", "polaris")):
+        return "C5", "M17"
+
+    # Category 5: Evaluation metrics & referee formula/blind-spot errors
+    referee_tools = ("posebusters", "posecheck", "dockq", "spyrmsd", "ipsae", "us-align", "tm-score")
+    if any(rt in rec["tool"].lower() for rt in referee_tools) or any(
+        k in t for k in ("bedroc_score", "_cummean", "lddt_ca", "rmsd()", "check_flatness", "binana")
+    ):
+        if p == "P3" or any(k in t for k in ("lru_cache", "parallel execution resets")):
+            return "C3", "M08"
+        if "qcp" in t and "nan" in t:
+            return "C4", "M11"
+        if any(k in t for k in ("flatness", "3n", "sqrt(3)", "l1", "manhattan", "det(r)", "rotation")):
+            return "C5", "M15"
+        return "C5", "M16"
+
+    if p == "P1":
+        if any(k in t for k in ("smiles", "canonic_order", "canonicalrankatoms", "molfeat", "permutation")):
+            return "C1", "M04"
+        if any(k in t for k in ("cmap", "parmed", "acpype", "interchange", "tleap", "parmchk", "qcengine", "unit", "hartree", "bohr", "kj/mol", "kcal/mol")):
+            return "C1", "M03"
+        if any(k in t for k in ("molscrub", "pdbfixer", "pdb2pqr", "propka", "tautomer", "mutat", "chembl", "molvs", "datamol", "reduce", "pdb4amber")):
+            return "C1", "M02"
+        return "C1", "M01"
+
+    if p == "P2":
+        if any(k in t for k in ("kartograf", "lomap", "alchem", "ti.fit", "mmpbsa", "fep", "hybrid")):
+            return "C2", "M07"
+        if any(k in t for k in ("resample", "re-sample", "two-stage", "stage-2", "guidance", "potentials")):
+            return "C2", "M05"
+        return "C2", "M06"
+
+    if p == "P3":
+        if any(k in t for k in ("stack", "aslr", "lowerstr", "stream", "hmr", "mass-repartition", "gen-vel", "tunepme", "max_threads", "oob")):
+            return "C3", "M10"
+        if any(k in t for k in ("omp", "thread", "batch", "seed", "parallel", "queue")):
+            return "C3", "M09"
+        return "C3", "M08"
+
+    # p == "P4"
+    if any(k in t for k in ("fp8", "nvfp4")):
+        return "C4", "M14"
+    if any(k in t for k in ("selfenergy", "sae.py", "ulp", "mantissa", "fp32", "bf16", "single precision")):
+        return "C4", "M12"
+    return "C4", "M11"
 
 
 def infer_principle_for_nc(row: dict) -> str:
@@ -941,16 +1087,29 @@ def compile_registry() -> dict:
                 "evidence_path": r["evidence_path"].strip(),
             })
 
-    # Assign stable sequential Atlas IDs within each Principle (ATL-P1-001, ATL-P2-001, ...)
+    # Assign 6-Category x 19-Pattern hierarchy and sequential Atlas IDs (ATL-C1-001..ATL-C6-053)
+    for rec in records:
+        c_code, m_code = assign_hierarchy(rec)
+        rec["macro_category"] = c_code
+        rec["macro_category_zh"] = MACRO_CATEGORIES[c_code]["name_zh"]
+        rec["pattern_id"] = m_code
+        rec["pattern_name_zh"] = FAILURE_PATTERNS[m_code][1]
+
     cat_rank = {"active_verified": 0, "secondary_boundary": 1, "historical_or_open_issue": 2}
     track_rank = {"core_cross_stack": 0, "ongoing_expansion": 1, "native_source_forensics": 2}
-    records.sort(key=lambda x: (PRINCIPLES[x["principle"]]["order"], cat_rank[x["category"]], track_rank[x["track"]], x["origin_id"]))
+    records.sort(key=lambda x: (
+        MACRO_CATEGORIES[x["macro_category"]]["order"],
+        x["pattern_id"],
+        cat_rank[x["category"]],
+        track_rank[x["track"]],
+        x["origin_id"],
+    ))
 
     counters: dict[str, int] = Counter()
     for rec in records:
-        p = rec["principle"]
-        counters[p] += 1
-        rec["atlas_id"] = f"ATL-{p}-{counters[p]:03d}"
+        c_code = rec["macro_category"]
+        counters[c_code] += 1
+        rec["atlas_id"] = f"ATL-{c_code}-{counters[c_code]:03d}"
         # Verify evidence file exists inside repository
         ev_file = ROOT / rec["evidence_path"]
         if not ev_file.exists():
@@ -1003,7 +1162,32 @@ def compile_registry() -> dict:
             "native_source_forensics": len(p_nat),
         }
 
-    unique_tools = sorted({r["tool"] for r in active_recs})
+    by_macro = {}
+    for c_code, c_info in MACRO_CATEGORIES.items():
+        c_all_rows = [r for r in records if r["macro_category"] == c_code]
+        c_act_rows = [r for r in active_recs if r["macro_category"] == c_code]
+        c_crit_rows = [r for r in c_all_rows if r["severity"] in ("CRITICAL", "CATASTROPHIC")]
+        pats = {}
+        for m_code, (mc, m_name) in FAILURE_PATTERNS.items():
+            if mc != c_code:
+                continue
+            m_rows = [r for r in records if r["pattern_id"] == m_code]
+            m_crit = [r for r in m_rows if r["severity"] in ("CRITICAL", "CATASTROPHIC")]
+            pats[m_code] = {
+                "name_zh": m_name,
+                "total": len(m_rows),
+                "active_head": sum(1 for r in m_rows if r["category"] == "active_verified"),
+                "critical": len(m_crit),
+            }
+        by_macro[c_code] = {
+            "name_zh": c_info["name_zh"],
+            "total_rows": len(c_all_rows),
+            "active_total": len(c_act_rows),
+            "critical_total": len(c_crit_rows),
+            "patterns": pats,
+        }
+
+    unique_tools = sorted({r["tool"] for r in records})
     summary = {
         "active_verified_total": len(active_recs),
         "core_cross_stack_active": sum(1 for r in active_recs if r["track"] != "native_source_forensics"),
@@ -1014,13 +1198,16 @@ def compile_registry() -> dict:
         "positive_and_negative_controls_s2_total": len(controls),
         "distinct_tool_entries_covered": len(unique_tools),
         "by_principle": by_principle,
+        "by_macro_category": by_macro,
     }
 
     return {
-        "schema_version": "1.0.0",
+        "schema_version": "2.0.0",
         "manuscript_title_zh": TITLE_ZH,
         "manuscript_title_en": TITLE_EN,
         "summary": summary,
+        "macro_categories": MACRO_CATEGORIES,
+        "failure_patterns": {k: {"macro_category": v[0], "name_zh": v[1]} for k, v in FAILURE_PATTERNS.items()},
         "principles": PRINCIPLES,
         "records": records,
         "controls": controls,
@@ -1052,65 +1239,53 @@ def render_markdown(db: dict) -> str:
         f"**配套机器可读数据表**：[`SUPPLEMENTARY_DATA_S1_SILENT_FAILURES.csv`](../evidence/tables/SUPPLEMENTARY_DATA_S1_SILENT_FAILURES.csv) · [`SUPPLEMENTARY_DATA_S2_POSITIVE_NEGATIVE_CONTROLS.csv`](../evidence/tables/SUPPLEMENTARY_DATA_S2_POSITIVE_NEGATIVE_CONTROLS.csv) · [`master_silent_failures_registry.json`](../registry/master_silent_failures_registry.json)  ",
         f"**持续扩充说明**：本总表由 `python3 scripts/build_supplementary_registry.py` 从单源数据自动校验编译；新增调查记录只需写入 [`registry/custom_additions.csv`](../registry/custom_additions.csv) 或放入 `evidence/native_core_hunt/native_core_candidates_r*.csv` 并重跑脚本即可（详见 [`registry/README.md`](../registry/README.md)）。",
         f"",
-        f"> **口径与反成果通胀声明**：为确保科学严谨性，本总表将 **① 活体实测静默失效主集（共 `{s['active_verified_total']}` 项：含主干跨工具/加速接缝 `{s['core_cross_stack_active']}` 项［其中 `CS-P4-02` `PyTorch 2.11` 融合漏洞已于 `2.14.1` 修复并在表中明示］+ 源码/原生内核最新 `HEAD` 仍未修复的深度取证 `{s['native_forensics_active']}` 项）**、**② 静态/极端并发边界发现（`{s['secondary_boundary_total']}` 项）**、**③ 上游最新 `HEAD` 已修复或已有公开 Issue 的原生内核版本对照项（`{s['historical_or_open_issue_controls']}` 项，不计入未修缺陷总数）**，以及 **④ 实测表现稳健的正面工程标杆与清白阴性对照（补充表 S2，共 `{s['positive_and_negative_controls_s2_total']}` 项）** 严格分列呈现。",
+        f"> **数据口径声明**：本总表按 **6 大类别 × 19 种具体错误模式** 的二级层级结构组织全栈 83 款软件与公开基准中的 `{s['all_s1_rows_total']}` 条静默失效记录，严格区分 **① 截至最新上游 `HEAD` 仍未修复的活体实测静默失效（共 `{s['active_verified_total']}` 项：含跨工具/加速流程主干机制 `{s['core_cross_stack_active']}` 项 + 源码/原生内核深度核查 `{s['native_forensics_active']}` 项）**、**② 静态源码或极端并发边界项（`{s['secondary_boundary_total']}` 项）**、**③ 第六类生态版本代差与长期未合并公开缺陷项（共 `{s['historical_or_open_issue_controls']}` 项：含当前包管理器最新正式版仍静默算错而仅开发主分支已修复项，以及已有公开 Issue 长期未合并项，单独归入第六类且不重复计入 `HEAD` 未修总数）**，以及 **④ 实测表现稳健的正面工程标杆与清白阴性对照（补充表 S2，共 `{s['positive_and_negative_controls_s2_total']}` 项）**。",
         f"",
         f"---",
         f"",
-        f"## 一、按四条核心原则汇总的全局分布统计",
+        f"## 一、按六大类别与十九种具体错误模式汇总的层级分布统计",
         f"",
-        f"| 原则编码与分类维度 | 主干跨工具与加速接缝（项） | 源码与原生内核级深挖（项） | 当前活体实测未修合计（项） | 核心失真特征简述 |",
-        f"| :--- | :---: | :---: | :---: | :--- |",
+        f"| 大类与具体错误模式 | 记录数（项） | 其中最新 `HEAD` 未修（项） | 严重级 `CRITICAL`（项） |",
+        f"| :--- | :---: | :---: | :---: |",
     ]
-    for p_code in ("P1", "P2", "P3", "P4", "B0"):
-        bp = s["by_principle"][p_code]
-        desc = PRINCIPLES[p_code]["desc_zh"]
+    for c_code in ("C1", "C2", "C3", "C4", "C5", "C6"):
+        bm = s["by_macro_category"][c_code]
         lines.append(
-            f"| **{bp['name_zh']}** | `{bp['core_cross_stack']}` | `{bp['native_source_forensics']}` | **`{bp['active_total']}`** | {desc} |"
+            f"| **{bm['name_zh']}** | **`{bm['total_rows']}`** | **`{bm['active_total']}`** | **`{bm['critical_total']}`** |"
         )
+        for m_code, pm in bm["patterns"].items():
+            lines.append(
+                f"| 　↳ {pm['name_zh']} | `{pm['total']}` | `{pm['active_head']}` | `{pm['critical']}` |"
+            )
     lines.extend([
-        f"| **合计（活体实测静默失效）** | **`{s['core_cross_stack_active']}`** | **`{s['native_forensics_active']}`** | **`{s['active_verified_total']}`** | 另附边界项 `{s['secondary_boundary_total']}` 项、历史已修/已登记对照 `{s['historical_or_open_issue_controls']}` 项、正/阴性清白对照 **`{s['positive_and_negative_controls_s2_total']}`** 项 |",
+        f"| **全表合计** | **`{s['all_s1_rows_total']}`** | **`{s['active_verified_total']}`** | **`{sum(bm['critical_total'] for bm in s['by_macro_category'].values())}`** |",
         f"",
         f"---",
         f"",
-        f"## 二、补充表 S1（Supplementary Data 1）：静默失效全量明细总表",
+        f"## 二、补充表 S1（Supplementary Data 1）：静默失效全量明细总表（按 6 大类别 × 19 种模式归类）",
         f"",
     ])
 
-    active_and_sec = [r for r in db["records"] if r["category"] in ("active_verified", "secondary_boundary")]
-    for p_code in ("P1", "P2", "P3", "P4", "B0"):
-        p_info = PRINCIPLES[p_code]
-        sub = [r for r in active_and_sec if r["principle"] == p_code]
+    for c_code in ("C1", "C2", "C3", "C4", "C5", "C6"):
+        c_info = MACRO_CATEGORIES[c_code]
+        sub = [r for r in db["records"] if r["macro_category"] == c_code]
         if not sub:
             continue
         lines.extend([
-            f"### 2.{p_info['order']} {p_info['name_zh']}（*{p_info['name_en']}*，共 `{len(sub)}` 项）",
+            f"### 2.{c_info['order']} {c_info['name_zh']}（*{c_info['name_en']}*，共 `{len(sub)}` 项）",
             f"",
-            f"| 统一编号 | 原档案号 | 赛道 | 级别 | 工具与实测版本 | 所处环节 | 交接缝 / 精确源码位置 | 静默失效机理 | 实测定量破坏与样本量 | 上游状态 | 防范办法 / 预检探针 |",
+            f"> {c_info['desc_zh']}",
+            f"",
+            f"| 统一编号 | 原档案号 | 所属具体模式 | 级别 | 工具与实测版本 | 所处环节 | 位置 / 接口 | 静默错误机制 | 实测定量影响与样本量 | 上游状态 | 校验或修复办法 |",
             f"| :--- | :--- | :--- | :---: | :--- | :--- | :--- | :--- | :--- | :--- | :--- |",
         ])
         for r in sub:
-            track_short = "跨工具主干" if r["track"] != "native_source_forensics" else ("边界核查" if r["category"] == "secondary_boundary" else "源码深挖")
+            pat_short = r["pattern_name_zh"].split(" · ")[0] + " · " + r["pattern_name_zh"].split(" · ")[1][:16]
             lines.append(
-                f"| `{r['atlas_id']}` | `{r['origin_id']}` | {track_short} | `{r['severity']}` | "
+                f"| `{r['atlas_id']}` | `{r['origin_id']}` | {_md_esc_prose(pat_short)} | `{r['severity']}` | "
                 f"**{_md_esc_prose(r['tool'])}**<br>`{_md_esc(r['tested_version'])}` | {_md_esc_prose(r['stage_zh'])} | "
                 f"`{_md_esc(r['location'])}` | {_md_esc_prose(r['mechanism_summary'])} | "
                 f"{_md_esc_prose(r['quantitative_impact'])} | {_md_esc_prose(r['upstream_status_zh'])} | {_md_esc_prose(r['guard_or_fix'])} |"
-            )
-        lines.append("")
-
-    hist = [r for r in db["records"] if r["category"] == "historical_or_open_issue"]
-    if hist:
-        lines.extend([
-            f"### 2.6 附表 S1-B：已在上游最新 `HEAD` 修复或已有公开 Issue 的版本对照项（共 `{len(hist)}` 项，不计入未修总数）",
-            f"",
-            f"| 统一编号 | 原档案号 | 归属原则 | 工具与发行版 | 源码位置 | 失效机理 | 发行版实测影响 | 上游核实状态 |",
-            f"| :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- |",
-        ])
-        for r in hist:
-            lines.append(
-                f"| `{r['atlas_id']}` | `{r['origin_id']}` | {_md_esc_prose(r['principle_label_zh'])} | "
-                f"**{_md_esc_prose(r['tool'])}** `{_md_esc(r['tested_version'])}` | `{_md_esc(r['location'])}` | "
-                f"{_md_esc_prose(r['mechanism_summary'])} | {_md_esc_prose(r['quantitative_impact'])} | {_md_esc_prose(r['upstream_status_zh'])} |"
             )
         lines.append("")
 
@@ -1138,7 +1313,8 @@ def render_markdown(db: dict) -> str:
 
 def write_csv_outputs(db: dict) -> tuple[str, str]:
     s1_fields = [
-        "atlas_id", "origin_id", "principle", "principle_label_zh", "track", "category",
+        "atlas_id", "origin_id", "macro_category", "macro_category_zh", "pattern_id", "pattern_name_zh",
+        "principle", "principle_label_zh", "track", "category",
         "severity", "tool", "tested_version", "stage_zh", "trigger_zh", "location",
         "mechanism_summary", "quantitative_impact", "upstream_status_zh", "guard_or_fix", "evidence_path",
     ]
@@ -1247,9 +1423,8 @@ def main() -> int:
     print(f"  Secondary/boundary findings     : {s['secondary_boundary_total']}")
     print(f"  Historical/open-issue controls  : {s['historical_or_open_issue_controls']}")
     print(f"  Table S2 positive/neg controls  : {s['positive_and_negative_controls_s2_total']}")
-    for p_code, bp in s["by_principle"].items():
-        print(f"    {p_code} ({bp['name_zh']}): {bp['active_total']} active "
-              f"[{bp['core_cross_stack']} core + {bp['native_source_forensics']} native]")
+    for c_code, bm in s["by_macro_category"].items():
+        print(f"    {c_code} ({bm['name_zh']}): total={bm['total_rows']} (active_head={bm['active_total']}, critical={bm['critical_total']})")
     return 0
 
 

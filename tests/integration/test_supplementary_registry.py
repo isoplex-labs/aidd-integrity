@@ -58,11 +58,15 @@ def test_supplementary_registry_in_sync_and_evidence_paths_exist():
         assert (ncs_out / f"{stem}.png").is_file(), f"Missing NCS 600-DPI figure: {stem}.png"
 
     valid_principles = {"P1", "P2", "P3", "P4", "B0"}
+    valid_macros = {"C1", "C2", "C3", "C4", "C5", "C6"}
+    valid_patterns = {f"M{i:02d}" for i in range(1, 20)}
     seen_ids: set[str] = set()
     for rec in records:
         assert rec["atlas_id"] not in seen_ids, f"Duplicate atlas_id: {rec['atlas_id']}"
         seen_ids.add(rec["atlas_id"])
         assert rec["principle"] in valid_principles
+        assert rec["macro_category"] in valid_macros
+        assert rec["pattern_id"] in valid_patterns
         ev = ROOT / rec["evidence_path"]
         assert ev.exists(), f"Missing evidence_path for {rec['atlas_id']} ({rec['origin_id']}): {rec['evidence_path']}"
 

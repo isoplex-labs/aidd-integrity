@@ -1,18 +1,18 @@
 # 论文手稿、补充材料总表与出版级主图导航
 
-本目录围绕正式定稿标题 **《现代 AI 药物设计计算工具链的静默失效图谱》**（*An atlas of silent failures in modern AI drug design toolchains*，面向 *Nature Computational Science* `Analysis` 栏目）组织，已清除早期过渡提纲与调研草稿。
+本目录围绕正式定稿标题 **《现代 AI 药物设计计算工具链的静默失效图谱》**（*An atlas of silent failures in modern AI drug design toolchains*，面向 *Nature Computational Science* `Analysis` 栏目）组织。
 
 ## 核心文档清单
 
 1. **[`MANUSCRIPT_DRAFT_ZH.md`](MANUSCRIPT_DRAFT_ZH.md)**  
-   精磨中文正文定稿（摘要、引言、按四类问题展开的结果主线、真实生态暴露与早期损耗粗略情景估算、亚毫秒跨接口校验与五步串联湿实验验证、多药物修复消融与配套诊断探针集、讨论、方法及参考文献），完整嵌入全套 8 张双栏主图。
+   中文正文定稿：涵盖摘要、引言、按 **6 大类别 × 19 种具体错误模式**展开的结果章节、公开代码暴露率与早期损耗粗略情景估算、亚毫秒级自动接口校验与 120 分子五步串联湿实验验证、多药物修复消融与配套轻量级诊断探针集、讨论、方法、图注及参考文献，完整嵌入全套 8 张双栏主图。
 2. **[`SUPPLEMENTARY_MASTER_REGISTRY.md`](SUPPLEMENTARY_MASTER_REGISTRY.md)**  
-   补充材料全量明细总表（由 [`scripts/build_supplementary_registry.py`](../scripts/build_supplementary_registry.py) 自动校验生成，支持随深度排查持续一键扩充）：
-   - **补充表 S1（Supplementary Data 1）**：按四条核心原则与公开基准底座归类的 `382` 项活体实测静默失效明细（含 `28` 项跨工具交接缝/加速开关主干机制 + `354` 项严格去重的最新上游 `HEAD` 未修复源码级缺陷），另分列 `3` 项边界发现与 `53` 项已修/已登记版本对照。
-   - **补充表 S2（Supplementary Data 2）**：`89` 项正面工程设计标杆与底层实测清白阴性对照。
+   补充材料全量明细总表（由 [`scripts/build_supplementary_registry.py`](../scripts/build_supplementary_registry.py) 自动校验编译，支持随深度排查持续一键扩充）：
+   - **补充表 S1（Supplementary Data 1）**：按 **6 大类别 × 19 种具体错误模式**归类的 `438` 条静默失效记录（含 `382` 项截至最新上游 `HEAD` 仍未修复的活体实测记录、`3` 项极端边界记录，以及单独归入第六类的 `53` 项正式发行版滞后/长期未合入公开缺陷记录）。
+   - **补充表 S2（Supplementary Data 2）**：`89` 项正面工程参考基线与底层实测清白阴性对照。
 3. **[`EDITORIAL_DESIGN_AND_STORYBOARD.md`](EDITORIAL_DESIGN_AND_STORYBOARD.md)**  
-   单主角标题选型理由、五项反成果通胀与去 AI 味写作标尺、四条底层原则的完备性与排序依据，以及图 1–图 8 的定稿分镜规格。
+   标题选型依据、客观学术写作规范、`6 大类别 × 19 种具体错误模式`层级结构与排序逻辑，以及图 1–图 8 的定稿分镜规格。
 4. **[`SUBMISSION_RISKS_AND_2026_COLLISION_MAP.md`](SUBMISSION_RISKS_AND_2026_COLLISION_MAP.md)**  
-   *Nature Computational Science* `Analysis` 栏目定位、同行审稿防御策略，以及 2025–2026 年 8 组同期局部文献的礼貌引用与增量切割红线。
+   *Nature Computational Science* `Analysis` 栏目定位、审稿评估要点，以及 2025–2026 年同期相关文献的礼貌引用与增量边界说明。
 5. **[`figures/atlas_ncs/`](figures/atlas_ncs/)**  
-   按 *Nature Portfolio* `183 mm` 双栏物理尺寸、Okabe–Ito 色盲安全色板、Mol\* 无雾化高倍活性口袋渲染与 Type-42 可编辑矢量 PDF + `600 DPI` PNG 规范构建的全套 8 张主图源码与成品（位于 `figures/atlas_ncs/out/`）。
+   按 *Nature Portfolio* `183 mm` 双栏物理尺寸、Okabe–Ito 色盲安全色板、Mol\* 活性口袋三维结构渲染与 Type-42 可编辑矢量 PDF + `600 DPI` PNG 规范构建的全套 8 张主图源码与成品（位于 `figures/atlas_ncs/out/`）。

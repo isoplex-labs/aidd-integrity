@@ -92,7 +92,7 @@ def build_fig5(extra_dir: Path | None = None) -> None:
     ax_b.text(2300, 1.55, "1.0 kcal/mol 化学容忍上限", fontsize=4.95, color=VERMILION, fontweight="semibold", ha="right")
 
     ax_b.scatter(p_bf[:, 0], p_bf[:, 1], s=14, marker="^", facecolor=AMBER, edgecolor="none", alpha=0.75, label="内层 BF16 (安全区内仍 36.5% 越界)", zorder=3)
-    ax_b.scatter(p_32[:, 0], p_32[:, 1], s=16, marker="o", facecolor="white", edgecolor=VERMILION, lw=0.85, label="纯 FP32 读出 (吃光尾数超标)", zorder=4)
+    ax_b.scatter(p_32[:, 0], p_32[:, 1], s=16, marker="o", facecolor="white", edgecolor=VERMILION, lw=0.85, label="纯 FP32 读出 (超出有效位数)", zorder=4)
     n_grid = np.geomspace(45, 2300, 100)
     c_scale = float(np.median(ulp_arr[:, 1] / ulp_arr[:, 0]))
     ax_b.plot(n_grid, c_scale * n_grid, color=INK, lw=0.95, ls="-.", label="理论 0.5 ULP(E_总) 下界 (0 误放行)", zorder=5)
@@ -150,7 +150,7 @@ def build_fig5(extra_dir: Path | None = None) -> None:
     ax_c.annotate("", xy=(33.3, y_b0 + 1.4413), xytext=(33.3, y_b0), arrowprops=dict(arrowstyle="<->", color=VERMILION, lw=0.95), zorder=7)
     ax_c.text(32.9, y_b0 + 0.72, "1 ULP = 1.44 kcal/mol", fontsize=4.95, fontweight="semibold", color=VERMILION, ha="right", va="center",
               bbox=dict(boxstyle="round,pad=0.16", facecolor="white", edgecolor=VERMILION, lw=0.45, alpha=0.95), zorder=7)
-    ax_c.text(0.03, 0.05, "注：旧编译器单槽求和另致 ΔE ≠ 0 而力误差 |ΔF| = 0.0",
+    ax_c.text(0.03, 0.05, "注：编译器分组求和漏边界另致 ΔE ≠ 0 而受力误差 |ΔF| = 0.0",
               transform=ax_c.transAxes, fontsize=4.85, color=SLATE,
               bbox=dict(boxstyle="round,pad=0.18", facecolor="#F8FAFC", edgecolor=RULE, lw=0.45), zorder=7)
 
@@ -244,7 +244,7 @@ def build_fig6(extra_dir: Path | None = None) -> None:
     despine(ax_a)
 
     # --- Panel b: 5-Toolchain Cross-Version Persistence Matrix ---
-    panel_tag(fig, 0.530, 0.985, "b", "5 条主力工具链跨版本追踪：单点漏洞修复 vs 跨工具边界留存")
+    panel_tag(fig, 0.530, 0.985, "b", "5 条主力工具链跨版本与依赖追踪：单点修复 vs 接口及职责边界留存")
     ax_b = fig.add_axes([0.535, 0.585, 0.445, 0.350])
     ax_b.set_xlim(0, 100)
     ax_b.set_ylim(0, 100)
@@ -256,8 +256,8 @@ def build_fig6(extra_dir: Path | None = None) -> None:
     ax_b.plot([0.5, 99.5], [91.5, 91.5], color=INK, lw=0.65)
 
     ver_rows = [
-        ("PyTorch Inductor\n2.11.0 → 2.14.1", "单槽散射漏掩码 8–13/20 → 0/20\n(已装容器镜像仍受块宽漂移影响)", "单软件算子已修", "#D8EFE8", "#0E5A46"),
-        ("Uni-Dock\n1.1.0 → 1.2.0", "修妥 −100 大环爆炸；但默认 OMP=6\n致 8 靶标前 25 名洗牌与开环原样留存", "跨接口竞态留存", "#FCECC9", "#8A5300"),
+        ("PyTorch Inductor\n2.11.0 → 2.14.1", "分组求和漏边界 8–13/20 → 0/20\n(锁定旧依赖的镜像仍受块宽影响)", "单软件算子已修", "#D8EFE8", "#0E5A46"),
+        ("Uni-Dock\n1.1.0 → 1.2.0", "修妥 −100 大环异常分；默认 OMP=6\n致 8 靶标前 25 名洗牌与开环原样留存", "多线程顺序留存", "#FCECC9", "#8A5300"),
         ("MACE-OMOL-0\n0.3.17 → 0.3.18", "局部加宽累加使超标 35/40→4/40；\n但 A100 2,199 原子仍越界 (拆分 0/48)", "缓解未彻底", "#FCECC9", "#8A5300"),
         ("OpenBabel\n3.1.0 → 3.2.1", "SDF V2000 异常价态列原样写出，\n5 靶标 1,098 / 2,486 重打分离群留存", "跨工具 100% 留存", "#FADBD2", "#9A2B0E"),
         ("PoseBusters\n0.7.0 → 0.7.1 (最新)", "有参考 redock 拦截 21/21；无参考\nmol 模式仍 21/21 (100%) 漏放错手性", "职责边界 100% 留存", "#FADBD2", "#9A2B0E"),
@@ -272,7 +272,7 @@ def build_fig6(extra_dir: Path | None = None) -> None:
             ax_b.plot([0.5, 99.5], [yt - 13.8, yt - 13.8], color=RULE, lw=0.4)
 
     # --- Panel c: Public Gold-Standard Benchmark Dataset Hygiene ---
-    panel_tag(fig, 0.018, 0.515, "c", "四大公开黄金基准核查：OpenFE 凝血酶倒序撕裂与矛盾标签")
+    panel_tag(fig, 0.018, 0.515, "c", "四大公开评测基准核查：OpenFE 凝血酶倒序撕裂与矛盾标签")
     ax_c1 = fig.add_axes([0.160, 0.295, 0.335, 0.165])
     ax_c2 = fig.add_axes([0.160, 0.070, 0.335, 0.165])
 
@@ -313,7 +313,7 @@ def build_fig6(extra_dir: Path | None = None) -> None:
     despine(ax_c2)
 
     # --- Panel d: 50,000-Trial Monte Carlo Early R&D Cost & 2D Sensitivity Heatmap ---
-    panel_tag(fig, 0.530, 0.515, "d", "早期单靶标直接经费损耗蒙特卡洛估算（50,000 次抽样）与敏感性速查")
+    panel_tag(fig, 0.530, 0.515, "d", "早期单靶标经费损耗粗略情景估算（50,000 次抽样）与敏感性速查")
     ax_d1 = fig.add_axes([0.645, 0.305, 0.330, 0.155])
     ax_d2 = fig.add_axes([0.615, 0.068, 0.360, 0.175])
 
@@ -491,7 +491,7 @@ def build_fig7(extra_dir: Path | None = None) -> None:
     despine(ax_c2)
 
     # --- Panel d: Multi-Chain FP8 Uncertifiable Reference-Free Boundary ---
-    panel_tag(fig, 0.560, 0.470, "d", "多链 FP8 低精度预测：无参考内部指标的不可兜底边界")
+    panel_tag(fig, 0.560, 0.470, "d", "多链 FP8 低精度推理：仅靠无参考内部指标难以可靠筛查的高风险边界")
     ax_d = fig.add_axes([0.625, 0.080, 0.350, 0.335])
 
     or_rows = list(csv.DictReader((EVIDENCE / "tables/table_14d_w13_regime3_oracle_audit.csv").read_text().splitlines()))
@@ -526,7 +526,7 @@ def build_fig7(extra_dir: Path | None = None) -> None:
     ax_d.text(8.5, 33.0, "硬碰撞 > 0 (抓到 3/11)", fontsize=4.9, color=AMBER, ha="left")
     ax_d.text(28.5, 20.0, "跨链均值 PAE (3/11)", fontsize=4.9, color=AMBER, ha="center")
     ax_d.text(39.0, 88.5, "双种子一致率 (10/11)", fontsize=4.9, color=SLATE, ha="right")
-    ax_d.annotate("抓全 11/11 崩塌至少误报 43.6%\n(113/259 正常复合物被误杀重跑)",
+    ax_d.annotate("检出全部 11/11 脱位样本至少误报 43.6%\n(113/259 正常复合物被误判重算)",
                   xy=(43.63, 100.0), xytext=(17.5, 62.0),
                   fontsize=4.95, fontweight="semibold", color=VERMILION,
                   bbox=dict(boxstyle="round,pad=0.2", facecolor="white", edgecolor=VERMILION, lw=0.55),
@@ -535,7 +535,7 @@ def build_fig7(extra_dir: Path | None = None) -> None:
     ax_d.set_xlim(-3, 55)
     ax_d.set_ylim(-5, 112)
     ax_d.set_xlabel("正常健康样本误报率 False-Alarm Rate (%, n = 259)", fontsize=5.7)
-    ax_d.set_ylabel("灾难性滑脱崩塌检出率 Recall (%, n = 11)", fontsize=5.7)
+    ax_d.set_ylabel("界面严重偏离样本检出率 Recall (%, n = 11)", fontsize=5.7)
     despine(ax_d)
 
     save_plate(fig, "fig7_prevention_and_funnel", extra_dir)

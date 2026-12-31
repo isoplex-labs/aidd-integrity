@@ -6,7 +6,8 @@ import csv
 import json
 from pathlib import Path
 import matplotlib.pyplot as plt
-from matplotlib.patches import FancyArrowPatch, FancyBboxPatch, Polygon, Rectangle
+from matplotlib.path import Path as MplPath
+from matplotlib.patches import FancyArrowPatch, FancyBboxPatch, PathPatch, Polygon, Rectangle
 import numpy as np
 from scipy.spatial import ConvexHull
 
@@ -19,138 +20,214 @@ from style import (
 
 
 # ==============================================================================
-# FIGURE 1: Panoramic 5-Layer Toolchain & Quantitative 4-Principle Atlas
+# FIGURE 1: Hierarchical Landscape Atlas (6 Macro-Categories -> 19 Failure Patterns)
 # ==============================================================================
-def build_fig1(extra_dir: Path | None = None) -> None:
-    fig = new_plate(184.0)
+def _bezier_ribbon(ax, x0: float, y0_lo: float, y0_hi: float, x1: float, y1_lo: float, y1_hi: float, color: str) -> None:
+    xm = 0.5 * (x0 + x1)
+    verts = [
+        (x0, y0_hi),
+        (xm, y0_hi), (xm, y1_hi), (x1, y1_hi),
+        (x1, y1_lo),
+        (xm, y1_lo), (xm, y0_lo), (x0, y0_lo),
+        (x0, y0_hi),
+    ]
+    codes = [
+        MplPath.MOVETO,
+        MplPath.CURVE4, MplPath.CURVE4, MplPath.CURVE4,
+        MplPath.LINETO,
+        MplPath.CURVE4, MplPath.CURVE4, MplPath.CURVE4,
+        MplPath.CLOSEPOLY,
+    ]
+    ax.add_patch(PathPatch(MplPath(verts, codes), facecolor=color, edgecolor="none", alpha=0.22, zorder=2))
+    y0_c, y1_c = 0.5 * (y0_lo + y0_hi), 0.5 * (y1_lo + y1_hi)
+    spine_v = [(x0, y0_c), (xm, y0_c), (xm, y1_c), (x1, y1_c)]
+    spine_c = [MplPath.MOVETO, MplPath.CURVE4, MplPath.CURVE4, MplPath.CURVE4]
+    ax.add_patch(PathPatch(MplPath(spine_v, spine_c), facecolor="none", edgecolor=color, lw=0.65, alpha=0.62, zorder=3))
 
-    # --- Panel a: 5-Layer Toolchain & Cross-Tool Seam Architecture ---
-    panel_tag(fig, 0.018, 0.985, "a", "早期 AI 药物设计五层计算工具链（83 个主流软件、结构评估工具与公开基准）及两类静默失效交接缝")
-    ax_a = fig.add_axes([0.02, 0.725, 0.96, 0.235])
+
+def build_fig1(extra_dir: Path | None = None) -> None:
+    fig = new_plate(198.0)
+    reg_path = EVIDENCE.parent / "registry" / "master_silent_failures_registry.json"
+    reg = json.loads(reg_path.read_text(encoding="utf-8"))
+    by_mac = reg["summary"]["by_macro_category"]
+
+    # --- Panel a: 83-Tool Workflow & Four Structural Sources of Silent Errors ---
+    panel_tag(fig, 0.018, 0.987, "a", "早期 AI 药物设计多软件串联流程（83 款常用开源工具与公开基准）及静默错误的产生环节")
+    ax_a = fig.add_axes([0.02, 0.772, 0.96, 0.195])
     ax_a.set_xlim(0, 100)
     ax_a.set_ylim(0, 34)
     ax_a.axis("off")
 
     stages = [
-        (0.6, 14.5, 20.4, 17.5, "1 · 分子对接与配体表征", "Uni-Dock · Vina · Smina · GNINA\nRDKit · Meeko · MolScrub · OpenBabel\nChemprop · DeepChem · ProLIF · PLIP", "#F4F7FA", "#3B6E9C"),
-        (26.8, 14.5, 20.6, 17.5, "2 · 全原子共折叠与设计", "Boltz-2 · AlphaFold 3 · Chai-1\nProtenix · RF3 · RFdiffusion3\nProteinMPNN · LigandMPNN · BindCraft", "#F8F3F8", "#7A4978"),
-        (53.2, 14.5, 20.2, 17.5, "3 · 量子化学与机器学习势", "MACE-OFF23/OMOL · AIMNet2\nFairChem UMA · TorchANI · xTB\ntblite · GPU4PySCF · geomeTRIC", "#F2F8F6", "#1F6E5F"),
-        (79.2, 14.5, 20.2, 17.5, "4 · 动力学、采样与自由能", "GROMACS · OpenMM · PLUMED\nAmberTools · ParmEd · ACPYPE\nPDBFixer · Biotite · OpenFE · pymbar", "#FBF5EE", "#9A5518"),
+        (0.5, 14.6, 20.6, 17.6, "1 · 分子准备、对接与表征", "RDKit · MolScrub · OpenBabel · Meeko\nAutoDock Vina · Smina · Uni-Dock\nGNINA · Chemprop · DeepChem · ProLIF", "#EEF5F3", "#1F6E5E"),
+        (26.8, 14.6, 20.6, 17.6, "2 · 全原子共折叠与蛋白设计", "Boltz-2 · AlphaFold 3 · Chai-1 · ESM\nProtenix · RF3 · RFdiffusion3 · BioEmu\nProteinMPNN · LigandMPNN · BindCraft", "#F5EFF6", "#6D4378"),
+        (53.1, 14.6, 20.4, 17.6, "3 · 量子化学与机器学习势", "MACE-OFF23/OMOL · AIMNet2 · TorchANI\nFairChem UMA · xTB · tblite · NAGL\nPySCF · GPU4PySCF · QCEngine", "#EDF3FA", "#265C94"),
+        (79.2, 14.6, 20.3, 17.6, "4 · 动力学、采样与自由能", "GROMACS · OpenMM · PLUMED · OpenFE\nAmberTools · ParmEd · ACPYPE · MMPBSA\nPDBFixer · PDB2PQR · Biotite · pymbar", "#FBF3E8", "#985717"),
     ]
     for x, y, w, h, title, tools, bg, edge in stages:
-        ax_a.add_patch(FancyBboxPatch((x, y), w, h, boxstyle="round,pad=0.25,rounding_size=1.1", facecolor=bg, edgecolor=edge, lw=0.75))
-        ax_a.text(x + w / 2, y + h - 2.6, title, fontsize=6.1, fontweight="semibold", color=edge, ha="center", va="center")
-        ax_a.plot([x + 1.3, x + w - 1.3], [y + h - 4.9, y + h - 4.9], color=edge, lw=0.4, alpha=0.45)
-        ax_a.text(x + w / 2, y + 6.2, tools, fontsize=5.05, color=INK, ha="center", va="center", linespacing=1.32)
+        ax_a.add_patch(FancyBboxPatch((x, y), w, h, boxstyle="round,pad=0.24,rounding_size=1.0", facecolor=bg, edgecolor=edge, lw=0.72))
+        ax_a.text(x + w / 2, y + h - 2.6, title, fontsize=5.95, fontweight="semibold", color=edge, ha="center", va="center")
+        ax_a.plot([x + 1.2, x + w - 1.2], [y + h - 4.9, y + h - 4.9], color=edge, lw=0.4, alpha=0.42)
+        ax_a.text(x + w / 2, y + 6.1, tools, fontsize=4.85, color=INK, ha="center", va="center", linespacing=1.32)
 
-    # Seam connectors cleanly centered in the 5.8-unit open corridors
     seams = [
-        (21.4, 26.4, ".pdbqt/.sdf\n有损交接"),
-        (47.8, 52.8, ".pdb/.cif\n质检脱节"),
-        (73.8, 78.8, ".mol2/.top\n力场失真"),
+        (21.4, 26.5, "结构与格式\n转换传递"),
+        (47.7, 52.8, "构象生成与\n能量打分衔接"),
+        (73.8, 78.9, "力场拓扑与\n模拟参数输入"),
     ]
     for x0, x1, lbl in seams:
-        ax_a.annotate("", xy=(x1, 21.8), xytext=(x0, 21.8), arrowprops=dict(arrowstyle="-|>,head_width=0.22,head_length=0.32", color=VERMILION, lw=0.95))
-        ax_a.text((x0 + x1) / 2, 26.3, lbl, fontsize=4.85, color=VERMILION, fontweight="semibold", ha="center", va="center", linespacing=1.15)
+        ax_a.annotate("", xy=(x1, 22.0), xytext=(x0, 22.0), arrowprops=dict(arrowstyle="-|>,head_width=0.21,head_length=0.30", color=VERMILION, lw=0.9))
+        ax_a.text((x0 + x1) / 2, 26.6, lbl, fontsize=4.7, color=VERMILION, fontweight="semibold", ha="center", va="center", linespacing=1.15)
 
-    # Underlying Layer 5: Compiler, Low-Precision Arithmetic & Public Benchmarks
-    ax_a.add_patch(FancyBboxPatch((1.0, 1.4), 98.0, 9.6, boxstyle="round,pad=0.3,rounding_size=1.0", facecolor="#F8FAFC", edgecolor="#64748B", lw=0.7))
-    ax_a.text(2.4, 7.8, "5 · 编译内核、质检裁判与公开基准底座：", fontsize=6.0, fontweight="semibold", color=INK, ha="left", va="center")
-    ax_a.text(30.8, 7.8, "PyTorch Inductor · Triton · cuEquivariance ｜ PoseBusters · PoseCheck · DockQ v2 · spyrmsd · LIT-PCBA · TDC", fontsize=5.30, color=SLATE, ha="left", va="center")
-    ax_a.text(2.4, 3.8, "正面基线：单软件在原生契约内 89 项正/阴性对照全部通过（累计引用 >25 万次，月下载 >1,500 万次）；382 项静默失效集中于跨工具简化文件交接与多线程 / FP32–FP8 加速开关", fontsize=5.35, color=GREEN, fontweight="semibold", ha="left", va="center")
+    ax_a.add_patch(FancyBboxPatch((0.5, 1.0), 99.0, 10.6, boxstyle="round,pad=0.25,rounding_size=0.95", facecolor="#F8FAFC", edgecolor="#64748B", lw=0.68))
+    ax_a.text(2.0, 8.3, "横切支撑层：", fontsize=5.75, fontweight="semibold", color=INK, ha="left", va="center")
+    ax_a.text(13.8, 8.3, "PyTorch Inductor / Triton 编译与低精度浮点  ｜  PoseBusters / PoseCheck / DockQ v2 / spyrmsd 评估指标  ｜  LIT-PCBA / OpenFE 基准  ｜  PyPI / Conda 依赖链", fontsize=5.0, color=SLATE, ha="left", va="center")
+    ax_a.text(2.0, 3.8, "静默错误的四类来源：① 单个工具内部的清洗规则或评估公式错误 · ② 前后计算阶段物理条件不一致 · ③ 多线程、内存残留与低精度编译失真 · ④ 依赖版本锁死与发行版滞后（89 项正/阴性对照划定可靠基线）", fontsize=4.9, color=GREEN, fontweight="semibold", ha="left", va="center")
 
-    for xc in (12.0, 37.5, 63.1, 88.2):
-        ax_a.annotate("", xy=(xc, 14.3), xytext=(xc, 11.2), arrowprops=dict(arrowstyle="<->,head_width=0.2,head_length=0.28", color="#64748B", lw=0.65, ls="--"))
+    for xc in (10.8, 37.1, 63.3, 89.3):
+        ax_a.annotate("", xy=(xc, 14.3), xytext=(xc, 11.8), arrowprops=dict(arrowstyle="<->,head_width=0.18,head_length=0.25", color="#64748B", lw=0.6, ls="--"))
 
-    # --- Panel b: Quantitative 4-Principle Atlas Landscape ---
-    panel_tag(fig, 0.018, 0.702, "b", "按分子流转路径归纳的四类静默失效问题（带宽按 382 项实测分布定量缩放）与正面设计标杆对照")
-    ax_b = fig.add_axes([0.02, 0.022, 0.96, 0.653])
+    # --- Panel b: Two-Level Hierarchical Landscape Atlas (6 Macro-Categories -> 19 Failure Patterns) ---
+    panel_tag(fig, 0.018, 0.752, "b", "现代 AI 药物设计计算工具链静默失效层级图谱（6 大类别 × 19 种具体错误模式，共 438 条实测记录）")
+    ax_b = fig.add_axes([0.018, 0.016, 0.964, 0.718])
     ax_b.set_xlim(0, 100)
     ax_b.set_ylim(0, 100)
     ax_b.axis("off")
 
-    # Column headers
-    ax_b.text(1.0, 97.6, "所处流转环节与问题类别（检出占比）", fontsize=5.9, fontweight="semibold", color=SLATE, va="center")
-    ax_b.text(24.0, 97.6, "代表性静默失效机制（83 组件全栈实测标本）", fontsize=5.9, fontweight="semibold", color=SLATE, va="center")
-    ax_b.text(53.5, 97.6, "实测失真率 / 破坏幅度", fontsize=5.9, fontweight="semibold", color=SLATE, va="center")
-    ax_b.text(77.8, 97.6, "正面设计标杆与亚毫秒校验接口", fontsize=5.9, fontweight="semibold", color=SLATE, va="center")
-    ax_b.plot([0.5, 99.5], [95.4, 95.4], color=INK, lw=0.75)
+    ax_b.text(0.8, 98.2, "一级类别（按检出规模与危害排序）", fontsize=5.55, fontweight="semibold", color=SLATE, va="center")
+    ax_b.text(26.6, 98.2, "二级具体错误模式（1–19）与代表性实测现象", fontsize=5.55, fontweight="semibold", color=SLATE, va="center")
+    ax_b.text(68.2, 98.2, "检出数（深色：严重级）", fontsize=5.45, fontweight="semibold", color=SLATE, va="center")
+    ax_b.text(83.2, 98.2, "可靠基线与运行前校验办法", fontsize=5.55, fontweight="semibold", color=SLATE, va="center")
+    ax_b.plot([0.4, 99.6], [96.4, 96.4], color=INK, lw=0.72)
 
-    principles = [
-        {
-            "y_top": 94.4, "h": 26.8, "tint": P1_TINT, "accent": P1_ACCENT,
-            "name": "1 · 格式与拓扑转换 (162 项 · 42.4%)\n化学与力场信息丢失",
-            "sub": "跨软件读写丢失键级、形式电荷、\n立体构型与力场二面角修正表",
-            "items": [
-                ("OpenBabel .sdf 异常价态列误导 GNINA", 92.9, "44.2% 离群 · 暴露 93%"),
-                ("ParmEd 压扁 CMAP / ACPYPE 删水分子键", 92.1, "Gly10 翻 119° · 水键归零"),
-                ("无键 .pdb / .pdbqt 拆环 / Biotite 清残基键", 100.0, "100% 丢供体 · 断环 18.9 Å"),
-                ("MolScrub 改写激素骨架 / PDBFixer 翻别异亮氨酸", 100.0, "10/10 激素异构 · 7/7 错手性"),
-                ("FairChem UMA 丢电荷 / Chemprop·DeepChem 乱序", 66.0, "66% 归零 · 48–84% 翻特征"),
-            ],
-            "good": "正面标杆 (89 项对照之一)：\n• OpenFF Interchange (86/86 零差)\n• Meeko / Gemmi 58/58 无损往返\n校验接口 (<0.45 ms/分子)：\n模板交接 + 清价态列 + 验电荷奇偶",
-        },
-        {
-            "y_top": 66.4, "h": 22.0, "tint": P2_TINT, "accent": P2_ACCENT,
-            "name": "2 · 结构生成与打分 (88 项 · 23.0%)\n构象口袋与评估不一致",
-            "sub": "前后模块构象脱节、缺失辅因子\n屏蔽或评估公式破坏几何不变性",
-            "items": [
-                ("PoseBusters 0.7.1 无参考漏放错手性 & 旋转变号", 100.0, "100% 漏镜像 · 34/50 随旋转变"),
-                ("Boltz-2 亲和力屏蔽金属/血红素且重采样翻回镜像", 100.0, "11/11 零权重 · 60% 翻回镜像"),
-                ("PoseCheck 低估 RMSD √3 倍 / DockQ v2 飞离仍及格", 100.0, "3.41→1.97 Å 假过 · 707 Å 及格"),
-                ("全局 ipTM 放过假诱饵 / 临床耐药突变药效倒挂", 60.0, "60% 误放 · BTK 颠倒 21×"),
-            ],
-            "good": "正面标杆：\n• Boltz-2 第一步势引导 (0/120 翻转)\n• PoseBusters 有参考 redock (100%)\n校验接口 (<0.18 ms/分子)：\n锁第一步构型 + 核对 SMILES + ipSAE",
-        },
-        {
-            "y_top": 43.2, "h": 20.4, "tint": P3_TINT, "accent": P3_ACCENT,
-            "name": "3 · 并行与模拟初始化 (64 项 · 16.8%)\n非确定性与状态残留",
-            "sub": "多线程调度、批处理共享随机流、\n内存状态残留与初速度赋值失序",
-            "items": [
-                ("Uni-Dock 默认 6 线程抢队列致 8 靶标前 25 洗牌", 95.0, "95% 漂移 · 暴露 100%"),
-                ("Boltz-2 / RF3 批次跳偏 / ProteinMPNN 变量串链", 96.7, "索磷布韦 10.4 Å · 42.5% 篡改"),
-                ("GROMACS 内置 HMR 飙高温 / BioPython 多模串树", 100.0, "12/12 飙 618 K · SASA 跌 98%"),
-                ("parmchk2 栈碰撞退 GAFF1 / alchemlyb 删 4/5 窗口", 80.0, "1/4 退旧力场 · 删 80% 窗口"),
-            ],
-            "good": "正面标杆：\n• AutoDock Vina / Smina 跨核一致\n• GNINA 重打分 (2,560/2,560 复现)\n校验接口 (<0.02 ms/分子)：\n分子哈希设种 + OMP=1 配 4×MPS",
-        },
-        {
-            "y_top": 21.6, "h": 20.0, "tint": P4_TINT, "accent": P4_ACCENT,
-            "name": "4 · 低精度与并行归约 (63 项 · 16.5%)\n数值有效位数不足",
-            "sub": "低精度浮点、分块求和与统计\n估计分辨率低于结合能差异",
-            "items": [
-                ("MACE / TorchANI 2 水合大底数吃光 FP32 成台阶", 81.2, "1.44–4.90 台阶 · 力归零"),
-                ("内层 BF16 累积越界 / pymbar·alchemlyb 假收敛", 100.0, "48/48 越界 · 阶跃报 R_c=0"),
-                ("PyTorch 2.8–2.11 单槽散射漏掩码 (力误差为 0)", 65.0, "8–13/20 非抵消 · 跨卡块异"),
-                ("多链 FP8 中位数掩盖滑脱且跨显卡翻榜", 66.7, "9–10/15 翻榜 · 滑脱 64.3 Å"),
-            ],
-            "good": "正面标杆：\n• PySCF CPU · AIMNet2 FP64 累加\n• PLUMED 56/56 CV · OpenMM mixed\n校验接口与高风险边界：\nFP64 拆分读出；多链 FP8 需锚定",
-        },
+    cat_specs = [
+        ("C1", "一 · 结构与力场在读写\n预处理和转换中被改写", "#EAF4F1", "#1B6B5A",
+         "可靠基线：OpenFF Interchange\n(86/86 零差) · Meeko 模板还原\n校验：核对分子图同构、闭环键\n长、清洗价态列并保留多表 CMAP",
+         [
+             ("M01", "1.1 格式列宽或非标字段读错元素、电荷与成键", "OpenBabel .sdf 改键 · 利福平断环 18.9 Å · Cl→C"),
+             ("M02", "1.2 清洗与蛋白修补工具自动生成非天然异构体", "MolScrub 改写 10/10 激素 · PDBFixer 100% 翻手性"),
+             ("M03", "1.3 力场参数与物理单位在跨软件转换时受损", "ParmEd 合并 CMAP 翻 119° · QCEngine 能量错 4.2×"),
+             ("M04", "1.4 同一手性分子换等价字符串写法改变特征排名", "Chemprop 顺逆记号 · DeepChem 漏逆置换翻手性"),
+         ]),
+        ("C2", "二 · 结构生成与能量打分\n构象或物理环境不一致", "#F4EFF6", "#6D4378",
+         "可靠基线：Boltz-2 第一步开启\n物理势约束 (0/120 对映体翻转)\n校验：锁定生成构象送入打分；\n核验净电荷奇偶与金属辅因子",
+         [
+             ("M05", "2.1 结构生成与亲和力打分使用不同的配体构象", "Boltz-2 第二步关约束使 60% 对映体翻回镜像"),
+             ("M06", "2.2 接口传递分子时丢失净电荷、辅因子或周期维数", "UMA 丢 66% 药电荷 · 3NXU 漏血红素虚高 2.97×"),
+             ("M07", "2.3 自由能计算手性原子配对错误或积分顺序打乱", "跨手性中心映射 · alchemlyb 字母序打乱三阶段路径"),
+         ]),
+        ("C3", "三 · 并行运行、数据残留\n与启动顺序致不可复现", "#FBF3E8", "#985717",
+         "可靠基线：AutoDock Vina / Smina\n跨核一致 · GNINA 重打分复现\n校验：按分子哈希设独立种子；\n单线程配多进程；先改质量后赋速",
+         [
+             ("M08", "3.1 连续处理多样本或多帧时混入前一个样本数据", "AIMNet2 残留电荷 · ProteinMPNN 覆盖 42.5% 固定位"),
+             ("M09", "3.2 多线程读取顺序不固定或同批次共用随机序列", "Uni-Dock 重跑仅 5% 一致 · 索磷布韦换位跳 10.4 Å"),
+             ("M10", "3.3 局部变量未清空、异步流未同步或启动顺序写反", "parmchk2 1/4 退旧力场 · GROMACS 起步升至 618 K"),
+         ]),
+        ("C4", "四 · 低精度浮点数、底层\n编译器与数值边界失真", "#ECF3FA", "#235D96",
+         "可靠基线：PySCF CPU · AIMNet2\n末端双精度累加 · OpenMM mixed\n校验：内层≥FP32 配双精度自能\n拆分；多链关键表位慎用无锚 FP8",
+         [
+             ("M11", "4.1 几何、周期盒与自由能函数在边界数值下算错", "spyrmsd 旋转报 NaN · pymbar 碰撞帧报 0.000±0.000"),
+             ("M12", "4.2 体系总能量基数过大，超出单精度有效位数", "水合簇卡在 1.44–4.90 kcal/mol 台阶 · 差分力归零"),
+             ("M13", "4.3 编译器合并步骤算错能量且导数为零绕过检查", "PyTorch 分组求和漏边界 · torch.compile 静默删卤素"),
+             ("M14", "4.4 FP8 整体中位数正常但个别样本严重偏离且跨卡异", "1AHW 抗体滑脱 64.3 Å (pLDDT=85.6) · 跨卡翻榜"),
+         ]),
+        ("C5", "五 · 质量评估指标算错\n与公开基准数据存在错误", "#FCEEEB", "#A83B24",
+         "可靠基线：PoseBusters 有参考\nredock (100% 拦错手性) · TDC\n校验：无参考检查补输入手性核对；\n抗体界面用修正后 ipSAE",
+         [
+             ("M15", "5.1 评估指标写错公式，甚至旋转分子改变合格结论", "PoseCheck 缩小 √3 倍 · PoseBusters 旋转翻结果"),
+             ("M16", "5.2 无参考检查漏检手性或打分数组截断给虚假分数", "无参考 mol 100% 漏镜像 · DockQ 飞离 707 Å 及格"),
+             ("M17", "5.3 高自评置信度掩盖错结合，公开基准含错误标签", "60% 假诱饵过 ipTM · OpenFE 受体倒序 · LIT 矛盾标签"),
+         ]),
+        ("C6", "六 · 依赖版本锁死、正式\n发行版滞后与升级退化", "#F1F4F7", "#475569",
+         "生态防范：运行前用轻量级诊断\n探针集实测当前环境接口行为，不\n仅凭版本号假设上游缺陷已消除",
+         [
+             ("M18", "6.1 上游已修但下游锁定旧依赖或旧发行版仍受影响", "预装环境锁旧版 PyTorch · 14 项正式版落后于主分支"),
+             ("M19", "6.2 版本升级意外丢精度保护或公开缺陷长期未合入", "TorchANI 2.x 自能退回单精度 · 39 项公开缺陷未合入"),
+         ]),
     ]
 
-    for p in principles:
-        yt = p["y_top"]
-        h = p["h"]
-        yb = yt - h
-        ax_b.add_patch(FancyBboxPatch((0.5, yb), 22.2, h, boxstyle="round,pad=0.2,rounding_size=0.9", facecolor=p["tint"], edgecolor=p["accent"], lw=0.65))
-        ax_b.text(1.8, yt - 5.2, p["name"], fontsize=6.5, fontweight="bold", color=p["accent"], va="center", linespacing=1.28)
-        ax_b.text(1.8, yb + 5.4, p["sub"], fontsize=5.35, color=SLATE, va="center", linespacing=1.25)
+    # Compute exact vertical layout for 19 pattern rows + 5 inter-category gaps inside y=[1.2, 95.2]
+    row_h = 4.18
+    row_gap = 0.44
+    cat_gap = 1.32
+    max_pat_total = max(
+        by_mac[c_code]["patterns"][m_code]["total"]
+        for c_code, _, _, _, _, pats in cat_specs
+        for m_code, _, _ in pats
+    )
 
-        n_it = len(p["items"])
-        step = h / n_it
-        for idx, (label, pct, metric_txt) in enumerate(p["items"]):
-            yc = yt - (idx + 0.5) * step
-            ax_b.text(23.8, yc, label, fontsize=5.4, color=INK, va="center")
-            bx0, bw_max = 53.5, 7.6
-            ax_b.add_patch(Rectangle((bx0, yc - 1.15), bw_max, 2.3, facecolor="#EDF2F7", edgecolor="none"))
-            bar_col = VERMILION if pct >= 60 else AMBER
-            ax_b.add_patch(Rectangle((bx0, yc - 1.15), bw_max * (pct / 100.0), 2.3, facecolor=bar_col, edgecolor="none", alpha=0.88))
-            ax_b.text(61.8, yc, metric_txt, fontsize=5.05, color=INK, va="center")
-            if idx < n_it - 1:
-                ax_b.plot([23.6, 76.8], [yt - (idx + 1) * step, yt - (idx + 1) * step], color=RULE, lw=0.35, alpha=0.7)
+    y_cursor = 95.3
+    for c_code, c_title, c_tint, c_acc, c_guard, pats in cat_specs:
+        n_p = len(pats)
+        span_h = n_p * row_h + (n_p - 1) * row_gap
+        yb_cat = y_cursor - span_h
+        yt_cat = y_cursor
+        bm = by_mac[c_code]
 
-        ax_b.add_patch(FancyBboxPatch((77.6, yb), 21.8, h, boxstyle="round,pad=0.2,rounding_size=0.8", facecolor="#F8FCFA", edgecolor="#A7D7C5", lw=0.55))
-        ax_b.text(78.6, yb + h / 2, p["good"], fontsize=5.15, color=INK, va="center", linespacing=1.32)
+        # 1. Left Macro-Category block
+        ax_b.add_patch(FancyBboxPatch(
+            (0.4, yb_cat), 21.0, span_h,
+            boxstyle="round,pad=0.14,rounding_size=0.75",
+            facecolor=c_tint, edgecolor=c_acc, lw=0.72, zorder=3,
+        ))
+        yc_cat = 0.5 * (yt_cat + yb_cat)
+        ax_b.text(1.4, yc_cat + 1.8, c_title, fontsize=5.45, fontweight="bold", color=c_acc, va="center", linespacing=1.24, zorder=4)
+        stat_line = f"共 {bm['total_rows']} 项 · 严重级 {bm['critical_total']} 项"
+        ax_b.text(1.4, yc_cat - 3.0 if n_p >= 3 else yc_cat - 2.3, stat_line, fontsize=4.8, fontweight="semibold", color=SLATE, va="center", zorder=4)
+
+        # Proportional ribbon anchor heights along right edge of Category block
+        pat_totals = [max(1, bm["patterns"][m_code]["total"]) for m_code, _, _ in pats]
+        sum_w = float(sum(pat_totals))
+        usable_src = span_h * 0.84
+        src_top = yt_cat - span_h * 0.08
+
+        # 2. Iterate child patterns
+        for idx, (m_code, m_title, m_spec) in enumerate(pats):
+            pm = bm["patterns"][m_code]
+            yt_r = yt_cat - idx * (row_h + row_gap)
+            yb_r = yt_r - row_h
+            yc_r = 0.5 * (yt_r + yb_r)
+
+            frac = pat_totals[idx] / sum_w
+            src_lo = src_top - usable_src * frac
+            _bezier_ribbon(ax_b, 21.55, src_lo, src_top, 26.35, yb_r + 0.35, yt_r - 0.35, c_acc)
+            src_top = src_lo
+
+            # Pattern capsule
+            ax_b.add_patch(FancyBboxPatch(
+                (26.5, yb_r), 40.8, row_h,
+                boxstyle="round,pad=0.06,rounding_size=0.48",
+                facecolor=c_tint, edgecolor=c_acc, lw=0.42, alpha=0.82, zorder=3,
+            ))
+            ax_b.text(27.3, yc_r + 0.78, m_title, fontsize=4.95, fontweight="semibold", color=INK, va="center", zorder=4)
+            ax_b.text(27.3, yc_r - 0.96, f"例：{m_spec}", fontsize=4.45, color=SLATE, va="center", zorder=4)
+
+            # 3. Quantitative stacked bar (sqrt-scaled width so both n=106 and n=1..23 are crisp & legible)
+            tot_n = pm["total"]
+            crit_n = pm["critical"]
+            bx0, bw_max = 68.1, 8.8
+            ax_b.add_patch(Rectangle((bx0, yc_r - 1.15), bw_max, 2.3, facecolor="#EEF2F6", edgecolor="none", zorder=2))
+            w_tot = bw_max * np.sqrt(tot_n / max(1, max_pat_total))
+            w_crit = w_tot * (crit_n / max(1, tot_n))
+            if w_tot > 0:
+                ax_b.add_patch(Rectangle((bx0, yc_r - 1.15), w_tot, 2.3, facecolor=c_acc, alpha=0.38, edgecolor="none", zorder=3))
+            if w_crit > 0:
+                ax_b.add_patch(Rectangle((bx0, yc_r - 1.15), w_crit, 2.3, facecolor=c_acc, alpha=0.92, edgecolor="none", zorder=4))
+            ax_b.text(bx0 + bw_max + 0.55, yc_r, f"{tot_n} ({crit_n})", fontsize=4.65, fontweight="semibold" if tot_n >= 20 else "normal", color=INK, va="center")
+
+        # 4. Right Guard & Reference Baseline card
+        ax_b.add_patch(FancyBboxPatch(
+            (82.9, yb_cat), 16.7, span_h,
+            boxstyle="round,pad=0.14,rounding_size=0.7",
+            facecolor="#F8FCFA" if c_code != "C6" else "#F8FAFC",
+            edgecolor="#A7D7C5" if c_code != "C6" else "#CBD5E1",
+            lw=0.52, zorder=3,
+        ))
+        ax_b.text(83.6, yc_cat, c_guard, fontsize=4.55, color=INK, va="center", linespacing=1.26, zorder=4)
+
+        y_cursor = yb_cat - cat_gap
+
+    ax_b.text(68.1, 0.35, "注：条长按 √项数 缩放；括号内为严重级项数", fontsize=4.35, color=MUTED, va="center")
 
     save_plate(fig, "fig1_atlas_overview", extra_dir)
 
@@ -279,7 +356,7 @@ def build_fig2(extra_dir: Path | None = None) -> None:
     ax_c.legend(loc="lower left", frameon=True, facecolor="white", edgecolor=RULE, fontsize=5.3)
 
     # --- Panel d: 10.0 ns Explicit-Water Ubiquitin MD (ParmEd CMAP Collapse + Gly10 3D Inset) ---
-    panel_tag(fig, 0.525, 0.515, "d", "10 ns 泛素动力学：ParmEd 压扁 CMAP 致 Gly10 翻转 119.4°")
+    panel_tag(fig, 0.525, 0.515, "d", "10 ns 泛素动力学：ParmEd 合并 CMAP 表致 Gly10 翻转 119.4°")
     ax_d = fig.add_axes([0.575, 0.075, 0.400, 0.385])
     e4a = json.loads((EVIDENCE / "supplementary_w16_w18/e4a_1ubq_10ns_cmap.json").read_text())
     diffs = np.array(e4a["comparison_5_10ns"]["per_residue_psi_abs_diff_deg"][:71])
@@ -328,7 +405,7 @@ def build_fig3(extra_dir: Path | None = None) -> None:
     anc3 = load_anchors()["fig3a"]
 
     # --- Panel a: 3NXU iNOS Catalytic Pocket + Ghost Porphyrin Overlay ---
-    panel_tag(fig, 0.018, 0.985, "a", "一氧化氮合酶 (PDB 3NXU)：漏放血红素致抑制剂钻空洞反拿高分")
+    panel_tag(fig, 0.018, 0.985, "a", "一氧化氮合酶 (PDB 3NXU)：漏放血红素致抑制剂落入空腔获虚高评分")
     ax_aL = fig.add_axes([0.022, 0.560, 0.242, 0.380])
     ax_aR = fig.add_axes([0.274, 0.560, 0.242, 0.380])
 
@@ -359,7 +436,7 @@ def build_fig3(extra_dir: Path | None = None) -> None:
     lig_off_R = anc3["right"]["lig_off"][0]
     ax_aR.annotate("", xy=(lig_off_R[0], lig_off_R[1] + 25), xytext=(lig_on_R[0], lig_on_R[1] - 55),
                    arrowprops=dict(arrowstyle="-|>,head_width=0.25,head_length=0.35", color=VERMILION, lw=1.35), zorder=10)
-    ax_aR.text(wR * 0.50, hR * 0.89, "塌入缺失血红素空腔 (↓ 4.4 Å)\n5/5 过几何质检 · 亲和力虚高 2.97×",
+    ax_aR.text(wR * 0.50, hR * 0.89, "落入缺失血红素空腔 (↓ 4.4 Å)\n5/5 过几何质检 · 亲和力虚高 2.97×",
                fontsize=5.35, fontweight="semibold", color=VERMILION, ha="center", va="center",
                bbox=dict(boxstyle="round,pad=0.22", facecolor="white", edgecolor=VERMILION, lw=0.55, alpha=0.95), zorder=11)
 
@@ -370,7 +447,7 @@ def build_fig3(extra_dir: Path | None = None) -> None:
     cats = [
         "第一步生成\n(+势引导)",
         "第二步打分\n(重采样)",
-        "锁死第一步\n配体构型",
+        "锁定第一步\n配体构型",
         "对映体药效序\n(41.7→75%)",
         "PB 0.7.1\n有参考",
         "PB 0.7.1\n无参考 mol",
@@ -533,7 +610,7 @@ def build_fig4(extra_dir: Path | None = None) -> None:
     despine(ax_a_bar)
 
     # --- Panel b: 8 LIT-PCBA Targets Uni-Dock OMP=6 Jitter vs OMP=1 + 4xMPS ---
-    panel_tag(fig, 0.548, 0.985, "b", "8 个湿实验靶标 Uni-Dock 多线程抢队列洗牌 vs 单线程 4×MPS 锁定")
+    panel_tag(fig, 0.548, 0.985, "b", "8 个湿实验靶标 Uni-Dock 多线程顺序不固定 vs 单线程 4×MPS 锁定")
     ax_b = fig.add_axes([0.635, 0.585, 0.340, 0.335])
     ud_targets = [
         ("ADRB2 · 3P0G", 0.5092, 1.0),
@@ -561,7 +638,7 @@ def build_fig4(extra_dir: Path | None = None) -> None:
     ax_b.legend(loc="lower left", frameon=True, facecolor="white", edgecolor=RULE, fontsize=5.1)
 
     # --- Panel c: parmchk2 -s gaff2 Unterminated Stack Buffer 1/4 ASLR Collision ---
-    panel_tag(fig, 0.018, 0.505, "c", "parmchk2 -s gaff2 未封口栈内存 1/4 概率碰撞退回旧力场机理与实测频率")
+    panel_tag(fig, 0.018, 0.505, "c", "parmchk2 -s gaff2 未清空字符数组 1/4 概率退回旧力场与对象状态残留")
     ax_c = fig.add_axes([0.035, 0.075, 0.455, 0.385])
     ax_c.set_xlim(0, 100)
     ax_c.set_ylim(0, 100)
@@ -595,7 +672,7 @@ def build_fig4(extra_dir: Path | None = None) -> None:
         ax_c.text(45.0, yc - 1.0, note, fontsize=5.0, color=col if val > 0 else BLUE, va="center")
 
     # --- Panel d: GROMACS 2026.4 Built-in HMR 618 K Initial Shock & PBC-Nojump MD ---
-    panel_tag(fig, 0.548, 0.505, "d", "GROMACS 内置 HMR 开局 618 K 热冲击与 PKM2 显式水动力学响应")
+    panel_tag(fig, 0.548, 0.505, "d", "GROMACS 内置 HMR 起始温度升至 618 K 与 PKM2 显式水动力学响应")
     ax_d1 = fig.add_axes([0.595, 0.080, 0.175, 0.370])
     ax_d2 = fig.add_axes([0.815, 0.080, 0.160, 0.370])
 
