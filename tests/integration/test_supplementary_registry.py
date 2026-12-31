@@ -37,18 +37,18 @@ def test_supplementary_registry_in_sync_and_evidence_paths_exist():
     sw_inv = payload["software_inventory"]
     srefs = payload["supplementary_references"]
 
-    assert summary["audited_components_total"] == len(sw_inv) == 110
-    assert len(srefs) >= 110
+    assert summary["audited_components_total"] == len(sw_inv) == 116
+    assert len(srefs) >= 116
 
     active = [r for r in records if r["category"] == "active_verified"]
     hist = [r for r in records if r["category"] == "historical_or_open_issue"]
     sec = [r for r in records if r["category"] == "secondary_boundary"]
 
-    assert len(records) >= 610
-    assert summary["active_verified_total"] == len(active) >= 529
-    assert summary["historical_or_open_issue_controls"] == len(hist) >= 78
+    assert len(records) >= 647
+    assert summary["active_verified_total"] == len(active) >= 565
+    assert summary["historical_or_open_issue_controls"] == len(hist) >= 79
     assert summary["secondary_boundary_total"] == len(sec) >= 3
-    assert summary["positive_and_negative_controls_s2_total"] == len(controls) >= 146
+    assert summary["positive_and_negative_controls_s2_total"] == len(controls) >= 170
 
     ncs_out = ROOT / "manuscript" / "figures" / "atlas_ncs" / "out"
     for stem in (
@@ -85,6 +85,6 @@ def test_supplementary_registry_in_sync_and_evidence_paths_exist():
     with s2_csv.open(encoding="utf-8", newline="") as f:
         s2_rows = list(csv.DictReader(f))
 
-    assert len(s0_rows) == 110
+    assert len(s0_rows) == 116
     assert len(s1_rows) == len(records)
     assert len(s2_rows) == len(controls)

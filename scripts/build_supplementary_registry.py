@@ -775,6 +775,22 @@ EXPLICIT_NC_PRINCIPLE = {
     "ISS-56": "P4", "ISS-57": "P4", "ISS-58": "P1", "ISS-59": "P4", "ISS-60": "P2",
     "ISS-61": "P4", "ISS-62": "P4",
     "INST-16": "P1",
+    # Round 9: Final 6 Active Supply-Chain Gap-Closure Tools (NC-502..NC-537, ISS-63)
+    # REINVENT4 (NC-502..NC-509)
+    "NC-502": "P1", "NC-503": "P1", "NC-504": "P1", "NC-505": "P2",
+    "NC-506": "P2", "NC-507": "P3", "NC-508": "P3", "NC-509": "P2",
+    # AiZynthFinder (NC-510..NC-515)
+    "NC-510": "P1", "NC-511": "P3", "NC-512": "P2", "NC-513": "P3", "NC-514": "P2", "NC-515": "P3",
+    # Psi4 (NC-516..NC-518, ISS-63)
+    "NC-516": "P2", "NC-517": "P2", "NC-518": "P2", "ISS-63": "P2",
+    # JAX / XLA (NC-519..NC-521)
+    "NC-519": "P4", "NC-520": "P4", "NC-521": "P4",
+    # OpenDDE (NC-522..NC-530)
+    "NC-522": "P1", "NC-523": "P1", "NC-524": "P1", "NC-525": "P1",
+    "NC-526": "P1", "NC-527": "P1", "NC-528": "P1", "NC-529": "P4", "NC-530": "P4",
+    # BioEmu-2 (NC-531..NC-537)
+    "NC-531": "P4", "NC-532": "P1", "NC-533": "P1", "NC-534": "P1",
+    "NC-535": "P1", "NC-536": "P1", "NC-537": "P1",
 }
 
 STAGE_MAP_BY_TOOL = {
@@ -916,6 +932,12 @@ STAGE_MAP_BY_TOOL = {
     "PXDesign": "全原子结合体设计 PDB/mmCIF 转换",
     "SimpleFold2": "流匹配多链复合物 mmCIF 写出",
     "IntelliFold": "全原子共折叠结构导出",
+    "REINVENT4": "小分子生成、强化学习打分聚合与骨架/连接体设计",
+    "AiZynthFinder": "逆合成树搜索、反应模板与库存路线评估",
+    "Psi4": "量子化学解析梯度/Hessian 与外势溶剂化计算",
+    "JAX / XLA": "科学计算自动微分、线性代数与特殊函数底座",
+    "OpenDDE": "全原子共折叠 mmCIF 读写与几何势函数引导",
+    "BioEmu-2": "全原子蛋白系综对齐、配体表征与轨迹导出",
 }
 
 MECH_TAG_ZH = {
@@ -1064,6 +1086,9 @@ def infer_stage_zh(tool: str, domain_layer: str = "") -> str:
         "L_lammps_fep_r8": "分子动力学引擎、自由能统计、动力学与 ML/MM",
         "L_mlip_chem_r8": "等变原子间势底座与现代分子表征",
         "L_supply_chain_r8": "现代 AI 药物研发图框架、深度势能与评测基础设施",
+        "L_gen_retro_r9": "生成式小分子设计与逆合成路线规划",
+        "L_qm_jax_r9": "量子化学电子结构与科学自动微分底座",
+        "L_opendde_bioemu2_r9": "2026 前沿全原子共折叠与平衡态构象系综",
     }
     return dl_map.get(domain_layer, "早期药物设计工具链")
 

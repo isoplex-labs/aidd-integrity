@@ -1,0 +1,3007 @@
+{
+  "generated_utc": "2026-12-31T13:56:17Z",
+  "distinct_public_repos_checked_union": 356,
+  "queries": [
+    {
+      "query_id": "490_pyg_from_smiles",
+      "query": "\"from_smiles\" torch_geometric language:Python",
+      "utc": "2026-12-31T13:34:43Z",
+      "pages": 2,
+      "api_total_files": 1324,
+      "sampled_hits": 100,
+      "incomplete": false,
+      "distinct_repos_sampled": 56,
+      "distinct_repos_checked": 40,
+      "skipped_own_or_upstream": 2,
+      "unread_files": 0,
+      "inspected": 40,
+      "exposed": 26,
+      "pct": 65.0,
+      "wilson_low_pct": 49.51,
+      "wilson_high_pct": 77.87,
+      "tool_pattern": "PyTorch Geometric from_smiles",
+      "mechanism": "NC-490/491",
+      "nonmatching": 0,
+      "observed_hits_per_checked_pct": 65.0
+    },
+    {
+      "query_id": "490_pyg_to_rdmol",
+      "query": "\"to_rdmol\" torch_geometric language:Python",
+      "utc": "2026-12-31T13:36:36Z",
+      "pages": 2,
+      "api_total_files": 59,
+      "sampled_hits": 59,
+      "incomplete": false,
+      "distinct_repos_sampled": 40,
+      "distinct_repos_checked": 40,
+      "skipped_own_or_upstream": 2,
+      "unread_files": 0,
+      "inspected": 24,
+      "exposed": 24,
+      "pct": 100.0,
+      "wilson_low_pct": 86.2,
+      "wilson_high_pct": 100.0,
+      "tool_pattern": "PyTorch Geometric to_rdmol",
+      "mechanism": "NC-490/491",
+      "nonmatching": 16,
+      "observed_hits_per_checked_pct": 60.0
+    },
+    {
+      "query_id": "500_openadmet_scaffold",
+      "query": "\"ScaffoldSplitter\" openadmet language:Python",
+      "utc": "2026-12-31T13:38:10Z",
+      "pages": 1,
+      "api_total_files": 2,
+      "sampled_hits": 2,
+      "incomplete": false,
+      "distinct_repos_sampled": 1,
+      "distinct_repos_checked": 1,
+      "skipped_own_or_upstream": 1,
+      "unread_files": 0,
+      "inspected": 1,
+      "exposed": 1,
+      "pct": 100.0,
+      "wilson_low_pct": 20.65,
+      "wilson_high_pct": 100.0,
+      "tool_pattern": "OpenADMET ScaffoldSplitter",
+      "mechanism": "NC-500",
+      "nonmatching": 0,
+      "observed_hits_per_checked_pct": 100.0
+    },
+    {
+      "query_id": "461_lammps_softcore_long",
+      "query": "\"lj/cut/coul/long/soft\" in:file",
+      "utc": "2026-12-31T13:38:20Z",
+      "pages": 2,
+      "api_total_files": 3680,
+      "sampled_hits": 100,
+      "incomplete": false,
+      "distinct_repos_sampled": 26,
+      "distinct_repos_checked": 26,
+      "skipped_own_or_upstream": 0,
+      "unread_files": 0,
+      "inspected": 26,
+      "exposed": 11,
+      "pct": 42.31,
+      "wilson_low_pct": 25.54,
+      "wilson_high_pct": 61.05,
+      "tool_pattern": "LAMMPS lj/cut/coul/long/soft",
+      "mechanism": "NC-461/462",
+      "nonmatching": 0,
+      "observed_hits_per_checked_pct": 42.31
+    },
+    {
+      "query_id": "464_cinnabar_femap",
+      "query": "\"FEMap\" cinnabar language:Python",
+      "utc": "2026-12-31T13:39:29Z",
+      "pages": 2,
+      "api_total_files": 77,
+      "sampled_hits": 77,
+      "incomplete": false,
+      "distinct_repos_sampled": 25,
+      "distinct_repos_checked": 25,
+      "skipped_own_or_upstream": 10,
+      "unread_files": 0,
+      "inspected": 25,
+      "exposed": 20,
+      "pct": 80.0,
+      "wilson_low_pct": 60.87,
+      "wilson_high_pct": 91.14,
+      "tool_pattern": "cinnabar FEMap / compare",
+      "mechanism": "NC-464/465",
+      "nonmatching": 0,
+      "observed_hits_per_checked_pct": 80.0
+    },
+    {
+      "query_id": "466_gufe_components",
+      "query": "\"SmallMoleculeComponent\" gufe language:Python",
+      "utc": "2026-12-31T13:40:32Z",
+      "pages": 2,
+      "api_total_files": 268,
+      "sampled_hits": 100,
+      "incomplete": false,
+      "distinct_repos_sampled": 30,
+      "distinct_repos_checked": 30,
+      "skipped_own_or_upstream": 7,
+      "unread_files": 0,
+      "inspected": 30,
+      "exposed": 18,
+      "pct": 60.0,
+      "wilson_low_pct": 42.32,
+      "wilson_high_pct": 75.41,
+      "tool_pattern": "gufe SmallMoleculeComponent",
+      "mechanism": "NC-466",
+      "nonmatching": 0,
+      "observed_hits_per_checked_pct": 60.0
+    },
+    {
+      "query_id": "468_gufe_protein",
+      "query": "\"ProteinComponent\" gufe language:Python",
+      "utc": "2026-12-31T13:41:48Z",
+      "pages": 2,
+      "api_total_files": 150,
+      "sampled_hits": 100,
+      "incomplete": false,
+      "distinct_repos_sampled": 38,
+      "distinct_repos_checked": 38,
+      "skipped_own_or_upstream": 5,
+      "unread_files": 0,
+      "inspected": 38,
+      "exposed": 22,
+      "pct": 57.89,
+      "wilson_low_pct": 42.19,
+      "wilson_high_pct": 72.15,
+      "tool_pattern": "gufe ProteinComponent",
+      "mechanism": "NC-467/468",
+      "nonmatching": 0,
+      "observed_hits_per_checked_pct": 57.89
+    },
+    {
+      "query_id": "473_openmmml_mixed",
+      "query": "\"createMixedSystem\" openmmml language:Python",
+      "utc": "2026-12-31T13:43:08Z",
+      "pages": 2,
+      "api_total_files": 114,
+      "sampled_hits": 100,
+      "incomplete": false,
+      "distinct_repos_sampled": 39,
+      "distinct_repos_checked": 39,
+      "skipped_own_or_upstream": 15,
+      "unread_files": 0,
+      "inspected": 39,
+      "exposed": 39,
+      "pct": 100.0,
+      "wilson_low_pct": 91.03,
+      "wilson_high_pct": 100.0,
+      "tool_pattern": "openmm-ml createMixedSystem",
+      "mechanism": "NC-473/474/475",
+      "nonmatching": 0,
+      "observed_hits_per_checked_pct": 100.0
+    },
+    {
+      "query_id": "472_deeptime_tica_score",
+      "query": "\"TICA\" deeptime \"score\" language:Python",
+      "utc": "2026-12-31T13:44:44Z",
+      "pages": 2,
+      "api_total_files": 270,
+      "sampled_hits": 100,
+      "incomplete": false,
+      "distinct_repos_sampled": 50,
+      "distinct_repos_checked": 40,
+      "skipped_own_or_upstream": 7,
+      "unread_files": 0,
+      "inspected": 12,
+      "exposed": 12,
+      "pct": 100.0,
+      "wilson_low_pct": 75.75,
+      "wilson_high_pct": 100.0,
+      "tool_pattern": "deeptime TICA VAMP-2 score",
+      "mechanism": "NC-472",
+      "nonmatching": 28,
+      "observed_hits_per_checked_pct": 30.0
+    },
+    {
+      "query_id": "486_orb_calculator",
+      "query": "\"ORBCalculator\" orb_models language:Python",
+      "utc": "2026-12-31T13:46:14Z",
+      "pages": 2,
+      "api_total_files": 519,
+      "sampled_hits": 100,
+      "incomplete": false,
+      "distinct_repos_sampled": 65,
+      "distinct_repos_checked": 40,
+      "skipped_own_or_upstream": 3,
+      "unread_files": 0,
+      "inspected": 40,
+      "exposed": 40,
+      "pct": 100.0,
+      "wilson_low_pct": 91.24,
+      "wilson_high_pct": 100.0,
+      "tool_pattern": "Orb-models ORBCalculator",
+      "mechanism": "NC-484/485/486",
+      "nonmatching": 0,
+      "observed_hits_per_checked_pct": 100.0
+    },
+    {
+      "query_id": "470_deeptime_reactive_flux",
+      "query": "\"reactive_flux\" deeptime language:Python",
+      "utc": "2026-12-31T13:49:35Z",
+      "pages": 1,
+      "api_total_files": 43,
+      "sampled_hits": 43,
+      "incomplete": false,
+      "distinct_repos_sampled": 11,
+      "distinct_repos_checked": 11,
+      "skipped_own_or_upstream": 11,
+      "unread_files": 0,
+      "inspected": 11,
+      "exposed": 11,
+      "pct": 100.0,
+      "wilson_low_pct": 74.12,
+      "wilson_high_pct": 100.0,
+      "tool_pattern": "deeptime reactive_flux (TPT)",
+      "mechanism": "NC-470",
+      "nonmatching": 0,
+      "observed_hits_per_checked_pct": 100.0
+    },
+    {
+      "query_id": "469_deeptime_hitting_prob",
+      "query": "\"hitting_probability\" deeptime language:Python",
+      "utc": "2026-12-31T13:50:08Z",
+      "pages": 1,
+      "api_total_files": 8,
+      "sampled_hits": 8,
+      "incomplete": false,
+      "distinct_repos_sampled": 1,
+      "distinct_repos_checked": 1,
+      "skipped_own_or_upstream": 4,
+      "unread_files": 0,
+      "inspected": 1,
+      "exposed": 1,
+      "pct": 100.0,
+      "wilson_low_pct": 20.65,
+      "wilson_high_pct": 100.0,
+      "tool_pattern": "deeptime hitting_probability",
+      "mechanism": "NC-469",
+      "nonmatching": 0,
+      "observed_hits_per_checked_pct": 100.0
+    },
+    {
+      "query_id": "487_skfp_scaffold_split",
+      "query": "\"scaffold_train_test_split\" skfp language:Python",
+      "utc": "2026-12-31T13:50:23Z",
+      "pages": 1,
+      "api_total_files": 13,
+      "sampled_hits": 13,
+      "incomplete": false,
+      "distinct_repos_sampled": 6,
+      "distinct_repos_checked": 6,
+      "skipped_own_or_upstream": 0,
+      "unread_files": 0,
+      "inspected": 6,
+      "exposed": 6,
+      "pct": 100.0,
+      "wilson_low_pct": 60.97,
+      "wilson_high_pct": 100.0,
+      "tool_pattern": "scikit-fingerprints scaffold_train_test_split",
+      "mechanism": "NC-487",
+      "nonmatching": 0,
+      "observed_hits_per_checked_pct": 100.0
+    },
+    {
+      "query_id": "488_skfp_maxmin_split",
+      "query": "\"maxmin_train_test_split\" skfp language:Python",
+      "utc": "2026-12-31T13:50:41Z",
+      "pages": 1,
+      "api_total_files": 2,
+      "sampled_hits": 2,
+      "incomplete": false,
+      "distinct_repos_sampled": 1,
+      "distinct_repos_checked": 1,
+      "skipped_own_or_upstream": 0,
+      "unread_files": 0,
+      "inspected": 1,
+      "exposed": 1,
+      "pct": 100.0,
+      "wilson_low_pct": 20.65,
+      "wilson_high_pct": 100.0,
+      "tool_pattern": "scikit-fingerprints maxmin_train_test_split",
+      "mechanism": "NC-488",
+      "nonmatching": 0,
+      "observed_hits_per_checked_pct": 100.0
+    },
+    {
+      "query_id": "498_plinder_import",
+      "query": "\"from plinder\" language:Python",
+      "utc": "2026-12-31T13:50:54Z",
+      "pages": 2,
+      "api_total_files": 192,
+      "sampled_hits": 100,
+      "incomplete": false,
+      "distinct_repos_sampled": 17,
+      "distinct_repos_checked": 17,
+      "skipped_own_or_upstream": 76,
+      "unread_files": 0,
+      "inspected": 14,
+      "exposed": 14,
+      "pct": 100.0,
+      "wilson_low_pct": 78.47,
+      "wilson_high_pct": 100.0,
+      "tool_pattern": "PLINDER Python API",
+      "mechanism": "NC-498/499",
+      "nonmatching": 3,
+      "observed_hits_per_checked_pct": 82.35
+    },
+    {
+      "query_id": "496_mattersim_calc",
+      "query": "\"MatterSimCalculator\" language:Python",
+      "utc": "2026-12-31T13:51:40Z",
+      "pages": 2,
+      "api_total_files": 453,
+      "sampled_hits": 100,
+      "incomplete": false,
+      "distinct_repos_sampled": 56,
+      "distinct_repos_checked": 40,
+      "skipped_own_or_upstream": 4,
+      "unread_files": 0,
+      "inspected": 40,
+      "exposed": 40,
+      "pct": 100.0,
+      "wilson_low_pct": 91.24,
+      "wilson_high_pct": 100.0,
+      "tool_pattern": "MatterSim MatterSimCalculator",
+      "mechanism": "NC-496/497/ISS-61",
+      "nonmatching": 0,
+      "observed_hits_per_checked_pct": 100.0
+    },
+    {
+      "query_id": "477_nequip_calc",
+      "query": "\"NequIPCalculator\" language:Python",
+      "utc": "2026-12-31T13:53:06Z",
+      "pages": 2,
+      "api_total_files": 501,
+      "sampled_hits": 100,
+      "incomplete": false,
+      "distinct_repos_sampled": 60,
+      "distinct_repos_checked": 40,
+      "skipped_own_or_upstream": 1,
+      "unread_files": 0,
+      "inspected": 39,
+      "exposed": 39,
+      "pct": 100.0,
+      "wilson_low_pct": 91.03,
+      "wilson_high_pct": 100.0,
+      "tool_pattern": "NequIP NequIPCalculator",
+      "mechanism": "NC-477/478",
+      "nonmatching": 1,
+      "observed_hits_per_checked_pct": 97.5
+    },
+    {
+      "query_id": "476_e3nn_matrix_to_angles",
+      "query": "\"matrix_to_angles\" e3nn language:Python",
+      "utc": "2026-12-31T13:54:41Z",
+      "pages": 2,
+      "api_total_files": 399,
+      "sampled_hits": 100,
+      "incomplete": false,
+      "distinct_repos_sampled": 78,
+      "distinct_repos_checked": 40,
+      "skipped_own_or_upstream": 1,
+      "unread_files": 0,
+      "inspected": 40,
+      "exposed": 40,
+      "pct": 100.0,
+      "wilson_low_pct": 91.24,
+      "wilson_high_pct": 100.0,
+      "tool_pattern": "e3nn matrix_to_angles",
+      "mechanism": "NC-476",
+      "nonmatching": 0,
+      "observed_hits_per_checked_pct": 100.0
+    }
+  ],
+  "details": {
+    "490_pyg_from_smiles": {
+      "summary": {
+        "query_id": "490_pyg_from_smiles",
+        "query": "\"from_smiles\" torch_geometric language:Python",
+        "utc": "2026-12-31T13:34:43Z",
+        "pages": 2,
+        "api_total_files": 1324,
+        "sampled_hits": 100,
+        "incomplete": false,
+        "distinct_repos_sampled": 56,
+        "distinct_repos_checked": 40,
+        "skipped_own_or_upstream": 2,
+        "unread_files": 0,
+        "inspected": 40,
+        "exposed": 26,
+        "pct": 65.0,
+        "wilson_low_pct": 49.51,
+        "wilson_high_pct": 77.87,
+        "tool_pattern": "PyTorch Geometric from_smiles",
+        "mechanism": "NC-490/491",
+        "nonmatching": 0,
+        "observed_hits_per_checked_pct": 65.0
+      },
+      "samples": [
+        {
+          "repo": "SumanBasava11/GNN_On_OdorPrediction",
+          "path": "Featurizer/from_smiles.py",
+          "exposed": true
+        },
+        {
+          "repo": "williamnyren/AttentiveFP-UV",
+          "path": "src/modifications/torch_geometric_modified.py",
+          "exposed": true
+        },
+        {
+          "repo": "DrZiji/VecFloorSeg",
+          "path": "torch_geometric/utils/smiles.py",
+          "exposed": true
+        },
+        {
+          "repo": "Looong01/pyg-rocm-build",
+          "path": "pytorch_geometric-2.8.0/torch_geometric/utils/smiles.py",
+          "exposed": false
+        },
+        {
+          "repo": "Kinghoz/ARMSparse",
+          "path": "gcn/pytorch-custom/pytorch_geometric/torch_geometric/utils/smiles.py",
+          "exposed": true
+        },
+        {
+          "repo": "compbiomed-unito/JanusDDG",
+          "path": "JanusDDG_Docker/torch_geometric/utils/smiles.py",
+          "exposed": false
+        },
+        {
+          "repo": "crisostomi/metric-few-shot-graph",
+          "path": "src/fs_grl/data/smiles_utils.py",
+          "exposed": true
+        },
+        {
+          "repo": "pluskal-lab/MassSpecGym",
+          "path": "massspecgym/data/transforms.py",
+          "exposed": true
+        },
+        {
+          "repo": "lsyu0904/ADA-GAD",
+          "path": "ada-gad-env/Lib/site-packages/torch_geometric/utils/smiles.py",
+          "exposed": false
+        },
+        {
+          "repo": "divelab/ATTA",
+          "path": "ATTA/utils/data.py",
+          "exposed": true
+        },
+        {
+          "repo": "ThomasGust/Molecumixer",
+          "path": "src/utils.py",
+          "exposed": false
+        },
+        {
+          "repo": "ryienh/graph-dock",
+          "path": "graph-dock/pyg_utils.py",
+          "exposed": true
+        },
+        {
+          "repo": "smellslikeml/pytorch_geometric-outrider-demo",
+          "path": "torch_geometric/utils/smiles.py",
+          "exposed": false
+        },
+        {
+          "repo": "swe-train/pyg-team__pytorch_geometric",
+          "path": "torch_geometric/utils/smiles.py",
+          "exposed": false
+        },
+        {
+          "repo": "UniPat-AI/Terminal-X",
+          "path": "data/RoadmapBench/pyg-2.7.0-roadmap/environment/repo/torch_geometric/utils/smiles.py",
+          "exposed": false
+        },
+        {
+          "repo": "Shanghai-Academy-of-AI-For-Science/MKB",
+          "path": "code/mkb/modalities/mol/org_mol2d.py",
+          "exposed": true
+        },
+        {
+          "repo": "IoTDataAtelier/jcta-graphgym",
+          "path": "pytorch_geometric/torch_geometric/utils/smiles.py",
+          "exposed": false
+        },
+        {
+          "repo": "saloni-garg/reddit-gnn-ranking-mvp",
+          "path": "pytorch_geometric/torch_geometric/utils/smiles.py",
+          "exposed": false
+        },
+        {
+          "repo": "pdhung3012/LearnHeteroGNNUsingDGL",
+          "path": "pytorch_geometric/torch_geometric/utils/smiles.py",
+          "exposed": false
+        },
+        {
+          "repo": "Lemonthunder16/stock_market_backend_lemon",
+          "path": "venv/Lib/site-packages/torch_geometric/utils/smiles.py",
+          "exposed": false
+        },
+        {
+          "repo": "Shuvayu12/recommendation_system",
+          "path": "Lib/site-packages/torch_geometric/utils/smiles.py",
+          "exposed": false
+        },
+        {
+          "repo": "zhengfj1994/PPGB_MS2",
+          "path": "smiles_to_pyg_graph.py",
+          "exposed": true
+        },
+        {
+          "repo": "Rajjaa/pooling4GNN",
+          "path": "pytorch_geometric/torch_geometric/utils/smiles.py",
+          "exposed": true
+        },
+        {
+          "repo": "golab-ai/Suiren-Property-Prediction",
+          "path": "suiren_datasets/org_mol2d.py",
+          "exposed": true
+        },
+        {
+          "repo": "murphy17/graff-ms",
+          "path": "src/smiles.py",
+          "exposed": true
+        },
+        {
+          "repo": "ZhuYun97/MARIO",
+          "path": "easyGOOD/utils/data.py",
+          "exposed": true
+        },
+        {
+          "repo": "05T1925/anomaly-detect_training-free-graph-",
+          "path": "Graph-Anomaly-Reproduction/.venvs/win-gad-modern/Lib/site-packages/torch_geometric/utils/smiles.py",
+          "exposed": false
+        },
+        {
+          "repo": "xtalpi-inc/lcms2yield",
+          "path": "model/dataset/dataset.py",
+          "exposed": true
+        },
+        {
+          "repo": "yongduosui/AIA",
+          "path": "Motif/GOOD/utils/data.py",
+          "exposed": true
+        },
+        {
+          "repo": "chemcognition-lab/chemixhub",
+          "path": "src/mixhub/data/graph_utils.py",
+          "exposed": true
+        },
+        {
+          "repo": "chyiricketts/Pyg-learning-and-alterations",
+          "path": "pytorch_geometric/torch_geometric/utils/smiles.py",
+          "exposed": false
+        },
+        {
+          "repo": "the-matter-lab/Beyond-Molecular-Structure-ML-for-OPV-Materials-Devices",
+          "path": "code_/training/graphs.py",
+          "exposed": true
+        },
+        {
+          "repo": "zihao-wang/ReactionOOD",
+          "path": "GOOD/GOOD/utils/data.py",
+          "exposed": true
+        },
+        {
+          "repo": "YouyuanShui/BiMA-DTI",
+          "path": "mol_graph.py",
+          "exposed": true
+        },
+        {
+          "repo": "wildsonbbl/gnnepcsaft",
+          "path": "gnnepcsaft/data/graph.py",
+          "exposed": true
+        },
+        {
+          "repo": "steveazzolin/reconsidering-faithfulness-in-gnns",
+          "path": "GOOD/utils/data.py",
+          "exposed": true
+        },
+        {
+          "repo": "shuyao-wang/CAL-plus",
+          "path": "molbbbp/GOOD/utils/data.py",
+          "exposed": true
+        },
+        {
+          "repo": "xfd997700/NestedMolUNet",
+          "path": "dataset/databuild.py",
+          "exposed": true
+        },
+        {
+          "repo": "goomist/ADR-Alert",
+          "path": "utils.py",
+          "exposed": true
+        },
+        {
+          "repo": "Hwoo-Kim/DeepBioisostere",
+          "path": "src/deepbioisostere/feature.py",
+          "exposed": true
+        }
+      ]
+    },
+    "490_pyg_to_rdmol": {
+      "summary": {
+        "query_id": "490_pyg_to_rdmol",
+        "query": "\"to_rdmol\" torch_geometric language:Python",
+        "utc": "2026-12-31T13:36:36Z",
+        "pages": 2,
+        "api_total_files": 59,
+        "sampled_hits": 59,
+        "incomplete": false,
+        "distinct_repos_sampled": 40,
+        "distinct_repos_checked": 40,
+        "skipped_own_or_upstream": 2,
+        "unread_files": 0,
+        "inspected": 24,
+        "exposed": 24,
+        "pct": 100.0,
+        "wilson_low_pct": 86.2,
+        "wilson_high_pct": 100.0,
+        "tool_pattern": "PyTorch Geometric to_rdmol",
+        "mechanism": "NC-490/491",
+        "nonmatching": 16,
+        "observed_hits_per_checked_pct": 60.0
+      },
+      "samples": [
+        {
+          "repo": "Looong01/pyg-rocm-build",
+          "path": "pytorch_geometric-2.8.0/torch_geometric/utils/smiles.py",
+          "exposed": true
+        },
+        {
+          "repo": "compbiomed-unito/JanusDDG",
+          "path": "JanusDDG_Docker/torch_geometric/utils/smiles.py",
+          "exposed": true
+        },
+        {
+          "repo": "lsyu0904/ADA-GAD",
+          "path": "ada-gad-env/Lib/site-packages/torch_geometric/utils/smiles.py",
+          "exposed": true
+        },
+        {
+          "repo": "aryan-12-16-05/CoutureWay",
+          "path": "frontend/GitFrontend/AML/.venv/Lib/site-packages/torch_geometric/utils/smiles.py",
+          "exposed": true
+        },
+        {
+          "repo": "shinodashx/BrepDSN",
+          "path": "torch_geometric/utils/smiles.py",
+          "exposed": true
+        },
+        {
+          "repo": "smellslikeml/pytorch_geometric-outrider-demo",
+          "path": "torch_geometric/utils/smiles.py",
+          "exposed": true
+        },
+        {
+          "repo": "UniPat-AI/Terminal-X",
+          "path": "data/RoadmapBench/pyg-2.7.0-roadmap/environment/repo/torch_geometric/utils/smiles.py",
+          "exposed": true
+        },
+        {
+          "repo": "IoTDataAtelier/jcta-graphgym",
+          "path": "pytorch_geometric/torch_geometric/utils/smiles.py",
+          "exposed": true
+        },
+        {
+          "repo": "saloni-garg/reddit-gnn-ranking-mvp",
+          "path": "pytorch_geometric/torch_geometric/utils/smiles.py",
+          "exposed": true
+        },
+        {
+          "repo": "andreimano/MolMix",
+          "path": "utils/datasets_utils.py",
+          "exposed": true
+        },
+        {
+          "repo": "05T1925/anomaly-detect_training-free-graph-",
+          "path": "Graph-Anomaly-Reproduction/.venvs/ebgad/Lib/site-packages/torch_geometric/utils/smiles.py",
+          "exposed": true
+        },
+        {
+          "repo": "Shuvayu12/recommendation_system",
+          "path": "Lib/site-packages/torch_geometric/utils/smiles.py",
+          "exposed": true
+        },
+        {
+          "repo": "chyiricketts/Pyg-learning-and-alterations",
+          "path": "pytorch_geometric/torch_geometric/utils/smiles.py",
+          "exposed": true
+        },
+        {
+          "repo": "AdrianRacki/selfgnn_main_WUT",
+          "path": "src/utils/graph_tools.py",
+          "exposed": true
+        },
+        {
+          "repo": "ariguiba/C-FREE",
+          "path": "preprocessing/utils/augment_conformers.py",
+          "exposed": true
+        },
+        {
+          "repo": "the-matter-lab/clari",
+          "path": "clari/chem/crystal.py",
+          "exposed": true
+        },
+        {
+          "repo": "fate1997/DiffTMC",
+          "path": "difftmc/data/mol.py",
+          "exposed": true
+        },
+        {
+          "repo": "Saoge123/Pipline-of-ULVS-against-ZEUS-3D",
+          "path": "ulvs_pipline/ulvs_utils/data_process/ligand/lig_mae_file.py",
+          "exposed": true
+        },
+        {
+          "repo": "mva-ii/mol2cap",
+          "path": "eval_mol2cap.py",
+          "exposed": true
+        },
+        {
+          "repo": "Mottle/PAGraphomer",
+          "path": "gps/transform/functional_groups.py",
+          "exposed": true
+        },
+        {
+          "repo": "johbrob/riseqsar_webserver",
+          "path": "predictor_serving/images_v1/context/riseqsar/models/neural_networks/graph_neural_network.py",
+          "exposed": true
+        },
+        {
+          "repo": "lam-thai-nguyen/Combating-over-smoothing-in-GNNs",
+          "path": "torch_geometric/utils/smiles.py",
+          "exposed": true
+        },
+        {
+          "repo": "cminst/pytorch_geometric",
+          "path": "torch_geometric/utils/smiles.py",
+          "exposed": true
+        },
+        {
+          "repo": "keshavgaur18/GCN-Inference-",
+          "path": "torch_geometric/utils/smiles.py",
+          "exposed": true
+        }
+      ]
+    },
+    "500_openadmet_scaffold": {
+      "summary": {
+        "query_id": "500_openadmet_scaffold",
+        "query": "\"ScaffoldSplitter\" openadmet language:Python",
+        "utc": "2026-12-31T13:38:10Z",
+        "pages": 1,
+        "api_total_files": 2,
+        "sampled_hits": 2,
+        "incomplete": false,
+        "distinct_repos_sampled": 1,
+        "distinct_repos_checked": 1,
+        "skipped_own_or_upstream": 1,
+        "unread_files": 0,
+        "inspected": 1,
+        "exposed": 1,
+        "pct": 100.0,
+        "wilson_low_pct": 20.65,
+        "wilson_high_pct": 100.0,
+        "tool_pattern": "OpenADMET ScaffoldSplitter",
+        "mechanism": "NC-500",
+        "nonmatching": 0,
+        "observed_hits_per_checked_pct": 100.0
+      },
+      "samples": [
+        {
+          "repo": "OpenADMET/active-learning-blogpost",
+          "path": "run.py",
+          "exposed": true
+        }
+      ]
+    },
+    "461_lammps_softcore_long": {
+      "summary": {
+        "query_id": "461_lammps_softcore_long",
+        "query": "\"lj/cut/coul/long/soft\" in:file",
+        "utc": "2026-12-31T13:38:20Z",
+        "pages": 2,
+        "api_total_files": 3680,
+        "sampled_hits": 100,
+        "incomplete": false,
+        "distinct_repos_sampled": 26,
+        "distinct_repos_checked": 26,
+        "skipped_own_or_upstream": 0,
+        "unread_files": 0,
+        "inspected": 26,
+        "exposed": 11,
+        "pct": 42.31,
+        "wilson_low_pct": 25.54,
+        "wilson_high_pct": 61.05,
+        "tool_pattern": "LAMMPS lj/cut/coul/long/soft",
+        "mechanism": "NC-461/462",
+        "nonmatching": 0,
+        "observed_hits_per_checked_pct": 42.31
+      },
+      "samples": [
+        {
+          "repo": "ovilab/atomify",
+          "path": "libs/lammps/doc/src/pair_lj_soft.txt",
+          "exposed": false
+        },
+        {
+          "repo": "PASAUCMerced/MD-PM",
+          "path": "doc/src/pair_fep_soft.rst",
+          "exposed": true
+        },
+        {
+          "repo": "agiliopadua/compute_fep",
+          "path": "doc/pair_fep_soft.rst",
+          "exposed": false
+        },
+        {
+          "repo": "zimmermant/dlvo_lammps",
+          "path": "doc/pair_lj_soft.txt",
+          "exposed": false
+        },
+        {
+          "repo": "ibayashi-hikaru/allegro-legato",
+          "path": "lammps/doc/src/pair_fep_soft.rst",
+          "exposed": true
+        },
+        {
+          "repo": "sheyua/LAMMPS-QTB",
+          "path": "doc/pair_lj_soft.txt",
+          "exposed": false
+        },
+        {
+          "repo": "Shuvam-Banerji-Seal/lammps-web-gui",
+          "path": "src/engine/registry/pair_soft17.ts",
+          "exposed": false
+        },
+        {
+          "repo": "briandrawert/hybrid_SSA_SDPD",
+          "path": "doc/src/pair_lj_soft.txt",
+          "exposed": false
+        },
+        {
+          "repo": "advancesoftcorp/lammps",
+          "path": "doc/src/Howto_tip3p.rst",
+          "exposed": true
+        },
+        {
+          "repo": "HPAC/lammps-tersoff-vector",
+          "path": "machines/lammps-10Mar16/doc/pair_lj_soft.txt",
+          "exposed": false
+        },
+        {
+          "repo": "Adrian-Diaz/Temporary_CAC",
+          "path": "doc/src/pair_lj_soft.txt",
+          "exposed": false
+        },
+        {
+          "repo": "LiangJiuyang/Ewald-Splitting-with-Prolates",
+          "path": "LAMMPS/doc/src/pair_fep_soft.rst",
+          "exposed": true
+        },
+        {
+          "repo": "yangtengleo/DeepSPIN",
+          "path": "lammps_DeepSPIN/doc/src/pair_fep_soft.rst",
+          "exposed": true
+        },
+        {
+          "repo": "LiangJiuyang/HSMA-Harmonic-surface-mapping-algorithm-in-LAMMPS",
+          "path": "examples/PACKAGES/fep/README.md",
+          "exposed": false
+        },
+        {
+          "repo": "cz2014/CompMat-Bench",
+          "path": "reflib/lammps/pair_fep_soft.rst",
+          "exposed": true
+        },
+        {
+          "repo": "slitvinov/lammps-swimmer",
+          "path": "doc/pair_lj_soft.txt",
+          "exposed": false
+        },
+        {
+          "repo": "emilymryan/LAMMPS-SPH-Source-Code",
+          "path": "doc/src/pair_fep_soft.rst",
+          "exposed": true
+        },
+        {
+          "repo": "andeplane/atomify",
+          "path": "src/utils/lammpsLanguage.ts",
+          "exposed": true
+        },
+        {
+          "repo": "s417-lama/ppopp21-preemption-artifact",
+          "path": "lammps/doc/src/pair_fep_soft.txt",
+          "exposed": false
+        },
+        {
+          "repo": "erwanjun/LAMMPS-Docs-MCP",
+          "path": "knowledge/pair-fep-soft.md",
+          "exposed": true
+        },
+        {
+          "repo": "lammps-qmdff/lammps-qmdff",
+          "path": "lammps-modified/doc/src/pair_lj_soft.txt",
+          "exposed": false
+        },
+        {
+          "repo": "ffallrain/lammps_waterbox",
+          "path": "doc/src/pair_lj_soft.txt",
+          "exposed": false
+        },
+        {
+          "repo": "webbtheosim/md-simulation-files",
+          "path": "thermo-int-lammps/500/c.in",
+          "exposed": true
+        },
+        {
+          "repo": "cz2014/MatClaw",
+          "path": "corpus/docs/lammps/pair_fep_soft.rst",
+          "exposed": true
+        },
+        {
+          "repo": "ymishin-gmu/LAMMPS-USER-PINN",
+          "path": "doc/src/Commands_pair.rst",
+          "exposed": false
+        },
+        {
+          "repo": "snikolov3/DEMSI_newLAMMPS",
+          "path": "LAMMPS/doc/src/pair_fep_soft.rst",
+          "exposed": false
+        }
+      ]
+    },
+    "464_cinnabar_femap": {
+      "summary": {
+        "query_id": "464_cinnabar_femap",
+        "query": "\"FEMap\" cinnabar language:Python",
+        "utc": "2026-12-31T13:39:29Z",
+        "pages": 2,
+        "api_total_files": 77,
+        "sampled_hits": 77,
+        "incomplete": false,
+        "distinct_repos_sampled": 25,
+        "distinct_repos_checked": 25,
+        "skipped_own_or_upstream": 10,
+        "unread_files": 0,
+        "inspected": 25,
+        "exposed": 20,
+        "pct": 80.0,
+        "wilson_low_pct": 60.87,
+        "wilson_high_pct": 91.14,
+        "tool_pattern": "cinnabar FEMap / compare",
+        "mechanism": "NC-464/465",
+        "nonmatching": 0,
+        "observed_hits_per_checked_pct": 80.0
+      },
+      "samples": [
+        {
+          "repo": "OpenFreeEnergy/openfe",
+          "path": "src/openfecli/commands/gather.py",
+          "exposed": true
+        },
+        {
+          "repo": "michellab/PCSK9-Macrocycle-FEP",
+          "path": "simulations/plotting/overall_performance/cinnabar_multi_plot.py",
+          "exposed": true
+        },
+        {
+          "repo": "yuxuanzhuang/batter",
+          "path": "batter/analysis/cinnabar.py",
+          "exposed": true
+        },
+        {
+          "repo": "OpenFreeEnergy/IndustryBenchmarks2024",
+          "path": "industry_benchmarks/utils/extras/plot_results.py",
+          "exposed": true
+        },
+        {
+          "repo": "asapdiscovery/asapdiscovery",
+          "path": "asapdiscovery-alchemy/asapdiscovery/alchemy/cli/utils.py",
+          "exposed": true
+        },
+        {
+          "repo": "choderalab/drugforge",
+          "path": "drugforge-alchemy/drugforge/alchemy/cli/utils.py",
+          "exposed": true
+        },
+        {
+          "repo": "QuaidAlchemy/quaid",
+          "path": "quaid/cli/utils.py",
+          "exposed": true
+        },
+        {
+          "repo": "UCL-CCS/TIES",
+          "path": "ties/modules/dg.py",
+          "exposed": true
+        },
+        {
+          "repo": "OpenFreeEnergy/openfe-benchmarks",
+          "path": "openfe_benchmarks/results/_benchmark_results.py",
+          "exposed": false
+        },
+        {
+          "repo": "openforcefield/ash-sage-rc2",
+          "path": "04_benchmark/rbfes/combine-data-with-reference.py",
+          "exposed": true
+        },
+        {
+          "repo": "georgpou/Qualstat_Python",
+          "path": "scripts/rbfe_to_abfe.py",
+          "exposed": true
+        },
+        {
+          "repo": "meyresearch/metalloenzyme_rbfe",
+          "path": "plot.py",
+          "exposed": true
+        },
+        {
+          "repo": "omsf/fluvial",
+          "path": "src/fluvial/impl/analyzers.py",
+          "exposed": true
+        },
+        {
+          "repo": "coreytaylorcompchem/the_kitbag",
+          "path": "pipelines/md/modules/rbfe.py",
+          "exposed": true
+        },
+        {
+          "repo": "eneskelestemur/openfe-api",
+          "path": "src/openfe_api/results/network.py",
+          "exposed": true
+        },
+        {
+          "repo": "choderalab/pl-benchmark-espaloma-experiment",
+          "path": "figures/01-plotall/plotall.py",
+          "exposed": false
+        },
+        {
+          "repo": "OpenBioSim/rbfe_workflow",
+          "path": "workflow/scripts/final_analysis.py",
+          "exposed": true
+        },
+        {
+          "repo": "choderalab/espfit-experiment",
+          "path": "scripts/pl-benchmark/plotall.py",
+          "exposed": false
+        },
+        {
+          "repo": "OpenBioSim/ligand_fep_workflows",
+          "path": "workflow/scripts/rbfe/final_analysis.py",
+          "exposed": true
+        },
+        {
+          "repo": "michellab/RBFE-Benchmark",
+          "path": "pipeline/python/pipeline/analysis/_analysis_network.py",
+          "exposed": true
+        },
+        {
+          "repo": "annamherz/pipeline",
+          "path": "other_scripts/setup/networks/get_stats_diff_networks_plain.py",
+          "exposed": false
+        },
+        {
+          "repo": "cole-group/presto-benchmarking",
+          "path": "convenience_functions/analyse_rbfe.py",
+          "exposed": true
+        },
+        {
+          "repo": "jaclark5/openfe-rbfe-widget",
+          "path": "src/export_comparison_widget_data.py",
+          "exposed": true
+        },
+        {
+          "repo": "openforcefield/alchemical-benchmark-resources",
+          "path": "submissions/2026_08_19_ff14sb_openff-2.1.1_jacs/plots/_example_plot_rbfe.py",
+          "exposed": false
+        },
+        {
+          "repo": "ytworks/cuFEP",
+          "path": "tests/unit/test_rbfe_network.py",
+          "exposed": true
+        }
+      ]
+    },
+    "466_gufe_components": {
+      "summary": {
+        "query_id": "466_gufe_components",
+        "query": "\"SmallMoleculeComponent\" gufe language:Python",
+        "utc": "2026-12-31T13:40:32Z",
+        "pages": 2,
+        "api_total_files": 268,
+        "sampled_hits": 100,
+        "incomplete": false,
+        "distinct_repos_sampled": 30,
+        "distinct_repos_checked": 30,
+        "skipped_own_or_upstream": 7,
+        "unread_files": 0,
+        "inspected": 30,
+        "exposed": 18,
+        "pct": 60.0,
+        "wilson_low_pct": 42.32,
+        "wilson_high_pct": 75.41,
+        "tool_pattern": "gufe SmallMoleculeComponent",
+        "mechanism": "NC-466",
+        "nonmatching": 0,
+        "observed_hits_per_checked_pct": 60.0
+      },
+      "samples": [
+        {
+          "repo": "ohuelab/PairMap2",
+          "path": "local/gufe_stub/gufe/__init__.py",
+          "exposed": false
+        },
+        {
+          "repo": "OpenFreeEnergy/Lomap",
+          "path": "src/lomap/gufe_bindings/mapper.py",
+          "exposed": true
+        },
+        {
+          "repo": "OpenFreeEnergy/openfe",
+          "path": "src/openfe/__init__.py",
+          "exposed": false
+        },
+        {
+          "repo": "OpenBioSim/sire",
+          "path": "src/sire/_match.py",
+          "exposed": true
+        },
+        {
+          "repo": "OpenFreeEnergy/kartograf",
+          "path": "docs/conf.py",
+          "exposed": false
+        },
+        {
+          "repo": "OpenFreeEnergy/feflow",
+          "path": "feflow/utils/misc.py",
+          "exposed": false
+        },
+        {
+          "repo": "qusers/Q",
+          "path": "src/QligFEP/scoring.py",
+          "exposed": true
+        },
+        {
+          "repo": "OpenFreeEnergy/konnektor",
+          "path": "src/konnektor/data/__init__.py",
+          "exposed": true
+        },
+        {
+          "repo": "dkoes/md-scripts",
+          "path": "abfe.py",
+          "exposed": true
+        },
+        {
+          "repo": "OpenFreeEnergy/IndustryBenchmarks2024",
+          "path": "industry_benchmarks/utils/extras/extract_results.py",
+          "exposed": true
+        },
+        {
+          "repo": "OpenFreeEnergy/alchemiscale",
+          "path": "alchemiscale/storage/statestore.py",
+          "exposed": true
+        },
+        {
+          "repo": "OpenFreeEnergy/pontibus",
+          "path": "src/pontibus/utils/molecules.py",
+          "exposed": true
+        },
+        {
+          "repo": "OpenFreeEnergy/openfe-gromacs",
+          "path": "openfe_gromacs/__init__.py",
+          "exposed": false
+        },
+        {
+          "repo": "OpenFreeEnergy/openfe-benchmarks",
+          "path": "openfe_benchmarks/data/data_generation/charge_offmol.py",
+          "exposed": false
+        },
+        {
+          "repo": "eliantiudic/atom-openfe",
+          "path": "src/atom_openfe/units.py",
+          "exposed": false
+        },
+        {
+          "repo": "OpenBioSim/biosimspace",
+          "path": "src/BioSimSpace/Align/_align.py",
+          "exposed": true
+        },
+        {
+          "repo": "OpenFreeEnergy/openfe-failure-cases",
+          "path": "scripts/validate_transformation.py",
+          "exposed": true
+        },
+        {
+          "repo": "omsf/alchemy-viz",
+          "path": "scripts/make_big_network.py",
+          "exposed": true
+        },
+        {
+          "repo": "omsf/fluvial",
+          "path": "src/fluvial/core/diagnostics.py",
+          "exposed": false
+        },
+        {
+          "repo": "RiesBen/ruler",
+          "path": "src/ruler/data/__init__.py",
+          "exposed": true
+        },
+        {
+          "repo": "JenkeScheen/bioemu-nes",
+          "path": "src/bioemu_nes/_bioemu.py",
+          "exposed": false
+        },
+        {
+          "repo": "Genentech/openfe_skill",
+          "path": "scripts/input_validation.py",
+          "exposed": false
+        },
+        {
+          "repo": "IAlibay/alchemiscale-utilities",
+          "path": "pontibus/mnsol/gen_network.py",
+          "exposed": true
+        },
+        {
+          "repo": "asapdiscovery/asapdiscovery",
+          "path": "asapdiscovery-data/asapdiscovery/data/schema/ligand.py",
+          "exposed": true
+        },
+        {
+          "repo": "MolecularAI/maize-contrib",
+          "path": "maize/steps/mai/md/ofe.py",
+          "exposed": true
+        },
+        {
+          "repo": "eneskelestemur/openfe-api",
+          "path": "src/openfe_api/protocols/charges.py",
+          "exposed": true
+        },
+        {
+          "repo": "ytworks/cuFEP",
+          "path": "src/cufep/rbfe/mapping.py",
+          "exposed": true
+        },
+        {
+          "repo": "choderalab/drugforge",
+          "path": "drugforge-data/drugforge/data/schema/ligand.py",
+          "exposed": true
+        },
+        {
+          "repo": "cjacquemard/AutoAtomNN",
+          "path": "bin/plan.py",
+          "exposed": false
+        },
+        {
+          "repo": "jthorton/htf-tinker",
+          "path": "htf/utils.py",
+          "exposed": false
+        }
+      ]
+    },
+    "468_gufe_protein": {
+      "summary": {
+        "query_id": "468_gufe_protein",
+        "query": "\"ProteinComponent\" gufe language:Python",
+        "utc": "2026-12-31T13:41:48Z",
+        "pages": 2,
+        "api_total_files": 150,
+        "sampled_hits": 100,
+        "incomplete": false,
+        "distinct_repos_sampled": 38,
+        "distinct_repos_checked": 38,
+        "skipped_own_or_upstream": 5,
+        "unread_files": 0,
+        "inspected": 38,
+        "exposed": 22,
+        "pct": 57.89,
+        "wilson_low_pct": 42.19,
+        "wilson_high_pct": 72.15,
+        "tool_pattern": "gufe ProteinComponent",
+        "mechanism": "NC-467/468",
+        "nonmatching": 0,
+        "observed_hits_per_checked_pct": 57.89
+      },
+      "samples": [
+        {
+          "repo": "OpenFreeEnergy/openfe",
+          "path": "src/openfe/__init__.py",
+          "exposed": false
+        },
+        {
+          "repo": "OpenFreeEnergy/feflow",
+          "path": "feflow/utils/misc.py",
+          "exposed": false
+        },
+        {
+          "repo": "OpenFreeEnergy/alchemiscale",
+          "path": "alchemiscale/compute/api.py",
+          "exposed": true
+        },
+        {
+          "repo": "dkoes/md-scripts",
+          "path": "abfe.py",
+          "exposed": true
+        },
+        {
+          "repo": "OpenFreeEnergy/IndustryBenchmarks2024",
+          "path": "industry_benchmarks/utils/fix_networks.py",
+          "exposed": true
+        },
+        {
+          "repo": "ivanicu/Dirac",
+          "path": "backend/motif/openfe_runner.py",
+          "exposed": false
+        },
+        {
+          "repo": "OpenFreeEnergy/openfe-gromacs",
+          "path": "openfe_gromacs/__init__.py",
+          "exposed": false
+        },
+        {
+          "repo": "OpenFreeEnergy/openfe-benchmarks",
+          "path": "openfe_benchmarks/scripts/generate_results_local.py",
+          "exposed": false
+        },
+        {
+          "repo": "OpenFreeEnergy/openfe-failure-cases",
+          "path": "scripts/validate_transformation.py",
+          "exposed": true
+        },
+        {
+          "repo": "OpenFreeEnergy/pontibus",
+          "path": "src/pontibus/utils/system_creation.py",
+          "exposed": true
+        },
+        {
+          "repo": "eliantiudic/atom-openfe",
+          "path": "src/atom_openfe/units.py",
+          "exposed": false
+        },
+        {
+          "repo": "omsf/alchemy-viz",
+          "path": "python/alchemy_viz/components.py",
+          "exposed": false
+        },
+        {
+          "repo": "JenkeScheen/bioemu-nes",
+          "path": "src/bioemu_nes/units.py",
+          "exposed": false
+        },
+        {
+          "repo": "RiesBen/ruler",
+          "path": "src/ruler/scorers.py",
+          "exposed": false
+        },
+        {
+          "repo": "Genentech/openfe_skill",
+          "path": "scripts/input_validation.py",
+          "exposed": true
+        },
+        {
+          "repo": "eneskelestemur/openfe-api",
+          "path": "src/openfe_api/protocols/abfe.py",
+          "exposed": true
+        },
+        {
+          "repo": "omsf/fluvial",
+          "path": "src/fluvial/core/simulation/simulator.py",
+          "exposed": true
+        },
+        {
+          "repo": "jthorton/htf-tinker",
+          "path": "htf/utils.py",
+          "exposed": false
+        },
+        {
+          "repo": "OpenFreeEnergy/openfe_skunkworks",
+          "path": "src/openfe_skunkworks/protocols/openmm_utils/system_creation.py",
+          "exposed": false
+        },
+        {
+          "repo": "MolecularAI/maize-contrib",
+          "path": "maize/steps/mai/md/ofe.py",
+          "exposed": true
+        },
+        {
+          "repo": "choderalab/pale",
+          "path": "playground/protein-mutation/hair2_dimer/setup_dimer_protein_mutation.py",
+          "exposed": true
+        },
+        {
+          "repo": "boltzmannlabs/science-environments",
+          "path": "environments/fep_ti_agents/tasks/fep_paper_002/scripts/run_openfe_bounded.py",
+          "exposed": true
+        },
+        {
+          "repo": "jamesmeadows7/Binding-Free-Energy-Calculations",
+          "path": "Tutorials/MD-Protocol/run.py",
+          "exposed": true
+        },
+        {
+          "repo": "yonglanliu/ChemFlow",
+          "path": "scripts/membrane_prep/diagnose_connectivity.py",
+          "exposed": false
+        },
+        {
+          "repo": "brineylab/toolshed",
+          "path": "tools/openmm-fep/bin/openmm-fep",
+          "exposed": true
+        },
+        {
+          "repo": "Delfictus/SOTA-Dev",
+          "path": "scripts/fep/prism_to_openfe.py",
+          "exposed": true
+        },
+        {
+          "repo": "JuanViguera/minimal_fep",
+          "path": "minimal_fep/setup/setup.py",
+          "exposed": true
+        },
+        {
+          "repo": "OpenFreeEnergy/openfe_protocol_utils",
+          "path": "src/openfe_protocol_utils/system_creation/system_creation.py",
+          "exposed": false
+        },
+        {
+          "repo": "soulong/myScript",
+          "path": "python/molecular_dynamics/run_md_openfe.py",
+          "exposed": true
+        },
+        {
+          "repo": "OpenFreeEnergy/performance_benchmarks",
+          "path": "scripts/get_num_waters.py",
+          "exposed": true
+        },
+        {
+          "repo": "EricBoittier/mmml",
+          "path": "karml/interfaces/openfeInterface/abfe_script.py",
+          "exposed": true
+        },
+        {
+          "repo": "agitter/openadmet-pxr-challenge",
+          "path": "openfe/scripts/10_salvage_plan.py",
+          "exposed": true
+        },
+        {
+          "repo": "choderalab/drugforge",
+          "path": "drugforge-alchemy/drugforge/alchemy/schema/fec.py",
+          "exposed": false
+        },
+        {
+          "repo": "asapdiscovery/asapdiscovery",
+          "path": "asapdiscovery-alchemy/asapdiscovery/alchemy/schema/fec.py",
+          "exposed": false
+        },
+        {
+          "repo": "deepforestsci/deepchem-server",
+          "path": "deepchem_server/core/primitives/fep/rbfe/system_setup.py",
+          "exposed": true
+        },
+        {
+          "repo": "QuaidAlchemy/quaid",
+          "path": "quaid/alchemy/schema/fec.py",
+          "exposed": false
+        },
+        {
+          "repo": "greener-group/garnet",
+          "path": "validation/rbfe/scripts/plan_rbfe_network.py",
+          "exposed": true
+        },
+        {
+          "repo": "yonglanliu/AlchemForge",
+          "path": "src/bfe/openfe/abfe.py",
+          "exposed": true
+        }
+      ]
+    },
+    "473_openmmml_mixed": {
+      "summary": {
+        "query_id": "473_openmmml_mixed",
+        "query": "\"createMixedSystem\" openmmml language:Python",
+        "utc": "2026-12-31T13:43:08Z",
+        "pages": 2,
+        "api_total_files": 114,
+        "sampled_hits": 100,
+        "incomplete": false,
+        "distinct_repos_sampled": 39,
+        "distinct_repos_checked": 39,
+        "skipped_own_or_upstream": 15,
+        "unread_files": 0,
+        "inspected": 39,
+        "exposed": 39,
+        "pct": 100.0,
+        "wilson_low_pct": 91.03,
+        "wilson_high_pct": 100.0,
+        "tool_pattern": "openmm-ml createMixedSystem",
+        "mechanism": "NC-473/474/475",
+        "nonmatching": 0,
+        "observed_hits_per_checked_pct": 100.0
+      },
+      "samples": [
+        {
+          "repo": "cbc-univie/openmm-ml",
+          "path": "openmmml/mlpotential.py",
+          "exposed": true
+        },
+        {
+          "repo": "molssi-ai/xnn",
+          "path": "src/xnn/common/deploy/openmm_force.py",
+          "exposed": true
+        },
+        {
+          "repo": "wiederm/endstate_correction",
+          "path": "scripts/perform_correction.py",
+          "exposed": true
+        },
+        {
+          "repo": "jharrymoore/mace-md",
+          "path": "mace_md/nnp_repex/repex.py",
+          "exposed": true
+        },
+        {
+          "repo": "AIB001/PRISM",
+          "path": "prism/sim/openmmsim.py",
+          "exposed": true
+        },
+        {
+          "repo": "QureGenAI-Biotech/TyxonQ",
+          "path": "src/tyxonq/applications/chem/interfaces/openmm_potential.py",
+          "exposed": true
+        },
+        {
+          "repo": "paulshamrat/ColabMDA",
+          "path": "src/colabmda/mlip/mlip.py",
+          "exposed": true
+        },
+        {
+          "repo": "EricBoittier/openmm-metatomic",
+          "path": "examples/_openmm.py",
+          "exposed": true
+        },
+        {
+          "repo": "crazat/genesis_medicine",
+          "path": "src/genesis_medicine/md/openmm_ml_refine.py",
+          "exposed": true
+        },
+        {
+          "repo": "JMorado/openmm-ase",
+          "path": "examples/ml_mm.py",
+          "exposed": true
+        },
+        {
+          "repo": "LouieSlocombe/openmmqmmm",
+          "path": "openmmqmmm/mlmm.py",
+          "exposed": true
+        },
+        {
+          "repo": "Icho2/acyclovir_ILs",
+          "path": "solvation_md/mace_bench.py",
+          "exposed": true
+        },
+        {
+          "repo": "JMorado/openmm-ml-ani1xnr",
+          "path": "md_simulation.py",
+          "exposed": true
+        },
+        {
+          "repo": "ChenchenWang-AIDD/mlmm-gbsa",
+          "path": "mlmm.py",
+          "exposed": true
+        },
+        {
+          "repo": "wiederm/endstate_corrections_data",
+          "path": "scripts/generate_endstate_samples.py",
+          "exposed": true
+        },
+        {
+          "repo": "michellab/emle-bespoke",
+          "path": "src/emle_bespoke/utils.py",
+          "exposed": true
+        },
+        {
+          "repo": "Quantum-for-Life/NEQ_switching_ani2x",
+          "path": "NEQ_switching_tools.py",
+          "exposed": true
+        },
+        {
+          "repo": "Acellera/atm",
+          "path": "atm/ommsystem.py",
+          "exposed": true
+        },
+        {
+          "repo": "Icho2/docker",
+          "path": "sim.py",
+          "exposed": true
+        },
+        {
+          "repo": "cole-group/coding-retreat2022",
+          "path": "examples/mm_ml_simulations/run_system.py",
+          "exposed": true
+        },
+        {
+          "repo": "rohanaryagondi/ML_FF_Perturbations",
+          "path": "Execution/phases/phase-1/subphase-1.1/output/scripts/mace_hybrid_nvt.py",
+          "exposed": true
+        },
+        {
+          "repo": "MMunibas/Asparagus",
+          "path": "asparagus/interface/model_openmm.py",
+          "exposed": true
+        },
+        {
+          "repo": "choderalab/nnp_testground",
+          "path": "examples/protein_ligand/run_protein_ligand_mixed_simulation.py",
+          "exposed": true
+        },
+        {
+          "repo": "jthorton/qube-ml-md",
+          "path": "scripts/run_md.py",
+          "exposed": true
+        },
+        {
+          "repo": "jharrymoore/mace-openmm",
+          "path": "mace_openmm/compute_neq_dG.py",
+          "exposed": true
+        },
+        {
+          "repo": "LouieSlocombe/openmmnqe",
+          "path": "openmmnqe/openmm.py",
+          "exposed": true
+        },
+        {
+          "repo": "AIB001/MolDarwin",
+          "path": "prism/prism/sim/openmmsim.py",
+          "exposed": true
+        },
+        {
+          "repo": "ioakeimidis/mlps4smd",
+          "path": "toy_model/smd_openmm.py",
+          "exposed": true
+        },
+        {
+          "repo": "NeoBinder/NeoDynamics",
+          "path": "src/neomd/ml/embedding.py",
+          "exposed": true
+        },
+        {
+          "repo": "LouieSlocombe/nqetools",
+          "path": "nqetools/openmm.py",
+          "exposed": true
+        },
+        {
+          "repo": "sarisabban/ncaarotamers",
+          "path": "ncaarotamers.py",
+          "exposed": true
+        },
+        {
+          "repo": "JorgeCarmona323/Chameleon_Predictor_local_workhorse",
+          "path": "scripts/ml/mace_tip3p_feasibility.py",
+          "exposed": true
+        },
+        {
+          "repo": "mitkotak/bio-mlff",
+          "path": "examples/phenol_rdf.py",
+          "exposed": true
+        },
+        {
+          "repo": "dominicp6/mlmd",
+          "path": "EquilibrationProtocol.py",
+          "exposed": true
+        },
+        {
+          "repo": "michellab/fes-ml",
+          "path": "tests/integration/test_openff_ml.py",
+          "exposed": true
+        },
+        {
+          "repo": "mizukami-group/llmlip.rs",
+          "path": "crates/llmlip-py/tests/test_openmm.py",
+          "exposed": true
+        },
+        {
+          "repo": "Exscientia/physicsml",
+          "path": "tests/openmm/test_openmm_nnp_potential.py",
+          "exposed": true
+        },
+        {
+          "repo": "OpenBioSim/sire",
+          "path": "tests/qm/test_qm.py",
+          "exposed": true
+        },
+        {
+          "repo": "Quantum-for-Life/EEForce",
+          "path": "ee_force/tests/run_md.py",
+          "exposed": true
+        }
+      ]
+    },
+    "472_deeptime_tica_score": {
+      "summary": {
+        "query_id": "472_deeptime_tica_score",
+        "query": "\"TICA\" deeptime \"score\" language:Python",
+        "utc": "2026-12-31T13:44:44Z",
+        "pages": 2,
+        "api_total_files": 270,
+        "sampled_hits": 100,
+        "incomplete": false,
+        "distinct_repos_sampled": 50,
+        "distinct_repos_checked": 40,
+        "skipped_own_or_upstream": 7,
+        "unread_files": 0,
+        "inspected": 12,
+        "exposed": 12,
+        "pct": 100.0,
+        "wilson_low_pct": 75.75,
+        "wilson_high_pct": 100.0,
+        "tool_pattern": "deeptime TICA VAMP-2 score",
+        "mechanism": "NC-472",
+        "nonmatching": 28,
+        "observed_hits_per_checked_pct": 30.0
+      },
+      "samples": [
+        {
+          "repo": "meyresearch/kinase_analysis",
+          "path": "src/MSMEstimation.py",
+          "exposed": true
+        },
+        {
+          "repo": "ml-jku/LaM-SLidE",
+          "path": "src/utils/tica_utils.py",
+          "exposed": true
+        },
+        {
+          "repo": "pnnl/PTMPSI",
+          "path": "ptmpsi-awsem/required_packages/PyEMMA/pyemma/coordinates/transform/vamp.py",
+          "exposed": true
+        },
+        {
+          "repo": "yaledeus/UniSim",
+          "path": "utils/tica_utils.py",
+          "exposed": true
+        },
+        {
+          "repo": "h2o64/samplingdb",
+          "path": "samplingdb/targets/molecular.py",
+          "exposed": true
+        },
+        {
+          "repo": "yaledeus/FBM",
+          "path": "utils/tica_utils.py",
+          "exposed": true
+        },
+        {
+          "repo": "yaledeus/PVB",
+          "path": "utils/tica_utils.py",
+          "exposed": true
+        },
+        {
+          "repo": "goelanmol124/BTP_2_compass",
+          "path": "src/tica_train.py",
+          "exposed": true
+        },
+        {
+          "repo": "SHw-1313/fuse_anew_pvb",
+          "path": "utils/tica_utils.py",
+          "exposed": true
+        },
+        {
+          "repo": "Cheung-group/Cofilin_Oligomer_AWSEM",
+          "path": "required_packages/PyEMMA/pyemma/coordinates/transform/vamp.py",
+          "exposed": true
+        },
+        {
+          "repo": "olsson-group/tito",
+          "path": "tito/utils/analysis.py",
+          "exposed": true
+        },
+        {
+          "repo": "AGardinon/MSM-MLanalysis",
+          "path": "msmanalysis.py",
+          "exposed": true
+        }
+      ]
+    },
+    "486_orb_calculator": {
+      "summary": {
+        "query_id": "486_orb_calculator",
+        "query": "\"ORBCalculator\" orb_models language:Python",
+        "utc": "2026-12-31T13:46:14Z",
+        "pages": 2,
+        "api_total_files": 519,
+        "sampled_hits": 100,
+        "incomplete": false,
+        "distinct_repos_sampled": 65,
+        "distinct_repos_checked": 40,
+        "skipped_own_or_upstream": 3,
+        "unread_files": 0,
+        "inspected": 40,
+        "exposed": 40,
+        "pct": 100.0,
+        "wilson_low_pct": 91.24,
+        "wilson_high_pct": 100.0,
+        "tool_pattern": "Orb-models ORBCalculator",
+        "mechanism": "NC-484/485/486",
+        "nonmatching": 0,
+        "observed_hits_per_checked_pct": 100.0
+      },
+      "samples": [
+        {
+          "repo": "AegisIK/smooth-dynamic-cutoff",
+          "path": "orb_models/forcefield/calculator.py",
+          "exposed": true
+        },
+        {
+          "repo": "luispintoc/Unlocking-Chemical-Insights",
+          "path": "external_repos/orb_models_modified/orb_models/forcefield/calculator.py",
+          "exposed": true
+        },
+        {
+          "repo": "LeMaterial/lemat-genbench",
+          "path": "src/lemat_genbench/models/orb/calculator.py",
+          "exposed": true
+        },
+        {
+          "repo": "JulesOpp/Crystal-Builder",
+          "path": "xtal/ff/orb/calculator.py",
+          "exposed": true
+        },
+        {
+          "repo": "t-0hmura/pdb2reaction",
+          "path": "pdb2reaction/backends/orb.py",
+          "exposed": true
+        },
+        {
+          "repo": "dogusariturk/MaterialsFramework",
+          "path": "src/materialsframework/calculators/orb.py",
+          "exposed": true
+        },
+        {
+          "repo": "Lingyu-Kong/ORB-MT",
+          "path": "orb_models/forcefield/calculator.py",
+          "exposed": true
+        },
+        {
+          "repo": "Ixw123/orbfork",
+          "path": "orb_models/forcefield/calculator.py",
+          "exposed": true
+        },
+        {
+          "repo": "BurgerAndreas/hip-orb",
+          "path": "orb_models/forcefield/inference/calculator.py",
+          "exposed": true
+        },
+        {
+          "repo": "shuyayamazaki/lemat-genbench",
+          "path": "src/lemat_genbench/models/orb/calculator.py",
+          "exposed": true
+        },
+        {
+          "repo": "TRACER-LULab/jfchemistry",
+          "path": "jfchemistry/calculators/ase/orb_calculator.py",
+          "exposed": true
+        },
+        {
+          "repo": "atfrank/MLFF-Distiller",
+          "path": "src/mlff_distiller/models/teacher_wrappers.py",
+          "exposed": true
+        },
+        {
+          "repo": "facebookresearch/fairchem",
+          "path": "packages/fairchem-core/scripts/benchmarks/omol/speed.py",
+          "exposed": true
+        },
+        {
+          "repo": "MaterSim/PyXtal",
+          "path": "pyxtal/interface/ase_opt.py",
+          "exposed": true
+        },
+        {
+          "repo": "deepmodeling/CrystalFormer",
+          "path": "scripts/mlff_relax.py",
+          "exposed": true
+        },
+        {
+          "repo": "xtalopt/XtalOpt",
+          "path": "scripts/vasp_uip.py",
+          "exposed": true
+        },
+        {
+          "repo": "abinit/abipy",
+          "path": "abipy/ml/aseml.py",
+          "exposed": true
+        },
+        {
+          "repo": "Fung-Lab/MatterTune",
+          "path": "src/mattertune/pretrained.py",
+          "exposed": true
+        },
+        {
+          "repo": "materialyzeai/matcalc",
+          "path": "src/matcalc/utils.py",
+          "exposed": true
+        },
+        {
+          "repo": "LopezGroup-ICIQ/care",
+          "path": "src/care/evaluators/orb/interface.py",
+          "exposed": true
+        },
+        {
+          "repo": "patonlab/Kinisot",
+          "path": "kinisot/backends/ase.py",
+          "exposed": true
+        },
+        {
+          "repo": "stfc/janus-core",
+          "path": "janus_core/helpers/mlip_calculators.py",
+          "exposed": true
+        },
+        {
+          "repo": "janosh/matbench-discovery",
+          "path": "matbench_discovery/calculators.py",
+          "exposed": true
+        },
+        {
+          "repo": "MPA2suite/autoWTE",
+          "path": "autoWTE/MLPs.py",
+          "exposed": true
+        },
+        {
+          "repo": "WMD-group/ElementEmbeddings",
+          "path": "scripts/extract_sevennet_orb.py",
+          "exposed": true
+        },
+        {
+          "repo": "Yangxinsix/curator",
+          "path": "curator/model/adapter/orb.py",
+          "exposed": true
+        },
+        {
+          "repo": "facebookresearch/LSD",
+          "path": "demo.py",
+          "exposed": true
+        },
+        {
+          "repo": "khegazy/popcornn",
+          "path": "popcornn/potential/orb.py",
+          "exposed": true
+        },
+        {
+          "repo": "AI4ChemS/mofsim-bench",
+          "path": "mof_benchmark/setup/calculator.py",
+          "exposed": true
+        },
+        {
+          "repo": "peastman/mlipbenchmarks",
+          "path": "models.py",
+          "exposed": true
+        },
+        {
+          "repo": "mlipstudio/MLIP-Studio",
+          "path": "mlipstudio/models.py",
+          "exposed": true
+        },
+        {
+          "repo": "nanotheorygroup/kaldo-examples",
+          "path": "machine_learning_potentials/gallium_arsenide_orb-v3_ORBCalculator/kaldo_runs/thermal_conductivity.py",
+          "exposed": true
+        },
+        {
+          "repo": "advancesoftcorp/lammps",
+          "path": "src/ML-GNNP/gnnp_driver.py",
+          "exposed": true
+        },
+        {
+          "repo": "usnistgov/chipsff",
+          "path": "chipsff/calcs.py",
+          "exposed": true
+        },
+        {
+          "repo": "basf/mlipx-hub",
+          "path": "neb/ex01/models.py",
+          "exposed": true
+        },
+        {
+          "repo": "SymmetryAdvantage/WyckoffTransformer",
+          "path": "scripts/cu_ge_te_switching/common.py",
+          "exposed": true
+        },
+        {
+          "repo": "lrcfmd/FUSE-stable",
+          "path": "fuse_v3/fuse300/fuse300/run_orb.py",
+          "exposed": true
+        },
+        {
+          "repo": "HouGroup/InterOptimus",
+          "path": "InterOptimus/mlip.py",
+          "exposed": true
+        },
+        {
+          "repo": "nec-research/DIMOS",
+          "path": "benchmark/water/dimos_water_ml.py",
+          "exposed": true
+        },
+        {
+          "repo": "bracerino/uMLIP-Interactive",
+          "path": "helpers/calculator_setup_code.py",
+          "exposed": true
+        }
+      ]
+    },
+    "470_deeptime_reactive_flux": {
+      "summary": {
+        "query_id": "470_deeptime_reactive_flux",
+        "query": "\"reactive_flux\" deeptime language:Python",
+        "utc": "2026-12-31T13:49:35Z",
+        "pages": 1,
+        "api_total_files": 43,
+        "sampled_hits": 43,
+        "incomplete": false,
+        "distinct_repos_sampled": 11,
+        "distinct_repos_checked": 11,
+        "skipped_own_or_upstream": 11,
+        "unread_files": 0,
+        "inspected": 11,
+        "exposed": 11,
+        "pct": 100.0,
+        "wilson_low_pct": 74.12,
+        "wilson_high_pct": 100.0,
+        "tool_pattern": "deeptime reactive_flux (TPT)",
+        "mechanism": "NC-470",
+        "nonmatching": 0,
+        "observed_hits_per_checked_pct": 100.0
+      },
+      "samples": [
+        {
+          "repo": "bkellerlab/deeptime",
+          "path": "deeptime/markov/_reactive_flux.py",
+          "exposed": true
+        },
+        {
+          "repo": "Komputerowe-Projektowanie-Lekow/pmarlo",
+          "path": "src/pmarlo/markov_state_model/_tpt.py",
+          "exposed": true
+        },
+        {
+          "repo": "MaybeBio/PDB-MD-Suite",
+          "path": "pdb_md/msm/backends/deeptime_backend.py",
+          "exposed": true
+        },
+        {
+          "repo": "deeptime-ml/deeptime-ml.github.io",
+          "path": "trunk/_downloads/7cb2ec69a93bd9d31a47d81e821e6fd9/deeptime-plots-plot_flux-1.py",
+          "exposed": true
+        },
+        {
+          "repo": "Acellera/htmd",
+          "path": "htmd/kinetics.py",
+          "exposed": true
+        },
+        {
+          "repo": "Fraternalilab/sciCSR",
+          "path": "inst/python/TPT_functions.py",
+          "exposed": true
+        },
+        {
+          "repo": "pnnl/PTMPSI",
+          "path": "ptmpsi-awsem/required_packages/PyEMMA/pyemma/msm/api.py",
+          "exposed": true
+        },
+        {
+          "repo": "DXiming/getsei",
+          "path": "getsei/core/koopman.py",
+          "exposed": true
+        },
+        {
+          "repo": "DXiming/entropy-driven-SSE",
+          "path": "eSSE/SSEMarkov.py",
+          "exposed": true
+        },
+        {
+          "repo": "Cheung-group/Cofilin_Oligomer_AWSEM",
+          "path": "required_packages/PyEMMA/pyemma/msm/api.py",
+          "exposed": true
+        },
+        {
+          "repo": "PNNL-Predictive-Phenomics/PTMPSI",
+          "path": "ptmpsi-awsem/required_packages/PyEMMA/pyemma/msm/api.py",
+          "exposed": true
+        }
+      ]
+    },
+    "469_deeptime_hitting_prob": {
+      "summary": {
+        "query_id": "469_deeptime_hitting_prob",
+        "query": "\"hitting_probability\" deeptime language:Python",
+        "utc": "2026-12-31T13:50:08Z",
+        "pages": 1,
+        "api_total_files": 8,
+        "sampled_hits": 8,
+        "incomplete": false,
+        "distinct_repos_sampled": 1,
+        "distinct_repos_checked": 1,
+        "skipped_own_or_upstream": 4,
+        "unread_files": 0,
+        "inspected": 1,
+        "exposed": 1,
+        "pct": 100.0,
+        "wilson_low_pct": 20.65,
+        "wilson_high_pct": 100.0,
+        "tool_pattern": "deeptime hitting_probability",
+        "mechanism": "NC-469",
+        "nonmatching": 0,
+        "observed_hits_per_checked_pct": 100.0
+      },
+      "samples": [
+        {
+          "repo": "bkellerlab/deeptime",
+          "path": "deeptime/markov/tools/analysis/_api.py",
+          "exposed": true
+        }
+      ]
+    },
+    "487_skfp_scaffold_split": {
+      "summary": {
+        "query_id": "487_skfp_scaffold_split",
+        "query": "\"scaffold_train_test_split\" skfp language:Python",
+        "utc": "2026-12-31T13:50:23Z",
+        "pages": 1,
+        "api_total_files": 13,
+        "sampled_hits": 13,
+        "incomplete": false,
+        "distinct_repos_sampled": 6,
+        "distinct_repos_checked": 6,
+        "skipped_own_or_upstream": 0,
+        "unread_files": 0,
+        "inspected": 6,
+        "exposed": 6,
+        "pct": 100.0,
+        "wilson_low_pct": 60.97,
+        "wilson_high_pct": 100.0,
+        "tool_pattern": "scikit-fingerprints scaffold_train_test_split",
+        "mechanism": "NC-487",
+        "nonmatching": 0,
+        "observed_hits_per_checked_pct": 100.0
+      },
+      "samples": [
+        {
+          "repo": "MLCIL/scikit-fingerprints",
+          "path": "skfp/model_selection/splitters/scaffold_split.py",
+          "exposed": true
+        },
+        {
+          "repo": "MauricioCafiero/CheMLAgent",
+          "path": "src/chemlagent/fingerprints.py",
+          "exposed": true
+        },
+        {
+          "repo": "MauricioCafiero/CafChem",
+          "path": "CafChemSKFP.py",
+          "exposed": true
+        },
+        {
+          "repo": "MLCIL/benchmarking_molecular_models",
+          "path": "chemeleon_posthoc/scaffold_split.py",
+          "exposed": true
+        },
+        {
+          "repo": "Przemyslaw11/PeptiGraph",
+          "path": "src/peptigraph/helpers.py",
+          "exposed": true
+        },
+        {
+          "repo": "DNSEnsemble2k26/ensemble26",
+          "path": "task1/pipeline/train.py",
+          "exposed": true
+        }
+      ]
+    },
+    "488_skfp_maxmin_split": {
+      "summary": {
+        "query_id": "488_skfp_maxmin_split",
+        "query": "\"maxmin_train_test_split\" skfp language:Python",
+        "utc": "2026-12-31T13:50:41Z",
+        "pages": 1,
+        "api_total_files": 2,
+        "sampled_hits": 2,
+        "incomplete": false,
+        "distinct_repos_sampled": 1,
+        "distinct_repos_checked": 1,
+        "skipped_own_or_upstream": 0,
+        "unread_files": 0,
+        "inspected": 1,
+        "exposed": 1,
+        "pct": 100.0,
+        "wilson_low_pct": 20.65,
+        "wilson_high_pct": 100.0,
+        "tool_pattern": "scikit-fingerprints maxmin_train_test_split",
+        "mechanism": "NC-488",
+        "nonmatching": 0,
+        "observed_hits_per_checked_pct": 100.0
+      },
+      "samples": [
+        {
+          "repo": "MLCIL/scikit-fingerprints",
+          "path": "skfp/model_selection/splitters/maxmin_split.py",
+          "exposed": true
+        }
+      ]
+    },
+    "498_plinder_import": {
+      "summary": {
+        "query_id": "498_plinder_import",
+        "query": "\"from plinder\" language:Python",
+        "utc": "2026-12-31T13:50:54Z",
+        "pages": 2,
+        "api_total_files": 192,
+        "sampled_hits": 100,
+        "incomplete": false,
+        "distinct_repos_sampled": 17,
+        "distinct_repos_checked": 17,
+        "skipped_own_or_upstream": 76,
+        "unread_files": 0,
+        "inspected": 14,
+        "exposed": 14,
+        "pct": 100.0,
+        "wilson_low_pct": 78.47,
+        "wilson_high_pct": 100.0,
+        "tool_pattern": "PLINDER Python API",
+        "mechanism": "NC-498/499",
+        "nonmatching": 3,
+        "observed_hits_per_checked_pct": 82.35
+      },
+      "samples": [
+        {
+          "repo": "plinder-org/runs-n-poses",
+          "path": "similarity_scoring.py",
+          "exposed": true
+        },
+        {
+          "repo": "jule-c/flowr_root",
+          "path": "flowr/util/apo.py",
+          "exposed": true
+        },
+        {
+          "repo": "BioinfoMachineLearning/PoseBench",
+          "path": "posebench/analysis/similarity_scoring.py",
+          "exposed": true
+        },
+        {
+          "repo": "jule-c/flowr",
+          "path": "flowr/util/apo.py",
+          "exposed": true
+        },
+        {
+          "repo": "BioinfoMachineLearning/FlowDock",
+          "path": "flowdock/data/components/plinder_dataset.py",
+          "exposed": true
+        },
+        {
+          "repo": "tsa87/cgflow",
+          "path": "data/scripts/A1_1_extract_pocket_plinder.py",
+          "exposed": true
+        },
+        {
+          "repo": "gnina/OMTRA",
+          "path": "omtra/models/omtra.py",
+          "exposed": true
+        },
+        {
+          "repo": "receptor-ai/dock-eval",
+          "path": "eval/src/__init__.py",
+          "exposed": true
+        },
+        {
+          "repo": "Thecnopapa/bioiain",
+          "path": "src/bioiain/tools/PLINDER.py",
+          "exposed": true
+        },
+        {
+          "repo": "OpenBind-Consortium/EV-A71_2A_benchmark",
+          "path": "similarity_metrics/scripts/Py_calc_sucos.py",
+          "exposed": true
+        },
+        {
+          "repo": "var-gopal/ResDrug-Project",
+          "path": "find_plinder_cache.py",
+          "exposed": true
+        },
+        {
+          "repo": "molecularmodelinglab/lfm",
+          "path": "common/db.py",
+          "exposed": true
+        },
+        {
+          "repo": "rachitk/caster-dta",
+          "path": "dataset/get_plinder.py",
+          "exposed": true
+        },
+        {
+          "repo": "orgw/cgflow",
+          "path": "experiments/data/scripts/A1_1_extract_pocket_plinder.py",
+          "exposed": true
+        }
+      ]
+    },
+    "496_mattersim_calc": {
+      "summary": {
+        "query_id": "496_mattersim_calc",
+        "query": "\"MatterSimCalculator\" language:Python",
+        "utc": "2026-12-31T13:51:40Z",
+        "pages": 2,
+        "api_total_files": 453,
+        "sampled_hits": 100,
+        "incomplete": false,
+        "distinct_repos_sampled": 56,
+        "distinct_repos_checked": 40,
+        "skipped_own_or_upstream": 4,
+        "unread_files": 0,
+        "inspected": 40,
+        "exposed": 40,
+        "pct": 100.0,
+        "wilson_low_pct": 91.24,
+        "wilson_high_pct": 100.0,
+        "tool_pattern": "MatterSim MatterSimCalculator",
+        "mechanism": "NC-496/497/ISS-61",
+        "nonmatching": 0,
+        "observed_hits_per_checked_pct": 100.0
+      },
+      "samples": [
+        {
+          "repo": "JulesOpp/Crystal-Builder",
+          "path": "xtal/ff/mattersim/calculator.py",
+          "exposed": true
+        },
+        {
+          "repo": "PaddlePaddle/PaddleScience",
+          "path": "jointContribution/mattersim/src/mattersim/forcefield/potential.py",
+          "exposed": true
+        },
+        {
+          "repo": "dogusariturk/MaterialsFramework",
+          "path": "src/materialsframework/calculators/mattersim.py",
+          "exposed": true
+        },
+        {
+          "repo": "onescience-ai/OneScience",
+          "path": "src/onescience/utils/mattersim/calculator.py",
+          "exposed": true
+        },
+        {
+          "repo": "abhijeetgangan/aoti_mlip",
+          "path": "aoti_mlip/calculators/mattersim.py",
+          "exposed": true
+        },
+        {
+          "repo": "snehalnair/disorder-screening-agent",
+          "path": "stages/stage5/calculators.py",
+          "exposed": true
+        },
+        {
+          "repo": "Lingyu-Kong/IDEAL-Refined",
+          "path": "src/ideal/models/potential.py",
+          "exposed": true
+        },
+        {
+          "repo": "Lingyu-Kong/MatterSim-MT",
+          "path": "src/mattersim/forcefield/potential.py",
+          "exposed": true
+        },
+        {
+          "repo": "pseudo20/msim_org",
+          "path": "src/mattersim/forcefield/potential.py",
+          "exposed": true
+        },
+        {
+          "repo": "nanotheorygroup/kaldo",
+          "path": "kaldo/quasiharmonic.py",
+          "exposed": true
+        },
+        {
+          "repo": "abinit/abipy",
+          "path": "abipy/ml/aseml.py",
+          "exposed": true
+        },
+        {
+          "repo": "yyt-2378/AutoMat",
+          "path": "src/pipline_framework.py",
+          "exposed": true
+        },
+        {
+          "repo": "apexin-ai/ASI-Bench",
+          "path": "scripts/mcp/e2e/e2e_smoke/materials.py",
+          "exposed": true
+        },
+        {
+          "repo": "materialyzeai/matcalc",
+          "path": "src/matcalc/utils.py",
+          "exposed": true
+        },
+        {
+          "repo": "hsulab/GDPy",
+          "path": "src/gdpx/providers/mattersim/manager.py",
+          "exposed": true
+        },
+        {
+          "repo": "ruoyuwang1995nya/pfd-kit",
+          "path": "pfd/exploration/md/ase_calc.py",
+          "exposed": true
+        },
+        {
+          "repo": "janosh/matbench-discovery",
+          "path": "matbench_discovery/calculators.py",
+          "exposed": true
+        },
+        {
+          "repo": "xtalopt/XtalOpt",
+          "path": "scripts/vasp_uip.py",
+          "exposed": true
+        },
+        {
+          "repo": "materialsproject/atomate2",
+          "path": "src/atomate2/forcefields/utils.py",
+          "exposed": true
+        },
+        {
+          "repo": "Yangxinsix/curator",
+          "path": "curator/model/adapter/mattersim.py",
+          "exposed": true
+        },
+        {
+          "repo": "Bit-Part-Young/scripts",
+          "path": "NEP/relax_ase.py",
+          "exposed": true
+        },
+        {
+          "repo": "Fung-Lab/MatterTune",
+          "path": "src/mattertune/pretrained.py",
+          "exposed": true
+        },
+        {
+          "repo": "atomly-materials-research-lab/FastTrack",
+          "path": "FastTrack/config.py",
+          "exposed": true
+        },
+        {
+          "repo": "nanotheorygroup/kaldo-examples",
+          "path": "machine_learning_potentials/silicon_carbide_MatterSim-v1-1M_mattersimcalculator/kaldo_runs/thermal_conductivity.py",
+          "exposed": true
+        },
+        {
+          "repo": "vipandyc/CrysVCD",
+          "path": "scripts/mlip_screen_ehull.py",
+          "exposed": true
+        },
+        {
+          "repo": "hitliaomq/ELASTIC3rd",
+          "path": "elastic3rd/energy/mattersim.py",
+          "exposed": true
+        },
+        {
+          "repo": "usnistgov/chipsff",
+          "path": "chipsff/calcs.py",
+          "exposed": true
+        },
+        {
+          "repo": "deepmodeling/LAMBench",
+          "path": "lambench/models/ase_models.py",
+          "exposed": true
+        },
+        {
+          "repo": "mat3ra/api-examples",
+          "path": "other/experiments/mtrsm/vacancy_energies.py",
+          "exposed": true
+        },
+        {
+          "repo": "mitkotak/matbench-speed",
+          "path": "scripts/benchmark_ase_mattersim.py",
+          "exposed": true
+        },
+        {
+          "repo": "ddmms/ml-peg",
+          "path": "ml_peg/models/models.py",
+          "exposed": true
+        },
+        {
+          "repo": "stfc/janus-core",
+          "path": "janus_core/helpers/mlip_calculators.py",
+          "exposed": true
+        },
+        {
+          "repo": "advancesoftcorp/lammps",
+          "path": "src/ML-GNNP/gnnp_driver.py",
+          "exposed": true
+        },
+        {
+          "repo": "janosh/matterviz",
+          "path": "extensions/python/examples/crystal_defects/defects.py",
+          "exposed": true
+        },
+        {
+          "repo": "AI4ChemS/mofsim-bench",
+          "path": "mof_benchmark/setup/calculator.py",
+          "exposed": true
+        },
+        {
+          "repo": "Garden-AI/rootstock",
+          "path": "sample_model_configurations/amd_configs/mattersim.py",
+          "exposed": true
+        },
+        {
+          "repo": "SUDA-KAI/Phonon-Thermal-and-Mechanical-Properties-via-MLPs",
+          "path": "MatterSim/mattersim_model.py",
+          "exposed": true
+        },
+        {
+          "repo": "Pdeedee/BRIDGE",
+          "path": "molecules/packmol.py",
+          "exposed": true
+        },
+        {
+          "repo": "basf/mlipx-hub",
+          "path": "neb/ex01/models.py",
+          "exposed": true
+        },
+        {
+          "repo": "AI4QC/PRIS",
+          "path": "dft/mattersim_reference.py",
+          "exposed": true
+        }
+      ]
+    },
+    "477_nequip_calc": {
+      "summary": {
+        "query_id": "477_nequip_calc",
+        "query": "\"NequIPCalculator\" language:Python",
+        "utc": "2026-12-31T13:53:06Z",
+        "pages": 2,
+        "api_total_files": 501,
+        "sampled_hits": 100,
+        "incomplete": false,
+        "distinct_repos_sampled": 60,
+        "distinct_repos_checked": 40,
+        "skipped_own_or_upstream": 1,
+        "unread_files": 0,
+        "inspected": 39,
+        "exposed": 39,
+        "pct": 100.0,
+        "wilson_low_pct": 91.03,
+        "wilson_high_pct": 100.0,
+        "tool_pattern": "NequIP NequIPCalculator",
+        "mechanism": "NC-477/478",
+        "nonmatching": 1,
+        "observed_hits_per_checked_pct": 97.5
+      },
+      "samples": [
+        {
+          "repo": "QuantumLab-ZY/HamGNN",
+          "path": "hamgnn/toolbox/nequip/ase/nequip_calculator.py",
+          "exposed": true
+        },
+        {
+          "repo": "dogusariturk/MaterialsFramework",
+          "path": "src/materialsframework/calculators/nequip.py",
+          "exposed": true
+        },
+        {
+          "repo": "ibayashi-hikaru/allegro-legato",
+          "path": "nequip/nequip/ase/nequip_calculator.py",
+          "exposed": true
+        },
+        {
+          "repo": "onescience-ai/OneScience",
+          "path": "src/onescience/utils/nequip/integrations/ase.py",
+          "exposed": true
+        },
+        {
+          "repo": "AegisIK/smooth-dynamic-cutoff",
+          "path": "nequip/nequip/ase/nequip_calculator.py",
+          "exposed": true
+        },
+        {
+          "repo": "Yang-Laboratory/NepoIP",
+          "path": "nepoip/nequip/ase/nequip_calculator.py",
+          "exposed": true
+        },
+        {
+          "repo": "isamabdullah88/NequIP",
+          "path": "MD/nequipcalc.py",
+          "exposed": true
+        },
+        {
+          "repo": "nlesc-nano/Orchestr.AI",
+          "path": "src/orchestr_ai/postprocessing/calculators/nequip_calculator.py",
+          "exposed": true
+        },
+        {
+          "repo": "rubenlee11/EdenGNN",
+          "path": "src/edengnn/model/nequip/ase/nequip_calculator.py",
+          "exposed": true
+        },
+        {
+          "repo": "M3RG-IITD/MDBENCHGNN",
+          "path": "mdbenchgnn/models/nequip/nequip/ase/nequip_calculator.py",
+          "exposed": true
+        },
+        {
+          "repo": "koheishimamura/nequip_allegro_tc",
+          "path": "nequip/build/lib/nequip/ase/nequip_calculator.py",
+          "exposed": true
+        },
+        {
+          "repo": "Meganwu/HorseNet_NNP_0217",
+          "path": "ase_utils/nequip_calculator.py",
+          "exposed": true
+        },
+        {
+          "repo": "cbenmahm/nequip-nmr-parameters",
+          "path": "nequip/ase/nequip_calculator.py",
+          "exposed": true
+        },
+        {
+          "repo": "Lingyu-Kong/NequIP-MT",
+          "path": "nequip/ase/nequip_calculator.py",
+          "exposed": true
+        },
+        {
+          "repo": "gcnwm/AL4EIPs",
+          "path": "src/fyp_al/nequip_calc.py",
+          "exposed": true
+        },
+        {
+          "repo": "xyc2718/HamGNN-Flow",
+          "path": "core/HamGNN/models/Toolbox/nequip/ase/nequip_calculator.py",
+          "exposed": true
+        },
+        {
+          "repo": "vpasumarthi/atomix",
+          "path": "atomix/calculators/mlip.py",
+          "exposed": true
+        },
+        {
+          "repo": "YKTian-x2b/AI4Materials_EvaluationTool",
+          "path": "Framework/E3NN/NequIP/NequIP_torch/nequip/ase/nequip_calculator.py",
+          "exposed": true
+        },
+        {
+          "repo": "Antoine-Loew/bader_charge",
+          "path": "nequip-0.6.2/nequip/ase/nequip_calculator.py",
+          "exposed": true
+        },
+        {
+          "repo": "L17-Projects/DIS-PB",
+          "path": "allegro/allegro_mask/nequip/nequip/ase/nequip_calculator.py",
+          "exposed": true
+        },
+        {
+          "repo": "mir-group/allegro-pol",
+          "path": "allegro_pol/integrations/ase.py",
+          "exposed": true
+        },
+        {
+          "repo": "abinit/abipy",
+          "path": "abipy/ml/aseml.py",
+          "exposed": true
+        },
+        {
+          "repo": "materialyzeai/matcalc",
+          "path": "src/matcalc/utils.py",
+          "exposed": true
+        },
+        {
+          "repo": "materialsproject/atomate2",
+          "path": "src/atomate2/forcefields/utils.py",
+          "exposed": true
+        },
+        {
+          "repo": "hsulab/GDPy",
+          "path": "src/gdpx/providers/nequip/manager.py",
+          "exposed": true
+        },
+        {
+          "repo": "chao1224/Geom3D",
+          "path": "Geom3D/models/NequIP/scripts/run_md.py",
+          "exposed": true
+        },
+        {
+          "repo": "otayfuroglu/DeepPotential",
+          "path": "free_solv_models/runNequipCalculator.py",
+          "exposed": true
+        },
+        {
+          "repo": "janosh/matbench-discovery",
+          "path": "matbench_discovery/calculators.py",
+          "exposed": true
+        },
+        {
+          "repo": "autoatml/autoplex",
+          "path": "src/autoplex/data/rss/utils.py",
+          "exposed": true
+        },
+        {
+          "repo": "SymmetryAdvantage/WyckoffTransformer",
+          "path": "scripts/mlip_bias_factories.py",
+          "exposed": true
+        },
+        {
+          "repo": "ddmms/ml-peg",
+          "path": "ml_peg/models/models.py",
+          "exposed": true
+        },
+        {
+          "repo": "Fung-Lab/MatterTune",
+          "path": "src/mattertune/pretrained.py",
+          "exposed": true
+        },
+        {
+          "repo": "hitliaomq/ELASTIC3rd",
+          "path": "elastic3rd/energy/nequip.py",
+          "exposed": true
+        },
+        {
+          "repo": "xiaohang007/SLICES",
+          "path": "src/slices/relax_backends.py",
+          "exposed": true
+        },
+        {
+          "repo": "deepmodeling/DeePTB",
+          "path": "dptb/data/AtomicData.py",
+          "exposed": true
+        },
+        {
+          "repo": "hnlab/PANIP",
+          "path": "scripts/predict_energy.py",
+          "exposed": true
+        },
+        {
+          "repo": "mitkotak/matbench-speed",
+          "path": "scripts/benchmark_ase_nequip.py",
+          "exposed": true
+        },
+        {
+          "repo": "SUDA-KAI/Phonon-Thermal-and-Mechanical-Properties-via-MLPs",
+          "path": "NequIP/nequip_model.py",
+          "exposed": true
+        },
+        {
+          "repo": "stfc/janus-core",
+          "path": "janus_core/helpers/mlip_calculators.py",
+          "exposed": true
+        }
+      ]
+    },
+    "476_e3nn_matrix_to_angles": {
+      "summary": {
+        "query_id": "476_e3nn_matrix_to_angles",
+        "query": "\"matrix_to_angles\" e3nn language:Python",
+        "utc": "2026-12-31T13:54:41Z",
+        "pages": 2,
+        "api_total_files": 399,
+        "sampled_hits": 100,
+        "incomplete": false,
+        "distinct_repos_sampled": 78,
+        "distinct_repos_checked": 40,
+        "skipped_own_or_upstream": 1,
+        "unread_files": 0,
+        "inspected": 40,
+        "exposed": 40,
+        "pct": 100.0,
+        "wilson_low_pct": 91.24,
+        "wilson_high_pct": 100.0,
+        "tool_pattern": "e3nn matrix_to_angles",
+        "mechanism": "NC-476",
+        "nonmatching": 0,
+        "observed_hits_per_checked_pct": 100.0
+      },
+      "samples": [
+        {
+          "repo": "mindspore-ai/mindscience",
+          "path": "mindscience/e3nn/o3/rotation.py",
+          "exposed": true
+        },
+        {
+          "repo": "PaddlePaddle/PaddleMaterials",
+          "path": "ppmat/models/common/e3nn/o3/_rotation.py",
+          "exposed": true
+        },
+        {
+          "repo": "Open3DVLab/HiSplat",
+          "path": "src/misc/sh_rotation.py",
+          "exposed": true
+        },
+        {
+          "repo": "ziweny11/PhotoRegCodes",
+          "path": "myo3.py",
+          "exposed": true
+        },
+        {
+          "repo": "lamalab-org/e3nn_mlx",
+          "path": "e3nn_mlx/ops_rotations.py",
+          "exposed": true
+        },
+        {
+          "repo": "MinJunKang/GeoNVS",
+          "path": "baselines/lrm/hisplat/src/misc/sh_rotation.py",
+          "exposed": true
+        },
+        {
+          "repo": "hpcSSG/FastEq",
+          "path": "fasteq/e3nn/triton/o3/_rotation.py",
+          "exposed": true
+        },
+        {
+          "repo": "lsj2408/Gaunt-Tensor-Product",
+          "path": "force-field-modeling-3bpa/MACE/LieCG/Lie_groups/Rotations.py",
+          "exposed": true
+        },
+        {
+          "repo": "xke123502/PaddleMaterial",
+          "path": "experimental/ppmat/models/common/e3nn/o3/_rotation.py",
+          "exposed": true
+        },
+        {
+          "repo": "gotyao/DrivingForward_jittor",
+          "path": "try.py",
+          "exposed": true
+        },
+        {
+          "repo": "de2s/UniDepth-Mod",
+          "path": "unidepth/utils/geometric.py",
+          "exposed": true
+        },
+        {
+          "repo": "curtischong/e3simple",
+          "path": "utils/rot_utils.py",
+          "exposed": true
+        },
+        {
+          "repo": "Gorilla-Lab-SCUT/MAST",
+          "path": "MAST/lib3d/rotation_batched.py",
+          "exposed": true
+        },
+        {
+          "repo": "e3nn/e3nn-jax",
+          "path": "e3nn_jax/__init__.py",
+          "exposed": true
+        },
+        {
+          "repo": "atomicarchitects/PriceofFreedom",
+          "path": "experiments/Gaunt_3bpa/force-field-modeling-3bpa/MACE/LieCG/Lie_groups/Rotations.py",
+          "exposed": true
+        },
+        {
+          "repo": "umang-garg21/SG-SRAN",
+          "path": "archive/models/e3nn_invariant_autoencoder.py",
+          "exposed": true
+        },
+        {
+          "repo": "mangoumbrella/pyref.dev",
+          "path": "src/pyrefdev/mapping/e3nn-jax.py",
+          "exposed": true
+        },
+        {
+          "repo": "cvg/YoNoSplat",
+          "path": "src/misc/sh_rotation.py",
+          "exposed": true
+        },
+        {
+          "repo": "spmallick/learnopencv",
+          "path": "Object-Insertion-in-Gaussian-Splatting/src/insert_canvas_in_garden.py",
+          "exposed": true
+        },
+        {
+          "repo": "cvg/resplat",
+          "path": "src/misc/sh_rotation.py",
+          "exposed": true
+        },
+        {
+          "repo": "ziplab/VolSplat",
+          "path": "volsplat/src/misc/sh_rotation.py",
+          "exposed": true
+        },
+        {
+          "repo": "cvlab-kaist/PF3plat",
+          "path": "src/misc/sh_rotation.py",
+          "exposed": true
+        },
+        {
+          "repo": "mzjb/DeepH-pack",
+          "path": "deeph/rotate.py",
+          "exposed": true
+        },
+        {
+          "repo": "donydchen/mvsplat360",
+          "path": "src/misc/sh_rotation.py",
+          "exposed": true
+        },
+        {
+          "repo": "fangzhou2000/DrivingForward",
+          "path": "models/gaussian/utils.py",
+          "exposed": true
+        },
+        {
+          "repo": "PozzettiAndrea/ComfyUI-DepthAnythingV3",
+          "path": "nodes/depth_anything_v3/sh_helpers.py",
+          "exposed": true
+        },
+        {
+          "repo": "Sage-PhysicalAI/ARTDECO",
+          "path": "run_system.py",
+          "exposed": true
+        },
+        {
+          "repo": "chengzhag/PanSplat",
+          "path": "src/misc/sh_rotation.py",
+          "exposed": true
+        },
+        {
+          "repo": "IamCreateAI/NeoVerse",
+          "path": "diffsynth/auxiliary_models/depth_anything_3/utils/sh_helpers.py",
+          "exposed": true
+        },
+        {
+          "repo": "Chrixtar/latentsplat",
+          "path": "src/misc/sh_utils.py",
+          "exposed": true
+        },
+        {
+          "repo": "ziplab/ZPressor",
+          "path": "mvsplat/src/misc/sh_rotation.py",
+          "exposed": true
+        },
+        {
+          "repo": "Barrybarry-Smith/PixelGaussian",
+          "path": "misc/sh_rotation.py",
+          "exposed": true
+        },
+        {
+          "repo": "microsoft/World-R1",
+          "path": "reward_server/depth_anything_3/utils/sh_helpers.py",
+          "exposed": true
+        },
+        {
+          "repo": "THU-SI/VideoScene",
+          "path": "noposplat/src/misc/sh_rotation.py",
+          "exposed": true
+        },
+        {
+          "repo": "WU-CVGL/Styl3R",
+          "path": "src/misc/sh_rotation.py",
+          "exposed": true
+        },
+        {
+          "repo": "yangcaoai/VGGT-Det-CVPR2026",
+          "path": "gs_src/misc/sh_rotation.py",
+          "exposed": true
+        },
+        {
+          "repo": "TuojingAI/ReconDrive",
+          "path": "models/sh_rotation.py",
+          "exposed": true
+        },
+        {
+          "repo": "WU-CVGL/VicaSplat",
+          "path": "src/misc/sh_rotation.py",
+          "exposed": true
+        },
+        {
+          "repo": "qureshinomaan/SplatSim",
+          "path": "to_delete/reduce_splat_size.py",
+          "exposed": true
+        },
+        {
+          "repo": "NevermindNilas/TheAnimeScripter",
+          "path": "src/depth/depth_anything_3/utils/sh_helpers.py",
+          "exposed": true
+        }
+      ]
+    }
+  }
+}

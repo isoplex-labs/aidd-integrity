@@ -35,10 +35,11 @@
    - [`W14_atlas_sdk_and_cli.md`](W14_atlas_sdk_and_cli.md)：`aidd-integrity` 跨接口离线校验工具包说明
    - [`W18_round4_ecosystem_expansion_and_probebench.md`](W18_round4_ecosystem_expansion_and_probebench.md)：第四轮工具链扩充、`RTX PRO 6000 Blackwell` 多药物修复消融与配套轻量诊断探针集
    - [`W19_round6_downstream_decision_impact.md`](W19_round6_downstream_decision_impact.md)：第六轮核心工具静默失效（`NC-355`–`NC-414`）的端到端下游反事实决策影响实测（`525` 去重真实药物、`90+` RCSB 结构、`20` Pfam 家族、显式水 MD/BAR 模拟）及 `555` 个公开 GitHub 仓库代码暴露率普查（原始表见 [`evidence/tables/TABLE_19_R6_DOWNSTREAM_DECISION_IMPACT.md`](../evidence/tables/TABLE_19_R6_DOWNSTREAM_DECISION_IMPACT.md) 与 [`evidence/supplementary_w19/`](../evidence/supplementary_w19/README.md)）
+   - [`W20_round8_downstream_decision_impact.md`](W20_round8_downstream_decision_impact.md)：第八轮活跃供应链静默失效（`24` 项 `NC` 编号、`141,710` 条活体记录）的六主线端到端下游反事实决策影响实测（`PyG`、`OpenADMET-Models`/`scikit-fingerprints`、`LAMMPS`、`gufe`/`cinnabar`、`PLINDER`/`openmm-ml`、`deeptime`/`MatterSim`/`Orb-models`/`NequIP`）及 `18` 条单关键词 / `356` 个独立公开 GitHub 仓库暴露率普查（原始表见 [`evidence/tables/TABLE_20_R8_DOWNSTREAM_DECISION_IMPACT.md`](../evidence/tables/TABLE_20_R8_DOWNSTREAM_DECISION_IMPACT.md) 与 [`evidence/supplementary_w20/`](../evidence/supplementary_w20/README.md)）
 
 ---
 
-## 二、持续扩充的底层源码与原生内核级取证池（`NC-01` – `NC-501`）
+## 二、持续扩充的底层源码与原生内核级取证池（`NC-01` – `NC-537`）
 
 - [`NATIVE_CORE_SILENT_FAILURE_CANDIDATES.md`](NATIVE_CORE_SILENT_FAILURE_CANDIDATES.md)：第一轮 31 项 C / C++ / Fortran / Cython 原生内核活体复现静默失效（`NC-01`–`NC-31` + `SEC-01`–`03`）与 16 项清白阴性对照。
 - [`NATIVE_CORE_ROUND2_CANDIDATES.md`](NATIVE_CORE_ROUND2_CANDIDATES.md)：第二轮 101 项最新 `HEAD` 未修复源码级活体复现静默失效（`NC-32`–`NC-132`）与新增 19 项阴性对照（累计 `35` 项）。
@@ -47,4 +48,5 @@
 - [`NATIVE_CORE_ROUND5_CANDIDATES.md`](NATIVE_CORE_ROUND5_CANDIDATES.md)：第五轮严格去重后的 75 项量子化学/MolSSI、MM/PBSA、口袋/结构比对、化学标准化与抗体/系综建模活体静默失效（`NC-280`–`NC-354`，另单列第六类版本记录 `ISS-14`–`41` 与 `INST-10`–`12`）与新增 12 项清白阴性对照（累计 `69` 项源码级对照）。
 - [`NATIVE_CORE_ROUND6_CANDIDATES.md`](NATIVE_CORE_ROUND6_CANDIDATES.md)：第六轮聚焦高引用默认主路径严格去重后的 60 项活体静默失效（`NC-355`–`NC-414`，新增 `PyMOL`、`Foldseek`、`MMseqs2`、`DSSP/mkdssp` 四大基础工具及 `GROMACS`/`OpenMM`/`RDKit`/`ASE`/`OpenFold3`/`Protenix`/`Boltz-2`/`RF3`/`Chemprop` 核心主线，另单列 `ISS-42`–`55` 与 `INST-13`–`15`）与新增 16 项清白阴性对照（累计 `85` 项源码级对照 + `20` 项跨栈参考基线 = `105` 项）。
 - [`NATIVE_CORE_ROUND7_DIRECTED_COMPLETENESS.md`](NATIVE_CORE_ROUND7_DIRECTED_COMPLETENESS.md)：第七轮面向既有 87 款组件图谱未探单元的定向补全筛选（`NC-415`–`NC-454`，40 项活体静默失效 + `NEG-86`–`105` 共 20 项清白阴性对照）。
-- [`NATIVE_CORE_ROUND8_SUPPLY_CHAIN.md`](NATIVE_CORE_ROUND8_SUPPLY_CHAIN.md)：第八轮聚焦 **2025–2026 活跃开源供应链 23 款零覆盖新工具**（`PyTorch Geometric`、`LAMMPS`、`DeePMD-kit v3`、`NVIDIA BioNeMo`、`MatterSim`、`PLINDER`、`OpenADMET-Models`、`cinnabar`、`gufe`、`deeptime`、`openmm-ml`、`e3nn`、`NequIP`、`TorchMD-Net`、`SevenNet`、`Orb-models`、`scikit-fingerprints`、`SELFIES`、`RFantibody`、`ImmuneBuilder`、`BioPhi`、`PXDesign`、`SimpleFold2`、`IntelliFold`），严格筛选出 **47 项 `HEAD` 未修活体静默失效（`NC-455`–`NC-501`）**、7 项开放 Issue/PR 对照（`ISS-56`–`62`）、1 项依赖锁死对照（`INST-16`）与 **21 项清白阴性对照（`NEG-106`–`126`）**（累计 `110` 款软件、`610` 条 S1 记录、`146` 项 S2 对照）。
+- [`NATIVE_CORE_ROUND8_SUPPLY_CHAIN.md`](NATIVE_CORE_ROUND8_SUPPLY_CHAIN.md)：第八轮聚焦 **2025–2026 活跃开源供应链 23 款零覆盖新工具**（`PyTorch Geometric`、`LAMMPS`、`DeePMD-kit v3`、`NVIDIA BioNeMo`、`MatterSim`、`PLINDER`、`OpenADMET-Models`、`cinnabar`、`gufe`、`deeptime`、`openmm-ml`、`e3nn`、`NequIP`、`TorchMD-Net`、`SevenNet`、`Orb-models`、`scikit-fingerprints`、`SELFIES`、`RFantibody`、`ImmuneBuilder`、`BioPhi`、`PXDesign`、`SimpleFold2`、`IntelliFold`），严格筛选出 **47 项 `HEAD` 未修活体静默失效（`NC-455`–`NC-501`）**、7 项开放 Issue/PR 对照（`ISS-56`–`62`）、1 项依赖锁死对照（`INST-16`）与 **21 项清白阴性对照（`NEG-106`–`126`）**。
+- [`NATIVE_CORE_ROUND9_GAP_CLOSURE.md`](NATIVE_CORE_ROUND9_GAP_CLOSURE.md)：第九轮补齐最后 **6 款活跃供应链零覆盖核心缺口**（`REINVENT4`、`AiZynthFinder`、`Psi4`、`JAX / XLA`、`OpenDDE`、`BioEmu-2`），100% 活体端到端复现并补丁验证 **36 项 `HEAD` 未修静默失效（`NC-502`–`NC-537`）**、1 项开放 Issue 对照（`ISS-63`：`psi4#3589`）与 **24 项清白阴性对照（`NEG-127`–`150`）**（九轮累计 `116` 款软件、`647` 条 S1 记录、`170` 项 S2 对照）。

@@ -59,7 +59,7 @@ AUDITED_SOFTWARE_83: list[tuple[str, str, str, str, str, str, list[str]]] = [
     ("SW-34", "LigandMPNN", "L3", "1.0.0", "显式小分子/核酸/金属上下文条件化序列逆折叠模型", r"ligandmpnn", ["S35"]),
     ("SW-35", "BindCraft", "L3", "1.5.1", "高实验命中率端到端功能性蛋白结合剂设计管线", r"bindcraft", ["S36"]),
     ("SW-36", "ESM (ESM2 / ESM3)", "L3", "3.1.1", "进化尺度蛋白质语言模型与多模态结构生成底座", r"\besm\b", ["S37"]),
-    ("SW-37", "BioEmu", "L3", "1.1.0", "生成式蛋白质平衡构象系综采样模型", r"bioemu", ["S38"]),
+    ("SW-37", "BioEmu", "L3", "1.1.0", "生成式蛋白质平衡构象系综采样模型", r"\bbioemu\b(?!-?2)", ["S38"]),
     ("SW-38", "ANARCI", "L3", "2024.05", "抗体与 T 细胞受体可变区标准编号工具 (IMGT/Kabat/Chothia)", r"anarci", ["S39"]),
     ("SW-39", "AbNumber", "L3", "0.4.3", "BioPhi 抗体人源化与区域切分 Python 编号接口", r"abnumber", ["S40"]),
     ("SW-40", "US-align / TM-score", "L3", "2024.11", "蛋白质、核酸与多聚体复合物通用三维结构叠合金标准", r"us-align|tm-score|tm-align", ["S41"]),
@@ -136,9 +136,16 @@ AUDITED_SOFTWARE_83: list[tuple[str, str, str, str, str, str, list[str]]] = [
     ("SW-108", "PXDesign", "L3", "HEAD (f7884413)", "字节跳动 Seed 开源全原子从头蛋白与结合体设计框架", r"pxdesign", ["S121"]),
     ("SW-109", "SimpleFold2", "L3", "HEAD (79af3612)", "Apple ML Research 开源轻量化流匹配蛋白与复合物折叠框架", r"simplefold", ["S122"]),
     ("SW-110", "IntelliFold", "L3", "HEAD (9c131b2a)", "Apache-2.0 开源全原子生物分子共折叠预测框架", r"intellifold", ["S123"]),
+    # === Round-9 Final Active 2025–2026 Supply-Chain Gap Closure (6) ===
+    ("SW-111", "REINVENT4", "L4", "4.9.34 (98816bf)", "阿斯利康开源小分子生成、强化学习与骨架/连接体设计主力平台", r"reinvent4|\breinvent\b", ["S124"]),
+    ("SW-112", "AiZynthFinder", "L4", "4.4.1 (21ff546)", "阿斯利康开源逆合成路线规划、模板应用与库存树搜索主力引擎", r"aizynthfinder", ["S125"]),
+    ("SW-113", "Psi4", "L2", "1.11 (8c6431ac)", "开源电子结构与量子化学主力计算引擎 (>4,000 引用)", r"\bpsi4\b", ["S126"]),
+    ("SW-114", "JAX / XLA", "L1", "0.12.2 (8c650df5)", "科学计算自动微分与 XLA 编译底座 (支撑 AF3 / ColabFold-JAX / BindCraft)", r"\bjax\b", ["S127"]),
+    ("SW-115", "OpenDDE", "L3", "2.0.1 (41f404a)", "2026 开源全原子生物分子与抗体复合物共折叠预测引擎", r"opendde", ["S128"]),
+    ("SW-116", "BioEmu-2", "L3", "0.1.0rc0 (c87387a)", "Microsoft Research 2026 开源全原子蛋白质平衡构象系综生成器", r"bioemu-?2", ["S129"]),
 ]
 
-assert len(AUDITED_SOFTWARE_83) == 110, f"Expected 110 components, got {len(AUDITED_SOFTWARE_83)}"
+assert len(AUDITED_SOFTWARE_83) == 116, f"Expected 116 components, got {len(AUDITED_SOFTWARE_83)}"
 
 
 SUPPLEMENTARY_REFERENCES: list[tuple[str, str]] = [
@@ -265,6 +272,12 @@ SUPPLEMENTARY_REFERENCES: list[tuple[str, str]] = [
     ("S121", "ByteDance Seed Team. PXDesign: fast, modular, and accurate de novo design of binding proteins. *GitHub* https://github.com/bytedance/PXDesign (2025)."),
     ("S122", "Wang, Y. et al. SimpleFold: folding proteins is simpler than you think. Preprint at *arXiv* https://doi.org/10.48550/arXiv.2509.18480 (2025); SimpleFold2, *GitHub* https://github.com/apple-aiml-research/ml-simplefold (2026)."),
     ("S123", "IntelliGen-AI. IntelliFold: open-source all-atom biomolecular structure prediction framework. *GitHub* https://github.com/IntelliGen-AI/IntelliFold (2026)."),
+    ("S124", "Loeffler, H. H. et al. Reinvent 4: modern AI–driven generative molecule design. *J. Cheminform.* **16**, 20 (2024). https://doi.org/10.1186/s13321-024-00812-5"),
+    ("S125", "Genheden, S. et al. AiZynthFinder: a fast, robust and flexible open-source software for retrosynthetic planning. *J. Cheminform.* **12**, 70 (2020). https://doi.org/10.1186/s13321-020-00472-1"),
+    ("S126", "Smith, D. G. A. et al. PSI4 1.4: open-source software for high-throughput quantum chemistry. *J. Chem. Phys.* **152**, 184108 (2020). https://doi.org/10.1063/5.0006002"),
+    ("S127", "Bradbury, J. et al. JAX: composable transformations of Python+NumPy programs. *GitHub* https://github.com/jax-ml/jax (2018–2026)."),
+    ("S128", "Aureka Research. OpenDDE: an open-source drug discovery engine for all-atom biomolecular structure prediction. *GitHub* https://github.com/aurekaresearch/OpenDDE (2026)."),
+    ("S129", "Microsoft Research AI for Science. BioEmu-2: open-source all-atom protein equilibrium ensemble generator. *GitHub* https://github.com/microsoft/bioemu2 (2026)."),
 ]
 
 

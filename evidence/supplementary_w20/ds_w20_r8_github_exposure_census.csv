@@ -1,0 +1,19 @@
+query_id,query,utc,pages,api_total_files,sampled_hits,incomplete,distinct_repos_sampled,distinct_repos_checked,skipped_own_or_upstream,unread_files,inspected,exposed,pct,wilson_low_pct,wilson_high_pct,tool_pattern,mechanism,nonmatching,observed_hits_per_checked_pct
+490_pyg_from_smiles,"""from_smiles"" torch_geometric language:Python",2026-12-31T13:34:43Z,2,1324,100,False,56,40,2,0,40,26,65.0,49.51,77.87,PyTorch Geometric from_smiles,NC-490/491,0,65.0
+490_pyg_to_rdmol,"""to_rdmol"" torch_geometric language:Python",2026-12-31T13:36:36Z,2,59,59,False,40,40,2,0,24,24,100.0,86.2,100.0,PyTorch Geometric to_rdmol,NC-490/491,16,60.0
+500_openadmet_scaffold,"""ScaffoldSplitter"" openadmet language:Python",2026-12-31T13:38:10Z,1,2,2,False,1,1,1,0,1,1,100.0,20.65,100.0,OpenADMET ScaffoldSplitter,NC-500,0,100.0
+461_lammps_softcore_long,"""lj/cut/coul/long/soft"" in:file",2026-12-31T13:38:20Z,2,3680,100,False,26,26,0,0,26,11,42.31,25.54,61.05,LAMMPS lj/cut/coul/long/soft,NC-461/462,0,42.31
+464_cinnabar_femap,"""FEMap"" cinnabar language:Python",2026-12-31T13:39:29Z,2,77,77,False,25,25,10,0,25,20,80.0,60.87,91.14,cinnabar FEMap / compare,NC-464/465,0,80.0
+466_gufe_components,"""SmallMoleculeComponent"" gufe language:Python",2026-12-31T13:40:32Z,2,268,100,False,30,30,7,0,30,18,60.0,42.32,75.41,gufe SmallMoleculeComponent,NC-466,0,60.0
+468_gufe_protein,"""ProteinComponent"" gufe language:Python",2026-12-31T13:41:48Z,2,150,100,False,38,38,5,0,38,22,57.89,42.19,72.15,gufe ProteinComponent,NC-467/468,0,57.89
+473_openmmml_mixed,"""createMixedSystem"" openmmml language:Python",2026-12-31T13:43:08Z,2,114,100,False,39,39,15,0,39,39,100.0,91.03,100.0,openmm-ml createMixedSystem,NC-473/474/475,0,100.0
+472_deeptime_tica_score,"""TICA"" deeptime ""score"" language:Python",2026-12-31T13:44:44Z,2,270,100,False,50,40,7,0,12,12,100.0,75.75,100.0,deeptime TICA VAMP-2 score,NC-472,28,30.0
+486_orb_calculator,"""ORBCalculator"" orb_models language:Python",2026-12-31T13:46:14Z,2,519,100,False,65,40,3,0,40,40,100.0,91.24,100.0,Orb-models ORBCalculator,NC-484/485/486,0,100.0
+470_deeptime_reactive_flux,"""reactive_flux"" deeptime language:Python",2026-12-31T13:49:35Z,1,43,43,False,11,11,11,0,11,11,100.0,74.12,100.0,deeptime reactive_flux (TPT),NC-470,0,100.0
+469_deeptime_hitting_prob,"""hitting_probability"" deeptime language:Python",2026-12-31T13:50:08Z,1,8,8,False,1,1,4,0,1,1,100.0,20.65,100.0,deeptime hitting_probability,NC-469,0,100.0
+487_skfp_scaffold_split,"""scaffold_train_test_split"" skfp language:Python",2026-12-31T13:50:23Z,1,13,13,False,6,6,0,0,6,6,100.0,60.97,100.0,scikit-fingerprints scaffold_train_test_split,NC-487,0,100.0
+488_skfp_maxmin_split,"""maxmin_train_test_split"" skfp language:Python",2026-12-31T13:50:41Z,1,2,2,False,1,1,0,0,1,1,100.0,20.65,100.0,scikit-fingerprints maxmin_train_test_split,NC-488,0,100.0
+498_plinder_import,"""from plinder"" language:Python",2026-12-31T13:50:54Z,2,192,100,False,17,17,76,0,14,14,100.0,78.47,100.0,PLINDER Python API,NC-498/499,3,82.35
+496_mattersim_calc,"""MatterSimCalculator"" language:Python",2026-12-31T13:51:40Z,2,453,100,False,56,40,4,0,40,40,100.0,91.24,100.0,MatterSim MatterSimCalculator,NC-496/497/ISS-61,0,100.0
+477_nequip_calc,"""NequIPCalculator"" language:Python",2026-12-31T13:53:06Z,2,501,100,False,60,40,1,0,39,39,100.0,91.03,100.0,NequIP NequIPCalculator,NC-477/478,1,97.5
+476_e3nn_matrix_to_angles,"""matrix_to_angles"" e3nn language:Python",2026-12-31T13:54:41Z,2,399,100,False,78,40,1,0,40,40,100.0,91.24,100.0,e3nn matrix_to_angles,NC-476,0,100.0
