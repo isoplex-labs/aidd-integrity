@@ -8,11 +8,11 @@
    对标 NCS 正刊体例的中文手稿定稿：涵盖精炼摘要、历史纵深引言、83 款组件事前纳入与单根因去重准则、`6 大类别 × 19 种具体错误模式`双维度结果、一一对齐的 `G1–G6` 亚毫秒校验与分阶段全队列串联验证、讨论、方法、50 篇核准主引文 + 20 篇方法引文，以及末尾附带的 `扩展数据表 1–2` 与 `扩展数据图 1–2`。
 2. **[`SUPPLEMENTARY_MASTER_REGISTRY.md`](SUPPLEMENTARY_MASTER_REGISTRY.md)**  
    补充材料全量总表（由 [`scripts/build_supplementary_registry.py`](../scripts/build_supplementary_registry.py) 自动校验编译）：
-   - **双维度层级统计表**：同时列出独立缺陷位点数与受影响被测组件比例（款 / `83`）。
-   - **补充表 S0（Supplementary Data 0）**：全部 `83` 款被测开源软件、结构评估工具与公开基准的版本、纳入依据、检出计数与原始文献引用。
-   - **补充表 S1（Supplementary Data 1）**：`438` 条静默失效全量明细（`382` 项 `HEAD` 未修 + `3` 项边界 + `53` 项第六类版本滞后/公开缺陷）。
-   - **补充表 S2（Supplementary Data 2）**：`89` 项正面工程参考基线与底层清白阴性对照。
-   - **Supplementary References（`[S1]–[S96]`）**：全部 83 款被测工具的原始发表文献。
+   - **双维度层级统计表**：同时列出独立缺陷位点数与受影响被测组件比例（款 / `87`）。
+   - **补充表 S0（Supplementary Data 0）**：全部 `87` 款被测开源软件、结构评估工具与公开基准的版本、纳入依据、检出计数与原始文献引用。
+   - **补充表 S1（Supplementary Data 1）**：`515` 条静默失效全量明细（`442` 项 `HEAD` 未修 + `3` 项边界 + `70` 项第六类版本滞后/公开缺陷）。
+   - **补充表 S2（Supplementary Data 2）**：`105` 项正面工程参考基线与底层清白阴性对照。
+   - **Supplementary References（`[S1]–[S100]`）**：全部 `87` 款被测工具的原始发表文献。
 3. **[`EDITORIAL_DESIGN_AND_STORYBOARD.md`](EDITORIAL_DESIGN_AND_STORYBOARD.md)**  
    NCS `Analysis` 体例规范、三层引文规则、双维度反计数偏差设计、`C1–C6 ↔ G1–G6` 对齐架构与 6 主图 + 2 扩展数据图分镜表。
 4. **[`SUBMISSION_RISKS_AND_2026_COLLISION_MAP.md`](SUBMISSION_RISKS_AND_2026_COLLISION_MAP.md)**  

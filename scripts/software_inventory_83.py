@@ -66,6 +66,10 @@ AUDITED_SOFTWARE_83: list[tuple[str, str, str, str, str, str, list[str]]] = [
     ("SW-41", "fpocket", "L3", "4.2.5", "基于 Voronoi 剖分的结合口袋检测与成药性评分标准工具", r"fpocket|mdpocket", ["S42"]),
     ("SW-42", "DockQ v2", "L3", "2.1.3", "蛋白–蛋白、核酸与小分子复合物界面质量评估标准", r"dockq", ["S43"]),
     ("SW-43", "ipSAE", "L3", "1.0 / 2.0", "基于预测对齐误差矩阵的高特异性界面接触评分工具", r"ipsae", ["S44"]),
+    ("SW-84", "PyMOL Open-Source", "L3", "3.2.0a0", "全球引用最高的三维生物大分子可视化、配体准备与格式导出软件 (>100,000 引用)", r"pymol", ["S97"]),
+    ("SW-85", "Foldseek", "L3", "HEAD (2026-12)", "基于 3Di 结构字母表的高通量蛋白质单体与多聚体三维检索引擎", r"foldseek", ["S98"]),
+    ("SW-86", "MMseqs2", "L3", "HEAD (2026-12)", "超高速序列搜索、聚类与共折叠上游多序列比对 (MSA/A3M) 基础设施", r"mmseqs2", ["S99"]),
+    ("SW-87", "DSSP (mkdssp)", "L3", "4.6.1", "蛋白质二级结构氢键模式、主链二面角与弯曲标注金标准 (>30,000 引用)", r"\bdssp\b|mkdssp", ["S100"]),
     # === L4 (22) ===
     ("SW-44", "AutoDock Vina", "L4", "1.2.7", "全球引用最高的开源小分子分子对接引擎 (>25,000 引用)", r"autodock vina", ["S45"]),
     ("SW-45", "Smina", "L4", "2020.12", "支持自定义经验打分项与最小化的 Vina 分支引擎", r"smina", ["S46"]),
@@ -110,7 +114,7 @@ AUDITED_SOFTWARE_83: list[tuple[str, str, str, str, str, str, list[str]]] = [
     ("SW-83", "Public Bioactivity & Permeability Benchmarks (LIT-PCBA / CycPeptMPDB-4D / PyTDC / Polaris)", "L5", "2020–2026", "湿实验虚拟筛选、环肽多溶剂构象渗透率与成药性公开评测基准", r"lit-pcba|cycpeptmpdb|pytdc|\btdc\b|polaris", ["S93", "S94", "S95", "S96"]),
 ]
 
-assert len(AUDITED_SOFTWARE_83) == 83, f"Expected 83 components, got {len(AUDITED_SOFTWARE_83)}"
+assert len(AUDITED_SOFTWARE_83) == 87, f"Expected 87 components, got {len(AUDITED_SOFTWARE_83)}"
 
 
 SUPPLEMENTARY_REFERENCES: list[tuple[str, str]] = [
@@ -210,6 +214,10 @@ SUPPLEMENTARY_REFERENCES: list[tuple[str, str]] = [
     ("S94", "Li, J. et al. CycPeptMPDB: a comprehensive database of membrane permeability of cyclic peptides. *J. Chem. Inf. Model.* **63**, 2240–2250 (2023). https://doi.org/10.1021/acs.jcim.2c01573"),
     ("S95", "Liu, W., Pham, N. H., Verma, C. S., Lee, H. K. & Li, J. Multi-solvent conformational ensembles for predicting cyclic peptide permeability. *Sci. Data* **13**, 1675 (2026). https://doi.org/10.1038/s41597-026-07984-9"),
     ("S96", "Huang, K. et al. Artificial intelligence foundation for therapeutic science. *Nat. Chem. Biol.* **18**, 1033–1036 (2022). https://doi.org/10.1038/s41589-022-01131-2"),
+    ("S97", "Schrödinger, LLC. The PyMOL Molecular Graphics System, Open-Source Version 3.2. *GitHub* https://github.com/schrodinger/pymol-open-source (2026)."),
+    ("S98", "van Kempen, M. et al. Fast and accurate protein structure search with Foldseek. *Nat. Biotechnol.* **42**, 243–246 (2024). https://doi.org/10.1038/s41587-023-01773-0"),
+    ("S99", "Steinegger, M. & Söding, J. MMseqs2 enables sensitive protein sequence searching for the analysis of massive data sets. *Nat. Biotechnol.* **35**, 1026–1028 (2017). https://doi.org/10.1038/nbt.3988"),
+    ("S100", "Kabsch, W. & Sander, C. Dictionary of protein secondary structure: pattern recognition of hydrogen-bonded and geometrical features. *Biopolymers* **22**, 2577–2637 (1983); Touw, W. G. et al. *Nucleic Acids Res.* **43**, D364–D368 (2015). https://doi.org/10.1093/nar/gku1028"),
 ]
 
 

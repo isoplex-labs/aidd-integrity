@@ -720,6 +720,28 @@ EXPLICIT_NC_PRINCIPLE = {
     "ISS-32": "P4", "ISS-33": "P4", "ISS-34": "P4", "ISS-35": "P2", "ISS-36": "P1", "ISS-37": "P3",
     "ISS-38": "P3", "ISS-39": "P2", "ISS-40": "P1", "ISS-41": "P1",
     "INST-10": "P3", "INST-11": "P4", "INST-12": "P4",
+    # Round 6 High-Impact Core Expansion explicit overrides (NC-355..NC-414, ISS-42..ISS-55, INST-13..INST-15)
+    # Cluster 1: PyMOL Open-Source, Foldseek, MMseqs2, DSSP (mkdssp)
+    "NC-355": "P2", "NC-356": "P1", "NC-357": "P1", "NC-358": "P2", "NC-359": "P1", "NC-360": "P1",
+    "NC-361": "P1", "NC-362": "P2", "NC-363": "P2", "NC-364": "P3", "NC-365": "P2", "NC-366": "P3",
+    "NC-367": "P3",
+    # Cluster 2: GROMACS, OpenMM, AmberTools cpptraj, ParmEd, OpenFE, OpenMMTools
+    "NC-368": "P2", "NC-369": "P1", "NC-370": "P2", "NC-371": "P1", "NC-372": "P2", "NC-373": "P3",
+    "NC-374": "P3", "NC-375": "P3", "NC-376": "P3", "NC-377": "P2", "NC-378": "P3", "NC-379": "P2",
+    "NC-380": "P3", "NC-381": "P1", "NC-382": "P4", "NC-383": "P4",
+    # Cluster 3: RDKit, ASE, MDAnalysis, MDTraj, ProLIF, OpenFF Interchange
+    "NC-384": "P1", "NC-385": "P1", "NC-386": "P3", "NC-387": "P2", "NC-388": "P1", "NC-389": "P3",
+    "NC-390": "P1", "NC-391": "P4", "NC-392": "P1", "NC-393": "P1", "NC-394": "P4", "NC-395": "P3",
+    "NC-396": "P3", "NC-397": "P4", "NC-398": "P2", "NC-399": "P3", "NC-400": "P3",
+    # Cluster 4: OpenFold3, Protenix, Boltz-2, BoltzGen, Foundry RF3, Chemprop v2
+    "NC-401": "P1", "NC-402": "P1", "NC-403": "P1", "NC-404": "P2", "NC-405": "P2", "NC-406": "P3",
+    "NC-407": "P2", "NC-408": "P3", "NC-409": "P2", "NC-410": "P3", "NC-411": "P3", "NC-412": "P4",
+    "NC-413": "P3", "NC-414": "P3",
+    # Round 6 Open Upstream Issues & Installed-Fixed Controls
+    "ISS-42": "P2", "ISS-43": "P4", "ISS-44": "P2", "ISS-45": "P3", "ISS-46": "P4", "ISS-47": "P2",
+    "ISS-48": "P2", "ISS-49": "P1", "ISS-50": "P3", "ISS-51": "P4", "ISS-52": "P2", "ISS-53": "P2",
+    "ISS-54": "P2", "ISS-55": "P2",
+    "INST-13": "P3", "INST-14": "P3", "INST-15": "P1",
 }
 
 STAGE_MAP_BY_TOOL = {
@@ -826,6 +848,12 @@ STAGE_MAP_BY_TOOL = {
     "pdb4amber": "Amber 分子动力学蛋白结构预处理",
     "simple-dftd3": "DFT-D3 色散校正与周期性晶胞接口",
     "torch-dftd": "PyTorch 可微 DFT-D3/ATM 色散校正",
+    "PyMOL Open-Source": "生物大分子可视化、配体准备与格式转换",
+    "Foldseek": "蛋白质单体与多聚体三维结构检索",
+    "MMseqs2": "序列检索、聚类与多序列比对 (MSA/A3M)",
+    "DSSP (mkdssp)": "蛋白质二级结构氢键与几何标注",
+    "Boltz-2 & BoltzGen": "全原子共折叠与生成设计结构导出",
+    "RF3 (Foundry)": "全原子共折叠置信度与界面评分",
 }
 
 MECH_TAG_ZH = {
@@ -877,7 +905,7 @@ def assign_hierarchy(rec: dict) -> tuple[str, str]:
         return "C5", "M17"
 
     # Category 5: Evaluation metrics & referee formula/blind-spot errors
-    referee_tools = ("posebusters", "posecheck", "dockq", "spyrmsd", "ipsae", "us-align", "tm-score")
+    referee_tools = ("posebusters", "posecheck", "dockq", "spyrmsd", "ipsae", "us-align", "tm-score", "foldseek")
     if any(rt in rec["tool"].lower() for rt in referee_tools) or any(
         k in t for k in ("bedroc_score", "_cummean", "lddt_ca", "rmsd()", "check_flatness", "binana")
     ):
@@ -885,7 +913,7 @@ def assign_hierarchy(rec: dict) -> tuple[str, str]:
             return "C3", "M08"
         if "qcp" in t and "nan" in t:
             return "C4", "M11"
-        if any(k in t for k in ("flatness", "3n", "sqrt(3)", "l1", "manhattan", "det(r)", "rotation")):
+        if any(k in t for k in ("flatness", "3n", "sqrt(3)", "l1", "manhattan", "det(r)", "rotation", "sqrt(rmsd0", "d0_search", "dbchainlengths")):
             return "C5", "M15"
         return "C5", "M16"
 
@@ -899,7 +927,7 @@ def assign_hierarchy(rec: dict) -> tuple[str, str]:
         return "C1", "M01"
 
     if p == "P2":
-        if any(k in t for k in ("kartograf", "lomap", "alchem", "ti.fit", "mmpbsa", "fep", "hybrid")):
+        if any(k in t for k in ("kartograf", "lomap", "alchem", "ti.fit", "mmpbsa", "fep", "hybrid", "gmx bar", "gmx_bar")):
             return "C2", "M07"
         if any(k in t for k in ("resample", "re-sample", "two-stage", "stage-2", "guidance", "potentials")):
             return "C2", "M05"
@@ -956,6 +984,10 @@ def infer_stage_zh(tool: str, domain_layer: str = "") -> str:
         "L_amber_pocket": "自由能分解、结构比对与口袋预处理",
         "L_chem_bench": "配体标准化、分子特征与基准评测",
         "L_design_fold": "抗体编号、系综生成与逆折叠管线",
+        "L_struct_search": "结构搜索、可视化与二级结构标注",
+        "L_md_fep_core": "分子动力学引擎、拓扑转换与自由能估计",
+        "L_chem_traj_core": "化学信息学、原子模拟与轨迹相互作用分析",
+        "L_cofold_ml_core": "旗舰全原子共折叠与分子机器学习",
     }
     return dl_map.get(domain_layer, "早期药物设计工具链")
 

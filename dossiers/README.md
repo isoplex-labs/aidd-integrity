@@ -37,10 +37,11 @@
 
 ---
 
-## 二、持续扩充的底层源码与原生内核级取证池（`NC-01` – `NC-354`）
+## 二、持续扩充的底层源码与原生内核级取证池（`NC-01` – `NC-414`）
 
 - [`NATIVE_CORE_SILENT_FAILURE_CANDIDATES.md`](NATIVE_CORE_SILENT_FAILURE_CANDIDATES.md)：第一轮 31 项 C / C++ / Fortran / Cython 原生内核活体复现静默失效（`NC-01`–`NC-31` + `SEC-01`–`03`）与 16 项清白阴性对照。
 - [`NATIVE_CORE_ROUND2_CANDIDATES.md`](NATIVE_CORE_ROUND2_CANDIDATES.md)：第二轮 101 项最新 `HEAD` 未修复源码级活体复现静默失效（`NC-32`–`NC-132`）与新增 19 项阴性对照（累计 `35` 项）。
 - [`NATIVE_CORE_ROUND3_CANDIDATES.md`](NATIVE_CORE_ROUND3_CANDIDATES.md)：第三轮 96 项评估工具、结构预处理、增强采样与半经验量子化学最新 `HEAD` 未修复活体复现静默失效（`NC-133`–`NC-228`，另单列第六类版本记录 `ISS-04`–`13` 与 `INST-06`–`09`）与新增 10 项阴性对照（累计 `45` 项）。
 - [`W18_round4_ecosystem_expansion_and_probebench.md`](W18_round4_ecosystem_expansion_and_probebench.md)：第四轮严格去重后的 51 项对接、构象评测、蛋白逆折叠、配体标准化、分子机器学习与神经势活体静默失效（`NC-229`–`NC-279`）与新增 12 项清白阴性对照（累计 `57` 项源码级对照）。
-- [`NATIVE_CORE_ROUND5_CANDIDATES.md`](NATIVE_CORE_ROUND5_CANDIDATES.md)：第五轮严格去重后的 75 项量子化学/MolSSI、MM/PBSA、口袋/结构比对、化学标准化与抗体/系综建模活体静默失效（`NC-280`–`NC-354`，另单列第六类版本记录 `ISS-14`–`41` 与 `INST-10`–`12`）与新增 12 项清白阴性对照（累计 `69` 项源码级对照 + `20` 项跨栈参考基线 = `89` 项）。
+- [`NATIVE_CORE_ROUND5_CANDIDATES.md`](NATIVE_CORE_ROUND5_CANDIDATES.md)：第五轮严格去重后的 75 项量子化学/MolSSI、MM/PBSA、口袋/结构比对、化学标准化与抗体/系综建模活体静默失效（`NC-280`–`NC-354`，另单列第六类版本记录 `ISS-14`–`41` 与 `INST-10`–`12`）与新增 12 项清白阴性对照（累计 `69` 项源码级对照）。
+- [`NATIVE_CORE_ROUND6_CANDIDATES.md`](NATIVE_CORE_ROUND6_CANDIDATES.md)：第六轮聚焦高引用默认主路径严格去重后的 60 项活体静默失效（`NC-355`–`NC-414`，新增 `PyMOL`、`Foldseek`、`MMseqs2`、`DSSP/mkdssp` 四大基础工具及 `GROMACS`/`OpenMM`/`RDKit`/`ASE`/`OpenFold3`/`Protenix`/`Boltz-2`/`RF3`/`Chemprop` 核心主线，另单列 `ISS-42`–`55` 与 `INST-13`–`15`）与新增 16 项清白阴性对照（累计 `85` 项源码级对照 + `20` 项跨栈参考基线 = `105` 项）。
