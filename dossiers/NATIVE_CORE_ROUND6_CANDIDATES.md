@@ -39,15 +39,15 @@
 
 ---
 
-## 二、Round 6 四大集群分项汇总（全量明细见 CSV）
+## 二、Round 6 四大集群分项汇总（完整源码取证报告见 `r6_reports/`，全量明细见 CSV）
 
-1. **结构搜索、可视化与二级结构基础巨头（`NC-355`–`NC-367`，`13` 项活体未修 + `1` 项开放 Issue `ISS-42` + `4` 组阴性对照 `NEG-70`–`73`）**：
+1. **结构搜索、可视化与二级结构基础巨头（`NC-355`–`NC-367`，`13` 项活体未修 + `1` 项开放 Issue `ISS-42` + `4` 组阴性对照 `NEG-70`–`73`）** — [完整取证报告](../evidence/native_core_hunt/r6_reports/report_struct_search_viz.md)：
    - `Foldseek`（5 + `ISS-42` `alntmscore = 1.022 > 1.0`）、`PyMOL Open-Source`（4）、`MMseqs2`（2）、`DSSP / mkdssp 4.6.1`（2）。
-2. **核心分子动力学、拓扑转换与自由能引擎（`NC-368`–`NC-383`，`16` 项活体未修 + `2` 项开放 Issue `ISS-43`–`44` + `1` 项已修 `INST-13` + `4` 组阴性对照 `NEG-74`–`77`）**：
+2. **核心分子动力学、拓扑转换与自由能引擎（`NC-368`–`NC-383`，`16` 项活体未修 + `2` 项开放 Issue `ISS-43`–`44` + `1` 项已修 `INST-13` + `4` 组阴性对照 `NEG-74`–`77`）** — [完整取证报告](../evidence/native_core_hunt/r6_reports/report_md_fep_engines.md)：
    - `GROMACS 2026.4`（4 + `INST-13` CPU FEP shift virial）、`OpenMM 8.4/8.6`（4 + `ISS-43` Reference 三斜近邻表）、`AmberTools cpptraj`（4）、`ParmEd`（2）、`OpenFE`（1 + `ISS-44` Gapsys 软核曲率）、`OpenMMTools`（1）。
-3. **化学信息学、原子模拟与轨迹分析基石（`NC-384`–`NC-400`，`17` 项活体未修 + `3` 项开放 Issue `ISS-45`–`47` + `1` 项已修 `INST-14` + `4` 组阴性对照 `NEG-78`–`81`）**：
+3. **化学信息学、原子模拟与轨迹分析基石（`NC-384`–`NC-400`，`17` 项活体未修 + `3` 项开放 Issue `ISS-45`–`47` + `1` 项已修 `INST-14` + `4` 组阴性对照 `NEG-78`–`81`）** — [完整取证报告](../evidence/native_core_hunt/r6_reports/report_rdkit_ase_traj.md)：
    - `ASE 3.30`（6 + `INST-14` `NoseHooverChainNVT` 晚赋动量归零）、`RDKit 2026.09.3`（4 + `ISS-45` UFF 距离矩阵缓存、`ISS-47` 互变异构预筛非幂等）、`MDAnalysis 2.11`（3）、`MDTraj 1.11`（1 + `ISS-46` `soft_min` 溢出归零）、`OpenFF Interchange 0.5.5`（1）、`ProLIF 2.2.3`（1）。
-4. **2025–2026 旗舰 AI 共折叠与分子机器学习（`NC-401`–`NC-414`，`14` 项活体未修 + `8` 项开放 Issue `ISS-48`–`55` + `1` 项已修 `INST-15` + `4` 组阴性对照 `NEG-82`–`85`）**：
+4. **2025–2026 旗舰 AI 共折叠与分子机器学习（`NC-401`–`NC-414`，`14` 项活体未修 + `8` 项开放 Issue `ISS-48`–`55` + `1` 项已修 `INST-15` + `4` 组阴性对照 `NEG-82`–`85`）** — [完整取证报告](../evidence/native_core_hunt/r6_reports/report_ai_cofold_design.md)：
    - `RF3 (Foundry)`（4 + `ISS-53` `chain_ptm` 实存平均 pLDDT）、`OpenFold3`（3）、`Chemprop v2`（3 + `ISS-54` NaN 计正类、`ISS-55` 多任务混合 `R²=0.972`）、`Protenix`（2 + `ISS-48`–`49`）、`Boltz-2` & `BoltzGen`（2 + `ISS-50`–`51` + `INST-15`）、`Chai-1`（`ISS-52`）；另严格剔除 4 项依赖特定输入/评分约定的敏感边界项以防成果通胀。
 
 ---

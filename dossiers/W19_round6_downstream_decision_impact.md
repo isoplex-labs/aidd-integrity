@@ -87,7 +87,12 @@
 
 ---
 
-## 六、数据溯源与核验清单
+## 六、数据溯源、分链完整报告与核验清单
 
-- **全部 21 份原始数据表与 JSON**：[`evidence/supplementary_w19/`](../evidence/supplementary_w19/README.md)（SHA-256 清单见 [`SHA256SUMS`](../evidence/supplementary_w19/SHA256SUMS)）。
+- **四份分链完整技术实验报告（含逐靶点明细、完整统计与数学证书说明）**：
+  - 化学表征与虚拟初筛：[`report_ds_chem.md`](../evidence/supplementary_w19/reports/report_ds_chem.md)
+  - 显式溶剂动力学、炼金自由能与轨迹分析：[`report_ds_md.md`](../evidence/supplementary_w19/reports/report_ds_md.md)
+  - 结构检索、对齐打分与二级结构（含整数 SOS 证书推导）：[`report_ds_struct.md`](../evidence/supplementary_w19/reports/report_ds_struct.md)
+  - 共折叠、ADMET 评估与公网 GitHub 代码暴露率普查：[`report_ds_cofold_prevalence.md`](../evidence/supplementary_w19/reports/report_ds_cofold_prevalence.md)
+- **全部 30 份原始数据表与 JSON**：[`evidence/supplementary_w19/`](../evidence/supplementary_w19/README.md)（SHA-256 清单见 [`SHA256SUMS`](../evidence/supplementary_w19/SHA256SUMS)）。
 - **核心版本锁定**：`PyMOL Open-Source 3.2.0a0` (`410f884c`) · `RDKit 2026.09.3` · `Meeko 0.9.0` · `AutoDock Vina 1.2.7` · `ProLIF 2.2.3` · `Dimorphite-DL 2.1.0` · `OpenFF Toolkit 0.19.1` · `GROMACS 2026.4` · `OpenMM 8.4/8.6.1` · `ParmEd 4.3.1` · `MDTraj 1.11.2` · `AmberTools cpptraj 6.24.0` · `OpenFE` (`d0741e03`) · `Foldseek` (`1eb9f2fc`) · `MMseqs2` (`7a7ac874`) · `mkdssp 4.6.1` · `Boltz-2` (`b1ebfc46`) · `RF3 / Foundry` (`9bb95da2`) · `Protenix` (`85767b81`) · `OpenFold3` (`914f5877`) · `Chemprop 2.3.1` (`3d235b22`)。
