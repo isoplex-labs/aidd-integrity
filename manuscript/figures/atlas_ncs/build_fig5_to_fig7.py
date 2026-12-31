@@ -1,32 +1,39 @@
 #!/usr/bin/env python3
-"""Build Nature Computational Science Main Figures 5–7 (183 mm double-column, 600 DPI + Vector PDF)."""
+"""Build Nature Computational Science Main Figures 5 & 6 (strictly <= 6 Main Display Items)."""
 from __future__ import annotations
 
 import csv
 import json
 import sys
 from pathlib import Path
+
 import matplotlib.pyplot as plt
-from matplotlib.patches import Ellipse, FancyArrowPatch, Rectangle
+from matplotlib.patches import Ellipse, FancyArrowPatch, FancyBboxPatch, Rectangle
 import numpy as np
 
 from style import (
-    AMBER, BLUE, EVIDENCE, GREEN, INK, MUTED, PURPLE, RULE, SKY, SLATE, VERMILION,
+    AMBER, BLUE, EVIDENCE, GREEN, GRID_LIGHT, INK, MUTED, PURPLE, RULE, SKY, SLATE, VERMILION,
     despine, embed_3d_viewport, load_anchors, new_plate, panel_tag, save_plate,
 )
 
 
+def _read_csv(name: str) -> list[dict]:
+    path = EVIDENCE / "tables" / name
+    with path.open(encoding="utf-8", newline="") as f:
+        return list(csv.DictReader(f))
+
+
 # ==============================================================================
-# FIGURE 5: Principle 4 · Numerical Precision Sufficient to Resolve Energy Scales
+# FIGURE 5: Category 4 · Low-Precision Floats, Compiler Lowering & Boundary Math
 # ==============================================================================
 def build_fig5(extra_dir: Path | None = None) -> None:
     fig = new_plate(184.0)
     anc5 = load_anchors()["fig5a"]
 
-    # --- Panel a: 1AHW Tissue Factor + Therapeutic Antibody (FP32 vs FP8 64.3 A Detachment) ---
+    # --- Panel a: 1AHW Tissue-Factor / Therapeutic Antibody FP32 vs FP8 Detachment ---
     panel_tag(fig, 0.018, 0.985, "a", "组织因子–抗体 (PDB 1AHW)：FP32 表位扣合 vs FP8 滑脱 64.3 Å")
-    ax_aL = fig.add_axes([0.022, 0.565, 0.242, 0.370])
-    ax_aR = fig.add_axes([0.274, 0.565, 0.242, 0.370])
+    ax_aL = fig.add_axes([0.022, 0.565, 0.242, 0.375])
+    ax_aR = fig.add_axes([0.274, 0.565, 0.242, 0.375])
 
     wL, hL = embed_3d_viewport(ax_aL, "fig5a_1ahw_fp32.png", top_label="FP32 标准单精度 (DockQ = 0.81)", top_color=GREEN)
     wR, hR = embed_3d_viewport(ax_aR, "fig5a_1ahw_fp8.png", top_label="FP8 低精度 (自评 pLDDT = 85.6)", top_color=VERMILION)
@@ -38,7 +45,6 @@ def build_fig5(extra_dir: Path | None = None) -> None:
                    bbox=dict(boxstyle="round,pad=0.18", facecolor="white", edgecolor=GREEN, lw=0.5, alpha=0.94),
                    arrowprops=dict(arrowstyle="->", color=GREEN, lw=0.75))
 
-    # Draw vacated native epitope dashed oval + curved 64.3 A detachment arrow on Right!
     epR = np.array(anc5["right"]["ep"])
     epR_min, epR_max = epR.min(0), epR.max(0)
     epR_ctr = 0.5 * (epR_min + epR_max)
@@ -60,12 +66,11 @@ def build_fig5(extra_dir: Path | None = None) -> None:
                fontsize=5.3, fontweight="semibold", color=VERMILION, ha="center",
                bbox=dict(boxstyle="round,pad=0.2", facecolor="white", edgecolor=VERMILION, lw=0.55, alpha=0.95), zorder=11)
 
-    # --- Panel b: 480-Point Pre-Registered Dynamic-Range Phase Diagram (Log-Log) ---
+    # --- Panel b: 480-Point Pre-Registered Dynamic-Range Phase Diagram ---
     panel_tag(fig, 0.538, 0.985, "b", "6 个未见药物跨水壳盲测相图（47–2,199 原子，n = 480）")
     ax_b = fig.add_axes([0.598, 0.595, 0.377, 0.340])
 
     nc_rows = list(csv.DictReader((EVIDENCE / "codex_w13/w13_ncrit_phase_diagram.csv").read_text().splitlines()))
-    # Plot MACE-OFF23 & MACE-OMOL-0 & AIMNet2 across 3 distinct precision regimes
     pts_bf16, pts_fp32, pts_split = [], [], []
     ulp_line = []
     for r in nc_rows:
@@ -83,7 +88,7 @@ def build_fig5(extra_dir: Path | None = None) -> None:
             pts_bf16.append((n_at, err))
 
     ulp_arr = np.array(sorted(ulp_line, key=lambda t: t[0]))
-    p_bf = np.array(pts_bf16)
+    p_16 = np.array(pts_bf16)
     p_32 = np.array(pts_fp32)
     p_sp = np.array(pts_split)
 
@@ -91,7 +96,7 @@ def build_fig5(extra_dir: Path | None = None) -> None:
     ax_b.axhline(1.0, color=VERMILION, lw=0.75, ls="--", zorder=2)
     ax_b.text(2300, 1.55, "1.0 kcal/mol 化学容忍上限", fontsize=4.95, color=VERMILION, fontweight="semibold", ha="right")
 
-    ax_b.scatter(p_bf[:, 0], p_bf[:, 1], s=14, marker="^", facecolor=AMBER, edgecolor="none", alpha=0.75, label="内层 BF16 (安全区内仍 36.5% 越界)", zorder=3)
+    ax_b.scatter(p_16[:, 0], p_16[:, 1], s=14, marker="^", facecolor=AMBER, edgecolor="none", alpha=0.78, label="内层 BF16 (安全区内仍 36.5% 越界)", zorder=3)
     ax_b.scatter(p_32[:, 0], p_32[:, 1], s=16, marker="o", facecolor="white", edgecolor=VERMILION, lw=0.85, label="纯 FP32 读出 (超出有效位数)", zorder=4)
     n_grid = np.geomspace(45, 2300, 100)
     c_scale = float(np.median(ulp_arr[:, 1] / ulp_arr[:, 0]))
@@ -109,8 +114,8 @@ def build_fig5(extra_dir: Path | None = None) -> None:
     despine(ax_b)
     ax_b.legend(loc="upper left", bbox_to_anchor=(0.01, 0.72), frameon=True, facecolor="white", edgecolor=RULE, fontsize=4.65)
 
-    # --- Panel c: 300-Water MACE-OMOL-0 NVE 1.4413 kcal/mol Potential Staircase vs FP64-E0 Split Readout ---
-    panel_tag(fig, 0.018, 0.505, "c", "300 水分子簇 NVE：FP32 1.44 kcal/mol 浮点台阶 vs 拆分读出")
+    # --- Panel c: 300-Water MACE-OMOL-0 NVE 1.4413 kcal/mol Discretization Steps vs FP64-E0 Split ---
+    panel_tag(fig, 0.018, 0.505, "c", "300 水分子簇 NVE：FP32 1.44 kcal/mol 浮点离散台阶 vs 拆分读出")
     ax_c = fig.add_axes([0.095, 0.080, 0.395, 0.370])
 
     EV_TO_KCAL = 23.060548
@@ -133,8 +138,8 @@ def build_fig5(extra_dir: Path | None = None) -> None:
             ax_c.axhline(yr, color="#E2E8F0", lw=0.45, ls=":", zorder=1)
 
     for var, col, ls, lw, lbl, use_step in [
-        ("fp32_cueq", VERMILION, "-", 1.3, "纯 FP32 (死卡 1.4413 kcal/mol 台阶)", True),
-        ("fp64_eager", INK, "--", 1.15, "纯 FP64 连续基准 (1.0× 慢速)", False),
+        ("fp32_cueq", VERMILION, "-", 1.3, "纯 FP32 (呈 1.4413 kcal/mol 离散台阶)", True),
+        ("fp64_eager", INK, "--", 1.15, "纯 FP64 连续基准 (1.0× 速度)", False),
         ("fp32_cueq_fp64_e0", BLUE, "-", 1.1, "FP32 + FP64-E0 拆分 (快 23.62×)", False),
     ]:
         pts = sorted(by_var[var], key=lambda x: x[0])
@@ -145,10 +150,13 @@ def build_fig5(extra_dir: Path | None = None) -> None:
         else:
             ax_c.plot(ts, es, color=col, ls=ls, lw=lw, label=lbl, zorder=4)
 
-    # Annotate exact 1-ULP rung spacing cleanly in open right margin
+    # Clean caliper bracket without crossed arrowheads!
     y_b0 = rung_anchor - 2 * 1.4413
-    ax_c.annotate("", xy=(33.3, y_b0 + 1.4413), xytext=(33.3, y_b0), arrowprops=dict(arrowstyle="<->", color=VERMILION, lw=0.95), zorder=7)
-    ax_c.text(32.9, y_b0 + 0.72, "1 ULP = 1.44 kcal/mol", fontsize=4.95, fontweight="semibold", color=VERMILION, ha="right", va="center",
+    y_b1 = y_b0 + 1.4413
+    ax_c.plot([33.25, 33.25], [y_b0, y_b1], color=VERMILION, lw=0.95, zorder=7)
+    ax_c.plot([33.05, 33.45], [y_b0, y_b0], color=VERMILION, lw=0.85, zorder=7)
+    ax_c.plot([33.05, 33.45], [y_b1, y_b1], color=VERMILION, lw=0.85, zorder=7)
+    ax_c.text(32.85, y_b0 + 0.72, "1 ULP = 1.44 kcal/mol", fontsize=4.9, fontweight="semibold", color=VERMILION, ha="right", va="center",
               bbox=dict(boxstyle="round,pad=0.16", facecolor="white", edgecolor=VERMILION, lw=0.45, alpha=0.95), zorder=7)
     ax_c.text(0.03, 0.05, "注：编译器分组求和漏边界另致 ΔE ≠ 0 而受力误差 |ΔF| = 0.0",
               transform=ax_c.transAxes, fontsize=4.85, color=SLATE,
@@ -165,8 +173,7 @@ def build_fig5(extra_dir: Path | None = None) -> None:
     panel_tag(fig, 0.538, 0.505, "d", "四代英伟达显卡 OpenMM 速度—能量漂移权衡（对比双精度硬件配比）")
     ax_d = fig.add_axes([0.605, 0.080, 0.370, 0.370])
 
-    omm_rows = [r for r in csv.DictReader((EVIDENCE / "tables/table_15d_w15_openmm_and_qm_crosshw.csv").read_text().splitlines())
-                if r["engine"] == "OpenMM_8.4_1UBQ"]
+    omm_rows = [r for r in _read_csv("table_15d_w15_openmm_and_qm_crosshw.csv") if r["engine"] == "OpenMM_8.4_1UBQ"]
     arch_meta = {
         "t4_sm75": ("Tesla T4 (1:32)", "s", "#64748B"),
         "a100_sm80": ("A100 (1:2 高双精度)", "D", GREEN),
@@ -185,7 +192,6 @@ def build_fig5(extra_dir: Path | None = None) -> None:
         ax_d.plot([p[0] for p in pts_a], [p[1] for p in pts_a], color=col, lw=0.95, alpha=0.75, zorder=3)
         ax_d.scatter([p[0] for p in pts_a], [p[1] for p in pts_a], marker=mk, s=28, color=col, label=lbl_a, zorder=5)
 
-    # Mode region callouts
     ax_d.text(390, 2850, "纯 FP32 单精度\n(漂移 ~2,150 kJ/(mol·ns))", fontsize=5.0, color=VERMILION, fontweight="semibold", ha="center")
     ax_d.text(490, 4.2, "Mixed 混合精度\n(压低 126× · 保 90%+ 速度)", fontsize=4.95, color=BLUE, fontweight="semibold", ha="center",
               bbox=dict(boxstyle="round,pad=0.12", facecolor="white", edgecolor="none", alpha=0.85))
@@ -203,345 +209,255 @@ def build_fig5(extra_dir: Path | None = None) -> None:
 
 
 # ==============================================================================
-# FIGURE 6: Ecosystem Wake-Up Call (268 GitHub Repos, Cross-Version, Benchmarks, R&D Loss)
+# FIGURE 6 (Closing Main Plate): Ecosystem Exposure, Public Benchmarks,
+# 6-Category Sub-ms Remediation, Multi-Drug Ablations, 5-Stage Funnel & FP8 Boundary
 # ==============================================================================
 def build_fig6(extra_dir: Path | None = None) -> None:
-    fig = new_plate(186.0)
+    fig = new_plate(214.0)
 
-    # --- Panel a: 268 Independent Public GitHub Repos Default Exposure ---
-    panel_tag(fig, 0.018, 0.985, "a", "268 个去重公开科研代码库的未设防暴露率（95% Wilson 区间）")
-    ax_a = fig.add_axes([0.215, 0.595, 0.275, 0.340])
+    # --- Panel a (Top-Left): 268 Independent Public GitHub Repos Default Exposure ---
+    panel_tag(fig, 0.018, 0.988, "a", "268 个独立公开科研代码库的默认暴露率 (95% Wilson 区间)")
+    ax_a = fig.add_axes([0.215, 0.722, 0.268, 0.232])
 
     w16 = json.loads((EVIDENCE / "supplementary_w16_w18/w16_wild_prevalence_audit.json").read_text())
     pats = sorted(w16["summary_by_pattern"], key=lambda x: x["vulnerable_rate"])
     short_zh = {
         "W16-P1-MACE-FP32": "MACE 显式改 FP32\n(上游默认 FP64 对照)",
-        "W16-P3-POSEBUSTERS-PROSPECTIVE": "PoseBusters 前瞻\n未补输入 SMILES 核验",
+        "W16-P3-POSEBUSTERS-PROSPECTIVE": "PoseBusters 前瞻\n未补输入 SMILES 核对",
         "W16-P2-PARMCHK2-GAFF2": "parmchk2 传字符串\n-s gaff2 (1/4 退回)",
         "W16-P2-UMA-CHARGE": "FairChem UMA 未写\natoms.info 电荷键值",
         "W16-P3-BOLTZ-POTENTIALS": "boltz predict 未开\n--use_potentials 引导",
-        "W16-P2-GNINA-SEAM": "GNINA 重打分喂裸\nPDBQT 或 OpenBabel",
-        "W16-P4-GROMACS-TUNEPME": "GROMACS GPU 未锁\n-notunepme 固定网格",
-        "W16-P4-UNIDOCK-OMP": "Uni-Dock 未锁定\nOMP_NUM_THREADS=1",
+        "W16-P2-GNINA-SEAM": "GNINA 重打分输入\n裸 PDBQT 或 OpenBabel",
+        "W16-P4-GROMACS-TUNEPME": "GROMACS GPU 未设\n-notunepme 固定网格",
+        "W16-P4-UNIDOCK-OMP": "Uni-Dock 未设置\nOMP_NUM_THREADS=1",
     }
     ya = np.arange(len(pats))
     for i, p in enumerate(pats):
         rate = p["vulnerable_rate"] * 100.0
         lo, hi = p["wilson_95_lo"] * 100.0, p["wilson_95_hi"] * 100.0
         col = GREEN if rate < 10 else (AMBER if rate < 70 else VERMILION)
-        ax_a.barh(i, rate, height=0.56, color=col, alpha=0.85, zorder=3)
-        ax_a.plot([lo, hi], [i, i], color=INK, lw=0.85, zorder=4)
-        ax_a.plot([lo, lo], [i - 0.14, i + 0.14], color=INK, lw=0.75, zorder=4)
-        ax_a.plot([hi, hi], [i - 0.14, i + 0.14], color=INK, lw=0.75, zorder=4)
+        ax_a.barh(i, rate, height=0.58, color=col, alpha=0.86, zorder=3)
+        ax_a.plot([lo, hi], [i, i], color=INK, lw=0.8, zorder=4)
         ax_a.text(max(rate, hi) + 2.0, i, f"{rate:.1f}% ({p['n_vulnerable']}/{p['n_repos_evaluated']})",
-                  fontsize=4.95, color=INK, va="center", fontweight="semibold" if rate > 80 else "normal")
+                  fontsize=4.65, color=INK, va="center", fontweight="semibold" if rate > 80 else "normal")
 
     ax_a.set_yticks(ya)
-    ax_a.set_yticklabels([short_zh[p["audit_id"]] for p in pats], fontsize=5.1)
-    ax_a.set_xlim(0, 134)
+    ax_a.set_yticklabels([short_zh[p["audit_id"]] for p in pats], fontsize=4.75)
+    ax_a.set_xlim(0, 138)
     ax_a.set_xticks([0, 25, 50, 75, 100])
-    ax_a.set_xlabel("未设防默认写法暴露比例 (%)", fontsize=5.8)
+    ax_a.set_xlabel("未附加校验默认写法暴露比例 (%)", fontsize=5.35)
     despine(ax_a)
 
-    # --- Panel b: 5-Toolchain Cross-Version Persistence Matrix ---
-    panel_tag(fig, 0.530, 0.985, "b", "5 条主力工具链跨版本与依赖追踪：单点修复 vs 接口及职责边界留存")
-    ax_b = fig.add_axes([0.535, 0.585, 0.445, 0.350])
-    ax_b.set_xlim(0, 100)
-    ax_b.set_ylim(0, 100)
-    ax_b.axis("off")
-
-    ax_b.text(1.0, 95.5, "软件与版本演进", fontsize=5.6, fontweight="semibold", color=SLATE)
-    ax_b.text(33.0, 95.5, "最新版实测表现", fontsize=5.6, fontweight="semibold", color=SLATE)
-    ax_b.text(79.0, 95.5, "演进性质", fontsize=5.6, fontweight="semibold", color=SLATE)
-    ax_b.plot([0.5, 99.5], [91.5, 91.5], color=INK, lw=0.65)
-
-    ver_rows = [
-        ("PyTorch Inductor\n2.11.0 → 2.14.1", "分组求和漏边界 8–13/20 → 0/20\n(锁定旧依赖的镜像仍受块宽影响)", "单软件算子已修", "#D8EFE8", "#0E5A46"),
-        ("Uni-Dock\n1.1.0 → 1.2.0", "修妥 −100 大环异常分；默认 OMP=6\n致 8 靶标前 25 名洗牌与开环原样留存", "多线程顺序留存", "#FCECC9", "#8A5300"),
-        ("MACE-OMOL-0\n0.3.17 → 0.3.18", "局部加宽累加使超标 35/40→4/40；\n但 A100 2,199 原子仍越界 (拆分 0/48)", "缓解未彻底", "#FCECC9", "#8A5300"),
-        ("OpenBabel\n3.1.0 → 3.2.1", "SDF V2000 异常价态列原样写出，\n5 靶标 1,098 / 2,486 重打分离群留存", "跨工具 100% 留存", "#FADBD2", "#9A2B0E"),
-        ("PoseBusters\n0.7.0 → 0.7.1 (最新)", "有参考 redock 拦截 21/21；无参考\nmol 模式仍 21/21 (100%) 漏放错手性", "职责边界 100% 留存", "#FADBD2", "#9A2B0E"),
-    ]
-    for idx, (tool, desc, tag, bg, fg) in enumerate(ver_rows):
-        yt = 88.5 - idx * 17.8
-        ax_b.text(1.0, yt - 5.0, tool, fontsize=5.25, fontweight="semibold", color=INK, va="center", linespacing=1.22)
-        ax_b.text(33.0, yt - 5.0, desc, fontsize=5.05, color=INK, va="center", linespacing=1.22)
-        ax_b.add_patch(Rectangle((78.0, yt - 9.8), 21.2, 9.6, facecolor=bg, edgecolor=fg, lw=0.45))
-        ax_b.text(88.6, yt - 5.0, tag, fontsize=4.95, fontweight="semibold", color=fg, ha="center", va="center")
-        if idx < len(ver_rows) - 1:
-            ax_b.plot([0.5, 99.5], [yt - 13.8, yt - 13.8], color=RULE, lw=0.4)
-
-    # --- Panel c: Public Gold-Standard Benchmark Dataset Hygiene ---
-    panel_tag(fig, 0.018, 0.515, "c", "四大公开评测基准核查：OpenFE 凝血酶倒序撕裂与矛盾标签")
-    ax_c1 = fig.add_axes([0.160, 0.295, 0.335, 0.165])
-    ax_c2 = fig.add_axes([0.160, 0.070, 0.335, 0.165])
+    # --- Panel b (Top-Right): Public Benchmark Dataset Hygiene Audit ---
+    panel_tag(fig, 0.525, 0.988, "b", "四大公开评测基准核查：OpenFE 凝血酶轻链倒序偏移与矛盾标签")
+    ax_b1 = fig.add_axes([0.595, 0.848, 0.375, 0.106])
+    ax_b2 = fig.add_axes([0.655, 0.716, 0.315, 0.098])
 
     th = json.loads((EVIDENCE / "supplementary_w16_w18/w18_e4c_thrombin_openmm_500ps.json").read_text())
-    res_th = ["CYS L1\n(二硫键锚)", "ASP L1A", "ALA L1B"]
+    res_th = ["CYS L1 (二硫键锚)", "ASP L1A", "ALA L1B"]
     keys_th = ["CYS_1", "ASP_1A", "ALA_1B"]
     pub_d = [th["published_reversed_lightchain"]["post_500ps_per_res_disp_A"][k] for k in keys_th]
     fix_d = [th["corrected_2zff_order"]["post_500ps_per_res_disp_A"][k] for k in keys_th]
     xt = np.arange(len(res_th))
-    ax_c1.bar(xt - 0.17, pub_d, width=0.32, color=VERMILION, alpha=0.88, label="OpenFE 发表版倒序拓扑")
-    ax_c1.bar(xt + 0.17, fix_d, width=0.32, color=BLUE, alpha=0.88, label="2ZFF 晶体顺序修复")
+    ax_b1.bar(xt - 0.17, pub_d, width=0.32, color=VERMILION, alpha=0.88, label="OpenFE 发表版倒序拓扑")
+    ax_b1.bar(xt + 0.17, fix_d, width=0.32, color=BLUE, alpha=0.88, label="2ZFF 晶体顺序修正")
     for i, (vp, vf) in enumerate(zip(pub_d, fix_d)):
-        ax_c1.text(i - 0.17, vp + 0.18, f"{vp:.2f} Å", fontsize=4.9, color=VERMILION, fontweight="semibold", ha="center")
-        ax_c1.text(i + 0.17, vf + 0.18, f"{vf:.2f} Å", fontsize=4.9, color=BLUE, fontweight="semibold", ha="center")
-    ax_c1.text(0.98, 0.88, "36,554 原子 500 ps MD 总势能完全重叠\n(−572,939 vs −572,929 kJ/mol)",
-               transform=ax_c1.transAxes, fontsize=4.85, color=SLATE, ha="right", va="top")
-    ax_c1.set_xticks(xt)
-    ax_c1.set_xticklabels(res_th, fontsize=5.2)
-    ax_c1.set_ylim(0, 6.2)
-    ax_c1.set_ylabel("Cα 撕裂位移 (Å)", fontsize=5.6)
-    despine(ax_c1)
-    ax_c1.legend(loc="upper center", bbox_to_anchor=(0.48, 1.04), ncol=2, frameon=False, fontsize=4.9)
+        ax_b1.text(i - 0.17, vp + 0.16, f"{vp:.2f} Å", fontsize=4.65, color=VERMILION, fontweight="semibold", ha="center")
+        ax_b1.text(i + 0.17, vf + 0.16, f"{vf:.2f} Å", fontsize=4.65, color=BLUE, fontweight="semibold", ha="center")
+    ax_b1.text(0.99, 0.90, "500 ps 显式水 MD 总势能重叠 (−572,939 vs −572,929 kJ/mol)",
+               transform=ax_b1.transAxes, fontsize=4.45, color=SLATE, ha="right", va="top")
+    ax_b1.set_xticks(xt)
+    ax_b1.set_xticklabels(res_th, fontsize=4.8)
+    ax_b1.set_ylim(0, 6.4)
+    ax_b1.set_ylabel("残基 Cα 位移 (Å)", fontsize=5.1)
+    despine(ax_b1)
+    ax_b1.legend(loc="upper left", frameon=False, fontsize=4.55, ncol=2, bbox_to_anchor=(0.0, 1.15))
 
-    # Sub-axis c2: Benchmark dataset label/topology defect rates + TDC negative control
-    bm_names = ["LIT-PCBA ESR1_ago\n同分子矛盾标签", "LIT-PCBA 全库\n15 靶标矛盾分子", "CycPeptMPDB-4D\n2-Nal→1-Nal 错接", "TDC 8 个成药基准\n母核泄漏阴性对照"]
+    bm_names = ["LIT-PCBA ESR1_ago 矛盾", "LIT-PCBA 全库矛盾分子", "CycPeptMPDB-4D 错接", "TDC 8 基准母核对照"]
     bm_vals = [46.2, 92.0, 100.0, 0.0]
-    bm_txts = ["6/13 活性药冲突 (46.2%)", "92 个矛盾分子 (281万行)", "100 条错接 (手性 0 错)", "0 系统性虚高 (干净对照)"]
+    bm_txts = ["6/13 活性药冲突 (46.2%)", "92 个矛盾分子 (281万行)", "100 条 2-Nal→1-Nal (手性0错)", "0 系统性虚高 (阴性对照)"]
     yb2 = np.arange(len(bm_names))[::-1]
     for yi, val, txt in zip(yb2, bm_vals, bm_txts):
         col = GREEN if val == 0 else VERMILION
-        ax_c2.barh(yi, max(val, 1.8), height=0.52, color=col, alpha=0.85 if val > 0 else 0.5)
-        ax_c2.text(max(val, 1.8) + 2.5, yi, txt, fontsize=4.85, color=INK if val > 0 else GREEN, va="center", fontweight="semibold" if val == 0 else "normal")
-    ax_c2.set_yticks(yb2)
-    ax_c2.set_yticklabels(bm_names, fontsize=4.95)
-    ax_c2.set_xlim(0, 185)
-    ax_c2.set_xticks([0, 50, 100])
-    ax_c2.set_xlabel("受影响条目数 / 比例指标", fontsize=5.5)
-    despine(ax_c2)
+        ax_b2.barh(yi, max(val, 2.0), height=0.55, color=col, alpha=0.85 if val > 0 else 0.5)
+        ax_b2.text(max(val, 2.0) + 2.5, yi, txt, fontsize=4.55, color=INK if val > 0 else GREEN, va="center", fontweight="semibold" if val == 0 else "normal")
+    ax_b2.set_yticks(yb2)
+    ax_b2.set_yticklabels(bm_names, fontsize=4.65)
+    ax_b2.set_xlim(0, 205)
+    ax_b2.set_xticks([0, 50, 100])
+    ax_b2.set_xlabel("受影响条目数 / 比例指标", fontsize=5.0)
+    despine(ax_b2)
 
-    # --- Panel d: 50,000-Trial Monte Carlo Early R&D Cost & 2D Sensitivity Heatmap ---
-    panel_tag(fig, 0.530, 0.515, "d", "早期单靶标经费损耗粗略情景估算（50,000 次抽样）与敏感性速查")
-    ax_d1 = fig.add_axes([0.645, 0.305, 0.330, 0.155])
-    ax_d2 = fig.add_axes([0.615, 0.068, 0.360, 0.175])
-
-    mc = json.loads((EVIDENCE / "supplementary_w16_w18/w17b_montecarlo_rd_loss.json").read_text())
-    mc_items = [
-        ("高通量 MD 算力", mc["archetypes"][3]["direct_loss_usd_conditional"]),
-        ("从头蛋白 SPR (64/板)", mc["archetypes"][2]["direct_loss_usd_conditional"]),
-        ("虚拟筛选采购 (200/轮)", mc["archetypes"][0]["direct_loss_usd_conditional"]),
-        ("定制合成 (30 分子/轮)", mc["archetypes"][1]["direct_loss_usd_conditional"]),
-        ("单靶标全周期累计\n(平均延误 10.2 周)", mc["full_small_molecule_program_summary"]["conditional_direct_waste_usd"]),
-    ]
-    yd = np.arange(len(mc_items))
-    for i, (nm, st) in enumerate(mc_items):
-        med = st["median"] / 1000.0
-        q1, q3 = st["iqr"][0] / 1000.0, st["iqr"][1] / 1000.0
-        c0, c1 = st["ci90"][0] / 1000.0, st["ci90"][1] / 1000.0
-        col = VERMILION if i == 4 else BLUE
-        ax_d1.plot([c0, c1], [i, i], color=col, lw=0.85, zorder=2)
-        ax_d1.add_patch(Rectangle((q1, i - 0.22), q3 - q1, 0.44, facecolor=col, alpha=0.30, edgecolor=col, lw=0.75, zorder=3))
-        ax_d1.plot([med, med], [i - 0.24, i + 0.24], color=INK, lw=1.2, zorder=4)
-        ax_d1.text(c1 + 1.5, i, f"${med:.1f}k", fontsize=5.0, fontweight="semibold" if i == 4 else "normal", color=col, va="center")
-
-    ax_d1.set_yticks(yd)
-    ax_d1.set_yticklabels([m[0] for m in mc_items], fontsize=5.0)
-    ax_d1.set_xlim(0, 93)
-    ax_d1.set_xlabel("直接耗材与算力损耗下限 ($k USD)", fontsize=5.5)
-    despine(ax_d1)
-
-    # 2D sensitivity heatmap (Batch size x Silent corruption rate)
-    s2d = mc["sensitivity_2d_lead_opt_usd"]
-    bs = s2d["batch_sizes"][::-1]
-    crs = s2d["corruption_rates"]
-    mat = np.array(s2d["expected_wasted_usd_matrix"][::-1]) / 1000.0
-    ax_d2.imshow(mat, cmap="OrRd", aspect="auto", vmin=0, vmax=108)
-    for r_i in range(len(bs)):
-        for c_i in range(len(crs)):
-            val = mat[r_i, c_i]
-            star = "★" if (bs[r_i] == 30 and abs(crs[c_i] - 0.38) < 0.01) else ""
-            tc = "white" if val > 52 else INK
-            ax_d2.text(c_i, r_i, f"${val:.1f}k{star}", fontsize=4.7, color=tc, fontweight="semibold" if star else "normal", ha="center", va="center")
-            if star:
-                ax_d2.add_patch(Rectangle((c_i - 0.48, r_i - 0.48), 0.96, 0.96, facecolor="none", edgecolor=INK, lw=1.1))
-    ax_d2.set_xticks(np.arange(len(crs)))
-    ax_d2.set_xticklabels([f"{int(c*100)}%" for c in crs], fontsize=5.0)
-    ax_d2.set_yticks(np.arange(len(bs)))
-    ax_d2.set_yticklabels([f"{b} 分子" for b in bs], fontsize=5.0)
-    ax_d2.set_xlabel("进入定制合成队列的静默错配率 (★ 本研究实测工作点)", fontsize=5.4)
-    ax_d2.tick_params(length=1.8)
-
-    save_plate(fig, "fig6_ecosystem_impact", extra_dir)
-
-
-# ==============================================================================
-# FIGURE 7: Sub-Millisecond Prevention Uplift, 120-Compound Funnel & FP8 Boundary
-# ==============================================================================
-def build_fig7(extra_dir: Path | None = None) -> None:
-    fig = new_plate(186.0)
-
-    # --- Panel a: 10 Core Drug-Design Tasks Paired Uplift (95% Clopper-Pearson CI) ---
-    panel_tag(fig, 0.018, 0.985, "a", "10 项核心药物设计任务加接口检查前后的准确度回升与同步速度倍率")
-    ax_a = fig.add_axes([0.235, 0.545, 0.395, 0.395])
+    # --- Panel c (Middle-Left): 10 Core Drug-Design Tasks Paired Uplift under G1-G6 ---
+    panel_tag(fig, 0.018, 0.662, "c", "六项亚毫秒校验 (G1–G6, 0.756 ms/分子) 在 10 项任务上的准确度回升")
+    ax_c = fig.add_axes([0.228, 0.388, 0.255, 0.242])
 
     up_rows = json.loads((EVIDENCE / "supplementary_w16_w18/w17a_paired_task_uplift.json").read_text())
     concise_names = {
-        "U01_VS_POSE_REPRO": "Uni-Dock 跨运行姿态复现 (n=7,168)",
-        "U02_RESCORE_ACTIVE_RETENTION": "PKM2 重打分真阳性晋级率 (n=24)",
-        "U03_IFP_HBDONOR_RECALL": "ProLIF 氢键供体药效团召回 (n=11)",
-        "U04_COFOLD_STEREO_AFFINITY": "Boltz-2 亲和力构型保真率 (n=120)",
-        "U05_EUTOMER_POTENCY_ORDER": "湿实验对映体药效方向一致率 (n=12)",
-        "U06_CHEMPROP_SMILES_INVARIANCE": "Chemprop 等价写法榜单一致率 (n=25)",
-        "U07_ABAG_DECOY_REJECTION": "错配抗体假诱饵剔除率 (n=20)",
-        "U08_MLIP_WATER_RANKING": "300 水分子簇配对能量序一致率 (n=66)",
-        "U09_UMA_PAULI_CHARGE_VALIDITY": "UMA 生理带电药电荷合法率 (n=50)",
-        "U10_FF19SB_CMAP_FIDELITY": "ff19SB→GROMACS CMAP 保真率 (n=280)",
+        "U01_VS_POSE_REPRO": "Uni-Dock 跨运行复现 (n=7,168)",
+        "U02_RESCORE_ACTIVE_RETENTION": "PKM2 重打分真药晋级 (n=24)",
+        "U03_IFP_HBDONOR_RECALL": "ProLIF 氢键供体召回 (n=11)",
+        "U04_COFOLD_STEREO_AFFINITY": "Boltz-2 打分构型保真 (n=120)",
+        "U05_EUTOMER_POTENCY_ORDER": "对映体湿实验活性序 (n=12)",
+        "U06_CHEMPROP_SMILES_INVARIANCE": "Chemprop 等价写法一致 (n=25)",
+        "U07_ABAG_DECOY_REJECTION": "错配抗体假诱饵剔除 (n=20)",
+        "U08_MLIP_WATER_RANKING": "300 水簇配对能量序 (n=66)",
+        "U09_UMA_PAULI_CHARGE_VALIDITY": "UMA 带电药电荷合法 (n=50)",
+        "U10_FF19SB_CMAP_FIDELITY": "ff19SB→GROMACS CMAP (n=280)",
     }
-    ya = np.arange(len(up_rows))[::-1]
-    for yi, r in zip(ya, up_rows):
+    yc = np.arange(len(up_rows))[::-1]
+    for yi, r in zip(yc, up_rows):
         b0, b1 = r["rate_before_pct"], r["rate_after_pct"]
         cb0, cb1 = r["ci95_before_pct"], r["ci95_after_pct"]
-        ax_a.plot([cb0[0], cb0[1]], [yi, yi], color="#F3B5A4", lw=2.0, zorder=2)
-        ax_a.plot([cb1[0], cb1[1]], [yi, yi], color="#9CCAE6", lw=2.0, zorder=2)
-        ax_a.annotate("", xy=(b1 - 1.4, yi), xytext=(b0 + 1.4, yi),
-                      arrowprops=dict(arrowstyle="->,head_width=0.18,head_length=0.25", color="#64748B", lw=0.85), zorder=3)
-        ax_a.scatter([b0], [yi], s=24, facecolor="white", edgecolor=VERMILION, lw=1.25, zorder=5, label="默认未设防配置" if yi == ya[0] else None)
-        ax_a.scatter([b1], [yi], s=24, facecolor=BLUE, edgecolor=BLUE, lw=0.8, zorder=5, label="加跨接口毫秒级检查" if yi == ya[0] else None)
+        ax_c.plot([cb0[0], cb0[1]], [yi, yi], color="#F3B5A4", lw=1.7, zorder=2)
+        ax_c.plot([cb1[0], cb1[1]], [yi, yi], color="#9CCAE6", lw=1.7, zorder=2)
+        ax_c.annotate("", xy=(b1 - 1.5, yi), xytext=(b0 + 1.5, yi),
+                      arrowprops=dict(arrowstyle="->,head_width=0.16,head_length=0.22", color="#64748B", lw=0.75), zorder=3)
+        ax_c.scatter([b0], [yi], s=18, facecolor="white", edgecolor=VERMILION, lw=1.1, zorder=5, label="默认未校验" if yi == yc[0] else None)
+        ax_c.scatter([b1], [yi], s=18, facecolor=BLUE, edgecolor=BLUE, lw=0.7, zorder=5, label="接入 G1–G6 校验" if yi == yc[0] else None)
         spd = r["speedup_x"]
-        spd_txt = f"  ({spd:.2f}×)" if spd > 1.05 else "  (无损耗时)"
-        ax_a.text(104.0, yi, f"+{r['abs_uplift_pp']:.1f} pp{spd_txt}", fontsize=4.95, fontweight="semibold", color=GREEN if spd <= 1.05 else BLUE, va="center")
+        spd_txt = f" ({spd:.2f}×)" if spd > 1.05 else ""
+        ax_c.text(103.5, yi, f"+{r['abs_uplift_pp']:.0f} pp{spd_txt}", fontsize=4.45, fontweight="semibold", color=GREEN if spd <= 1.05 else BLUE, va="center")
 
-    ax_a.set_yticks(ya)
-    ax_a.set_yticklabels([concise_names[r["task_id"]] for r in up_rows], fontsize=5.15)
-    ax_a.set_xlim(-4, 138)
-    ax_a.set_xticks([0, 25, 50, 75, 100])
-    ax_a.set_xlabel("科学保真率 / 湿实验活性排序准确率 (%)", fontsize=5.8)
-    despine(ax_a)
-    ax_a.legend(loc="lower right", bbox_to_anchor=(0.74, 0.01), frameon=True, facecolor="white", edgecolor=RULE, fontsize=5.0)
+    ax_c.set_yticks(yc)
+    ax_c.set_yticklabels([concise_names[r["task_id"]] for r in up_rows], fontsize=4.65)
+    ax_c.set_xlim(-4, 152)
+    ax_c.set_xticks([0, 25, 50, 75, 100])
+    ax_c.set_xlabel("计算保真率 / 湿实验活性排序准确率 (%)", fontsize=5.25)
+    despine(ax_c)
+    ax_c.legend(loc="lower right", bbox_to_anchor=(0.64, 0.01), frameon=True, facecolor="white", edgecolor=RULE, fontsize=4.4)
 
-    # --- Panel b: Sub-Millisecond CPU Probe Overhead Scaling (Batch 1 -> 1,000) ---
-    panel_tag(fig, 0.675, 0.985, "b", "五项跨接口检查单核 CPU 批量耗时")
-    ax_b = fig.add_axes([0.730, 0.595, 0.245, 0.340])
+    # --- Panel d (Middle-Right): Multi-Drug Cross-Tool Interaction, Charge & Solvated Scaling Ablation ---
+    panel_tag(fig, 0.525, 0.662, "d", "多药物跨工具消融：25 药相互作用/手性校验与 24 电离药/水合簇精度恢复")
+    ax_d = fig.add_axes([0.585, 0.388, 0.385, 0.240])
 
-    pr_rows = list(csv.DictReader((EVIDENCE / "tables/table_14c_w13_probe_overhead.csv").read_text().splitlines()))
-    probe_meta = [
-        ("all_five", "五项检查总计 (0.756 ms)", INK, "o", 1.35),
-        ("Phi_chem", "化学图/手性/闭环核验", BLUE, "s", 1.0),
-        ("Phi_meta", "SDF价态/CMAP/辅因子", GREEN, "^", 1.0),
-        ("Phi_phys", "电荷与电子奇偶核验", AMBER, "D", 0.95),
-        ("Phi_det", "分子哈希种子与网格锁", PURPLE, "v", 0.95),
-        ("Phi_num", "原子数精度上限公式", SKY, "P", 0.95),
-    ]
-    for key, lbl, col, mk, lw in probe_meta:
-        sub = sorted([r for r in pr_rows if r["probe"] == key], key=lambda x: int(x["batch_N"]))
-        xs = [int(r["batch_N"]) for r in sub]
-        ys = [float(r["median_ms_per_mol"]) for r in sub]
-        ax_b.plot(xs, ys, color=col, marker=mk, markersize=3.6, lw=lw, label=lbl)
+    r18a = _read_csv("table_18a_r3_interaction_and_qc_ablation_25drugs.csv")
+    r18b = _read_csv("table_18b_r3_gfn2xtb_charge_parity_24drugs.csv")
+    id_pdb = np.mean([r["r1_bondless_pdb_identity_ok"] == "True" for r in r18a]) * 100.0
+    id_ob = np.mean([r["r2_obabel_sdf_identity_ok"] == "True" for r in r18a]) * 100.0
+    id_gd = np.mean([r["r4_guarded_identity_ok"] == "True" for r in r18a]) * 100.0
+    f1_pdb = np.mean([float(r["r1_bondless_pdb_f1"]) for r in r18a]) * 100.0
+    f1_ob = np.mean([float(r["r2_obabel_sdf_f1"]) for r in r18a]) * 100.0
+    f1_gd = np.mean([float(r["r4_guarded_f1"]) for r in r18a]) * 100.0
+    chiral_rows = [r for r in r18a if r["has_chiral_center"] == "True"]
+    mir_pb = (1.0 - np.mean([r["r3_posebusters_mol_mirror_false_pass"] == "True" for r in chiral_rows])) * 100.0
+    mir_gd = np.mean([r["r4_guarded_mirror_caught"] == "True" for r in chiral_rows]) * 100.0
+    xtb_before = (1.0 - np.mean([r["conformer_rank_inverted"] == "True" for r in r18b])) * 100.0
 
-    ax_b.axhline(1.0, color=MUTED, lw=0.55, ls="--")
-    ax_b.text(1.2, 1.18, "1.0 ms/分子参考线 (占百步 MLIP 仅 0.056%)", fontsize=4.75, color=MUTED)
-    ax_b.set_xscale("log")
-    ax_b.set_yscale("log")
-    ax_b.set_xlim(0.8, 1300)
-    ax_b.set_ylim(1.5e-4, 4.0)
-    ax_b.set_xticks([1, 10, 100, 1000])
-    ax_b.get_xaxis().set_major_formatter(plt.ScalarFormatter())
-    ax_b.set_xlabel("批处理分子数 N", fontsize=5.8)
-    ax_b.set_ylabel("单核 CPU 耗时 (ms / 分子)", fontsize=5.8)
-    despine(ax_b)
-    ax_b.legend(loc="center left", bbox_to_anchor=(0.01, 0.36), frameon=True, facecolor="white", edgecolor=RULE, fontsize=4.55)
+    metrics_lbl = ["化学身份与键级\n保留 (n=25)", "ProLIF 相互作用\nF1 (n=25)", "PoseBusters 镜像\n拦截 (n=18)", "GFN2-xTB 构象序\n保真 (n=24)"]
+    xd = np.arange(4)
+    wd = 0.24
+    vals_r1 = [id_pdb, f1_pdb, 0.0, xtb_before]
+    vals_r2 = [id_ob, f1_ob, mir_pb, xtb_before]
+    vals_r3 = [id_gd, f1_gd, mir_gd, 100.0]
 
-    # --- Panel c: 120-Compound PKM2 5-Stage Linked Funnel (True Actives, Speed, Energy, Errors) ---
-    panel_tag(fig, 0.018, 0.470, "c", "同队列 120 个 PKM2 湿实验分子串跑五步设计流水线实测对比")
-    ax_c1 = fig.add_axes([0.070, 0.092, 0.228, 0.323])
-    ax_c2 = fig.add_axes([0.358, 0.092, 0.165, 0.323])
+    b1 = ax_d.bar(xd - wd, vals_r1, width=wd, color=AMBER, alpha=0.88, label="无键 .pdb / 丢电荷默认")
+    b2 = ax_d.bar(xd, vals_r2, width=wd, color=VERMILION, alpha=0.88, label="OpenBabel .sdf / 无参考 mol")
+    b3 = ax_d.bar(xd + wd, vals_r3, width=wd, color=BLUE, alpha=0.92, label="G1–G6 接口校验修复")
 
-    st_names = ["初始库\n(120)", "重打分\n(Top-24)", "共折叠\n(Top-12)", "300水球\n(Top-6)", "MD终选\n(存活)"]
+    for bars, col in ((b1, "#8C5800"), (b2, VERMILION), (b3, BLUE)):
+        for rect in bars:
+            hv = rect.get_height()
+            ax_d.text(rect.get_x() + rect.get_width() / 2, hv + 1.6,
+                      f"{hv:.1f}%" if hv < 99.9 else "100%",
+                      ha="center", va="bottom", fontsize=4.35, fontweight="semibold" if col == BLUE else "normal", color=col)
+
+    ax_d.text(0.50, 0.985, "RTX PRO 6000 水合簇 (45–2,415 原子)：FP64 自能拆分使误差 3.92 → 4×10^-6 kcal/mol (0% 翻榜, 快 2.12×)",
+              transform=ax_d.transAxes, fontsize=4.15, color=SLATE, ha="center", va="top",
+              bbox=dict(boxstyle="round,pad=0.16", facecolor="#F8FAFC", edgecolor=RULE, lw=0.45))
+    ax_d.set_xticks(xd)
+    ax_d.set_xticklabels(metrics_lbl, fontsize=4.65)
+    ax_d.set_ylim(0, 144)
+    ax_d.set_yticks([0, 25, 50, 75, 100])
+    ax_d.set_ylabel("实测百分比 (%)", fontsize=5.3)
+    ax_d.grid(axis="y", color=GRID_LIGHT, lw=0.45)
+    ax_d.set_axisbelow(True)
+    despine(ax_d)
+    ax_d.legend(loc="upper center", bbox_to_anchor=(0.50, 0.89), frameon=True, facecolor="white", edgecolor=RULE, fontsize=4.25, ncol=3)
+
+    # --- Panel e (Bottom-Left): 120-Compound PKM2 5-Stage Funnel + Full-Curve Stage Fidelity ---
+    panel_tag(fig, 0.018, 0.326, "e", "同队列 120 个 PKM2 湿实验化合物五步串联流程与分阶段排序相关性")
+    ax_e1 = fig.add_axes([0.068, 0.056, 0.232, 0.232])
+    ax_e2 = fig.add_axes([0.348, 0.056, 0.145, 0.232])
+
+    st_names = ["初始库\n(n=120)", "重打分\n(Top-24)", "共折叠\n(Top-12)", "300水球\n(Top-6)", "MD验证\n(存活)"]
     xs_f = np.arange(len(st_names))
     tp_def = [40, 8, 4, 1, 1]
     tp_ref = [40, 13, 8, 4, 4]
     tp_grd = [40, 13, 7, 3, 3]
 
-    ax_c1.plot(xs_f, tp_ref, color=INK, ls="--", marker="s", ms=4.0, lw=1.1, label="全保守慢跑 (148.3 min, 0 错)")
-    ax_c1.plot(xs_f, tp_grd, color=BLUE, ls="-", marker="o", ms=4.4, lw=1.3, label="加检查快跑 (47.9 min, 0 错)")
-    ax_c1.plot(xs_f, tp_def, color=VERMILION, ls="-", marker="^", ms=4.4, lw=1.2, label="默认快跑 (38.7 min, 231 错)")
+    ax_e1.plot(xs_f, tp_ref, color=INK, ls="--", marker="s", ms=3.6, lw=1.05, label="全保守慢跑 (148.3 min, 0 错)")
+    ax_e1.plot(xs_f, tp_grd, color=BLUE, ls="-", marker="o", ms=4.0, lw=1.25, label="加校验快跑 (47.9 min, 0 错)")
+    ax_e1.plot(xs_f, tp_def, color=VERMILION, ls="-", marker="^", ms=4.0, lw=1.15, label="默认快跑 (38.7 min, 231 错)")
+    ax_e1.text(0.03, 0.05, "分阶段全曲线改善：S1 EF20 1.38→1.88\nS4 66 对能量序 ρ 0.287→1.000 (0 倒置)",
+               transform=ax_e1.transAxes, fontsize=4.35, color=INK,
+               bbox=dict(boxstyle="round,pad=0.16", facecolor="#F8FAFC", edgecolor=RULE, lw=0.45))
 
-    ax_c1.annotate("错手性阴性药 p087 (R→S)\n混入终选 · 仅剩 1/6 真药", xy=(4, 1), xytext=(1.42, 16.5),
-                   fontsize=4.8, fontweight="semibold", color=VERMILION,
-                   bbox=dict(boxstyle="round,pad=0.18", facecolor="white", edgecolor=VERMILION, lw=0.5),
-                   arrowprops=dict(arrowstyle="->", color=VERMILION, lw=0.75))
+    ax_e1.set_xticks(xs_f)
+    ax_e1.set_xticklabels(st_names, fontsize=4.55)
+    ax_e1.set_ylim(0, 44)
+    ax_e1.set_ylabel("保留湿实验真活性药 (个)", fontsize=5.25)
+    despine(ax_e1)
+    ax_e1.legend(loc="upper right", frameon=True, facecolor="white", edgecolor=RULE, fontsize=4.3)
 
-    ax_c1.set_xticks(xs_f)
-    ax_c1.set_xticklabels(st_names, fontsize=4.85)
-    ax_c1.set_ylim(0, 44)
-    ax_c1.set_ylabel("保留的湿实验真活性药数量 (个)", fontsize=5.6)
-    despine(ax_c1)
-    ax_c1.legend(loc="upper right", frameon=True, facecolor="white", edgecolor=RULE, fontsize=4.65)
-
-    # Sub-axis c2: Clean single-bar runtime (min) with board energy (Wh) & silent error counts annotated cleanly!
-    arms = ["默认快跑\n(231 次错)", "全保守慢跑\n(0 次错)", "加检查快跑\n(0 次错)"]
+    arms = ["默认\n(231错)", "全保守\n(0错)", "加校验\n(0错)"]
     xa2 = np.arange(3)
     mins = [38.7, 148.3, 47.9]
     whs = [150.2, 560.3, 191.2]
-
-    ax_c2.bar(xa2, mins, width=0.50, color=[VERMILION, "#94A3B8", BLUE], alpha=0.88)
+    ax_e2.bar(xa2, mins, width=0.52, color=[VERMILION, "#94A3B8", BLUE], alpha=0.88)
     for i, (m, w) in enumerate(zip(mins, whs)):
-        ax_c2.text(i, m + 3.5, f"{m:.1f} min\n({w:.0f} Wh)", fontsize=4.75, ha="center", va="bottom",
-                   color=INK if i != 2 else BLUE, fontweight="semibold", linespacing=1.15)
+        ax_e2.text(i, m + 3.5, f"{m:.1f}m\n{w:.0f}Wh", fontsize=4.4, ha="center", va="bottom",
+                   color=INK if i != 2 else BLUE, fontweight="semibold", linespacing=1.12)
+    ax_e2.text(0.50, 0.95, "快 3.10×\n节能 65.9%", transform=ax_e2.transAxes,
+               fontsize=4.55, fontweight="semibold", color=BLUE, ha="center", va="top",
+               bbox=dict(boxstyle="round,pad=0.16", facecolor="#F0F7FF", edgecolor=BLUE, lw=0.45))
+    ax_e2.set_xticks(xa2)
+    ax_e2.set_xticklabels(arms, fontsize=4.55)
+    ax_e2.set_ylim(0, 198)
+    ax_e2.set_ylabel("累计耗时 (分钟)", fontsize=5.15)
+    despine(ax_e2)
 
-    ax_c2.text(0.50, 0.94, "快 3.10× · 省电 65.9%", transform=ax_c2.transAxes,
-               fontsize=4.9, fontweight="semibold", color=BLUE, ha="center", va="top",
-               bbox=dict(boxstyle="round,pad=0.18", facecolor="#F0F7FF", edgecolor=BLUE, lw=0.5))
-    ax_c2.set_xticks(xa2)
-    ax_c2.set_xticklabels(arms, fontsize=4.85)
-    ax_c2.set_ylim(0, 195)
-    ax_c2.set_ylabel("五步累计耗时 (分钟)", fontsize=5.5)
-    despine(ax_c2)
+    # --- Panel f (Bottom-Right): Multi-Chain FP8 Reference-Free Screening Boundary ---
+    panel_tag(fig, 0.525, 0.326, "f", "多链 FP8 低精度推理：仅靠无参考内部指标难以可靠筛查的高风险边界")
+    ax_f = fig.add_axes([0.595, 0.056, 0.375, 0.232])
 
-    # --- Panel d: Multi-Chain FP8 Uncertifiable Reference-Free Boundary ---
-    panel_tag(fig, 0.560, 0.470, "d", "多链 FP8 低精度推理：仅靠无参考内部指标难以可靠筛查的高风险边界")
-    ax_d = fig.add_axes([0.625, 0.080, 0.350, 0.335])
+    or_rows = _read_csv("table_14d_w13_regime3_oracle_audit.csv")
+    ax_f.axvspan(0, 15.0, facecolor="#E8F6F0", alpha=0.45, zorder=1)
+    ax_f.text(1.0, 82, "实用低误报目标区\n(内部指标均未触达)", fontsize=4.65, color=GREEN, fontweight="semibold")
 
-    or_rows = list(csv.DictReader((EVIDENCE / "tables/table_14d_w13_regime3_oracle_audit.csv").read_text().splitlines()))
-    zh_sig = {
-        "contacts": "预测接触数 < 15 (检出 0/11)",
-        "buried_A2": "埋藏面积 < 400 Å² (检出 0/11)",
-        "clash_pairs": "原子硬碰撞 > 0 (检出 27%)",
-        "pae_inter_A": "跨链均值 PAE > 20 Å",
-        "both_seed_mean": "双种子界面一致率 < 0.25",
-        "other_top_jaccard": "跨种子榜首一致率 < 0.25",
-        "within_jaccard": "单种子内采样一致率 < 0.25",
-        "pae_interface_A": "局部界面 PAE > 10 Å",
-    }
-    ax_d.axvspan(0, 15.0, facecolor="#E8F6F0", alpha=0.45, zorder=1)
-    ax_d.text(1.2, 86, "实用低误报目标区\n(内部指标均无法触达)", fontsize=4.85, color=GREEN, fontweight="semibold")
-
-    pts_d = []
+    pts_f = []
     for r in or_rows:
         rec = (int(r["matched_caught_of_11"]) / 11.0) * 100.0
         fpr = (int(r["matched_false_alarms_of_259"]) / 259.0) * 100.0
-        pts_d.append((fpr, rec, r["signal"]))
-    pts_d.sort(key=lambda t: (t[0], t[1]))
-    ax_d.plot([p[0] for p in pts_d], [p[1] for p in pts_d], color="#94A3B8", lw=0.9, ls="--", zorder=2)
+        pts_f.append((fpr, rec, r["signal"]))
+    pts_f.sort(key=lambda t: (t[0], t[1]))
+    ax_f.plot([p[0] for p in pts_f], [p[1] for p in pts_f], color="#94A3B8", lw=0.85, ls="--", zorder=2)
 
-    for fpr, rec, sig in pts_d:
+    for fpr, rec, _sig in pts_f:
         col = VERMILION if rec >= 99.0 else (AMBER if rec > 0 else SLATE)
         mk = "D" if rec >= 99.0 else "o"
-        ax_d.scatter([fpr], [rec], color=col, marker=mk, s=30, zorder=5)
+        ax_f.scatter([fpr], [rec], color=col, marker=mk, s=24, zorder=5)
 
-    # Clean non-overlapping direct labels
-    ax_d.text(2.5, 3.5, "预测接触数 / 埋藏面积 (0% 检出)", fontsize=4.9, color=SLATE)
-    ax_d.text(8.5, 33.0, "硬碰撞 > 0 (抓到 3/11)", fontsize=4.9, color=AMBER, ha="left")
-    ax_d.text(28.5, 20.0, "跨链均值 PAE (3/11)", fontsize=4.9, color=AMBER, ha="center")
-    ax_d.text(39.0, 88.5, "双种子一致率 (10/11)", fontsize=4.9, color=SLATE, ha="right")
-    ax_d.annotate("检出全部 11/11 脱位样本至少误报 43.6%\n(113/259 正常复合物被误判重算)",
-                  xy=(43.63, 100.0), xytext=(17.5, 62.0),
-                  fontsize=4.95, fontweight="semibold", color=VERMILION,
-                  bbox=dict(boxstyle="round,pad=0.2", facecolor="white", edgecolor=VERMILION, lw=0.55),
-                  arrowprops=dict(arrowstyle="->", color=VERMILION, lw=0.8))
+    ax_f.text(2.2, 3.5, "预测接触数 / 埋藏面积 (检出 0/11)", fontsize=4.65, color=SLATE)
+    ax_f.text(8.5, 32.0, "原子硬碰撞 > 0 (检出 3/11)", fontsize=4.65, color=AMBER, ha="left")
+    ax_f.text(28.5, 19.0, "跨链均值 PAE (3/11)", fontsize=4.65, color=AMBER, ha="center")
+    ax_f.text(39.0, 87.5, "双种子一致率 (10/11)", fontsize=4.65, color=SLATE, ha="right")
+    ax_f.annotate("检出全部 11/11 严重偏离样本至少误报 43.6%\n(113/259 正常复合物需退回 FP32 重算)",
+                  xy=(43.63, 100.0), xytext=(16.5, 58.0),
+                  fontsize=4.65, fontweight="semibold", color=VERMILION,
+                  bbox=dict(boxstyle="round,pad=0.18", facecolor="white", edgecolor=VERMILION, lw=0.5),
+                  arrowprops=dict(arrowstyle="->", color=VERMILION, lw=0.75))
 
-    ax_d.set_xlim(-3, 55)
-    ax_d.set_ylim(-5, 112)
-    ax_d.set_xlabel("正常健康样本误报率 False-Alarm Rate (%, n = 259)", fontsize=5.7)
-    ax_d.set_ylabel("界面严重偏离样本检出率 Recall (%, n = 11)", fontsize=5.7)
-    despine(ax_d)
+    ax_f.set_xlim(-3, 55)
+    ax_f.set_ylim(-6, 113)
+    ax_f.set_xlabel("正常样本误报率 (%, n = 259)", fontsize=5.3)
+    ax_f.set_ylabel("严重界面偏离检出率 (%, n = 11)", fontsize=5.3)
+    despine(ax_f)
 
-    save_plate(fig, "fig7_prevention_and_funnel", extra_dir)
+    save_plate(fig, "fig6_ecosystem_and_remediation", extra_dir)
 
 
 if __name__ == "__main__":
     extra = Path(sys.argv[1]) if len(sys.argv) > 1 else None
-    for fn in (build_fig5, build_fig6, build_fig7):
+    for fn in (build_fig5, build_fig6):
         fn(extra)

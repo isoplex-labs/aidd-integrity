@@ -28,6 +28,13 @@ import sys
 from collections import Counter
 from pathlib import Path
 
+from software_inventory_83 import (
+    AUDITED_SOFTWARE_83,
+    LAYER_NAMES_ZH,
+    SUPPLEMENTARY_REFERENCES,
+    map_record_to_sw_ids,
+)
+
 ROOT = Path(__file__).resolve().parents[1]
 EVIDENCE = ROOT / "evidence"
 REGISTRY_DIR = ROOT / "registry"
@@ -35,6 +42,7 @@ MANUSCRIPT_DIR = ROOT / "manuscript"
 TABLES_DIR = EVIDENCE / "tables"
 
 OUT_MD = MANUSCRIPT_DIR / "SUPPLEMENTARY_MASTER_REGISTRY.md"
+OUT_S0_CSV = TABLES_DIR / "SUPPLEMENTARY_DATA_S0_SOFTWARE_INVENTORY.csv"
 OUT_S1_CSV = TABLES_DIR / "SUPPLEMENTARY_DATA_S1_SILENT_FAILURES.csv"
 OUT_S2_CSV = TABLES_DIR / "SUPPLEMENTARY_DATA_S2_POSITIVE_NEGATIVE_CONTROLS.csv"
 OUT_JSON = REGISTRY_DIR / "master_silent_failures_registry.json"
@@ -169,7 +177,7 @@ CORE_CROSS_STACK = [
         "location": "PDBQT CG0/G0 柔性拆环伪原子导出 → 无模板下游读取",
         "mechanism_summary": ".pdbqt 拆开大环后若未对照原始化学图核验闭环键长，断裂开链构象无报错直接进入榜首推荐",
         "quantitative_impact": "3HTB 抗结核药利福平 (Rifampicin) 25 元大环两端 C30···C58 被拉开至 18.94 Å 彻底断成开链却排第 1 名；Uni-Dock 1.2.0 6/6 大环未闭合 (>2.15 Å)",
-        "upstream_status_zh": "Uni-Dock 1.2.0 修妥 −100 分爆炸，开环仍留存",
+        "upstream_status_zh": "Uni-Dock 1.2.0 已修复 −100 异常分，开环仍留存",
         "guard_or_fix": "强制与输入 SMILES 模板做重原子图同构及闭环键长 (≤1.85 Å) 校验",
         "evidence_path": "evidence/tables/table_04b_macrocycle_docking.csv",
     },
@@ -1145,7 +1153,33 @@ def compile_registry() -> dict:
                 "evidence_path": "evidence/native_core_hunt/negative_controls.csv",
             })
 
-    # Compute summary statistics
+    # Map every record and control to canonical 83-component inventory (SW-01 .. SW-83)
+    for r in records:
+        r["software_ids"] = map_record_to_sw_ids(r["tool"], r["location"])
+        assert r["software_ids"], f"Unmapped S1 record tool: {r['origin_id']} -> {r['tool']}"
+    for c in controls:
+        c["software_ids"] = map_record_to_sw_ids(c["tool"], c["audited_scope"])
+        assert c["software_ids"], f"Unmapped S2 control tool: {c['origin_id']} -> {c['tool']}"
+
+    software_inventory = []
+    for sw_id, name, layer, ver, basis, _pat, srefs in AUDITED_SOFTWARE_83:
+        sw_act = [r for r in records if sw_id in r["software_ids"] and r["category"] == "active_verified"]
+        sw_c6 = [r for r in records if sw_id in r["software_ids"] and r["category"] == "historical_or_open_issue"]
+        sw_ctrl = [c for c in controls if sw_id in c["software_ids"]]
+        software_inventory.append({
+            "software_id": sw_id,
+            "name": name,
+            "layer": layer,
+            "layer_zh": LAYER_NAMES_ZH[layer],
+            "audited_version": ver,
+            "selection_basis_zh": basis,
+            "active_head_defects": len(sw_act),
+            "version_lag_or_open_issues": len(sw_c6),
+            "verified_controls": len(sw_ctrl),
+            "primary_citations": ", ".join(f"[{sr}]" for sr in srefs),
+        })
+
+    # Compute summary statistics (dual-metric: independent root-cause sites AND affected components out of 83)
     active_recs = [r for r in records if r["category"] == "active_verified"]
     sec_recs = [r for r in records if r["category"] == "secondary_boundary"]
     hist_recs = [r for r in records if r["category"] == "historical_or_open_issue"]
@@ -1162,33 +1196,46 @@ def compile_registry() -> dict:
             "native_source_forensics": len(p_nat),
         }
 
+    n_sw_total = len(AUDITED_SOFTWARE_83)
     by_macro = {}
     for c_code, c_info in MACRO_CATEGORIES.items():
         c_all_rows = [r for r in records if r["macro_category"] == c_code]
         c_act_rows = [r for r in active_recs if r["macro_category"] == c_code]
         c_crit_rows = [r for r in c_all_rows if r["severity"] in ("CRITICAL", "CATASTROPHIC")]
+        c_sw_set = sorted({sw for r in c_all_rows for sw in r["software_ids"]})
         pats = {}
         for m_code, (mc, m_name) in FAILURE_PATTERNS.items():
             if mc != c_code:
                 continue
             m_rows = [r for r in records if r["pattern_id"] == m_code]
             m_crit = [r for r in m_rows if r["severity"] in ("CRITICAL", "CATASTROPHIC")]
+            m_sw_set = sorted({sw for r in m_rows for sw in r["software_ids"]})
             pats[m_code] = {
                 "name_zh": m_name,
                 "total": len(m_rows),
                 "active_head": sum(1 for r in m_rows if r["category"] == "active_verified"),
                 "critical": len(m_crit),
+                "affected_components": len(m_sw_set),
+                "affected_component_ids": m_sw_set,
             }
         by_macro[c_code] = {
             "name_zh": c_info["name_zh"],
             "total_rows": len(c_all_rows),
             "active_total": len(c_act_rows),
             "critical_total": len(c_crit_rows),
+            "affected_components": len(c_sw_set),
+            "affected_components_pct": round(len(c_sw_set) / n_sw_total * 100.0, 1),
+            "affected_component_ids": c_sw_set,
             "patterns": pats,
         }
 
     unique_tools = sorted({r["tool"] for r in records})
+    all_s1_sw = sorted({sw for r in records for sw in r["software_ids"]})
+    all_act_sw = sorted({sw for r in active_recs for sw in r["software_ids"]})
     summary = {
+        "audited_components_total": n_sw_total,
+        "components_with_any_s1_finding": len(all_s1_sw),
+        "components_with_active_head_finding": len(all_act_sw),
         "active_verified_total": len(active_recs),
         "core_cross_stack_active": sum(1 for r in active_recs if r["track"] != "native_source_forensics"),
         "native_forensics_active": sum(1 for r in active_recs if r["track"] == "native_source_forensics"),
@@ -1202,13 +1249,15 @@ def compile_registry() -> dict:
     }
 
     return {
-        "schema_version": "2.0.0",
+        "schema_version": "2.1.0",
         "manuscript_title_zh": TITLE_ZH,
         "manuscript_title_en": TITLE_EN,
         "summary": summary,
         "macro_categories": MACRO_CATEGORIES,
         "failure_patterns": {k: {"macro_category": v[0], "name_zh": v[1]} for k, v in FAILURE_PATTERNS.items()},
         "principles": PRINCIPLES,
+        "software_inventory": software_inventory,
+        "supplementary_references": [{"id": k, "citation": v} for k, v in SUPPLEMENTARY_REFERENCES],
         "records": records,
         "controls": controls,
     }
@@ -1232,47 +1281,67 @@ def _md_esc_prose(text: str) -> str:
 
 def render_markdown(db: dict) -> str:
     s = db["summary"]
+    n_sw = s["audited_components_total"]
     lines = [
-        f"# 补充材料总表：静默失效全量明细与正阴性校准对照台账",
+        f"# 补充材料总表：83 款被测软件清单、静默失效全量明细与正阴性对照台账",
         f"",
         f"**对应论文**：《{TITLE_ZH}》（*{TITLE_EN}*）  ",
-        f"**配套机器可读数据表**：[`SUPPLEMENTARY_DATA_S1_SILENT_FAILURES.csv`](../evidence/tables/SUPPLEMENTARY_DATA_S1_SILENT_FAILURES.csv) · [`SUPPLEMENTARY_DATA_S2_POSITIVE_NEGATIVE_CONTROLS.csv`](../evidence/tables/SUPPLEMENTARY_DATA_S2_POSITIVE_NEGATIVE_CONTROLS.csv) · [`master_silent_failures_registry.json`](../registry/master_silent_failures_registry.json)  ",
+        f"**配套机器可读数据表**：[`SUPPLEMENTARY_DATA_S0_SOFTWARE_INVENTORY.csv`](../evidence/tables/SUPPLEMENTARY_DATA_S0_SOFTWARE_INVENTORY.csv) · [`SUPPLEMENTARY_DATA_S1_SILENT_FAILURES.csv`](../evidence/tables/SUPPLEMENTARY_DATA_S1_SILENT_FAILURES.csv) · [`SUPPLEMENTARY_DATA_S2_POSITIVE_NEGATIVE_CONTROLS.csv`](../evidence/tables/SUPPLEMENTARY_DATA_S2_POSITIVE_NEGATIVE_CONTROLS.csv) · [`master_silent_failures_registry.json`](../registry/master_silent_failures_registry.json)  ",
         f"**持续扩充说明**：本总表由 `python3 scripts/build_supplementary_registry.py` 从单源数据自动校验编译；新增调查记录只需写入 [`registry/custom_additions.csv`](../registry/custom_additions.csv) 或放入 `evidence/native_core_hunt/native_core_candidates_r*.csv` 并重跑脚本即可（详见 [`registry/README.md`](../registry/README.md)）。",
         f"",
-        f"> **数据口径声明**：本总表按 **6 大类别 × 19 种具体错误模式** 的二级层级结构组织全栈 83 款软件与公开基准中的 `{s['all_s1_rows_total']}` 条静默失效记录，严格区分 **① 截至最新上游 `HEAD` 仍未修复的活体实测静默失效（共 `{s['active_verified_total']}` 项：含跨工具/加速流程主干机制 `{s['core_cross_stack_active']}` 项 + 源码/原生内核深度核查 `{s['native_forensics_active']}` 项）**、**② 静态源码或极端并发边界项（`{s['secondary_boundary_total']}` 项）**、**③ 第六类生态版本代差与长期未合并公开缺陷项（共 `{s['historical_or_open_issue_controls']}` 项：含当前包管理器最新正式版仍静默算错而仅开发主分支已修复项，以及已有公开 Issue 长期未合并项，单独归入第六类且不重复计入 `HEAD` 未修总数）**，以及 **④ 实测表现稳健的正面工程标杆与清白阴性对照（补充表 S2，共 `{s['positive_and_negative_controls_s2_total']}` 项）**。",
+        f"> **被测组件事前纳入准则与独立缺陷根因去重口径**：  ",
+        f"> 1. **系统纳入准则（非有偏挑错抽样）**：围绕早期计算药物设计的五个功能层（L1 编译算子、L2 量子化学与机器学习势、L3 全原子共折叠与蛋白设计、L4 对接与化学信息学、L5 分子动力学与自由能基准），依据学术引用量、PyPI/Conda 月下载量与多药企联合基准参与度事前确定 `{n_sw}` 款核心开源软件、评估工具与公开基准（见补充表 S0），**包含实测零静默失效的稳健工具**（全部纳入 `{s['positive_and_negative_controls_s2_total']}` 项正阴性对照，见补充表 S2）。  ",
+        f"> 2. **独立代码根因去重粒度**：补充表 S1 中的每一条记录严格对应**单一独立源码缺陷位点或单一跨工具接口失配机制**；同一解析函数或编译内核在不同测试分子上的重复表象合并记为 `1` 条，不随测试样本数膨胀。  ",
+        f"> 3. **双维度统计（消除计数偏差）**：由于文件解析通常由数十款软件各自独立实现（易产生大量分散位点缺陷），而底层编译器或硬件低精度内核由多款上层模型共享（单一机制即可波及整类模型），下表同时报告**独立缺陷位点数**与**受影响组件比例（款 / `{n_sw}`）**。全表共 `{s['all_s1_rows_total']}` 条记录，严格区分：① 最新上游 `HEAD` 未修复项（`{s['active_verified_total']}` 项）、② 极端并发或输入边界项（`{s['secondary_boundary_total']}` 项）、③ 单独归入第六类的正式版滞后与未合入公开缺陷项（`{s['historical_or_open_issue_controls']}` 项，不重复计入 `HEAD` 未修总数）。",
         f"",
         f"---",
         f"",
-        f"## 一、按六大类别与十九种具体错误模式汇总的层级分布统计",
+        f"## 一、按六大类别与十九种具体错误模式汇总的双维度层级分布统计",
         f"",
-        f"| 大类与具体错误模式 | 记录数（项） | 其中最新 `HEAD` 未修（项） | 严重级 `CRITICAL`（项） |",
-        f"| :--- | :---: | :---: | :---: |",
+        f"| 大类与具体错误模式 | 独立缺陷位点数（项） | 涉及被测组件数（款 / `{n_sw}`） | 其中最新 `HEAD` 未修（项） | 严重级 `CRITICAL`（项） |",
+        f"| :--- | :---: | :---: | :---: | :---: |",
     ]
     for c_code in ("C1", "C2", "C3", "C4", "C5", "C6"):
         bm = s["by_macro_category"][c_code]
         lines.append(
-            f"| **{bm['name_zh']}** | **`{bm['total_rows']}`** | **`{bm['active_total']}`** | **`{bm['critical_total']}`** |"
+            f"| **{bm['name_zh']}** | **`{bm['total_rows']}`** | **`{bm['affected_components']} / {n_sw}` (`{bm['affected_components_pct']}%`)** | **`{bm['active_total']}`** | **`{bm['critical_total']}`** |"
         )
         for m_code, pm in bm["patterns"].items():
             lines.append(
-                f"| 　↳ {pm['name_zh']} | `{pm['total']}` | `{pm['active_head']}` | `{pm['critical']}` |"
+                f"| 　↳ {pm['name_zh']} | `{pm['total']}` | `{pm['affected_components']}` 款 | `{pm['active_head']}` | `{pm['critical']}` |"
             )
     lines.extend([
-        f"| **全表合计** | **`{s['all_s1_rows_total']}`** | **`{s['active_verified_total']}`** | **`{sum(bm['critical_total'] for bm in s['by_macro_category'].values())}`** |",
+        f"| **全表合计（去重总计）** | **`{s['all_s1_rows_total']}`** | **`{s['components_with_any_s1_finding']} / {n_sw}`（`HEAD` 未修涉及 `{s['components_with_active_head_finding']}` 款）** | **`{s['active_verified_total']}`** | **`{sum(bm['critical_total'] for bm in s['by_macro_category'].values())}`** |",
         f"",
         f"---",
         f"",
-        f"## 二、补充表 S1（Supplementary Data 1）：静默失效全量明细总表（按 6 大类别 × 19 种模式归类）",
+        f"## 二、补充表 S0（Supplementary Data 0）：被测 {n_sw} 款开源软件、结构评估工具与公开基准总表",
+        f"",
+        f"| 组件编号 | 所属功能层 | 软件 / 评估工具 / 公开基准名称 | 实测版本范围 | 纳入依据与领域角色 | `HEAD` 未修项 | 版本滞后/公开 Issue | 正/阴性通过对照 | 原始文献引用 |",
+        f"| :---: | :--- | :--- | :--- | :--- | :---: | :---: | :---: | :---: |",
+    ])
+    for sw in db["software_inventory"]:
+        lines.append(
+            f"| `{sw['software_id']}` | {_md_esc_prose(sw['layer_zh'])} | **{_md_esc_prose(sw['name'])}** | "
+            f"`{_md_esc(sw['audited_version'])}` | {_md_esc_prose(sw['selection_basis_zh'])} | "
+            f"`{sw['active_head_defects']}` | `{sw['version_lag_or_open_issues']}` | `{sw['verified_controls']}` | {sw['primary_citations']} |"
+        )
+    lines.extend([
+        f"",
+        f"---",
+        f"",
+        f"## 三、补充表 S1（Supplementary Data 1）：静默失效全量明细总表（按 6 大类别 × 19 种模式归类）",
         f"",
     ])
 
     for c_code in ("C1", "C2", "C3", "C4", "C5", "C6"):
         c_info = MACRO_CATEGORIES[c_code]
+        bm = s["by_macro_category"][c_code]
         sub = [r for r in db["records"] if r["macro_category"] == c_code]
         if not sub:
             continue
         lines.extend([
-            f"### 2.{c_info['order']} {c_info['name_zh']}（*{c_info['name_en']}*，共 `{len(sub)}` 项）",
+            f"### 3.{c_info['order']} {c_info['name_zh']}（*{c_info['name_en']}*，共 `{len(sub)}` 项，涉及 `{bm['affected_components']}/{n_sw}` 款组件）",
             f"",
             f"> {c_info['desc_zh']}",
             f"",
@@ -1294,9 +1363,9 @@ def render_markdown(db: dict) -> str:
     lines.extend([
         f"---",
         f"",
-        f"## 三、补充表 S2（Supplementary Data 2）：正面工程标杆与实测清白阴性对照总表（共 `{len(db['controls'])}` 项）",
+        f"## 四、补充表 S2（Supplementary Data 2）：正面参考基线与实测清白阴性对照总表（共 `{len(db['controls'])}` 项）",
         f"",
-        f"为确保图谱客观公允、明确标定主流开源软件在原生设计契约内的可靠区间，下表完整记录已通过严格定量核验的 `{pos_cnt}` 项跨栈正面标杆与 `{neg_cnt}` 项底层内核阴性对照：",
+        f"为明确标定主流开源软件在原生输入前提与参考精度下的可靠区间，下表完整记录已通过严格定量核验的 `{pos_cnt}` 项跨栈正面参考基线与 `{neg_cnt}` 项底层内核阴性对照：",
         f"",
         f"| 对照编号 | 类型 | 工具名称 | 版本 / 轮次 | 核验路径与测试范围 | 实测通过指标与精度界 | 原始证据路径 |",
         f"| :--- | :--- | :--- | :--- | :--- | :--- | :--- |",
@@ -1307,18 +1376,36 @@ def render_markdown(db: dict) -> str:
             f"`{_md_esc(c['tested_version'])}` | {_md_esc_prose(c['audited_scope'])} | "
             f"{_md_esc_prose(c['verified_result'])} | `{_md_esc(c['evidence_path'])}` |"
         )
+    lines.extend([
+        f"",
+        f"---",
+        f"",
+        f"## 五、补充材料参考文献（Supplementary References，覆盖全部 {n_sw} 款被测组件原始文献）",
+        f"",
+    ])
+    for sr in db["supplementary_references"]:
+        lines.append(f"- **[{sr['id']}]** {sr['citation']}")
     lines.append("")
     return "\n".join(lines)
 
 
-def write_csv_outputs(db: dict) -> tuple[str, str]:
+def write_csv_outputs(db: dict) -> tuple[str, str, str]:
+    from io import StringIO
+    s0_fields = [
+        "software_id", "layer", "layer_zh", "name", "audited_version", "selection_basis_zh",
+        "active_head_defects", "version_lag_or_open_issues", "verified_controls", "primary_citations",
+    ]
+    buf0 = StringIO()
+    w0 = csv.DictWriter(buf0, fieldnames=s0_fields, extrasaction="ignore", lineterminator="\n")
+    w0.writeheader()
+    w0.writerows(db["software_inventory"])
+
     s1_fields = [
         "atlas_id", "origin_id", "macro_category", "macro_category_zh", "pattern_id", "pattern_name_zh",
         "principle", "principle_label_zh", "track", "category",
         "severity", "tool", "tested_version", "stage_zh", "trigger_zh", "location",
         "mechanism_summary", "quantitative_impact", "upstream_status_zh", "guard_or_fix", "evidence_path",
     ]
-    from io import StringIO
     buf1 = StringIO()
     w1 = csv.DictWriter(buf1, fieldnames=s1_fields, extrasaction="ignore", lineterminator="\n")
     w1.writeheader()
@@ -1329,7 +1416,7 @@ def write_csv_outputs(db: dict) -> tuple[str, str]:
     w2 = csv.DictWriter(buf2, fieldnames=s2_fields, extrasaction="ignore", lineterminator="\n")
     w2.writeheader()
     w2.writerows(db["controls"])
-    return buf1.getvalue(), buf2.getvalue()
+    return buf0.getvalue(), buf1.getvalue(), buf2.getvalue()
 
 
 def append_custom_record(args: argparse.Namespace) -> None:
@@ -1389,11 +1476,12 @@ def main() -> int:
 
     db = compile_registry()
     md_txt = render_markdown(db)
-    s1_txt, s2_txt = write_csv_outputs(db)
+    s0_txt, s1_txt, s2_txt = write_csv_outputs(db)
     json_txt = json.dumps(db, ensure_ascii=False, indent=2) + "\n"
 
     targets = [
         (OUT_MD, md_txt),
+        (OUT_S0_CSV, s0_txt),
         (OUT_S1_CSV, s1_txt),
         (OUT_S2_CSV, s2_txt),
         (OUT_JSON, json_txt),
@@ -1424,7 +1512,7 @@ def main() -> int:
     print(f"  Historical/open-issue controls  : {s['historical_or_open_issue_controls']}")
     print(f"  Table S2 positive/neg controls  : {s['positive_and_negative_controls_s2_total']}")
     for c_code, bm in s["by_macro_category"].items():
-        print(f"    {c_code} ({bm['name_zh']}): total={bm['total_rows']} (active_head={bm['active_total']}, critical={bm['critical_total']})")
+        print(f"    {c_code} ({bm['name_zh']}): total={bm['total_rows']} | affected_sw={bm['affected_components']}/{s['audited_components_total']} ({bm['affected_components_pct']}%) | active_head={bm['active_total']}, critical={bm['critical_total']}")
     return 0
 
 

@@ -1,56 +1,149 @@
-# 补充材料总表：静默失效全量明细与正阴性校准对照台账
+# 补充材料总表：83 款被测软件清单、静默失效全量明细与正阴性对照台账
 
 **对应论文**：《现代 AI 药物设计计算工具链的静默失效图谱》（*An atlas of silent failures in modern AI drug design toolchains*）  
-**配套机器可读数据表**：[`SUPPLEMENTARY_DATA_S1_SILENT_FAILURES.csv`](../evidence/tables/SUPPLEMENTARY_DATA_S1_SILENT_FAILURES.csv) · [`SUPPLEMENTARY_DATA_S2_POSITIVE_NEGATIVE_CONTROLS.csv`](../evidence/tables/SUPPLEMENTARY_DATA_S2_POSITIVE_NEGATIVE_CONTROLS.csv) · [`master_silent_failures_registry.json`](../registry/master_silent_failures_registry.json)  
+**配套机器可读数据表**：[`SUPPLEMENTARY_DATA_S0_SOFTWARE_INVENTORY.csv`](../evidence/tables/SUPPLEMENTARY_DATA_S0_SOFTWARE_INVENTORY.csv) · [`SUPPLEMENTARY_DATA_S1_SILENT_FAILURES.csv`](../evidence/tables/SUPPLEMENTARY_DATA_S1_SILENT_FAILURES.csv) · [`SUPPLEMENTARY_DATA_S2_POSITIVE_NEGATIVE_CONTROLS.csv`](../evidence/tables/SUPPLEMENTARY_DATA_S2_POSITIVE_NEGATIVE_CONTROLS.csv) · [`master_silent_failures_registry.json`](../registry/master_silent_failures_registry.json)  
 **持续扩充说明**：本总表由 `python3 scripts/build_supplementary_registry.py` 从单源数据自动校验编译；新增调查记录只需写入 [`registry/custom_additions.csv`](../registry/custom_additions.csv) 或放入 `evidence/native_core_hunt/native_core_candidates_r*.csv` 并重跑脚本即可（详见 [`registry/README.md`](../registry/README.md)）。
 
-> **数据口径声明**：本总表按 **6 大类别 × 19 种具体错误模式** 的二级层级结构组织全栈 83 款软件与公开基准中的 `438` 条静默失效记录，严格区分 **① 截至最新上游 `HEAD` 仍未修复的活体实测静默失效（共 `382` 项：含跨工具/加速流程主干机制 `28` 项 + 源码/原生内核深度核查 `354` 项）**、**② 静态源码或极端并发边界项（`3` 项）**、**③ 第六类生态版本代差与长期未合并公开缺陷项（共 `53` 项：含当前包管理器最新正式版仍静默算错而仅开发主分支已修复项，以及已有公开 Issue 长期未合并项，单独归入第六类且不重复计入 `HEAD` 未修总数）**，以及 **④ 实测表现稳健的正面工程标杆与清白阴性对照（补充表 S2，共 `89` 项）**。
+> **被测组件事前纳入准则与独立缺陷根因去重口径**：  
+> 1. **系统纳入准则（非有偏挑错抽样）**：围绕早期计算药物设计的五个功能层（L1 编译算子、L2 量子化学与机器学习势、L3 全原子共折叠与蛋白设计、L4 对接与化学信息学、L5 分子动力学与自由能基准），依据学术引用量、PyPI/Conda 月下载量与多药企联合基准参与度事前确定 `83` 款核心开源软件、评估工具与公开基准（见补充表 S0），**包含实测零静默失效的稳健工具**（全部纳入 `89` 项正阴性对照，见补充表 S2）。  
+> 2. **独立代码根因去重粒度**：补充表 S1 中的每一条记录严格对应**单一独立源码缺陷位点或单一跨工具接口失配机制**；同一解析函数或编译内核在不同测试分子上的重复表象合并记为 `1` 条，不随测试样本数膨胀。  
+> 3. **双维度统计（消除计数偏差）**：由于文件解析通常由数十款软件各自独立实现（易产生大量分散位点缺陷），而底层编译器或硬件低精度内核由多款上层模型共享（单一机制即可波及整类模型），下表同时报告**独立缺陷位点数**与**受影响组件比例（款 / `83`）**。全表共 `438` 条记录，严格区分：① 最新上游 `HEAD` 未修复项（`382` 项）、② 极端并发或输入边界项（`3` 项）、③ 单独归入第六类的正式版滞后与未合入公开缺陷项（`53` 项，不重复计入 `HEAD` 未修总数）。
 
 ---
 
-## 一、按六大类别与十九种具体错误模式汇总的层级分布统计
+## 一、按六大类别与十九种具体错误模式汇总的双维度层级分布统计
 
-| 大类与具体错误模式 | 记录数（项） | 其中最新 `HEAD` 未修（项） | 严重级 `CRITICAL`（项） |
-| :--- | :---: | :---: | :---: |
-| **第一类 · 分子结构与力场参数在文件读写、预处理和转换中被改写** | **`156`** | **`156`** | **`64`** |
-| 　↳ 模式 1.1 · 文件格式列宽限制或非标准字段导致元素、电荷与成键被读错 | `106` | `106` | `38` |
-| 　↳ 模式 1.2 · 结构标准化与蛋白修补工具在自动清理时生成非天然异构体 | `22` | `22` | `10` |
-| 　↳ 模式 1.3 · 力场参数与物理单位在跨软件转换时丢失或换算错误 | `23` | `23` | `14` |
-| 　↳ 模式 1.4 · 同一个手性分子换一种等价的字符串写法就得到不同特征与排名 | `5` | `5` | `2` |
-| **第二类 · 结构生成与能量打分阶段的分子构象或物理环境不一致** | **`70`** | **`70`** | **`33`** |
-| 　↳ 模式 2.1 · 结构生成与亲和力打分两个阶段使用了不同的配体构象 | `3` | `3` | `2` |
-| 　↳ 模式 2.2 · 计算接口在传递分子时丢失净电荷、自旋状态、金属辅因子或周期边界设置 | `58` | `58` | `24` |
-| 　↳ 模式 2.3 · 相对结合自由能计算中的手性原子配对错误与多阶段积分顺序打乱 | `9` | `9` | `7` |
-| **第三类 · 并行运行、历史数据残留与模拟启动顺序导致结果不可复现** | **`66`** | **`64`** | **`29`** |
-| 　↳ 模式 3.1 · 连续处理多个分子或多帧结构时混入了前一个样本的数据 | `46` | `46` | `19` |
-| 　↳ 模式 3.2 · 多线程读取顺序不固定或同批次分子共用随机数序列 | `13` | `12` | `6` |
-| 　↳ 模式 3.3 · 底层局部变量未清空、显卡后台计算未等待完成或动力学启动步骤顺序写反 | `7` | `6` | `4` |
-| **第四类 · 低精度浮点数、底层编译器与数值边界引发的精度失真** | **`65`** | **`64`** | **`24`** |
-| 　↳ 模式 4.1 · 几何叠合、周期边界与自由能统计函数在极端数值或舍入误差下给出错误结果 | `59` | `58` | `21` |
-| 　↳ 模式 4.2 · 体系总能量基数过大，超出了单精度浮点数的有效位数 | `3` | `3` | `2` |
-| 　↳ 模式 4.3 · 深度学习编译器合并计算步骤时算错总能量，且因导数为零绕过受力检查 | `2` | `2` | `0` |
-| 　↳ 模式 4.4 · 8 位低精度（FP8）推理整体中位数看似正常，但个别复合物严重偏离且不同显卡结果不一致 | `1` | `1` | `1` |
-| **第五类 · 质量评估指标自身算错与公开评测基准存在数据错误** | **`28`** | **`28`** | **`10`** |
-| 　↳ 模式 5.1 · 评估指标写错几何或物理公式，甚至旋转分子角度就会改变合格结论 | `3` | `3` | `3` |
-| 　↳ 模式 5.2 · 无参考结构检查漏检手性翻转，或打分函数因数组截断、保底分给出虚假合格结果 | `15` | `15` | `6` |
-| 　↳ 模式 5.3 · 模型自评高置信度掩盖错误结合，且公开基准数据集自身包含错误结构与矛盾标签 | `10` | `10` | `1` |
-| **第六类 · 软件依赖版本锁死、正式发行版滞后与版本升级引入退化** | **`53`** | **`0`** | **`11`** |
-| 　↳ 模式 6.1 · 上游底层框架虽已修复，但下游软件锁定旧版依赖导致问题在生产环境中持续存在 | `14` | `0` | `5` |
-| 　↳ 模式 6.2 · 包管理器正式发行版长期落后于开发主分支，或版本升级丢掉精度保护及公开缺陷长期未合入 | `39` | `0` | `6` |
-| **全表合计** | **`438`** | **`382`** | **`171`** |
+| 大类与具体错误模式 | 独立缺陷位点数（项） | 涉及被测组件数（款 / `83`） | 其中最新 `HEAD` 未修（项） | 严重级 `CRITICAL`（项） |
+| :--- | :---: | :---: | :---: | :---: |
+| **第一类 · 分子结构与力场参数在文件读写、预处理和转换中被改写** | **`156`** | **`60 / 83` (`72.3%`)** | **`156`** | **`64`** |
+| 　↳ 模式 1.1 · 文件格式列宽限制或非标准字段导致元素、电荷与成键被读错 | `106` | `46` 款 | `106` | `38` |
+| 　↳ 模式 1.2 · 结构标准化与蛋白修补工具在自动清理时生成非天然异构体 | `22` | `8` 款 | `22` | `10` |
+| 　↳ 模式 1.3 · 力场参数与物理单位在跨软件转换时丢失或换算错误 | `23` | `14` 款 | `23` | `14` |
+| 　↳ 模式 1.4 · 同一个手性分子换一种等价的字符串写法就得到不同特征与排名 | `5` | `6` 款 | `5` | `2` |
+| **第二类 · 结构生成与能量打分阶段的分子构象或物理环境不一致** | **`70`** | **`33 / 83` (`39.8%`)** | **`70`** | **`33`** |
+| 　↳ 模式 2.1 · 结构生成与亲和力打分两个阶段使用了不同的配体构象 | `3` | `2` 款 | `3` | `2` |
+| 　↳ 模式 2.2 · 计算接口在传递分子时丢失净电荷、自旋状态、金属辅因子或周期边界设置 | `58` | `31` 款 | `58` | `24` |
+| 　↳ 模式 2.3 · 相对结合自由能计算中的手性原子配对错误与多阶段积分顺序打乱 | `9` | `3` 款 | `9` | `7` |
+| **第三类 · 并行运行、历史数据残留与模拟启动顺序导致结果不可复现** | **`66`** | **`41 / 83` (`49.4%`)** | **`64`** | **`29`** |
+| 　↳ 模式 3.1 · 连续处理多个分子或多帧结构时混入了前一个样本的数据 | `46` | `33` 款 | `46` | `19` |
+| 　↳ 模式 3.2 · 多线程读取顺序不固定或同批次分子共用随机数序列 | `13` | `15` 款 | `12` | `6` |
+| 　↳ 模式 3.3 · 底层局部变量未清空、显卡后台计算未等待完成或动力学启动步骤顺序写反 | `7` | `6` 款 | `6` | `4` |
+| **第四类 · 低精度浮点数、底层编译器与数值边界引发的精度失真** | **`65`** | **`36 / 83` (`43.4%`)** | **`64`** | **`24`** |
+| 　↳ 模式 4.1 · 几何叠合、周期边界与自由能统计函数在极端数值或舍入误差下给出错误结果 | `59` | `30` 款 | `58` | `21` |
+| 　↳ 模式 4.2 · 体系总能量基数过大，超出了单精度浮点数的有效位数 | `3` | `3` 款 | `3` | `2` |
+| 　↳ 模式 4.3 · 深度学习编译器合并计算步骤时算错总能量，且因导数为零绕过受力检查 | `2` | `4` 款 | `2` | `0` |
+| 　↳ 模式 4.4 · 8 位低精度（FP8）推理整体中位数看似正常，但个别复合物严重偏离且不同显卡结果不一致 | `1` | `3` 款 | `1` | `1` |
+| **第五类 · 质量评估指标自身算错与公开评测基准存在数据错误** | **`28`** | **`18 / 83` (`21.7%`)** | **`28`** | **`10`** |
+| 　↳ 模式 5.1 · 评估指标写错几何或物理公式，甚至旋转分子角度就会改变合格结论 | `3` | `3` 款 | `3` | `3` |
+| 　↳ 模式 5.2 · 无参考结构检查漏检手性翻转，或打分函数因数组截断、保底分给出虚假合格结果 | `15` | `15` 款 | `15` | `6` |
+| 　↳ 模式 5.3 · 模型自评高置信度掩盖错误结合，且公开基准数据集自身包含错误结构与矛盾标签 | `10` | `6` 款 | `10` | `1` |
+| **第六类 · 软件依赖版本锁死、正式发行版滞后与版本升级引入退化** | **`53`** | **`27 / 83` (`32.5%`)** | **`0`** | **`11`** |
+| 　↳ 模式 6.1 · 上游底层框架虽已修复，但下游软件锁定旧版依赖导致问题在生产环境中持续存在 | `14` | `10` 款 | `0` | `5` |
+| 　↳ 模式 6.2 · 包管理器正式发行版长期落后于开发主分支，或版本升级丢掉精度保护及公开缺陷长期未合入 | `39` | `21` 款 | `0` | `6` |
+| **全表合计（去重总计）** | **`438`** | **`83 / 83`（`HEAD` 未修涉及 `81` 款）** | **`382`** | **`171`** |
 
 ---
 
-## 二、补充表 S1（Supplementary Data 1）：静默失效全量明细总表（按 6 大类别 × 19 种模式归类）
+## 二、补充表 S0（Supplementary Data 0）：被测 83 款开源软件、结构评估工具与公开基准总表
 
-### 2.1 第一类 · 分子结构与力场参数在文件读写、预处理和转换中被改写（*Category 1 · Structure and force-field corruption during I/O, preprocessing, and conversion*，共 `156` 项）
+| 组件编号 | 所属功能层 | 软件 / 评估工具 / 公开基准名称 | 实测版本范围 | 纳入依据与领域角色 | `HEAD` 未修项 | 版本滞后/公开 Issue | 正/阴性通过对照 | 原始文献引用 |
+| :---: | :--- | :--- | :--- | :--- | :---: | :---: | :---: | :---: |
+| `SW-01` | L1 · 编译内核与底层张量算子 | **PyTorch (torch.compile / Inductor)** | `2.8.0–2.14.1` | 深度学习与科学计算通用图编译底座 (月下载 >5,600 万) | `1` | `0` | `1` | [S1] |
+| `SW-02` | L1 · 编译内核与底层张量算子 | **OpenAI Triton** | `3.4.0–3.8.0` | PyTorch Inductor 默认 GPU 分块归约内核编译器 | `1` | `0` | `0` | [S2] |
+| `SW-03` | L1 · 编译内核与底层张量算子 | **NVIDIA cuEquivariance** | `0.14.1` | 等变张量积与三角注意力主流 CUDA 加速内核 (月下载 >32 万) | `1` | `0` | `1` | [S3] |
+| `SW-04` | L2 · 量子化学、紧束缚、MolSSI 接口与机器学习势 | **MACE (MACE-MP-0 / MACE-OFF23 / MACE-OMOL-0)** | `0.3.17–0.3.18` | 高阶等变消息传递全电子/有机机器学习势代表模型 | `3` | `3` | `2` | [S4], [S5] |
+| `SW-05` | L2 · 量子化学、紧束缚、MolSSI 接口与机器学习势 | **AIMNet2** | `0.2.6` | 支持带电与中性有机体系的主流神经网络势函数 | `3` | `1` | `2` | [S6] |
+| `SW-06` | L2 · 量子化学、紧束缚、MolSSI 接口与机器学习势 | **TorchANI** | `2.17.0` | ANI 系列小分子神经网络势标准 PyTorch 实现 | `3` | `0` | `1` | [S7], [S8] |
+| `SW-07` | L2 · 量子化学、紧束缚、MolSSI 接口与机器学习势 | **FairChem (UMA)** | `2.0 / UMA-1` | Meta 通用原子基础机器学习势生态 | `2` | `0` | `1` | [S9] |
+| `SW-08` | L2 · 量子化学、紧束缚、MolSSI 接口与机器学习势 | **PySCF** | `2.15.1` | Python 开源电子结构与量子化学标准引擎 | `2` | `1` | `2` | [S10] |
+| `SW-09` | L2 · 量子化学、紧束缚、MolSSI 接口与机器学习势 | **GPU4PySCF** | `1.9.4` | PySCF 官方 GPU 密度拟合与核梯度加速引擎 | `1` | `0` | `2` | [S11] |
+| `SW-10` | L2 · 量子化学、紧束缚、MolSSI 接口与机器学习势 | **ASE (Atomic Simulation Environment)** | `3.30.0` | 跨量子化学与机器学习势通用原子模拟接口 (>8,000 引用) | `10` | `1` | `4` | [S12] |
+| `SW-11` | L2 · 量子化学、紧束缚、MolSSI 接口与机器学习势 | **xTB** | `6.8.0` | Grimme 组半经验扩展紧束缚量子化学主力程序 | `13` | `0` | `4` | [S13] |
+| `SW-12` | L2 · 量子化学、紧束缚、MolSSI 接口与机器学习势 | **tblite (GFN2-xTB)** | `0.8.0` | GFN1/GFN2-xTB 模块化紧束缚求解内核库 | `3` | `0` | `3` | [S14] |
+| `SW-13` | L2 · 量子化学、紧束缚、MolSSI 接口与机器学习势 | **mctc-lib** | `0.7.0` | xTB / tblite / DFT-D4 共用结构文件读写基础设施 | `1` | `0` | `0` | [S15] |
+| `SW-14` | L2 · 量子化学、紧束缚、MolSSI 接口与机器学习势 | **DFT-D4** | `3.7.0` | 电荷依赖伦敦色散校正标准参考实现 | `2` | `0` | `2` | [S16] |
+| `SW-15` | L2 · 量子化学、紧束缚、MolSSI 接口与机器学习势 | **simple-dftd3** | `1.2.1` | DFT-D3 色散校正现代 Fortran/Python 标准库 | `0` | `2` | `0` | [S17] |
+| `SW-16` | L2 · 量子化学、紧束缚、MolSSI 接口与机器学习势 | **torch-dftd** | `0.5.1` | PyTorch 自动微分 DFT-D2/D3 色散校正库 | `2` | `0` | `1` | [S18] |
+| `SW-17` | L2 · 量子化学、紧束缚、MolSSI 接口与机器学习势 | **geomeTRIC** | `1.1.1` | MolSSI / PySCF / OpenFF 通用内坐标几何优化器 | `4` | `0` | `1` | [S19] |
+| `SW-18` | L2 · 量子化学、紧束缚、MolSSI 接口与机器学习势 | **TorsionDrive** | `1.1.0` | OpenFF 力场二面角扫描与波前传播标准工具 | `0` | `1` | `1` | [S20] |
+| `SW-19` | L2 · 量子化学、紧束缚、MolSSI 接口与机器学习势 | **QCElemental** | `0.29.0` | MolSSI 量子化学物理常数、分子模式与坐标标准化底座 | `3` | `0` | `1` | [S21] |
+| `SW-20` | L2 · 量子化学、紧束缚、MolSSI 接口与机器学习势 | **QCEngine** | `0.31.0` | MolSSI 跨量子化学与力场程序统一调度适配器 | `1` | `0` | `1` | [S21] |
+| `SW-21` | L2 · 量子化学、紧束缚、MolSSI 接口与机器学习势 | **cclib** | `1.8.1` | 跨量子化学软件包输出解析与轨道转换标准库 | `6` | `4` | `1` | [S22] |
+| `SW-22` | L2 · 量子化学、紧束缚、MolSSI 接口与机器学习势 | **OpenFF NAGL** | `0.6.1.post3` | Open Force Field 图神经网络快速部分电荷指派工具 | `2` | `0` | `1` | [S23] |
+| `SW-23` | L3 · 全原子共折叠、从头蛋白/抗体设计与结构评估 | **AlphaFold 3** | `3.0.1` | 全原子生物分子复合物共折叠里程碑模型 | `3` | `0` | `1` | [S24] |
+| `SW-24` | L3 · 全原子共折叠、从头蛋白/抗体设计与结构评估 | **Boltz-2** | `2.2.1` | MIT 开源全原子共折叠与结合亲和力联合预测模型 | `9` | `0` | `5` | [S25] |
+| `SW-25` | L3 · 全原子共折叠、从头蛋白/抗体设计与结构评估 | **BoltzGen** | `0.3.2` | MIT 开源全原子生成式蛋白/多肽结合剂设计工具 | `3` | `2` | `2` | [S26] |
+| `SW-26` | L3 · 全原子共折叠、从头蛋白/抗体设计与结构评估 | **Chai-1** | `0.6.1` | 支持单序列与实验约束的多模态全原子共折叠模型 | `5` | `2` | `3` | [S27] |
+| `SW-27` | L3 · 全原子共折叠、从头蛋白/抗体设计与结构评估 | **Protenix** | `2.0.0` | 开源全原子生物大分子–配体复合物结构预测框架 | `5` | `0` | `5` | [S28] |
+| `SW-28` | L3 · 全原子共折叠、从头蛋白/抗体设计与结构评估 | **OpenFold3** | `0.2.0` | OpenFold 联盟开源可训练全原子结构预测实现 | `1` | `0` | `2` | [S29] |
+| `SW-29` | L3 · 全原子共折叠、从头蛋白/抗体设计与结构评估 | **ColabFold** | `1.5.5` | 高通量多聚体与单体结构预测标准流水线 (>7,000 引用) | `5` | `1` | `1` | [S30] |
+| `SW-30` | L3 · 全原子共折叠、从头蛋白/抗体设计与结构评估 | **RoseTTAFold-3 (RF3 / Foundry)** | `1.0.0` | RosettaCommons Foundry 全原子生物分子共折叠模型 | `2` | `0` | `1` | [S31] |
+| `SW-31` | L3 · 全原子共折叠、从头蛋白/抗体设计与结构评估 | **RFdiffusion3 (Foundry)** | `1.0.0` | RosettaCommons 全原子从头蛋白与酶结合剂生成工具 | `3` | `0` | `1` | [S32] |
+| `SW-32` | L3 · 全原子共折叠、从头蛋白/抗体设计与结构评估 | **AtomWorks** | `3.1.2` | Foundry / RF3 / RFD3 统一全原子结构解析与特征工程底座 | `5` | `0` | `1` | [S33] |
+| `SW-33` | L3 · 全原子共折叠、从头蛋白/抗体设计与结构评估 | **ProteinMPNN** | `1.0.1` | 从头蛋白设计领域标准骨架序列逆折叠模型 | `6` | `2` | `1` | [S34] |
+| `SW-34` | L3 · 全原子共折叠、从头蛋白/抗体设计与结构评估 | **LigandMPNN** | `1.0.0` | 显式小分子/核酸/金属上下文条件化序列逆折叠模型 | `2` | `0` | `0` | [S35] |
+| `SW-35` | L3 · 全原子共折叠、从头蛋白/抗体设计与结构评估 | **BindCraft** | `1.5.1` | 高实验命中率端到端功能性蛋白结合剂设计管线 | `3` | `0` | `1` | [S36] |
+| `SW-36` | L3 · 全原子共折叠、从头蛋白/抗体设计与结构评估 | **ESM (ESM2 / ESM3)** | `3.1.1` | 进化尺度蛋白质语言模型与多模态结构生成底座 | `4` | `2` | `0` | [S37] |
+| `SW-37` | L3 · 全原子共折叠、从头蛋白/抗体设计与结构评估 | **BioEmu** | `1.1.0` | 生成式蛋白质平衡构象系综采样模型 | `2` | `0` | `1` | [S38] |
+| `SW-38` | L3 · 全原子共折叠、从头蛋白/抗体设计与结构评估 | **ANARCI** | `2024.05` | 抗体与 T 细胞受体可变区标准编号工具 (IMGT/Kabat/Chothia) | `1` | `0` | `0` | [S39] |
+| `SW-39` | L3 · 全原子共折叠、从头蛋白/抗体设计与结构评估 | **AbNumber** | `0.4.3` | BioPhi 抗体人源化与区域切分 Python 编号接口 | `1` | `0` | `0` | [S40] |
+| `SW-40` | L3 · 全原子共折叠、从头蛋白/抗体设计与结构评估 | **US-align / TM-score** | `2024.11` | 蛋白质、核酸与多聚体复合物通用三维结构叠合金标准 | `4` | `0` | `1` | [S41] |
+| `SW-41` | L3 · 全原子共折叠、从头蛋白/抗体设计与结构评估 | **fpocket** | `4.2.5` | 基于 Voronoi 剖分的结合口袋检测与成药性评分标准工具 | `1` | `2` | `1` | [S42] |
+| `SW-42` | L3 · 全原子共折叠、从头蛋白/抗体设计与结构评估 | **DockQ v2** | `2.1.3` | 蛋白–蛋白、核酸与小分子复合物界面质量评估标准 | `3` | `2` | `1` | [S43] |
+| `SW-43` | L3 · 全原子共折叠、从头蛋白/抗体设计与结构评估 | **ipSAE** | `1.0 / 2.0` | 基于预测对齐误差矩阵的高特异性界面接触评分工具 | `2` | `0` | `0` | [S44] |
+| `SW-44` | L4 · 分子对接、化学信息学、标准化与相互作用表征 | **AutoDock Vina** | `1.2.7` | 全球引用最高的开源小分子分子对接引擎 (>25,000 引用) | `6` | `0` | `2` | [S45] |
+| `SW-45` | L4 · 分子对接、化学信息学、标准化与相互作用表征 | **Smina** | `2020.12` | 支持自定义经验打分项与最小化的 Vina 分支引擎 | `4` | `0` | `1` | [S46] |
+| `SW-46` | L4 · 分子对接、化学信息学、标准化与相互作用表征 | **Uni-Dock** | `1.1.0–1.2.0` | 面向超大规模虚拟筛选的主流 GPU 加速分子对接引擎 | `5` | `0` | `1` | [S47] |
+| `SW-47` | L4 · 分子对接、化学信息学、标准化与相互作用表征 | **GNINA** | `1.3.3` | 三维卷积神经网络分子对接与重打分主流工具 | `8` | `0` | `3` | [S48] |
+| `SW-48` | L4 · 分子对接、化学信息学、标准化与相互作用表征 | **Meeko** | `0.9.0` | Forli 组官方 AutoDock 配体与柔性大环拓扑准备/还原工具 | `10` | `0` | `2` | [S49] |
+| `SW-49` | L4 · 分子对接、化学信息学、标准化与相互作用表征 | **MolScrub** | `0.3.2` | AutoDock 生态配体质子化、互变异构与三维构象准备工具 | `4` | `0` | `1` | [S50] |
+| `SW-50` | L4 · 分子对接、化学信息学、标准化与相互作用表征 | **Dimorphite-DL** | `2.1.0` | 高通量虚拟筛选生理 pH 质子化状态枚举标准工具 | `1` | `0` | `1` | [S51] |
+| `SW-51` | L4 · 分子对接、化学信息学、标准化与相互作用表征 | **Reduce** | `4.16` | MolProbity / Richardson 组蛋白质与配体氢原子添加与翻转工具 | `1` | `0` | `0` | [S52] |
+| `SW-52` | L4 · 分子对接、化学信息学、标准化与相互作用表征 | **OpenBabel** | `3.1.0–3.2.1` | 跨百余种化学文件格式转换与质子化通用工具箱 | `5` | `0` | `0` | [S53] |
+| `SW-53` | L4 · 分子对接、化学信息学、标准化与相互作用表征 | **RDKit** | `2026.09.3` | 开源化学信息学与分子机器学习核心底座 (月下载 >600 万) | `19` | `2` | `5` | [S54] |
+| `SW-54` | L4 · 分子对接、化学信息学、标准化与相互作用表征 | **ChEMBL Structure Pipeline** | `1.2.2` | ChEMBL 数据库官方化学结构去盐与标准化流水线 | `2` | `0` | `1` | [S55] |
+| `SW-55` | L4 · 分子对接、化学信息学、标准化与相互作用表征 | **Datamol** | `0.12.5` | 现代分子机器学习常用 RDKit 高层标准化封装库 | `1` | `1` | `1` | [S56] |
+| `SW-56` | L4 · 分子对接、化学信息学、标准化与相互作用表征 | **Molfeat** | `0.10.1` | 分子指纹与预训练表征统一特征化工具库 | `2` | `0` | `0` | [S57] |
+| `SW-57` | L4 · 分子对接、化学信息学、标准化与相互作用表征 | **Medchem** | `2.0.2` | 药物化学结构警报、PAINS 过滤与成药性规则库 | `3` | `0` | `1` | [S58] |
+| `SW-58` | L4 · 分子对接、化学信息学、标准化与相互作用表征 | **Chemprop** | `2.3.1` | 有向消息传递图神经网络分子性质与 ADMET 预测标准框架 | `6` | `0` | `1` | [S59] |
+| `SW-59` | L4 · 分子对接、化学信息学、标准化与相互作用表征 | **DeepChem** | `2.5.0–2.8` | MoleculeNet 配套开源分子机器学习与数据切分平台 | `5` | `7` | `1` | [S60] |
+| `SW-60` | L4 · 分子对接、化学信息学、标准化与相互作用表征 | **PoseBusters** | `0.7.0–0.7.1` | AI 对接与共折叠三维构象物理化学合理性质检行业标准 | `4` | `0` | `2` | [S61] |
+| `SW-61` | L4 · 分子对接、化学信息学、标准化与相互作用表征 | **PoseCheck** | `1.1.0` | 基于结构的生成模型三维构象张力、碰撞与相互作用评测工具 | `3` | `0` | `1` | [S62] |
+| `SW-62` | L4 · 分子对接、化学信息学、标准化与相互作用表征 | **spyrmsd** | `0.9.0` | 图同构对称校正小分子 RMSD 标准计算库 (PoseBusters 依赖底座) | `3` | `1` | `1` | [S63] |
+| `SW-63` | L4 · 分子对接、化学信息学、标准化与相互作用表征 | **ProLIF** | `2.2.3` | 基于 RDKit 的三维蛋白–配体与轨迹相互作用指纹主流库 | `7` | `0` | `2` | [S64] |
+| `SW-64` | L4 · 分子对接、化学信息学、标准化与相互作用表征 | **PLIP** | `3.0.1–3.0.2` | 蛋白质–配体非共价相互作用自动剖析广泛使用工具 | `9` | `0` | `1` | [S65] |
+| `SW-65` | L4 · 分子对接、化学信息学、标准化与相互作用表征 | **ODDT** | `0.8` | 开放药物发现工具箱（对接重打分描述符与相互作用指纹） | `5` | `0` | `1` | [S66] |
+| `SW-66` | L5 · 分子动力学、力场转换、自由能统计与公开基准 | **GROMACS** | `2026.4` | 高性能生物分子显式溶剂分子动力学主力引擎 | `14` | `0` | `9` | [S67] |
+| `SW-67` | L5 · 分子动力学、力场转换、自由能统计与公开基准 | **OpenMM** | `8.4.0` | 支持混合精度与机器学习势的 GPU 分子动力学核心引擎 | `16` | `0` | `6` | [S68] |
+| `SW-68` | L5 · 分子动力学、力场转换、自由能统计与公开基准 | **PLUMED** | `2.10.3` | 跨动力学引擎增强采样与自由能集合变量标准库 | `7` | `1` | `1` | [S69] |
+| `SW-69` | L5 · 分子动力学、力场转换、自由能统计与公开基准 | **AmberTools (antechamber / parmchk2 / cpptraj / tleap / pdb4amber / MMPBSA.py)** | `24.8–26.0.0` | GAFF/GAFF2 小分子定型、拓扑构建、轨迹分析与 MM/PBSA 标准套件 | `24` | `0` | `6` | [S70], [S71] |
+| `SW-70` | L5 · 分子动力学、力场转换、自由能统计与公开基准 | **gmx_MMPBSA** | `1.6.4` | GROMACS 轨迹终态结合自由能与丙氨酸扫描主流工具 | `4` | `0` | `1` | [S72] |
+| `SW-71` | L5 · 分子动力学、力场转换、自由能统计与公开基准 | **OpenFF Toolkit & Interchange (Sage)** | `0.18 / 0.5.5` | 现代无原子类型力场参数化与跨引擎无损拓扑交换框架 | `10` | `1` | `4` | [S73] |
+| `SW-72` | L5 · 分子动力学、力场转换、自由能统计与公开基准 | **openmmforcefields** | `0.15.0` | OpenMM 官方 GAFF / Espaloma / OpenFF 小分子力场生成器 | `1` | `0` | `1` | [S74] |
+| `SW-73` | L5 · 分子动力学、力场转换、自由能统计与公开基准 | **ACPYPE** | `2026.11` | AMBER 与 GROMACS / CHARMM 小分子力场拓扑转换常用工具 | `4` | `0` | `1` | [S75] |
+| `SW-74` | L5 · 分子动力学、力场转换、自由能统计与公开基准 | **ParmEd** | `4.3.1` | 跨 AMBER / GROMACS / CHARMM / OpenMM 拓扑参数转换核心库 | `7` | `0` | `1` | [S76] |
+| `SW-75` | L5 · 分子动力学、力场转换、自由能统计与公开基准 | **PDBFixer** | `1.12.0` | OpenMM 生态受体缺失残基/重原子修补与点突变标准预处理工具 | `6` | `2` | `1` | [S77] |
+| `SW-76` | L5 · 分子动力学、力场转换、自由能统计与公开基准 | **PDB2PQR & PROPKA** | `3.8.0 / 3.5.1` | 生物大分子 pKa 经验预测、质子化指派与静电准备标准套件 | `9` | `1` | `2` | [S78], [S79] |
+| `SW-77` | L5 · 分子动力学、力场转换、自由能统计与公开基准 | **Packmol & pdb-tools** | `20.15 / 2.5.0` | 分子动力学溶剂盒初始构型搭建与 PDB 命令行编辑常用工具 | `5` | `3` | `1` | [S80], [S81] |
+| `SW-78` | L5 · 分子动力学、力场转换、自由能统计与公开基准 | **FreeSASA & Gemmi** | `2.2.1 / 0.7.5` | 溶剂可及表面积 C 语言计算库与现代晶体学 mmCIF/PDB 核心库 | `16` | `0` | `3` | [S82], [S83] |
+| `SW-79` | L5 · 分子动力学、力场转换、自由能统计与公开基准 | **MDAnalysis & MDTraj (Biotraj)** | `2.11.0 / 1.11.2` | Python 分子动力学轨迹与周期盒几何分析两大基础设施 | `18` | `4` | `5` | [S84], [S85] |
+| `SW-80` | L5 · 分子动力学、力场转换、自由能统计与公开基准 | **BioPython, Biotite & ProDy** | `1.89 / 2.0.0 / 2.6.1` | 计算结构生物学解析、成键分析与简正模动力学三大基础库 | `27` | `1` | `4` | [S86], [S87], [S88] |
+| `SW-81` | L5 · 分子动力学、力场转换、自由能统计与公开基准 | **OpenFE Ecosystem (OpenFE / Kartograf / Lomap / OpenMMTools / IndustryBenchmarks2024)** | `1.13.2` | 15 家跨国药企联合验证的开源炼金术相对结合自由能标准平台 | `10` | `0` | `3` | [S89], [S90] |
+| `SW-82` | L5 · 分子动力学、力场转换、自由能统计与公开基准 | **pymbar & alchemlyb** | `4.0.3 / 2.5.0` | 多态 Bennett 接受率（MBAR）与热力学积分自由能后处理标准库 | `12` | `4` | `1` | [S91], [S92] |
+| `SW-83` | L5 · 分子动力学、力场转换、自由能统计与公开基准 | **Public Bioactivity & Permeability Benchmarks (LIT-PCBA / CycPeptMPDB-4D / PyTDC / Polaris)** | `2020–2026` | 湿实验虚拟筛选、环肽多溶剂构象渗透率与成药性公开评测基准 | `6` | `2` | `3` | [S93], [S94], [S95], [S96] |
+
+---
+
+## 三、补充表 S1（Supplementary Data 1）：静默失效全量明细总表（按 6 大类别 × 19 种模式归类）
+
+### 3.1 第一类 · 分子结构与力场参数在文件读写、预处理和转换中被改写（*Category 1 · Structure and force-field corruption during I/O, preprocessing, and conversion*，共 `156` 项，涉及 `60/83` 款组件）
 
 > 在数据入口处因旧格式列宽限制、自动清洗修补规则、力场/单位转换或等价写法差异改写分子结构与物理参数。
 
 | 统一编号 | 原档案号 | 所属具体模式 | 级别 | 工具与实测版本 | 所处环节 | 位置 / 接口 | 静默错误机制 | 实测定量影响与样本量 | 上游状态 | 校验或修复办法 |
 | :--- | :--- | :--- | :---: | :--- | :--- | :--- | :--- | :--- | :--- | :--- |
 | `ATL-C1-001` | `CS-P1-01` | 模式 1.1 · 文件格式列宽限制或非标准字段导致 | `CRITICAL` | **OpenBabel → GNINA**<br>`3.1.0–3.2.1 / 1.3.3` | 虚拟筛选与三维重打分 | `PDBQT → OpenBabel SDF V2000 原子行第 48–51 列 → GNINA --score_only` | OpenBabel 写出非标准 SDF V2000 原子价态覆盖标记，误导下游 GNINA 篡改氮/氧质子化与氢键状态 | 8 个 LIT-PCBA 湿实验靶标 (n=6,194)：TP53 Top-100 真活性药从 8 跌至 4，扩展 5 靶标 44.2% 打分离群、Top-50 重合度跌至 0.45；仅清零该 4 列即消除 77.5%–100% 离群并找回 ESR1 全部 12/12 真药 | OpenBabel 3.2.1 仍 100% 留存 | 改用 Meeko 原始模板还原 (25/25 无损)，或在交接处运行 sanitize_v2000_valence 清洗第 48–51 列 |
-| `ATL-C1-002` | `CS-P1-02` | 模式 1.1 · 文件格式列宽限制或非标准字段导致 | `CRITICAL` | **AutoDock Vina / Uni-Dock (.pdbqt 大环交接)**<br>`1.2.7 / 1.2.0` | 柔性大环分子对接 | `PDBQT CG0/G0 柔性拆环伪原子导出 → 无模板下游读取` | .pdbqt 拆开大环后若未对照原始化学图核验闭环键长，断裂开链构象无报错直接进入榜首推荐 | 3HTB 抗结核药利福平 (Rifampicin) 25 元大环两端 C30···C58 被拉开至 18.94 Å 彻底断成开链却排第 1 名；Uni-Dock 1.2.0 6/6 大环未闭合 (>2.15 Å) | Uni-Dock 1.2.0 修妥 −100 分爆炸，开环仍留存 | 强制与输入 SMILES 模板做重原子图同构及闭环键长 (≤1.85 Å) 校验 |
+| `ATL-C1-002` | `CS-P1-02` | 模式 1.1 · 文件格式列宽限制或非标准字段导致 | `CRITICAL` | **AutoDock Vina / Uni-Dock (.pdbqt 大环交接)**<br>`1.2.7 / 1.2.0` | 柔性大环分子对接 | `PDBQT CG0/G0 柔性拆环伪原子导出 → 无模板下游读取` | .pdbqt 拆开大环后若未对照原始化学图核验闭环键长，断裂开链构象无报错直接进入榜首推荐 | 3HTB 抗结核药利福平 (Rifampicin) 25 元大环两端 C30···C58 被拉开至 18.94 Å 彻底断成开链却排第 1 名；Uni-Dock 1.2.0 6/6 大环未闭合 (>2.15 Å) | Uni-Dock 1.2.0 已修复 −100 异常分，开环仍留存 | 强制与输入 SMILES 模板做重原子图同构及闭环键长 (≤1.85 Å) 校验 |
 | `ATL-C1-003` | `CS-P1-03` | 模式 1.1 · 文件格式列宽限制或非标准字段导致 | `CRITICAL` | **无 CONECT .pdb → RDKit / ProLIF / MDAnalysis**<br>`2026.09.3 / 2.2.3 / 2.11.0` | 蛋白–配体相互作用指纹 | `无显式 CONECT 成键记录的对接导出 .pdb → 下游键级推断` | 老式 .pdb 缺失单双键与形式电荷列，下游按三维距离猜测杂化态导致氢键供体与立体双键大面积丢失 | 50 个药物中 18/50 化学身份被改写；25 个盲测配体 0/25 保住键级；ProLIF 在 11/11 个供体复合物上氢键供体 (HBDonor) 召回率跌至 0% | 格式固有缺陷，跨工具 100% 留存 | 禁用无键 .pdb 传配体；统一经 SDF V3000 或带模板赋键级后再计算相互作用指纹 |
 | `ATL-C1-004` | `CS-P1-08` | 模式 1.1 · 文件格式列宽限制或非标准字段导致 | `CRITICAL` | **LigandMPNN / BindCraft**<br>`2025–2026 主分支` | 配体口袋序列逆折叠与结合剂筛选 | `LigandMPNN PDB 元素列过滤与链筛选；BindCraft 多链 A_B vs AB_C 接触统计` | PDB 缺元素列或按蛋白链过滤时静默删光全部配体原子并对空口袋设计序列；多链靶标把靶标内部接触算成结合剂接触 | LigandMPNN 10/10 -> 0/10 配体原子被静默擦除（口袋残基邻居从 52 跌至 31）；BindCraft 计入 766 对靶内接触而真实界面接触为 0 | 上游默认仍留存 | 强制解析后断言非零配体原子数 (MetadataGuard) 并显式声明靶标链与设计链集合 |
 | `ATL-C1-005` | `CS-P1-09` | 模式 1.1 · 文件格式列宽限制或非标准字段导致 | `HIGH` | **Boltz-2 / Chai-1 / Protenix (mmCIF 共价与长原子名导出)**<br>`2.2.1 / 0.6.1 / 2.0.0` | 共价复合物结构导出与下游交接 | `_struct_conn 跨实体共价键序列化；Chai-1 4+ 字符原子名定宽 PDB 列移位；Protenix 非聚体数字 label_seq_id` | Boltz-2 与 Chai-1 虽启用共价几何引导却不在导出 CIF 中写 _struct_conn 共价边；Chai-1 转 PDB 时超长配体原子名挤歪元素列 | Boltz-2 / Chai-1 写出 0/30 显式跨链共价边；Protenix 静默忽略外来 bondedAtomPairs 格式；Chai-1 30/30 定宽 PDB 截断移位（直读 CIF 可恢复） | 各工具格式方言差异持续留存 | 直读 mmCIF 并运行 audit_covalent_cif_export 补齐标准 _struct_conn 共价记录 |
@@ -206,7 +299,7 @@
 | `ATL-C1-155` | `NC-289` | 模式 1.4 · 同一个手性分子换一种等价的字符串 | `HIGH` | **cclib**<br>`HEAD (d3e84f05)` | 量子化学输出解析与波函数格式互转 | `cclib/method/volume.py:431-435,481-490,511-515` | [状态顺序或参数覆盖] volume.read_from_cube() transposes non-XYZ loop orders using axes directly instead of the inverse permutation argsort(axes) after reshaping in loop order, scrambling 3-cycle YZX/ZXY volumetric grids. | H2O RHF 9^3 density cube written with explicit YZX or ZXY loop headers: point [4,5,4] reads 1.355750 vs true 0.790386 e/bohr^3 (max abs error 0.565367 e/bohr^3) while integrated density sum stays bit-identical (255.219608), evading integral checks. | 最新 HEAD 未修复 (d3e84f05) | Reshape flat cube values as tuple(shape[i] for i in axes) and restore XYZ via transpose(np.argsort(axes)). |
 | `ATL-C1-156` | `NC-326` | 模式 1.4 · 同一个手性分子换一种等价的字符串 | `HIGH` | **Molfeat**<br>`HEAD (79adde3c)` | 分子图特征化与机器学习表征 | `molfeat/calc/atom.py:38-49; molfeat/calc/_atom_bond_features.py:494-512; molfeat/trans/graph/adj.py:383-389` | [状态顺序或参数覆盖] AdjGraphTransformer(canonical_atom_order=True) encodes local bond-order-dependent RDKit CHI_TETRAHEDRAL_CW/CCW chiral tags rather than canonical CIP R/S, flipping node chirality features across equivalent SMILES. | Across 77 equivalent rooted SMILES of Ibuprofen (1/15), Clopidogrel (7/21), and Atorvastatin (2/41): 10/77 graphs still differ in chiral feature bits after exact atom-isomorphic mapping (same CIP R/S, different node multiset). | 最新 HEAD 未修复 (79adde3c) | Encode atom-order-invariant CIP stereodescriptors (R/S/unspecified) or re-canonicalize chiral parity against fixed neighbor rank order. |
 
-### 2.2 第二类 · 结构生成与能量打分阶段的分子构象或物理环境不一致（*Category 2 · Conformation or physical-context mismatch across generation and scoring stages*，共 `70` 项）
+### 3.2 第二类 · 结构生成与能量打分阶段的分子构象或物理环境不一致（*Category 2 · Conformation or physical-context mismatch across generation and scoring stages*，共 `70` 项，涉及 `33/83` 款组件）
 
 > 前后计算步骤未锁定同一配体构象，或在传递分子时丢失形式电荷、自旋、金属辅因子、周期维数及热力学积分顺序。
 
@@ -283,7 +376,7 @@
 | `ATL-C2-069` | `NC-92` | 模式 2.3 · 相对结合自由能计算中的手性原子配 | `CRITICAL` | **Lomap**<br>`3.3.0` | 自由能微扰网络映射 | `src/lomap/mcs.py:457-514 (bug :483)` | [公式符号或索引偏差] Chiral-inversion trimmer checks heavy-only GetDegree()>2 instead of total degree, leaving H re-mapped across inverted tetrahedron (2.4-2.7 A) | Pharmacophore-aligned (R)->(S) ibuprofen/naproxen/flurbiprofen mapped at score=0.8187 (H->H 2.44-2.72 A); OpenFE FEP lambda=1 permanently trapped in wrong (R) enantiomer | 最新 HEAD 未修复 (00ca6f3286c0) | 对生成构象与约束/打分输入执行独立几何与能量一致性复核 (src/lomap/mcs.py:457-514 (bug :483)) |
 | `ATL-C2-070` | `NC-93` | 模式 2.3 · 相对结合自由能计算中的手性原子配 | `CRITICAL` | **OpenMMTools**<br>`0.26.0` | 炼金术混合拓扑自由能 | `openmmtools/alchemy/alchemy.py:716-724` | [状态顺序或参数覆盖] AbsoluteAlchemicalFactory dispatches via getattr with except AttributeError: pass, silently skipping CustomNonbondedForce (CHARMM36/NBFIX/OPLS LJ never decoupled) | CHARMM/ParmEd OC-SOD NBFIX pair: at lambda_sterics=0, lambda_elec=0 retains +5.4198 kcal/mol (100% of LJ/NBFIX never decoupled) | 最新 HEAD 未修复 (f6fe77ad09a1) | 对生成构象与约束/打分输入执行独立几何与能量一致性复核 (openmmtools/alchemy/alchemy.py:716-724) |
 
-### 2.3 第三类 · 并行运行、历史数据残留与模拟启动顺序导致结果不可复现（*Category 3 · Irreproducibility from parallel execution, state carryover, and initialization order*，共 `66` 项）
+### 3.3 第三类 · 并行运行、历史数据残留与模拟启动顺序导致结果不可复现（*Category 3 · Irreproducibility from parallel execution, state carryover, and initialization order*，共 `66` 项，涉及 `41/83` 款组件）
 
 > 连续处理多样本残留前序数据、多线程读取顺序不固定、同批共用随机流、未清空局部变量或动力学启动步骤写反。
 
@@ -356,7 +449,7 @@
 | `ATL-C3-065` | `NC-44` | 模式 3.3 · 底层局部变量未清空、显卡后台计算 | `CRITICAL` | **RDKit**<br>`2026.09.3` | 化学信息学与构象嵌入 | `Code/GraphMol/DistGeomHelpers/Embedder.cpp:556-2035 (vs L1795)` | [状态顺序或参数覆盖] New 2026 initialEmbeddingMode=RANDOM_COORDINATE_EMBEDDING not checked by 12 downstream params.useRandomCoords guards, ignoring SetCoordMap constraints | 10-atom core SetCoordMap on Celecoxib: useRandomCoords=True gives 0.000 A dev vs RANDOM_COORDINATE_EMBEDDING 9.980 A (ETKDGv3) / 10.195 A (ETKDGv4); Ibuprofen 3.493-4.645 A (core distortion 1.23 A) | 最新 HEAD 未修复 (2e30bdab1c20) | 隔离运行态缓冲/随机源并校验初始化前后状态不变量 (Code/GraphMol/DistGeomHelpers/Embedder.cpp:556-2035 (vs L1795)) |
 | `ATL-C3-066` | `SEC-02` | 模式 3.3 · 底层局部变量未清空、显卡后台计算 | `MEDIUM_BOUNDARY` | **PySCF**<br>`2.15.1` | 量子化学密度泛函积分 | `pyscf/lib/dft/libxc_itrf.c:36,975-981; nr_numint_sparse.c:33,1042 (+6 C files)` | [未清空内存或越界访问] Hardcoded #define MAX_THREADS 256 stack arrays with assert stripped by -DNDEBUG in wheels | On 384-thread host: OMP_NUM_THREADS=257 live OOB stack write with exit 0 (latent corruption); OMP>=260 SIGSEGV (exit 139) | 最新 HEAD 未修复 (2.15.1) | 隔离运行态缓冲/随机源并校验初始化前后状态不变量 (pyscf/lib/dft/libxc_itrf.c:36,975-981) |
 
-### 2.4 第四类 · 低精度浮点数、底层编译器与数值边界引发的精度失真（*Category 4 · Numerical distortion from low-precision floats, compiler lowering, and boundary math*，共 `65` 项）
+### 3.4 第四类 · 低精度浮点数、底层编译器与数值边界引发的精度失真（*Category 4 · Numerical distortion from low-precision floats, compiler lowering, and boundary math*，共 `65` 项，涉及 `36/83` 款组件）
 
 > 极端数值或舍入误差处理不当、大能量基数超出单精度有效位数、图编译器合并步骤算错能量且导数为零，或 FP8 个别样本严重脱位。
 
@@ -428,7 +521,7 @@
 | `ATL-C4-064` | `NC-272` | 模式 4.3 · 深度学习编译器合并计算步骤时算错 | `HIGH` | **TorchANI**<br>`2.17.0` | 全电子神经网络势函数与电荷预测 | `torchani/ase.py:111,148,206-220; torchani/nn/_containers.py:801-806; torchani/arch.py:396-405` | [状态顺序或参数覆盖] First, torchani.ase.Calculator (and torchani.utils.from_ase) reads only atomic numbers, positions, cell, and pbc, silently ignoring Atoms.get_initial_charges() and Atoms.get_initial_magnetic_moments() and calling self.model(..., charge=0, spin_mult=1) without warning, bypassing ANI._check_inputs. Second, both SpeciesConverter.forward (nn/_containers.py:801) and ANI._check_inputs (arch.py:396) guard their ValueError checks behind `if not (... or torch.compiler.is_compiling()):`. Under torch.compile(model), unsupported elements (e.g., Cl in ANI1x; Br, P, I, B, metals in ANI2x) map via conv_tensor[Z] = -1 to dummy padding and are silently deleted from energies and forces while non-zero charge and open-shell spin_mult are also silently accepted. | Via ANI2x().ase(), cationic NH4+ (initial_charges=[+1,0,0,0,0]) and triplet O2 (initial_magmoms=[1,1]) return 0.000 kcal/mol difference from unphysical neutral NH4 radical (-1554.1239 eV) and singlet O2 (-4087.7861 eV), whereas direct ANI2x raises ValueError. Under torch.compile(ANI1x[0]), chlorobenzene (C6H5Cl, passed with charge=+1, spin_mult=3) exits 0 instead of raising ValueError, silently deleting Cl: total energy error = +288,829.14 kcal/mol vs ANI2x[0], Cl force norm collapses from 0.514 eV/A (11.86 kcal/mol/A) to 0.000 eV/A, and a +0.40 A C-Cl bond stretch yields dE = 0.000 kcal/mol instead of +24.043 kcal/mol (24.043 kcal/mol = 100.60 kJ/mol error). torch.compile(ANI2x[0]) likewise exits 0 on bromobenzene (C6H5Br) with 0.000 eV/A force on Br. | 最新 HEAD 未修复 (eaea59d00271) | In torchani/ase.py, forward round(atoms.get_initial_charges().sum()) as charge and round(abs(atoms.get_initial_magnetic_moments().sum())) + 1 as spin_mult to self.model(). Replace Python `if not torch.compiler.is_compiling()` skips in SpeciesConverter and _check_inputs with torch._check(...) or eager pre-dispatch validation on species/charge/spin. |
 | `ATL-C4-065` | `CS-P4-03` | 模式 4.4 · 8 位低精度（FP8）推理整体中 | `CRITICAL` | **Boltz-2 / BoltzGen / RF3 (多链 FP8 / BF16 低精度扩散)**<br>`Boltz-2 2.2.1 / BoltzGen 0.3.2` | 多链蛋白–蛋白与治疗性抗体–抗原低精度加速预测 | `低精度扩散去噪轨迹分叉 + 跨显卡原生 FP8 算子非互换 + 无参考代理指标失灵 (参见 Ma & Cao 2026, Pazienza 2026)` | 全测试集中位数几乎不变，但个别关键抗体复合物发生界面彻底滑脱且自评 pLDDT 仍超 85；两代原生 FP8 显卡崩塌样本不重合，任何无参考内部指标抓全崩塌均付出近半误报 | 15 个多链复合物中位 \|ΔDockQ\| 仅 0.012，但组织因子–抗体 1AHW 在 FP8 下整体滑脱 64.33 Å、天然接触从 64/73 归零至 0/73 (仍报 pLDDT=85.6)；Ada L4 与 Blackwell 原生 FP8 跨卡翻转 9–10/15 个榜首且 1WEJ 仅在 L4 崩塌；270 样本回放中抓全 11/11 崩塌至少误报 43.6% (113/259)；BoltzGen 低精度静默替换 2–5/36 残基 | 硬件与低精度量化固有边界 (不可仅靠无参考指标兜底) | 涉及关键表位决策的多链预测保持 FP32 主干 (跨四代显卡 0/75 榜首翻转) 或必须以 FP32 锚定抽检，不单独签发无参考 FP8 结果 |
 
-### 2.5 第五类 · 质量评估指标自身算错与公开评测基准存在数据错误（*Category 5 · Formula defects in evaluation metrics and data errors in public benchmarks*，共 `28` 项）
+### 3.5 第五类 · 质量评估指标自身算错与公开评测基准存在数据错误（*Category 5 · Formula defects in evaluation metrics and data errors in public benchmarks*，共 `28` 项，涉及 `18/83` 款组件）
 
 > 评估脚本写错几何/静电公式（旋转角度即改变合格结论）、无参考检查漏检手性翻转、打分数组截断或公开基准自身含矛盾标签与错误受体。
 
@@ -463,7 +556,7 @@
 | `ATL-C5-027` | `NC-335` | 模式 5.3 · 模型自评高置信度掩盖错误结合，且 | `MEDIUM-HIGH` | **Polaris**<br>`HEAD (4dd22f13)` | 药物发现公开盲测与对接评测 | `polaris/evaluate/metrics/docking_metrics.py:50-59` | [状态顺序或参数覆盖] Docking coverage writes 'assert ValueError(...)' (an exception instance is always truthy) instead of raising ValueError, letting zip() silently truncate mismatched-length prediction/reference lists. | 1 predicted Aspirin pose against 2 reference entries (first matches): silently exits 0 and reports 100% (1.0) coverage instead of raising ValueError. | 最新 HEAD 未修复 (4dd22f13) | Replace 'assert ValueError(...)' with 'if len(y_true) != len(y_pred): raise ValueError(...)' in docking_metrics.py:51. |
 | `ATL-C5-028` | `NC-336` | 模式 5.3 · 模型自评高置信度掩盖错误结合，且 | `MEDIUM-HIGH` | **Polaris**<br>`HEAD (4dd22f13)` | 药物发现公开盲测与对接评测 | `polaris/evaluate/_metric.py:72-108` | [公式符号或索引偏差] prepare_metric_kwargs() only checks 'is None' on non-numeric object arrays, letting float('nan') entries in object-dtype target arrays bypass missing-label masking. | Labels [1, NaN, 0] with predictions [0, 1, 2]: float array masks NaN to 2 rows ([0, 2]), whereas object-dtype array silently retains all 3 rows ([0, 1, 2]). | 最新 HEAD 未修复 (4dd22f13) | Apply pandas.isna() uniformly across both numeric and object-dtype target arrays in prepare_metric_kwargs(). |
 
-### 2.6 第六类 · 软件依赖版本锁死、正式发行版滞后与版本升级引入退化（*Category 6 · Dependency version pinning, formal release lag, and version-upgrade regressions*，共 `53` 项）
+### 3.6 第六类 · 软件依赖版本锁死、正式发行版滞后与版本升级引入退化（*Category 6 · Dependency version pinning, formal release lag, and version-upgrade regressions*，共 `53` 项，涉及 `27/83` 款组件）
 
 > 上游虽已修复但下游环境锁定旧版依赖、PyPI/Conda 正式版长期落后于开发主分支、大版本升级丢掉精度保护，或公开报告缺陷长期未合入。
 
@@ -525,9 +618,9 @@
 
 ---
 
-## 三、补充表 S2（Supplementary Data 2）：正面工程标杆与实测清白阴性对照总表（共 `89` 项）
+## 四、补充表 S2（Supplementary Data 2）：正面参考基线与实测清白阴性对照总表（共 `89` 项）
 
-为确保图谱客观公允、明确标定主流开源软件在原生设计契约内的可靠区间，下表完整记录已通过严格定量核验的 `20` 项跨栈正面标杆与 `69` 项底层内核阴性对照：
+为明确标定主流开源软件在原生输入前提与参考精度下的可靠区间，下表完整记录已通过严格定量核验的 `20` 项跨栈正面参考基线与 `69` 项底层内核阴性对照：
 
 | 对照编号 | 类型 | 工具名称 | 版本 / 轮次 | 核验路径与测试范围 | 实测通过指标与精度界 | 原始证据路径 |
 | :--- | :--- | :--- | :--- | :--- | :--- | :--- |
@@ -620,3 +713,104 @@
 | `CTRL-NEG-67` | 底层内核实测清白阴性对照 | **ColabFold** | `HEAD (1b5ff19c)` | Multimer ':' chain-break residue_index reset & asym_id split, paired-MSA identical-hit deduplication & cardinality preservation, plot_msa_v2 break/coverage rendering, and B-factor/pLDDT CIF C-alpha transport + descending ranking sort | Colon-split 1UBQ resets residue_index 37->0 and asym_id 0->1 cleanly; duplicate hits deduplicated with cardinalities [1,2] intact; 76/76 pLDDT ramp values survive CIF round-trip with max error 0.0. | `evidence/native_core_hunt/negative_controls.csv` |
 | `CTRL-NEG-68` | 底层内核实测清白阴性对照 | **BioEmu** | `HEAD (28d6bac7)` | Backbone frame reconstruction & PDB/XTC multi-frame export round-trip, physical-frame clash/break filter rejection, sequence-to-structure deletion alignment, and stratified resampling | 2-frame 1UBQ PDB/XTC export recovers 2 frames, 374 atoms, 76 residues with max centered C-alpha error 0.004986 A; 1 nm perturbed frame rejected cleanly; 1-residue deletion aligns exact 75 pairs; stratified resampling returns [0,1,2,3]. | `evidence/native_core_hunt/negative_controls.csv` |
 | `CTRL-NEG-69` | 底层内核实测清白阴性对照 | **BoltzGen & Chai-1** | `HEAD (28419560 / 27e6055b)` | BoltzGen cyclic-peptide closure + explicit SG-SG disulfide endpoint indexing + Filter.load_dataframe RMSD selection + merged PR #280 empty-target SASA guard; Chai-1 pocket restraint token indexing and single-direction token_bond features | BoltzGen cyclic 8-mer + disulfide maps exact global residue indices (10,17) and atom indices (78/134, 83/137), empty-target SASA returns (0,0,0) exit 0; Chai-1 5.5 A pocket restraint populates exact 10 cross-chain entries. | `evidence/native_core_hunt/negative_controls.csv` |
+
+---
+
+## 五、补充材料参考文献（Supplementary References，覆盖全部 83 款被测组件原始文献）
+
+- **[S1]** Ansel, J. et al. PyTorch 2: faster machine learning through dynamic Python bytecode transformation and graph compilation. In *Proc. 29th ACM International Conference on Architectural Support for Programming Languages and Operating Systems (ASPLOS)* Vol. 2, 929–947 (ACM, 2024). https://doi.org/10.1145/3620665.3640366
+- **[S2]** Tillet, P., Kung, H. T. & Cox, D. Triton: an intermediate language and compiler for tiled neural network computations. In *Proc. 3rd ACM SIGPLAN International Workshop on Machine Learning and Programming Languages (MAPL)* 10–19 (ACM, 2019). https://doi.org/10.1145/3315508.3329973
+- **[S3]** NVIDIA Corporation. cuEquivariance: CUDA-accelerated equivariant tensor products and triangle attention kernels, v0.14.1. *GitHub* https://github.com/NVIDIA/cuEquivariance (2025).
+- **[S4]** Batatia, I., Kovács, D. P., Simm, G., Ortner, C. & Csányi, G. MACE: higher order equivariant message passing neural networks for fast and accurate force fields. *Adv. Neural Inf. Process. Syst.* **35**, 11423–11436 (2022).
+- **[S5]** Kovács, D. P. et al. MACE-OFF: short-range transferable machine learning force fields for organic molecules. *J. Am. Chem. Soc.* **147**, 17598–17611 (2025). https://doi.org/10.1021/jacs.5c00479
+- **[S6]** Anstine, D. M., Zubatyuk, R. & Isayev, O. AIMNet2: a neural network potential to meet your neutral, charged, organic, and elemental-organic needs. *Chem. Sci.* **16**, 10228–10244 (2025). https://doi.org/10.1039/D4SC08572H
+- **[S7]** Gao, X., Ramezanghorbani, F., Isayev, O., Smith, J. S. & Roitberg, A. E. TorchANI: a free and open source PyTorch-based deep learning implementation of the ANI neural network potentials. *J. Chem. Inf. Model.* **60**, 3408–3415 (2020). https://doi.org/10.1021/acs.jcim.0c00451
+- **[S8]** Devereux, C. et al. Extending the applicability of the ANI deep learning molecular potential to sulfur and halogens. *J. Chem. Theory Comput.* **16**, 4192–4202 (2020). https://doi.org/10.1021/acs.jctc.0c00121
+- **[S9]** Wood, B. M. et al. UMA: a family of universal models for atoms. Preprint at *arXiv* https://doi.org/10.48550/arXiv.2506.23971 (2025).
+- **[S10]** Sun, Q. et al. Recent developments in the PySCF program package. *J. Chem. Phys.* **153**, 024109 (2020). https://doi.org/10.1063/5.0006074
+- **[S11]** Li, R., Sun, Q., Zhang, X. & Chan, G. K.-L. Introducing GPU-acceleration into the Python-based simulations of chemistry framework. *J. Phys. Chem. A* **129**, 1459–1468 (2025). https://doi.org/10.1021/acs.jpca.4c05876
+- **[S12]** Hjorth Larsen, A. et al. The atomic simulation environment—a Python library for working with atoms. *J. Phys. Condens. Matter* **29**, 273002 (2017). https://doi.org/10.1088/1361-648X/aa680e
+- **[S13]** Bannwarth, C. et al. Extended tight-binding quantum chemistry methods. *WIREs Comput. Mol. Sci.* **11**, e1493 (2021). https://doi.org/10.1002/wcms.1493
+- **[S14]** Bannwarth, C., Ehlert, S. & Grimme, S. GFN2-xTB—an accurate and broadly parametrized self-consistent tight-binding quantum chemical method with multipole electrostatics and density-dependent dispersion contributions. *J. Chem. Theory Comput.* **15**, 1652–1671 (2019). https://doi.org/10.1021/acs.jctc.8b01176
+- **[S15]** Ehlert, S. et al. mctc-lib: modular computation tool chain library for quantum chemistry file I/O. *GitHub* https://github.com/grimme-lab/mctc-lib (2025).
+- **[S16]** Caldeweyher, E. et al. A generally applicable atomic-charge dependent London dispersion correction. *J. Chem. Phys.* **150**, 154122 (2019). https://doi.org/10.1063/1.5090222
+- **[S17]** Ehlert, S. simple-dftd3: reimplementation of the DFT-D3 dispersion correction. *J. Open Source Softw.* **9**, 7169 (2024). https://doi.org/10.21105/joss.07169
+- **[S18]** Preferred Networks Research. torch-dftd: PyTorch implementation of Grimme DFT-D2 and DFT-D3 dispersion corrections. *GitHub* https://github.com/pfnet-research/torch-dftd (2024).
+- **[S19]** Wang, L.-P. & Song, C. Geometry optimization made simple with translation and rotation coordinates. *J. Chem. Phys.* **144**, 214108 (2016). https://doi.org/10.1063/1.4952956
+- **[S20]** Qiu, Y., Smith, D. G. A., Stern, C. D., Feng, M., Jang, H. & Wang, L.-P. Driving torsion scans with wavefront propagation. *J. Chem. Phys.* **152**, 244116 (2020). https://doi.org/10.1063/5.0009232
+- **[S21]** Smith, D. G. A. et al. MolSSI QCArchive project: an open-source platform to compute, organize, and share quantum chemistry data. *WIREs Comput. Mol. Sci.* **11**, e1491 (2021). https://doi.org/10.1002/wcms.1491
+- **[S22]** O'Boyle, N. M., Tenderholt, A. L. & Langner, K. M. cclib: a library for package-independent computational chemistry algorithms. *J. Comput. Chem.* **29**, 839–845 (2008). https://doi.org/10.1002/jcc.20823
+- **[S23]** Open Force Field Initiative. OpenFF NAGL: graph neural network partial charge assignment for biopolymers and small molecules. *GitHub* https://github.com/openforcefield/openff-nagl (2025).
+- **[S24]** Abramson, J. et al. Accurate structure prediction of biomolecular interactions with AlphaFold 3. *Nature* **630**, 493–500 (2024). https://doi.org/10.1038/s41586-024-07487-w
+- **[S25]** Passaro, S. et al. Boltz-2: towards accurate and efficient binding affinity prediction. Preprint at *bioRxiv* https://doi.org/10.1101/2025.06.14.659707 (2025).
+- **[S26]** Stärk, H. et al. BoltzGen: all-atom generative binder and peptide design. *GitHub* https://github.com/HannesStark/boltzgen (2025).
+- **[S27]** Chai Discovery et al. Chai-1: decoding the molecular interactions of life. Preprint at *bioRxiv* https://doi.org/10.1101/2024.10.10.615955 (2024).
+- **[S28]** ByteDance AML AI4Science Team. Protenix: protein + X all-atom biomolecular structure prediction. Preprint at *bioRxiv* https://doi.org/10.1101/2025.01.08.631967 (2025).
+- **[S29]** Ahdritz, G. et al. OpenFold: retraining AlphaFold2 yields new insights into its learning mechanisms and capacity for generalization. *Nat. Methods* **21**, 1514–1524 (2024). https://doi.org/10.1038/s41592-024-02272-z
+- **[S30]** Mirdita, M. et al. ColabFold: making protein folding accessible to all. *Nat. Methods* **19**, 679–682 (2022). https://doi.org/10.1038/s41592-022-01488-1
+- **[S31]** Krishna, R. et al. Generalized biomolecular modeling and design with RoseTTAFold All-Atom. *Science* **384**, eadl2528 (2024). https://doi.org/10.1126/science.adl2528
+- **[S32]** Watson, J. L. et al. De novo design of protein structure and function with RFdiffusion. *Nature* **620**, 1089–1100 (2023). https://doi.org/10.1038/s41586-023-06415-8
+- **[S33]** RosettaCommons & Institute for Protein Design. AtomWorks: modular biomolecular structure I/O and feature engineering framework. *GitHub* https://github.com/RosettaCommons/atomworks (2025).
+- **[S34]** Dauparas, J. et al. Robust deep learning–based protein sequence design using ProteinMPNN. *Science* **378**, 49–56 (2022). https://doi.org/10.1126/science.add2187
+- **[S35]** Dauparas, J. et al. Atomic context-conditioned protein sequence design using LigandMPNN. *Nat. Methods* **22**, 717–723 (2025). https://doi.org/10.1038/s41592-025-02626-1
+- **[S36]** Pacesa, M. et al. One-shot design of functional protein binders with BindCraft. *Nature* **646**, 483–492 (2025). https://doi.org/10.1038/s41586-025-09429-6
+- **[S37]** Hayes, T. et al. Simulating 500 million years of evolution with a language model. *Science* **387**, 850–858 (2025). https://doi.org/10.1126/science.ads0018
+- **[S38]** Lewis, S. et al. Scalable emulation of protein equilibrium ensembles with generative deep learning. *Science* **389**, eadv9817 (2025). https://doi.org/10.1126/science.adv9817
+- **[S39]** Dunbar, J. & Deane, C. M. ANARCI: antigen receptor numbering and receptor classification. *Bioinformatics* **32**, 298–300 (2016). https://doi.org/10.1093/bioinformatics/btv552
+- **[S40]** Prihoda, D. et al. BioPhi: a platform for antibody design, humanization, and humanness evaluation based on natural antibody repertoires and deep learning. *mAbs* **14**, 2020203 (2022). https://doi.org/10.1080/19420862.2021.2020203
+- **[S41]** Zhang, C., Shine, M., Pyle, A. M. & Zhang, Y. US-align: universal structure alignments of proteins, nucleic acids, and macromolecular complexes. *Nat. Methods* **19**, 1109–1115 (2022). https://doi.org/10.1038/s41592-022-01585-1
+- **[S42]** Le Guilloux, V., Schmidtke, P. & Tuffery, P. Fpocket: an open source platform for ligand pocket detection. *BMC Bioinformatics* **10**, 168 (2009). https://doi.org/10.1186/1471-2105-10-168
+- **[S43]** Mirabello, C. & Wallner, B. DockQ v2: improved contact definition and interface score for protein, nucleic acid, and small-molecule complexes. *Bioinformatics* **40**, btae586 (2024). https://doi.org/10.1093/bioinformatics/btae586
+- **[S44]** Dunbrack, R. L. Jr. Rēs ipSAE loquuntur: what's wrong with AlphaFold's ipTM score and how to fix it. Preprint at *bioRxiv* https://doi.org/10.1101/2025.02.10.637595 (2025).
+- **[S45]** Eberhardt, J., Santos-Martins, D., Tillack, A. F. & Forli, S. AutoDock Vina 1.2.0: new docking methods, expanded force field, and Python bindings. *J. Chem. Inf. Model.* **61**, 3891–3898 (2021). https://doi.org/10.1021/acs.jcim.1c00203
+- **[S46]** Koes, D. R., Baumgartner, M. P. & Camacho, C. J. Lessons learned in empirical scoring with smina from the CSAR 2011 benchmarking exercise. *J. Chem. Inf. Model.* **53**, 1893–1904 (2013). https://doi.org/10.1021/ci300604z
+- **[S47]** Yu, Y. et al. Uni-Dock: GPU-accelerated docking enables ultralarge virtual screening. *J. Chem. Theory Comput.* **19**, 3336–3345 (2023). https://doi.org/10.1021/acs.jctc.2c01145
+- **[S48]** McNutt, A. T. et al. GNINA 1.0: molecular docking with deep learning. *J. Cheminform.* **13**, 43 (2021). https://doi.org/10.1186/s13321-021-00522-2
+- **[S49]** Forli Lab. Meeko: preparation and post-processing of small molecules and macrocycles for AutoDock. *GitHub* https://github.com/forlilab/Meeko (2025).
+- **[S50]** Forli Lab. MolScrub: protonation, tautomer, and 3D conformer enumeration for docking libraries. *GitHub* https://github.com/forlilab/molscrub (2025).
+- **[S51]** Ropp, P. J., Kaminsky, J. C., Yablonski, S. & Durrant, J. D. Dimorphite-DL: an open-source program for enumerating the ionization states of drug-like small molecules. *J. Cheminform.* **11**, 14 (2019). https://doi.org/10.1186/s13321-019-0336-9
+- **[S52]** Word, J. M., Lovell, S. C., Richardson, J. S. & Richardson, D. C. Asparagine and glutamine: using hydrogen atom contacts in the choice of side-chain amide orientation. *J. Mol. Biol.* **285**, 1735–1747 (1999). https://doi.org/10.1006/jmbi.1998.2401
+- **[S53]** O'Boyle, N. M. et al. Open Babel: an open chemical toolbox. *J. Cheminform.* **3**, 33 (2011). https://doi.org/10.1186/1758-2946-3-33
+- **[S54]** Landrum, G. et al. RDKit: open-source cheminformatics. *Zenodo* https://doi.org/10.5281/zenodo.591637 (2026).
+- **[S55]** Bento, A. P. et al. An open source chemical structure curation pipeline using RDKit. *J. Cheminform.* **12**, 51 (2020). https://doi.org/10.1186/s13321-020-00456-1
+- **[S56]** Mary, H. et al. Datamol: molecular manipulation made easy in Python. *Zenodo* https://doi.org/10.5281/zenodo.10535844 (2024).
+- **[S57]** Noutahi, E. et al. Molfeat: a hub for molecular featurizers in Python. *Zenodo* https://doi.org/10.5281/zenodo.8374019 (2024).
+- **[S58]** Noutahi, E. et al. Medchem: medicinal chemistry filters, structural alerts, and complexity metrics. *GitHub* https://github.com/datamol-io/medchem (2024).
+- **[S59]** Heid, E. et al. Chemprop: a machine learning package for chemical property prediction. *J. Chem. Inf. Model.* **64**, 9–17 (2024). https://doi.org/10.1021/acs.jcim.3c01250
+- **[S60]** Wu, Z. et al. MoleculeNet: a benchmark for molecular machine learning. *Chem. Sci.* **9**, 513–530 (2018). https://doi.org/10.1039/C7SC02664A
+- **[S61]** Buttenschoen, M., Morris, G. M. & Deane, C. M. PoseBusters: AI-based docking methods fail to generate physically valid poses or generalise to novel sequences. *Chem. Sci.* **15**, 3130–3139 (2024). https://doi.org/10.1039/D3SC04185A
+- **[S62]** Harris, C. et al. Benchmarking generated poses: how rational is structure-based drug design with generative models? Preprint at *arXiv* https://doi.org/10.48550/arXiv.2308.07413 (2023).
+- **[S63]** Meli, R. & Biggin, P. C. spyrmsd: symmetry-corrected RMSD calculations in Python. *J. Cheminform.* **12**, 49 (2020). https://doi.org/10.1186/s13321-020-00455-2
+- **[S64]** Bouysset, C. & Fiorucci, S. ProLIF: a library to encode molecular interactions as fingerprints. *J. Cheminform.* **13**, 72 (2021). https://doi.org/10.1186/s13321-021-00548-6
+- **[S65]** Adasme, M. F. et al. PLIP 2021: expanding the scope of the protein–ligand interaction profiler to DNA and RNA. *Nucleic Acids Res.* **49**, W530–W534 (2021). https://doi.org/10.1093/nar/gkab294
+- **[S66]** Wójcikowski, M., Zielenkiewicz, P. & Siedlecki, P. Open Drug Discovery Toolkit (ODDT): a new open-source player in the drug discovery field. *J. Cheminform.* **7**, 26 (2015). https://doi.org/10.1186/s13321-015-0078-2
+- **[S67]** Abraham, M. J. et al. GROMACS: high performance molecular simulations through multi-level parallelism from laptops to supercomputers. *SoftwareX* **1–2**, 19–25 (2015). https://doi.org/10.1016/j.softx.2015.06.001
+- **[S68]** Eastman, P. et al. OpenMM 8: molecular dynamics simulation with machine learning potentials. *J. Phys. Chem. B* **128**, 109–116 (2024). https://doi.org/10.1021/acs.jpcb.3c06662
+- **[S69]** Tribello, G. A., Bonomi, M., Branduardi, D., Camilloni, C. & Bussi, G. PLUMED 2: new feathers for an old bird. *Comput. Phys. Commun.* **185**, 604–613 (2014). https://doi.org/10.1016/j.cpc.2013.09.018
+- **[S70]** Case, D. A. et al. AmberTools. *J. Chem. Inf. Model.* **63**, 6183–6191 (2023). https://doi.org/10.1021/acs.jcim.3c01153
+- **[S71]** Miller, B. R. III et al. MMPBSA.py: an efficient program for end-state free energy calculations. *J. Chem. Theory Comput.* **8**, 3314–3321 (2012). https://doi.org/10.1021/ct300418h
+- **[S72]** Valdés-Tresanco, M. S., Valdés-Tresanco, M. E., Valiente, P. A. & Moreno, E. gmx_MMPBSA: a new tool to perform end-state free energy calculations with GROMACS. *J. Chem. Theory Comput.* **17**, 6281–6291 (2021). https://doi.org/10.1021/acs.jctc.1c00645
+- **[S73]** Boothroyd, S. et al. Development and benchmarking of Open Force Field 2.0.0: the Sage small molecule force field. *J. Chem. Theory Comput.* **19**, 3251–3275 (2023). https://doi.org/10.1021/acs.jctc.3c00039
+- **[S74]** OpenMM Contributors. openmmforcefields: small molecule and AMBER/CHARMM force field generators for OpenMM. *GitHub* https://github.com/openmm/openmmforcefields (2025).
+- **[S75]** Sousa da Silva, A. W. & Vranken, W. F. ACPYPE—AnteChamber PYthon Parser interfacE. *BMC Res. Notes* **5**, 367 (2012). https://doi.org/10.1186/1756-0500-5-367
+- **[S76]** Shirts, M. R. et al. Lessons learned from comparing molecular dynamics engines on the SAMPL5 dataset. *J. Comput.-Aided Mol. Des.* **31**, 147–161 (2017). https://doi.org/10.1007/s10822-016-9977-1
+- **[S77]** Eastman, P. et al. OpenMM 7: rapid development of high performance algorithms for molecular dynamics. *PLoS Comput. Biol.* **13**, e1005659 (2017). https://doi.org/10.1371/journal.pcbi.1005659
+- **[S78]** Jurrus, E. et al. Improvements to the APBS biomolecular solvation software suite. *Protein Sci.* **27**, 112–128 (2018). https://doi.org/10.1002/pro.3280
+- **[S79]** Olsson, M. H. M., Søndergaard, C. R., Rostkowski, M. & Jensen, J. H. PROPKA3: consistent treatment of internal and surface residues in empirical pKa predictions. *J. Chem. Theory Comput.* **7**, 525–537 (2011). https://doi.org/10.1021/ct100578z
+- **[S80]** Martínez, L., Andrade, R., Birgin, E. G. & Martínez, J. M. PACKMOL: a package for building initial configurations for molecular dynamics simulations. *J. Comput. Chem.* **30**, 2157–2164 (2009). https://doi.org/10.1002/jcc.21224
+- **[S81]** Rodrigues, J. P. G. L. M., Teixeira, J. M. C., Trellet, M. & Bonvin, A. M. J. J. pdb-tools: a swiss army knife for molecular structures. *F1000Research* **7**, 1961 (2018). https://doi.org/10.12688/f1000research.17456.1
+- **[S82]** Mitternacht, S. FreeSASA: an open source C library for solvent accessible surface area calculations. *F1000Research* **5**, 189 (2016). https://doi.org/10.12688/f1000research.7931.1
+- **[S83]** Wojdyr, M. Gemmi: a library for structural biology. *J. Open Source Softw.* **7**, 4200 (2022). https://doi.org/10.21105/joss.04200
+- **[S84]** Michaud-Agrawal, N., Denning, E. J., Woolf, T. B. & Beckstein, O. MDAnalysis: a toolkit for the analysis of molecular dynamics simulations. *J. Comput. Chem.* **32**, 2319–2327 (2011). https://doi.org/10.1002/jcc.21787
+- **[S85]** McGibbon, R. T. et al. MDTraj: a modern open library for the analysis of molecular dynamics trajectories. *Biophys. J.* **109**, 1528–1532 (2015). https://doi.org/10.1016/j.bpj.2015.08.015
+- **[S86]** Cock, P. J. A. et al. Biopython: freely available Python tools for computational molecular biology and bioinformatics. *Bioinformatics* **25**, 1422–1423 (2009). https://doi.org/10.1093/bioinformatics/btp163
+- **[S87]** Kunzmann, P. & Hamacher, K. Biotite: a unifying open source computational biology framework in Python. *BMC Bioinformatics* **19**, 346 (2018). https://doi.org/10.1186/s12859-018-2367-z
+- **[S88]** Zhang, S. et al. ProDy 2.0: increased scale and scope after 10 years of protein dynamics modelling with Python. *Bioinformatics* **37**, 3657–3659 (2021). https://doi.org/10.1093/bioinformatics/btab187
+- **[S89]** Baumann, H. M. et al. Large-scale collaborative assessment of binding free energy calculations for drug discovery using OpenFE. *J. Chem. Inf. Model.* **66**, 6429–6452 (2026). https://doi.org/10.1021/acs.jcim.6c00089
+- **[S90]** Ries, B. et al. Kartograf: geometrically accurate atom mapper for hybrid-topology relative free energy calculations. *J. Chem. Theory Comput.* **20**, 1862–1877 (2024). https://doi.org/10.1021/acs.jctc.3c01206
+- **[S91]** Shirts, M. R. & Chodera, J. D. Statistically optimal analysis of samples from multiple equilibrium states. *J. Chem. Phys.* **129**, 124105 (2008). https://doi.org/10.1063/1.2978177
+- **[S92]** Wu, Z. et al. alchemlyb: the simple alchemistry library. *J. Open Source Softw.* **9**, 6934 (2024). https://doi.org/10.21105/joss.06934
+- **[S93]** Tran-Nguyen, V.-K., Jacquemard, C. & Rognan, D. LIT-PCBA: an unbiased data set for machine learning and virtual screening. *J. Chem. Inf. Model.* **60**, 4263–4273 (2020). https://doi.org/10.1021/acs.jcim.0c00155
+- **[S94]** Li, J. et al. CycPeptMPDB: a comprehensive database of membrane permeability of cyclic peptides. *J. Chem. Inf. Model.* **63**, 2240–2250 (2023). https://doi.org/10.1021/acs.jcim.2c01573
+- **[S95]** Liu, W., Pham, N. H., Verma, C. S., Lee, H. K. & Li, J. Multi-solvent conformational ensembles for predicting cyclic peptide permeability. *Sci. Data* **13**, 1675 (2026). https://doi.org/10.1038/s41597-026-07984-9
+- **[S96]** Huang, K. et al. Artificial intelligence foundation for therapeutic science. *Nat. Chem. Biol.* **18**, 1033–1036 (2022). https://doi.org/10.1038/s41589-022-01131-2

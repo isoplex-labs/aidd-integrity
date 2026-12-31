@@ -88,21 +88,22 @@ def build_fig1(extra_dir: Path | None = None) -> None:
         ax_a.annotate("", xy=(xc, 14.3), xytext=(xc, 11.8), arrowprops=dict(arrowstyle="<->,head_width=0.18,head_length=0.25", color="#64748B", lw=0.6, ls="--"))
 
     # --- Panel b: Two-Level Hierarchical Landscape Atlas (6 Macro-Categories -> 19 Failure Patterns) ---
-    panel_tag(fig, 0.018, 0.752, "b", "现代 AI 药物设计计算工具链静默失效层级图谱（6 大类别 × 19 种具体错误模式，共 438 条实测记录）")
+    panel_tag(fig, 0.018, 0.752, "b", "现代 AI 药物设计工具链静默失效层级图谱（6 大类别 × 19 种具体错误模式：独立缺陷位点与波及组件双维度统计）")
     ax_b = fig.add_axes([0.018, 0.016, 0.964, 0.718])
     ax_b.set_xlim(0, 100)
     ax_b.set_ylim(0, 100)
     ax_b.axis("off")
 
-    ax_b.text(0.8, 98.2, "一级类别（按检出规模与危害排序）", fontsize=5.55, fontweight="semibold", color=SLATE, va="center")
-    ax_b.text(26.6, 98.2, "二级具体错误模式（1–19）与代表性实测现象", fontsize=5.55, fontweight="semibold", color=SLATE, va="center")
-    ax_b.text(68.2, 98.2, "检出数（深色：严重级）", fontsize=5.45, fontweight="semibold", color=SLATE, va="center")
-    ax_b.text(83.2, 98.2, "可靠基线与运行前校验办法", fontsize=5.55, fontweight="semibold", color=SLATE, va="center")
+    n_sw_tot = reg["summary"]["audited_components_total"]
+    ax_b.text(0.8, 98.2, "一级类别（独立位点数与波及组件比例）", fontsize=5.45, fontweight="semibold", color=SLATE, va="center")
+    ax_b.text(26.2, 98.2, "二级具体错误模式（1.1–6.2）与代表性实测现象", fontsize=5.45, fontweight="semibold", color=SLATE, va="center")
+    ax_b.text(66.5, 98.2, "位点数(严重)·波及款数", fontsize=5.25, fontweight="semibold", color=SLATE, va="center")
+    ax_b.text(83.2, 98.2, "可靠基线与六项运行前校验（G1–G6）", fontsize=5.35, fontweight="semibold", color=SLATE, va="center")
     ax_b.plot([0.4, 99.6], [96.4, 96.4], color=INK, lw=0.72)
 
     cat_specs = [
         ("C1", "一 · 结构与力场在读写\n预处理和转换中被改写", "#EAF4F1", "#1B6B5A",
-         "可靠基线：OpenFF Interchange\n(86/86 零差) · Meeko 模板还原\n校验：核对分子图同构、闭环键\n长、清洗价态列并保留多表 CMAP",
+         "基线：OpenFF Interchange (86/86)\nMeeko 模板还原 (50/50)\nG1 校验：分子图同构、手性体积、\n闭环键长、清价态列与多表 CMAP",
          [
              ("M01", "1.1 格式列宽或非标字段读错元素、电荷与成键", "OpenBabel .sdf 改键 · 利福平断环 18.9 Å · Cl→C"),
              ("M02", "1.2 清洗与蛋白修补工具自动生成非天然异构体", "MolScrub 改写 10/10 激素 · PDBFixer 100% 翻手性"),
@@ -110,36 +111,36 @@ def build_fig1(extra_dir: Path | None = None) -> None:
              ("M04", "1.4 同一手性分子换等价字符串写法改变特征排名", "Chemprop 顺逆记号 · DeepChem 漏逆置换翻手性"),
          ]),
         ("C2", "二 · 结构生成与能量打分\n构象或物理环境不一致", "#F4EFF6", "#6D4378",
-         "可靠基线：Boltz-2 第一步开启\n物理势约束 (0/120 对映体翻转)\n校验：锁定生成构象送入打分；\n核验净电荷奇偶与金属辅因子",
+         "基线：Boltz-2 第一阶段开启物理势\n引导 (0/120 对映体翻转)\nG2 校验：固定生成构象送入打分；\n核验净电荷奇偶、辅因子与积分序",
          [
              ("M05", "2.1 结构生成与亲和力打分使用不同的配体构象", "Boltz-2 第二步关约束使 60% 对映体翻回镜像"),
              ("M06", "2.2 接口传递分子时丢失净电荷、辅因子或周期维数", "UMA 丢 66% 药电荷 · 3NXU 漏血红素虚高 2.97×"),
              ("M07", "2.3 自由能计算手性原子配对错误或积分顺序打乱", "跨手性中心映射 · alchemlyb 字母序打乱三阶段路径"),
          ]),
         ("C3", "三 · 并行运行、数据残留\n与启动顺序致不可复现", "#FBF3E8", "#985717",
-         "可靠基线：AutoDock Vina / Smina\n跨核一致 · GNINA 重打分复现\n校验：按分子哈希设独立种子；\n单线程配多进程；先改质量后赋速",
+         "基线：AutoDock Vina 跨核一致\nGNINA 重打分 (2,560/2,560 复现)\nG3 校验：分子哈希独立种子；单线\n程配 4×MPS；先改氢质量再赋初速",
          [
              ("M08", "3.1 连续处理多样本或多帧时混入前一个样本数据", "AIMNet2 残留电荷 · ProteinMPNN 覆盖 42.5% 固定位"),
              ("M09", "3.2 多线程读取顺序不固定或同批次共用随机序列", "Uni-Dock 重跑仅 5% 一致 · 索磷布韦换位跳 10.4 Å"),
              ("M10", "3.3 局部变量未清空、异步流未同步或启动顺序写反", "parmchk2 1/4 退旧力场 · GROMACS 起步升至 618 K"),
          ]),
         ("C4", "四 · 低精度浮点数、底层\n编译器与数值边界失真", "#ECF3FA", "#235D96",
-         "可靠基线：PySCF CPU · AIMNet2\n末端双精度累加 · OpenMM mixed\n校验：内层≥FP32 配双精度自能\n拆分；多链关键表位慎用无锚 FP8",
+         "基线：PySCF CPU · AIMNet2\n末端双精度累加 · OpenMM mixed\nG4 校验：按 N_crit 核查，内层≥FP32\n配双精度自能拆分；关键表位禁无锚FP8",
          [
              ("M11", "4.1 几何、周期盒与自由能函数在边界数值下算错", "spyrmsd 旋转报 NaN · pymbar 碰撞帧报 0.000±0.000"),
-             ("M12", "4.2 体系总能量基数过大，超出单精度有效位数", "水合簇卡在 1.44–4.90 kcal/mol 台阶 · 差分力归零"),
+             ("M12", "4.2 体系总能量基数过大，超出单精度有效位数", "水合簇呈 1.44–4.90 kcal/mol 离散台阶 · 差分力归零"),
              ("M13", "4.3 编译器合并步骤算错能量且导数为零绕过检查", "PyTorch 分组求和漏边界 · torch.compile 静默删卤素"),
              ("M14", "4.4 FP8 整体中位数正常但个别样本严重偏离且跨卡异", "1AHW 抗体滑脱 64.3 Å (pLDDT=85.6) · 跨卡翻榜"),
          ]),
         ("C5", "五 · 质量评估指标算错\n与公开基准数据存在错误", "#FCEEEB", "#A83B24",
-         "可靠基线：PoseBusters 有参考\nredock (100% 拦错手性) · TDC\n校验：无参考检查补输入手性核对；\n抗体界面用修正后 ipSAE",
+         "基线：PoseBusters 有参考 redock\n(100% 拦错手性) · TDC 8 基准\nG5 校验：无参考检查串联输入手性\n核对；采用旋转不变度量与修正 ipSAE",
          [
              ("M15", "5.1 评估指标写错公式，甚至旋转分子改变合格结论", "PoseCheck 缩小 √3 倍 · PoseBusters 旋转翻结果"),
              ("M16", "5.2 无参考检查漏检手性或打分数组截断给虚假分数", "无参考 mol 100% 漏镜像 · DockQ 飞离 707 Å 及格"),
              ("M17", "5.3 高自评置信度掩盖错结合，公开基准含错误标签", "60% 假诱饵过 ipTM · OpenFE 受体倒序 · LIT 矛盾标签"),
          ]),
         ("C6", "六 · 依赖版本锁死、正式\n发行版滞后与升级退化", "#F1F4F7", "#475569",
-         "生态防范：运行前用轻量级诊断\n探针集实测当前环境接口行为，不\n仅凭版本号假设上游缺陷已消除",
+         "G6 实装环境校验：容器构建与任\n务启动前运行实装探针 (--live)\n直接核验当前锁定依赖行为，不仅\n凭软件版本号假设缺陷已消除",
          [
              ("M18", "6.1 上游已修但下游锁定旧依赖或旧发行版仍受影响", "预装环境锁旧版 PyTorch · 14 项正式版落后于主分支"),
              ("M19", "6.2 版本升级意外丢精度保护或公开缺陷长期未合入", "TorchANI 2.x 自能退回单精度 · 39 项公开缺陷未合入"),
@@ -164,16 +165,19 @@ def build_fig1(extra_dir: Path | None = None) -> None:
         yt_cat = y_cursor
         bm = by_mac[c_code]
 
-        # 1. Left Macro-Category block
+        # 1. Left Macro-Category block (showing BOTH root-cause site count AND affected components out of 83)
         ax_b.add_patch(FancyBboxPatch(
             (0.4, yb_cat), 21.0, span_h,
             boxstyle="round,pad=0.14,rounding_size=0.75",
             facecolor=c_tint, edgecolor=c_acc, lw=0.72, zorder=3,
         ))
         yc_cat = 0.5 * (yt_cat + yb_cat)
-        ax_b.text(1.4, yc_cat + 1.8, c_title, fontsize=5.45, fontweight="bold", color=c_acc, va="center", linespacing=1.24, zorder=4)
-        stat_line = f"共 {bm['total_rows']} 项 · 严重级 {bm['critical_total']} 项"
-        ax_b.text(1.4, yc_cat - 3.0 if n_p >= 3 else yc_cat - 2.3, stat_line, fontsize=4.8, fontweight="semibold", color=SLATE, va="center", zorder=4)
+        ax_b.text(1.3, yc_cat + (2.3 if n_p >= 3 else 1.75), c_title, fontsize=5.35, fontweight="bold", color=c_acc, va="center", linespacing=1.22, zorder=4)
+        stat_line = (
+            f"{bm['total_rows']} 项位点 (严重 {bm['critical_total']})\n"
+            f"波及 {bm['affected_components']}/{n_sw_tot} 款 ({bm['affected_components_pct']:.1f}%)"
+        )
+        ax_b.text(1.3, yc_cat - (2.75 if n_p >= 3 else 2.05), stat_line, fontsize=4.55, fontweight="semibold", color=SLATE, va="center", linespacing=1.22, zorder=4)
 
         # Proportional ribbon anchor heights along right edge of Category block
         pat_totals = [max(1, bm["patterns"][m_code]["total"]) for m_code, _, _ in pats]
@@ -190,22 +194,23 @@ def build_fig1(extra_dir: Path | None = None) -> None:
 
             frac = pat_totals[idx] / sum_w
             src_lo = src_top - usable_src * frac
-            _bezier_ribbon(ax_b, 21.55, src_lo, src_top, 26.35, yb_r + 0.35, yt_r - 0.35, c_acc)
+            _bezier_ribbon(ax_b, 21.55, src_lo, src_top, 25.95, yb_r + 0.35, yt_r - 0.35, c_acc)
             src_top = src_lo
 
             # Pattern capsule
             ax_b.add_patch(FancyBboxPatch(
-                (26.5, yb_r), 40.8, row_h,
+                (26.1, yb_r), 39.8, row_h,
                 boxstyle="round,pad=0.06,rounding_size=0.48",
                 facecolor=c_tint, edgecolor=c_acc, lw=0.42, alpha=0.82, zorder=3,
             ))
-            ax_b.text(27.3, yc_r + 0.78, m_title, fontsize=4.95, fontweight="semibold", color=INK, va="center", zorder=4)
-            ax_b.text(27.3, yc_r - 0.96, f"例：{m_spec}", fontsize=4.45, color=SLATE, va="center", zorder=4)
+            ax_b.text(26.85, yc_r + 0.78, m_title, fontsize=4.9, fontweight="semibold", color=INK, va="center", zorder=4)
+            ax_b.text(26.85, yc_r - 0.96, f"例：{m_spec}", fontsize=4.4, color=SLATE, va="center", zorder=4)
 
-            # 3. Quantitative stacked bar (sqrt-scaled width so both n=106 and n=1..23 are crisp & legible)
+            # 3. Quantitative stacked bar + affected-component count
             tot_n = pm["total"]
             crit_n = pm["critical"]
-            bx0, bw_max = 68.1, 8.8
+            aff_sw = pm["affected_components"]
+            bx0, bw_max = 66.5, 7.2
             ax_b.add_patch(Rectangle((bx0, yc_r - 1.15), bw_max, 2.3, facecolor="#EEF2F6", edgecolor="none", zorder=2))
             w_tot = bw_max * np.sqrt(tot_n / max(1, max_pat_total))
             w_crit = w_tot * (crit_n / max(1, tot_n))
@@ -213,7 +218,11 @@ def build_fig1(extra_dir: Path | None = None) -> None:
                 ax_b.add_patch(Rectangle((bx0, yc_r - 1.15), w_tot, 2.3, facecolor=c_acc, alpha=0.38, edgecolor="none", zorder=3))
             if w_crit > 0:
                 ax_b.add_patch(Rectangle((bx0, yc_r - 1.15), w_crit, 2.3, facecolor=c_acc, alpha=0.92, edgecolor="none", zorder=4))
-            ax_b.text(bx0 + bw_max + 0.55, yc_r, f"{tot_n} ({crit_n})", fontsize=4.65, fontweight="semibold" if tot_n >= 20 else "normal", color=INK, va="center")
+            ax_b.text(
+                bx0 + bw_max + 0.45, yc_r,
+                f"{tot_n}({crit_n})·{aff_sw}款",
+                fontsize=4.45, fontweight="semibold" if tot_n >= 20 else "normal", color=INK, va="center",
+            )
 
         # 4. Right Guard & Reference Baseline card
         ax_b.add_patch(FancyBboxPatch(
@@ -223,11 +232,11 @@ def build_fig1(extra_dir: Path | None = None) -> None:
             edgecolor="#A7D7C5" if c_code != "C6" else "#CBD5E1",
             lw=0.52, zorder=3,
         ))
-        ax_b.text(83.6, yc_cat, c_guard, fontsize=4.55, color=INK, va="center", linespacing=1.26, zorder=4)
+        ax_b.text(83.55, yc_cat, c_guard, fontsize=4.45, color=INK, va="center", linespacing=1.24, zorder=4)
 
         y_cursor = yb_cat - cat_gap
 
-    ax_b.text(68.1, 0.35, "注：条长按 √项数 缩放；括号内为严重级项数", fontsize=4.35, color=MUTED, va="center")
+    ax_b.text(56.0, 0.35, "注：条长按 √独立缺陷根因位点数 缩放；括号为严重级位点数，右侧并列波及被测组件款数（全栈共 83 款）", fontsize=4.25, color=MUTED, va="center")
 
     save_plate(fig, "fig1_atlas_overview", extra_dir)
 
@@ -467,7 +476,7 @@ def build_fig3(extra_dir: Path | None = None) -> None:
 
     ann_b = [
         (0, 100.0, "120/120\n(100%)", GREEN, False),
-        (1, 40.0, "60% 翻回\n镜像!", VERMILION, True),
+        (1, 40.0, "60.0% 翻回\n镜像", VERMILION, True),
         (2, 100.0, "120/120\n(100%)", BLUE, False),
         (3 - 0.18, 41.7, "41.7%", VERMILION, True),
         (3 + 0.17, 75.0, "75.0%", BLUE, False),
