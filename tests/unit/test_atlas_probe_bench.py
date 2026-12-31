@@ -1,4 +1,4 @@
-"""Unit and integration tests for AtlasProbeBench (24 families, 192 paired cases) and extended guards."""
+"""Unit and integration tests for the 24-family diagnostic probe suite (192 paired cases) and extended guards."""
 
 from __future__ import annotations
 

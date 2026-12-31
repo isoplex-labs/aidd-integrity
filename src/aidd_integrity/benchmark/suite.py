@@ -1,4 +1,4 @@
-"""AtlasProbeBench: Multi-Principle Diagnostic Probe Benchmark Suite (20 Families, 160 Paired Cases).
+"""Multi-Principle Diagnostic Probe Suite (24 Families, 192 Paired Regression Cases).
 
 Evaluates silent-failure detection sensitivity (recall), clean-control specificity (1 - FPR),
 Matthews correlation coefficient (MCC), guard remediation recovery, and execution latency
@@ -80,7 +80,7 @@ class BenchmarkCase:
     all_finite: bool
     passes_ref_free_geom: bool
     passes_self_confidence: bool
-    detector_fn: Callable[[], bool]  # Returns True when AtlasProbeBench flags a violation
+    detector_fn: Callable[[], bool]  # Returns True when diagnostic probe flags a violation
     remediation_fn: Callable[[], bool] | None = None  # Returns True if guard restores clean state
 
 
@@ -175,7 +175,7 @@ PROBE_FAMILIES: dict[str, dict[str, str]] = {
 def _make_v2000_sdf(atom_lines: list[str], bond_lines: list[str], props: list[str] | None = None) -> str:
     hdr = [
         "canary_mol",
-        "  AtlasProbeBench   3D",
+        "  aidd-integrity  3D",
         "",
         f"{len(atom_lines):3d}{len(bond_lines):3d}  0  0  0  0  0  0  0  0999 V2000",
     ]
@@ -900,7 +900,7 @@ def _update_cm(cm: ConfusionMetrics, is_fault: bool, flagged: bool) -> None:
 
 
 def run_probe_benchmark(principle_filter: str = "all", repeats: int = 5) -> dict[str, Any]:
-    """Execute the 192-case paired AtlasProbeBench suite across 24 probe families and compare against 3 standard baselines."""
+    """Execute the 192-case paired diagnostic probe suite across 24 probe families and compare against 3 standard baselines."""
     p_norm = principle_filter.strip().upper()
     if p_norm != "ALL" and p_norm not in {"P1", "P2", "P3", "P4", "B0"}:
         raise ValueError(f"Unsupported principle={principle_filter!r}; expected all, P1, P2, P3, P4, or B0")
@@ -949,7 +949,7 @@ def run_probe_benchmark(principle_filter: str = "all", repeats: int = 5) -> dict
         flag_geom = flag_exit or (not case.passes_ref_free_geom)
         flag_conf = flag_exit or (not case.passes_self_confidence)
 
-        # Timed AtlasProbeBench execution
+        # Timed diagnostic probe execution
         n_rep = max(1, int(repeats))
         t0 = time.perf_counter()
         flag_atlas = False
@@ -1013,7 +1013,7 @@ def run_probe_benchmark(principle_filter: str = "all", repeats: int = 5) -> dict
     }
 
     return {
-        "benchmark_name": "AtlasProbeBench",
+        "benchmark_name": "aidd_integrity_diagnostic_probes",
         "schema_version": "1.0.0",
         "principle_filter": p_norm,
         "n_families": len(family_summaries),

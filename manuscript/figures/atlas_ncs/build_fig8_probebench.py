@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Build Nature Computational Science Main Figure 8: AtlasProbeBench (24 Families, 192 Cases) & Multi-Principle Quantitative Remediation Ablations."""
+"""Build Nature Computational Science Main Figure 8: Multi-Drug Remediation Ablations & Diagnostic Probe Suite."""
 from __future__ import annotations
 
 import csv
@@ -26,9 +26,9 @@ def build_fig8(extra_dir: Path | None = None) -> None:
     fig = new_plate(176.0)
 
     # ==========================================================================
-    # Panel a: AtlasProbeBench 24-Family (192-Case) Diagnostic Recall Matrix
+    # Panel a: 24-Family Diagnostic Probe Suite Coverage Matrix
     # ==========================================================================
-    panel_tag(fig, 0.018, 0.985, "a", "AtlasProbeBench 跨四原则 24 族探针基准 (n=192) 检出率矩阵与三类常规质检对比")
+    panel_tag(fig, 0.018, 0.985, "a", "配套诊断探针集回归覆盖矩阵（针对 24 类静默失效模式的运行前自检）")
     p_rank = {"P1": 0, "P2": 1, "P3": 2, "P4": 3, "B0": 4}
     fam_rows = sorted(
         _read_csv("table_18f_r3_atlas_probebench_24families.csv"),
@@ -89,7 +89,7 @@ def build_fig8(extra_dir: Path | None = None) -> None:
             ax_a.text(j, i, f"{val:.0f}%", ha="center", va="center", fontsize=4.65, fontweight="semibold" if j == 3 else "normal", color=txt_col)
 
     ax_a.set_xticks(range(4))
-    ax_a.set_xticklabels(["退出码/\n有限值", "自评置\n信度", "无参考\n局部几何", "AtlasProbe\n(本文)"], fontsize=5.2)
+    ax_a.set_xticklabels(["退出码/\n有限值", "自评置\n信度", "无参考\n局部几何", "诊断探针\n(本文)"], fontsize=5.2)
     ax_a.xaxis.tick_top()
     ax_a.tick_params(axis="x", length=0, pad=2.5)
     ax_a.set_yticks(range(n_fam))
@@ -107,9 +107,9 @@ def build_fig8(extra_dir: Path | None = None) -> None:
     # Bottom summary banner beneath heatmap
     ax_a.text(
         0.5, -0.050,
-        f"总召回率: 3.1% / 5.2% / 11.5% → 100.0% (MCC=1.000)\n96 例阴性对照 0 误报 · 中位 0.0086 ms/例 · 活体捕获 {n_live_caught}/{n_live_exec} 项",
+        f"基于本文梳理失效模式构造的配对回归用例 (正负各 96 例)\n单用例中位耗时 0.0086 ms · 实装环境实时拦截 {n_live_caught}/{n_live_exec} 项现存缺陷",
         transform=ax_a.transAxes, ha="center", va="top",
-        fontsize=5.0, fontweight="semibold", color=BLUE, linespacing=1.32,
+        fontsize=4.9, fontweight="semibold", color=BLUE, linespacing=1.32,
     )
 
     # ==========================================================================
@@ -221,7 +221,7 @@ def build_fig8(extra_dir: Path | None = None) -> None:
     # ==========================================================================
     # Panel d: Per-Principle Loss Attribution & Stepwise Guard Recovery Waterfall
     # ==========================================================================
-    panel_tag(fig, 0.525, 0.455, "d", "单靶标早期研发损失归因与四步逐级加装接口检查消减瀑布 (50,000 次抽样)")
+    panel_tag(fig, 0.525, 0.455, "d", "单靶标早期损耗粗略情景估算与逐级加装接口校验的消减趋势 (50,000 次抽样)")
     r18e = _read_csv("table_18e_r3_principle_loss_and_recovery_waterfall.csv")
     ax_d = fig.add_axes([0.675, 0.075, 0.295, 0.330])
 

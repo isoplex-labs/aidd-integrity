@@ -33,7 +33,7 @@
    - [`W4_md_fep_dataset_hygiene.md`](W4_md_fep_dataset_hygiene.md) & [`W10_ff_conversion_openfe_datasets.md`](W10_ff_conversion_openfe_datasets.md)：`OpenFE` 凝血酶倒序肽键、`LIT-PCBA` 92 处同分子矛盾标签、`CycPeptMPDB-4D` 100 处位置异构错接与 `TDC` 阴性对照
    - [`W12_linked_end_to_end_campaign.md`](W12_linked_end_to_end_campaign.md)：同队列 `120` 个 `PKM2` 湿实验分子五步串联筛选与能耗实测
    - [`W14_atlas_sdk_and_cli.md`](W14_atlas_sdk_and_cli.md)：`aidd-integrity` 跨接口预检工具包说明
-   - [`W18_round4_ecosystem_expansion_and_probebench.md`](W18_round4_ecosystem_expansion_and_probebench.md)：第四轮工具链生态扩充、`AtlasProbeBench` 24 族通用诊断基准与 `RTX PRO 6000 Blackwell` 多药物修复消融实证
+   - [`W18_round4_ecosystem_expansion_and_probebench.md`](W18_round4_ecosystem_expansion_and_probebench.md)：第四轮工具链生态扩充、配套诊断探针集与 `RTX PRO 6000 Blackwell` 多药物修复消融实证
 
 ---
 

@@ -23,7 +23,7 @@ python3 manuscript/figures/atlas_ncs/build_ncs_atlas.py
 | [`fig5_principle4_precision.pdf`](atlas_ncs/out/fig5_principle4_precision.pdf) / `.png` | **图 5（原则四 · 数值精度够分辨）**：`1AHW` 抗体 `FP32` 表位扣合 vs `FP8` `64.3 Å` 滑脱（**a**）、480 点双对数水合盲测相图（**b**）、`300` 水分子 `NVE` `1.4413 kcal/mol` 势能台阶波 vs 拆分读出（**c**）、四代显卡 `OpenMM` 速度—漂移权衡（**d**） |
 | [`fig6_ecosystem_impact.pdf`](atlas_ncs/out/fig6_ecosystem_impact.pdf) / `.png` | **图 6（行业生态警钟）**：268 个公开仓库暴露率（**a**）、5 条工具链跨版本留存矩阵（**b**）、`OpenFE` 凝血酶倒序撕裂与基准矛盾标签（**c**）、蒙特卡洛早期损耗分布与二维敏感性速查表（**d**） |
 | [`fig7_prevention_and_funnel.pdf`](atlas_ncs/out/fig7_prevention_and_funnel.pdf) / `.png` | **图 7（亚毫秒防范与串联验证）**：10 项任务准确度回升与速度倍率（**a**）、单核 CPU `0.756 ms/分子` 批量耗时（**b**）、120 个 `PKM2` 分子五步串联漏斗与节电实测（**c**）、多链 `FP8` 无参考指标 `≥ 43.6%` 误报边界（**d**） |
-| [`fig8_probebench_and_ablation.pdf`](atlas_ncs/out/fig8_probebench_and_ablation.pdf) / `.png` | **图 8（`AtlasProbeBench` 基准与多药物消融）**：跨四原则 24 族（`n=192`）检出率矩阵与活体捕获 `16/19` 项（**a**）、25 种 FDA 药物跨工具 `ProLIF` 相互作用与镜像对映体消融（**b**）、`RTX PRO 6000` 水合势能拆分缩放与 24 种电离药 `GFN2-xTB` 电荷守恒（**c**）、单原则损失归因与四步逐级恢复瀑布（**d**） |
+| [`fig8_probebench_and_ablation.pdf`](atlas_ncs/out/fig8_probebench_and_ablation.pdf) / `.png` | **图 8（多药物修复消融与配套诊断探针集）**：针对 24 类静默失效模式的诊断探针回归覆盖矩阵（**a**）、25 种 FDA 药物跨工具 `ProLIF` 相互作用与镜像对映体消融（**b**）、`RTX PRO 6000` 水合势能拆分缩放与 24 种电离药 `GFN2-xTB` 电荷守恒（**c**）、早期损耗粗略情景归因与逐级加装校验消减趋势（**d**） |
 
 ---
 

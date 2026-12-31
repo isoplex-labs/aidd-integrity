@@ -15,6 +15,6 @@
 - Round 1 (`NC-01`–`NC-31`): `../../dossiers/NATIVE_CORE_SILENT_FAILURE_CANDIDATES.md`
 - Round 2 (`NC-32`–`NC-132`): `../../dossiers/NATIVE_CORE_ROUND2_CANDIDATES.md`
 - Round 3 (`NC-133`–`NC-228`): `../../dossiers/NATIVE_CORE_ROUND3_CANDIDATES.md`
-- Round 4 (`NC-229`–`NC-279` + Quantitative Ablations & `AtlasProbeBench`): `../../dossiers/W18_round4_ecosystem_expansion_and_probebench.md`
+- Round 4 (`NC-229`–`NC-279` + Quantitative Ablations & Diagnostic Probe Suite): `../../dossiers/W18_round4_ecosystem_expansion_and_probebench.md`
 - Round 5 (`NC-280`–`NC-354` + 21 Newly Audited Packages & `PySCF` Clean Control): `../../dossiers/NATIVE_CORE_ROUND5_CANDIDATES.md`
 - Dedicated `parmchk2` C-source & ASLR forensics: `../../dossiers/W10_parmchk2_c_forensics.md`
