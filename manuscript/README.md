@@ -19,5 +19,5 @@
    NCS `Analysis` 体例规范、三层引文规则、双维度反计数偏差设计与 `C1–C6 ↔ G1–G6` 对齐架构。
 5. **[`SUBMISSION_RISKS_AND_2026_COLLISION_MAP.md`](SUBMISSION_RISKS_AND_2026_COLLISION_MAP.md)**  
    同行审稿评估与 2025–2026 年同期相关文献的礼貌引用与增量边界说明。
-5. **[`figures/atlas_ncs/`](figures/atlas_ncs/)**  
-   `183 mm` 双栏 6 张主图（`fig1`–`fig6`）与 2 张扩展数据图（`ed_fig1`–`ed_fig2`）生成器与 `600 DPI` PNG / Type-42 矢量 PDF 成品（位于 `figures/atlas_ncs/out/`）。
+6. **[`figures/fig1_atlas_overview.jpg`](figures/fig1_atlas_overview.jpg)**  
+   抢先预印本 `v1` 单图版正式出版级全英文主图 `Figure 1 (a–d)`（与红队校准后的 `110` 款组件、`610` 处独立根因、`19` 种错误模式、`146` 项对照、桑基流向与分层统计逐位对齐；矢量 PDF 与 PNG 同步归档于 `figures/atlas_ncs/out/fig1_atlas_overview.{pdf,png}`）。

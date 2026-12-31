@@ -2434,7 +2434,7 @@
     },
     {
       "id": "S5",
-      "citation": "Kovács, D. P. et al. MACE-OFF: short-range transferable machine learning force fields for organic molecules. *J. Am. Chem. Soc.* **147**, 17598–17611 (2025). https://doi.org/10.1021/jacs.5c00479"
+      "citation": "Kovács, D. P. et al. MACE-OFF: short-range transferable machine learning force fields for organic molecules. *J. Am. Chem. Soc.* **147**, 17598–17611 (2025). https://doi.org/10.1021/jacs.4c07099"
     },
     {
       "id": "S6",
@@ -19368,9 +19368,9 @@
       "trigger_zh": "已装发行版触发 (上游已修或已登记)",
       "location": "deepmd/pt_expt/neighbor/region.py:72",
       "mechanism_summary": "[公式符号或索引偏差] PyTorch/dpmodel periodic neighbor construction assumes positive cell determinant (right-handed basis), dropping periodic edges when lattice vectors are reversed.",
-      "quantitative_impact": "Reversing cell basis handedness on a skewed periodic cell drops directed edges from 6 to 2 (losing all 4 boundary-crossing edges",
-      "upstream_status_zh": "上游已有公开 Issue (0)",
-      "guard_or_fix": "embargoed_until_preprint",
+      "quantitative_impact": "Reversing cell basis handedness on a skewed periodic cell drops directed edges from 6 to 2 (losing all 4 boundary-crossing edges, exit 0); tracked in open issue deepmd-kit#6275.",
+      "upstream_status_zh": "上游已有公开 Issue (#6275)",
+      "guard_or_fix": "Use absolute cell volume and reciprocal-vector norms independent of basis handedness in neighbor region tiling.",
       "evidence_path": "evidence/native_core_hunt/native_core_candidates_r8.csv",
       "macro_category": "C6",
       "macro_category_zh": "第六类 · 软件依赖版本锁死、正式发行版滞后与版本升级引入退化",
@@ -19397,7 +19397,7 @@
       "mechanism_summary": "[公式符号或索引偏差] Isotonic regression uncertainty calibration fits in [0, 1] proportion space and applies the model directly to raw unscaled standard deviations, violating scale equivariance.",
       "quantitative_impact": "Under a 10x target unit rescaling, calibrated median uncertainty saturates to 1.0000 instead of 9.8842 (exit 0); tracked in open issue openadmet-models#516.",
       "upstream_status_zh": "上游已有公开 Issue (#516)",
-      "guard_or_fix": "Apply coverage-proportion isotonic maps to interval quantiles or fit a scale-equivariant variance factor rather than mapping dimensional std values into [0",
+      "guard_or_fix": "Apply coverage-proportion isotonic maps to interval quantiles or fit a scale-equivariant variance factor rather than mapping dimensional std values into [0, 1].",
       "evidence_path": "evidence/native_core_hunt/native_core_candidates_r8.csv",
       "macro_category": "C6",
       "macro_category_zh": "第六类 · 软件依赖版本锁死、正式发行版滞后与版本升级引入退化",
@@ -19449,9 +19449,9 @@
       "trigger_zh": "已装发行版触发 (上游已修或已登记)",
       "location": "src/mattersim/datasets/utils/converter.py:216-218",
       "mechanism_summary": "[公式符号或索引偏差] Legacy GraphConverter applies modulo-one fractional wrapping to all three axes regardless of pbc flags, folding nonperiodic slab atoms across open boundaries.",
-      "quantitative_impact": "For water in a 9x9x10 A slab (PBC on x/y only) with H at z=-0.727 A",
-      "upstream_status_zh": "上游已有公开 Issue (1)",
-      "guard_or_fix": "embargoed_until_preprint",
+      "quantitative_impact": "For water in a 9x9x10 A slab (PBC on x/y only) with H at z=-0.727 A, wrapping z to 9.273 A drops edges from 6 to 2 and triplets from 6 to 0 (exit 0); tracked in open PR mattersim#182.",
+      "upstream_status_zh": "上游已有公开 PR (#182，HEAD 未合入)",
+      "guard_or_fix": "Apply periodic wrapping exclusively along axes where pbc[axis] is True (unmerged in HEAD).",
       "evidence_path": "evidence/native_core_hunt/native_core_candidates_r8.csv",
       "macro_category": "C6",
       "macro_category_zh": "第六类 · 软件依赖版本锁死、正式发行版滞后与版本升级引入退化",

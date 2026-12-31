@@ -2,6 +2,8 @@
 
 **基准对比版本**：红队纠错前基线 `commit c71787a`（原 Figure 1 绘制所依据的总表版本） → 当前红队纠错后定稿总表（[`registry/master_silent_failures_registry.json`](../registry/master_silent_failures_registry.json) / [`manuscript/SUPPLEMENTARY_MASTER_REGISTRY.md`](SUPPLEMENTARY_MASTER_REGISTRY.md) / [`manuscript/MANUSCRIPT_DRAFT_ZH.md`](MANUSCRIPT_DRAFT_ZH.md)）。
 
+**当前对齐状态（已完成）**：全英文出版级主图 [`manuscript/figures/fig1_atlas_overview.jpg`](figures/fig1_atlas_overview.jpg)（及 `figures/atlas_ncs/out/fig1_atlas_overview.{png,pdf}`）已完成全部四面板（`a–d`）逐格同步，与红队校准后的 `110` 款组件、`610` 处独立根因、`19` 种具体模式、`146` 项正阴性对照、三列桑基流向与分层统计 `100%` 逐位吻合。
+
 > **一句话总结（好消息）**：本轮红队纠错后，**全栈三大顶层总量指标分毫不改**——被测组件仍为 **`110` 款**（含任意 S1 记录 `107` 款、`HEAD` 未修 `105` 款）、补充表 S1 总记录数仍为 **`610` 处**、补充表 S2 正阴性对照仍为 **`146` 项**；`Panel a` 四组案例 **0 改动**；`Panel b` 的 110 列软件矩阵中 **108 列完全不变**，仅 **`NVIDIA BioNeMo`** 与 **`MatterSim`** 两列及其关联的 `C2 / C3 / C4 / C6` 局部数字发生 `±1` 至 `±2` 的微调（`C1 = 200` 与 `C5 = 46` 完全不变）。
 
 ---
