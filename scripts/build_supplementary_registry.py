@@ -751,6 +751,29 @@ EXPLICIT_NC_PRINCIPLE = {
     "NC-440": "P4", "NC-441": "P2", "NC-442": "P2", "NC-443": "P3", "NC-444": "P4",
     "NC-445": "P3", "NC-446": "P1", "NC-447": "P1", "NC-448": "P3", "NC-449": "P2",
     "NC-450": "P1", "NC-451": "P1", "NC-452": "P2", "NC-453": "P2", "NC-454": "B0",
+    # Round 8: 23 Brand-New Active 2025-2026 Supply-Chain Tools (NC-455..NC-503)
+    # Cluster 1: RFantibody, PXDesign
+    "NC-455": "P3", "NC-456": "P1", "NC-457": "P1", "NC-458": "P1", "NC-459": "P1", "NC-460": "P1",
+    # Cluster 2: LAMMPS, cinnabar, gufe, deeptime, openmm-ml
+    "NC-461": "P2", "NC-462": "P4", "NC-463": "P1", "NC-464": "P2", "NC-465": "P3",
+    "NC-466": "P1", "NC-467": "P1", "NC-468": "P1",
+    "NC-469": "P4", "NC-470": "P4", "NC-471": "P4", "NC-472": "P2",
+    "NC-473": "P2", "NC-474": "P2", "NC-475": "P2",
+    # Cluster 3: e3nn, NequIP, TorchMD-Net, SevenNet, Orb-models, scikit-fingerprints
+    "NC-476": "P4", "NC-477": "P1", "NC-478": "P3",
+    "NC-479": "P2", "NC-480": "P3", "NC-481": "P2",
+    "NC-482": "P1", "NC-483": "P4",
+    "NC-484": "P4", "NC-485": "P3", "NC-486": "P3",
+    "NC-487": "B0", "NC-488": "B0", "NC-489": "P2",
+    # Cluster 4: PyG, DeePMD-kit v3, NVIDIA BioNeMo, MatterSim, PLINDER, OpenADMET-Models
+    "NC-490": "P1", "NC-491": "P1",
+    "NC-492": "P4", "NC-493": "P3",
+    "NC-494": "P1", "NC-495": "P1", "NC-496": "P2",
+    "NC-497": "P4", "NC-498": "P4", "NC-499": "P3",
+    "NC-500": "P1", "NC-501": "B0", "NC-502": "B0", "NC-503": "P2",
+    # Round 8 Open Upstream Issues & Pinned-Dependency Control
+    "ISS-56": "P4", "ISS-57": "P4", "ISS-58": "P1", "ISS-59": "P4", "ISS-60": "P2",
+    "INST-16": "P1",
 }
 
 STAGE_MAP_BY_TOOL = {
@@ -868,6 +891,30 @@ STAGE_MAP_BY_TOOL = {
     "mctc-lib": "量子化学坐标与结构文件读写",
     "Dimorphite-DL": "类药小分子生理 pH 电离态枚举",
     "openmmforcefields": "OpenMM 小分子力场模板生成与持久化缓存",
+    "LAMMPS": "分子动力学与软核炼金自由能计算",
+    "cinnabar": "炼金自由能基准最大似然估计与统计检验",
+    "gufe": "自由能网络分子/蛋白组件表征与序列化",
+    "deeptime": "马尔可夫状态模型、TICA 与跃迁路径动力学",
+    "openmm-ml": "机器学习势与经典分子力场混合模拟桥接",
+    "e3nn": "三维欧氏群等变张量积与旋转变换算子",
+    "NequIP": "等变原子间势推理与 ASE 数据导入",
+    "TorchMD-Net": "等变分子势物理先验项与近邻构图",
+    "SevenNet": "通用等变基础机器学习势与晶胞构建",
+    "Orb-models": "通用图神经网络原子势与推理计算器",
+    "scikit-fingerprints": "分子指纹、骨架/MaxMin 切分与适用域评估",
+    "SELFIES": "生成式分子编解码与词元归因",
+    "PyTorch Geometric (PyG)": "分子图构建与立体化学双向转换",
+    "DeePMD-kit v3": "多后端深度势能近邻表与主动学习偏差评估",
+    "NVIDIA BioNeMo": "生物分子序列分片与语言模型批处理打包",
+    "MatterSim": "通用原子基础势应力计算与多进程构图",
+    "PLINDER": "蛋白–配体防泄漏划分与相似性/配体标注评测",
+    "OpenADMET-Models": "多任务 ADMET 骨架切分、交叉验证与校准",
+    "RFantibody": "从头抗体设计结构归档与 PDB 导出",
+    "ImmuneBuilder": "抗体结构快速预测与 PDB B 因子写出",
+    "BioPhi": "抗体人源化与序列处理",
+    "PXDesign": "全原子结合体设计 PDB/mmCIF 转换",
+    "SimpleFold2": "流匹配多链复合物 mmCIF 写出",
+    "IntelliFold": "全原子共折叠结构导出",
 }
 
 MECH_TAG_ZH = {
@@ -891,7 +938,7 @@ def assign_hierarchy(rec: dict) -> tuple[str, str]:
         # and also cross-referenced in prose under M18 (container PyTorch 2.8-2.11 pinning).
         return "C4", "M13"
     if cat == "historical_or_open_issue":
-        if oid.startswith("INST-") or "pin" in t or "lock" in t:
+        if oid.startswith("INST-") or re.search(r"\bpin(?:ned|ning)?\b|\block(?:ed|ing)?\b", t):
             return "C6", "M18"
         return "C6", "M19"
 
@@ -925,28 +972,28 @@ def assign_hierarchy(rec: dict) -> tuple[str, str]:
         return "C4", "M13"
 
     # Benchmark & split hygiene -> C5 / M17
-    if p == "B0" or any(k in t for k in ("scaffoldsplitter", "create_fold_time", "lit-pcba", "cycpept", "polaris")):
+    if p == "B0" or any(k in t for k in ("scaffoldsplitter", "scaffold_split", "maxmin_split", "create_fold_time", "lit-pcba", "cycpept", "polaris", "scores/ligand.py")):
         return "C5", "M17"
 
     # Category 5: Evaluation metrics & referee formula/blind-spot errors
-    referee_tools = ("posebusters", "posecheck", "dockq", "spyrmsd", "ipsae", "us-align", "tm-score", "foldseek")
+    referee_tools = ("posebusters", "posecheck", "dockq", "spyrmsd", "ipsae", "us-align", "tm-score", "foldseek", "cinnabar")
     if any(rt in rec["tool"].lower() for rt in referee_tools) or any(
-        k in t for k in ("bedroc_score", "_cummean", "lddt_ca", "rmsd()", "check_flatness", "binana")
+        k in t for k in ("bedroc_score", "_cummean", "lddt_ca", "rmsd()", "check_flatness", "binana", "decomposition/_score.py", "distance_to_centroid.py", "cross_validation.py")
     ):
-        if p == "P3" or any(k in t for k in ("lru_cache", "parallel execution resets")):
+        if p == "P3" or any(k in t for k in ("lru_cache", "parallel execution resets", "replicate order", "femap.py")):
             return "C3", "M08"
         if "qcp" in t and "nan" in t:
             return "C4", "M11"
-        if any(k in t for k in ("flatness", "3n", "sqrt(3)", "l1", "manhattan", "det(r)", "rotation", "sqrt(rmsd0", "d0_search", "dbchainlengths")):
+        if any(k in t for k in ("flatness", "3n", "sqrt(3)", "l1", "manhattan", "det(r)", "rotation", "sqrt(rmsd0", "d0_search", "dbchainlengths", "compare.py", "vamp-2", "distance_to_centroid", "cross_validation.py")):
             return "C5", "M15"
         return "C5", "M16"
 
     if p == "P1":
-        if any(k in t for k in ("smiles", "canonic_order", "canonicalrankatoms", "molfeat", "permutation")):
+        if any(k in t for k in ("canonic_order", "canonicalrankatoms", "molfeat")) or ("smiles" in t and ("permutation" in t or "cw/ccw" in t)):
             return "C1", "M04"
-        if any(k in t for k in ("cmap", "parmed", "acpype", "interchange", "tleap", "parmchk", "qcengine", "unit", "hartree", "bohr", "kj/mol", "kcal/mol")):
+        if any(k in t for k in ("cmap", "parmed", "acpype", "interchange", "tleap", "parmchk", "qcengine", "unit", "hartree", "bohr", "kj/mol", "kcal/mol", "voigt", "pairij", "length_units_to_a")):
             return "C1", "M03"
-        if any(k in t for k in ("molscrub", "pdbfixer", "pdb2pqr", "propka", "tautomer", "mutat", "chembl", "molvs", "datamol", "reduce", "pdb4amber")):
+        if any(k in t for k in ("molscrub", "pdbfixer", "pdb2pqr", "propka", "tautomer", "chembl", "molvs", "datamol", "reduce", "pdb4amber")) or re.search(r"\bmutat", t):
             return "C1", "M02"
         return "C1", "M01"
 
@@ -1012,6 +1059,10 @@ def infer_stage_zh(tool: str, domain_layer: str = "") -> str:
         "L_md_fep_core": "分子动力学引擎、拓扑转换与自由能估计",
         "L_chem_traj_core": "化学信息学、原子模拟与轨迹相互作用分析",
         "L_cofold_ml_core": "旗舰全原子共折叠与分子机器学习",
+        "L_ab_cofold_r8": "前沿抗体与结合体设计及流匹配共折叠",
+        "L_lammps_fep_r8": "分子动力学引擎、自由能统计、动力学与 ML/MM",
+        "L_mlip_chem_r8": "等变原子间势底座与现代分子表征",
+        "L_supply_chain_r8": "现代 AI 药物研发图框架、深度势能与评测基础设施",
     }
     return dl_map.get(domain_layer, "早期药物设计工具链")
 
