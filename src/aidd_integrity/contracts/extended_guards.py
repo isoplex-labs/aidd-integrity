@@ -685,3 +685,181 @@ def audit_numerical_estimator_and_qcp_stability(
         "rather than iterate DeltaF == 0.0 in bisection, and clamp QCP residuals s <= eps*(Ga+Gb) to 0.0.",
     )
 
+
+# ==============================================================================
+# 11. Generalized Cross-Tool Atlas Invariant Probes (Round 7 Completeness Guards)
+# ==============================================================================
+def audit_so3_and_mirror_invariance(
+    eval_fn: Any,
+    coords: np.ndarray,
+    *,
+    check_mirror: bool = False,
+    mirror_must_differ: bool = False,
+    n_rotations: int = 8,
+    tol: float = 1e-4,
+    translation_scale: float = 25.0,
+    seed: int = 20261231,
+) -> dict[str, Any]:
+    """Generalizable C4/C5 (M11, M15, M16) 3D SO(3) rigid-rotation & O(3) mirror probe.
+
+    Applies Haar-random proper rotations (det(R) = +1) + translations to 3D coordinates
+    (N, 3) and verifies scalar invariance of ``eval_fn(coords_rt)`` (catching axis-locked
+    SASA/Voronoi druggability swings such as fpocket NC-427, signed-projection flatness
+    errors such as PoseBusters, Manhattan-distance Coulomb shifts in ODDT, and QCP self-
+    rotation NaNs in spyrmsd). Optionally tests improper mirror reflection (det(R) = -1)
+    to catch chirality-blind evaluators (PoseBusters mol mode, Foldseek 3Di/lDDT NC-434,
+    mkdssp D-helix annotation NC-432).
+    """
+    issues: list[str] = []
+    pts = np.asarray(coords, dtype=np.float64)
+    if pts.ndim != 2 or pts.shape[1] != 3:
+        raise ValueError("coords must have shape (N, 3)")
+
+    rng = np.random.default_rng(seed)
+    base_val = float(eval_fn(pts.copy()))
+    if not math.isfinite(base_val):
+        issues.append("BASELINE_NON_FINITE_SCORE")
+
+    rot_vals: list[float] = []
+    nan_rotations = 0
+    for _ in range(max(1, int(n_rotations))):
+        q = rng.normal(size=4)
+        q /= np.linalg.norm(q)
+        w, x, y, z = q
+        rot = np.array([
+            [1 - 2 * (y * y + z * z), 2 * (x * y - z * w), 2 * (x * z + y * w)],
+            [2 * (x * y + z * w), 1 - 2 * (x * x + z * z), 2 * (y * z - x * w)],
+            [2 * (x * z - y * w), 2 * (y * z + x * w), 1 - 2 * (x * x + y * y)],
+        ], dtype=np.float64)
+        shift = rng.uniform(-translation_scale, translation_scale, size=(1, 3))
+        val = float(eval_fn(pts @ rot.T + shift))
+        if not math.isfinite(val):
+            nan_rotations += 1
+        else:
+            rot_vals.append(val)
+
+    if nan_rotations > 0:
+        issues.append(f"SO3_RIGID_ROTATION_NAN:{nan_rotations}/{n_rotations}")
+
+    max_spread = (max(rot_vals) - min(rot_vals)) if len(rot_vals) >= 2 else 0.0
+    max_dev = max((abs(v - base_val) for v in rot_vals), default=0.0) if math.isfinite(base_val) else 0.0
+    if max(max_spread, max_dev) > tol:
+        issues.append(f"SO3_ROTATION_NON_INVARIANT:max_dev={max(max_spread, max_dev):.6g}>tol={tol:.6g}")
+
+    mirror_val: float | None = None
+    if check_mirror:
+        pts_mirror = pts.copy()
+        pts_mirror[:, 0] = -pts_mirror[:, 0]
+        mirror_val = float(eval_fn(pts_mirror))
+        if mirror_must_differ and math.isfinite(base_val) and math.isfinite(mirror_val):
+            if abs(mirror_val - base_val) <= tol:
+                issues.append("MIRROR_ENANTIOMER_BLINDNESS_DETECTED")
+
+    return report(
+        issues,
+        "Enforce proper SE(3)/SO(3) invariance (dense spherical quadrature / Euclidean norms / clamped QCP) "
+        "and include signed chiral pseudoscalars when scoring chiral biomolecules or ligands.",
+        baseline_value=base_val,
+        max_so3_deviation=float(max(max_spread, max_dev)),
+        nan_rotations=nan_rotations,
+        mirror_value=mirror_val,
+    )
+
+
+def audit_sequential_state_isolation(
+    make_runner: Any,
+    input_a: Any,
+    input_b: Any,
+    *,
+    snapshot_fn: Any | None = None,
+    tol: float = 1e-6,
+) -> dict[str, Any]:
+    """Generalizable C3 (M08) stateful instance-reuse & caller-immutability probe.
+
+    Compares ``runner = make_runner(); runner(input_a); out_reused = runner(input_b)``
+    against a freshly instantiated ``make_runner()(input_b_fresh)`` and optionally verifies
+    that ``snapshot_fn(input_b)`` is not mutated in-place (catching stateful charge/ghost/
+    force-field/template cache carryover across AIMNet2ASE, simple-dftd3 NC-416, OpenBabel
+    OBForceField NC-437, openmmforcefields NC-445, PoseCheck @lru_cache NC-443, DFT-D4
+    params_tweaks.pop NC-422, Datamol NC-439, and RDKit Crippen cache NC-389).
+    """
+    import copy
+
+    issues: list[str] = []
+    b_for_fresh = copy.deepcopy(input_b)
+    b_for_reused = copy.deepcopy(input_b)
+    snap_before = snapshot_fn(b_for_reused) if snapshot_fn is not None else None
+
+    fresh_runner = make_runner()
+    out_fresh = np.asarray(fresh_runner(b_for_fresh), dtype=np.float64)
+
+    shared_runner = make_runner()
+    _ = shared_runner(copy.deepcopy(input_a))
+    out_reused = np.asarray(shared_runner(b_for_reused), dtype=np.float64)
+
+    snap_after = snapshot_fn(b_for_reused) if snapshot_fn is not None else None
+    if snapshot_fn is not None and snap_before != snap_after:
+        issues.append("IN_PLACE_CALLER_INPUT_MUTATION")
+
+    if out_fresh.shape != out_reused.shape:
+        issues.append(f"STATE_CARRYOVER_SHAPE_DRIFT:{out_reused.shape}!={out_fresh.shape}")
+        max_diff = float("inf")
+    else:
+        max_diff = float(np.max(np.abs(out_reused - out_fresh))) if out_fresh.size else 0.0
+        if not np.all(np.isfinite(out_reused)) or max_diff > tol:
+            issues.append(f"STATE_CARRYOVER_OUTPUT_DRIFT:max_diff={max_diff:.6g}")
+
+    return report(
+        issues,
+        "Instantiate stateless per-molecule evaluators (or include full parameter/charge/mtime digests in cache keys) "
+        "and clone caller objects before mutating properties or conformers.",
+        max_state_drift=max_diff,
+        caller_mutated=(snap_before != snap_after) if snapshot_fn is not None else False,
+    )
+
+
+def audit_explicit_h_and_protide_context(
+    *,
+    has_phosphoramidate_motif: bool = False,
+    assigned_phosphoramidate_charge: int = 0,
+    implicit_h_filter_pass: bool | None = None,
+    explicit_h_filter_pass: bool | None = None,
+    cached_logp_include_hs_false: float | None = None,
+    subsequent_default_logp: float | None = None,
+    fresh_default_logp: float | None = None,
+    tol: float = 1e-4,
+) -> dict[str, Any]:
+    """Generalizable C1/C2/C3 (M02, M06, M08) protonation, explicit-H & descriptor-cache guard.
+
+    Detects: (1) pH 7.4 false protonation of non-basic phosphoramidate/ProTide ``-NH-P(=O)``
+    linkers into ``-[NH2+]-P(=O)`` cations (Dimorphite-DL NC-435 on Sofosbuvir/Remdesivir);
+    (2) implicit-H vs explicit-H 3D docked-SDF filter/descriptor inversion (Medchem
+    ComplexityFilter NC-442); and (3) ``includeHs=False`` LogP property-cache poisoning on
+    explicit-H molecules (RDKit NC-389).
+    """
+    issues: list[str] = []
+    if has_phosphoramidate_motif and assigned_phosphoramidate_charge > 0:
+        issues.append(f"PHOSPHORAMIDATE_FALSE_CATION_AT_PH74:+{assigned_phosphoramidate_charge}e")
+    if (
+        implicit_h_filter_pass is not None
+        and explicit_h_filter_pass is not None
+        and bool(implicit_h_filter_pass) != bool(explicit_h_filter_pass)
+    ):
+        issues.append("EXPLICIT_H_VS_IMPLICIT_H_FILTER_DISCREPANCY")
+    if (
+        subsequent_default_logp is not None
+        and fresh_default_logp is not None
+        and abs(float(subsequent_default_logp) - float(fresh_default_logp)) > tol
+    ):
+        issues.append(
+            f"DESCRIPTOR_INCLUDE_HS_CACHE_COLLISION:"
+            f"delta={abs(float(subsequent_default_logp) - float(fresh_default_logp)):.4f}"
+        )
+    return report(
+        issues,
+        "Exclude -NH-[P,S](=O) phosphoramidates from aliphatic amine protonation SMARTS, call Chem.RemoveHs() "
+        "before evaluating heavy-atom calibrated filters, and key cached Mol descriptors on includeHs.",
+        cached_logp_include_hs_false=cached_logp_include_hs_false,
+    )
+
+

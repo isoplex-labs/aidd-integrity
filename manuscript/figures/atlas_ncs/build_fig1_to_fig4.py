@@ -50,9 +50,13 @@ def build_fig1(extra_dir: Path | None = None) -> None:
     reg_path = EVIDENCE.parent / "registry" / "master_silent_failures_registry.json"
     reg = json.loads(reg_path.read_text(encoding="utf-8"))
     by_mac = reg["summary"]["by_macro_category"]
+    n_sw_tot = reg["summary"]["audited_components_total"]
+    n_ctrl_tot = reg["summary"]["positive_and_negative_controls_s2_total"]
+    n_m18 = by_mac["C6"]["patterns"]["M18"]["total"]
+    n_m19 = by_mac["C6"]["patterns"]["M19"]["total"]
 
-    # --- Panel a: 83-Tool Workflow & Four Structural Sources of Silent Errors ---
-    panel_tag(fig, 0.018, 0.987, "a", "早期 AI 药物设计多软件串联流程（83 款常用开源工具与公开基准）及静默错误的产生环节")
+    # --- Panel a: 87-Tool Workflow & Four Structural Sources of Silent Errors ---
+    panel_tag(fig, 0.018, 0.987, "a", f"早期 AI 药物设计多软件串联流程（{n_sw_tot} 款常用开源工具与公开基准）及静默错误的产生环节")
     ax_a = fig.add_axes([0.02, 0.772, 0.96, 0.195])
     ax_a.set_xlim(0, 100)
     ax_a.set_ylim(0, 34)
@@ -60,7 +64,7 @@ def build_fig1(extra_dir: Path | None = None) -> None:
 
     stages = [
         (0.5, 14.6, 20.6, 17.6, "1 · 分子准备、对接与表征", "RDKit · MolScrub · OpenBabel · Meeko\nAutoDock Vina · Smina · Uni-Dock\nGNINA · Chemprop · DeepChem · ProLIF", "#EEF5F3", "#1F6E5E"),
-        (26.8, 14.6, 20.6, 17.6, "2 · 全原子共折叠与蛋白设计", "Boltz-2 · AlphaFold 3 · Chai-1 · ESM\nProtenix · RF3 · RFdiffusion3 · BioEmu\nProteinMPNN · LigandMPNN · BindCraft", "#F5EFF6", "#6D4378"),
+        (26.8, 14.6, 20.6, 17.6, "2 · 共折叠、蛋白设计与结构检索", "Boltz-2 · AlphaFold 3 · Chai-1 · RF3\nFoldseek · MMseqs2 · PyMOL · DSSP\nProteinMPNN · LigandMPNN · fpocket", "#F5EFF6", "#6D4378"),
         (53.1, 14.6, 20.4, 17.6, "3 · 量子化学与机器学习势", "MACE-OFF23/OMOL · AIMNet2 · TorchANI\nFairChem UMA · xTB · tblite · NAGL\nPySCF · GPU4PySCF · QCEngine", "#EDF3FA", "#265C94"),
         (79.2, 14.6, 20.3, 17.6, "4 · 动力学、采样与自由能", "GROMACS · OpenMM · PLUMED · OpenFE\nAmberTools · ParmEd · ACPYPE · MMPBSA\nPDBFixer · PDB2PQR · Biotite · pymbar", "#FBF3E8", "#985717"),
     ]
@@ -82,7 +86,7 @@ def build_fig1(extra_dir: Path | None = None) -> None:
     ax_a.add_patch(FancyBboxPatch((0.5, 1.0), 99.0, 10.6, boxstyle="round,pad=0.25,rounding_size=0.95", facecolor="#F8FAFC", edgecolor="#64748B", lw=0.68))
     ax_a.text(2.0, 8.3, "横切支撑层：", fontsize=5.75, fontweight="semibold", color=INK, ha="left", va="center")
     ax_a.text(13.8, 8.3, "PyTorch Inductor / Triton 编译与低精度浮点  ｜  PoseBusters / PoseCheck / DockQ v2 / spyrmsd 评估指标  ｜  LIT-PCBA / OpenFE 基准  ｜  PyPI / Conda 依赖链", fontsize=5.0, color=SLATE, ha="left", va="center")
-    ax_a.text(2.0, 3.8, "静默错误的四类来源：① 单个工具内部的清洗规则或评估公式错误 · ② 前后计算阶段物理条件不一致 · ③ 多线程、内存残留与低精度编译失真 · ④ 依赖版本锁死与发行版滞后（89 项正/阴性对照划定可靠基线）", fontsize=4.9, color=GREEN, fontweight="semibold", ha="left", va="center")
+    ax_a.text(2.0, 3.8, f"静默错误的四类来源：① 单个工具内部的清洗规则或评估公式错误 · ② 前后计算阶段物理条件不一致 · ③ 多线程、内存残留与低精度编译失真 · ④ 依赖版本锁死与发行版滞后（{n_ctrl_tot} 项正/阴性对照划定可靠基线）", fontsize=4.9, color=GREEN, fontweight="semibold", ha="left", va="center")
 
     for xc in (10.8, 37.1, 63.3, 89.3):
         ax_a.annotate("", xy=(xc, 14.3), xytext=(xc, 11.8), arrowprops=dict(arrowstyle="<->,head_width=0.18,head_length=0.25", color="#64748B", lw=0.6, ls="--"))
@@ -135,15 +139,15 @@ def build_fig1(extra_dir: Path | None = None) -> None:
         ("C5", "五 · 质量评估指标算错\n与公开基准数据存在错误", "#FCEEEB", "#A83B24",
          "基线：PoseBusters 有参考 redock\n(100% 拦错手性) · TDC 8 基准\nG5 校验：无参考检查串联输入手性\n核对；采用旋转不变度量与修正 ipSAE",
          [
-             ("M15", "5.1 评估指标写错公式，甚至旋转分子改变合格结论", "PoseCheck 缩小 √3 倍 · PoseBusters 旋转翻结果"),
+             ("M15", "5.1 评估指标写错公式，甚至旋转分子改变合格结论", "fpocket/PoseBusters 旋转翻结论 · Foldseek 二次开方"),
              ("M16", "5.2 无参考检查漏检手性或打分数组截断给虚假分数", "无参考 mol 100% 漏镜像 · DockQ 飞离 707 Å 及格"),
              ("M17", "5.3 高自评置信度掩盖错结合，公开基准含错误标签", "60% 假诱饵过 ipTM · OpenFE 受体倒序 · LIT 矛盾标签"),
          ]),
         ("C6", "六 · 依赖版本锁死、正式\n发行版滞后与升级退化", "#F1F4F7", "#475569",
          "G6 实装环境校验：容器构建与任\n务启动前运行实装探针 (--live)\n直接核验当前锁定依赖行为，不仅\n凭软件版本号假设缺陷已消除",
          [
-             ("M18", "6.1 上游已修但下游锁定旧依赖或旧发行版仍受影响", "预装环境锁旧版 PyTorch · 14 项正式版落后于主分支"),
-             ("M19", "6.2 版本升级意外丢精度保护或公开缺陷长期未合入", "TorchANI 2.x 自能退回单精度 · 39 项公开缺陷未合入"),
+             ("M18", "6.1 上游已修但下游锁定旧依赖或旧发行版仍受影响", f"预装环境锁旧版 PyTorch · {n_m18} 项正式版落后于主分支"),
+             ("M19", "6.2 版本升级意外丢精度保护或公开缺陷长期未合入", f"TorchANI 2.x 自能退回单精度 · {n_m19} 项公开缺陷未合入"),
          ]),
     ]
 
@@ -236,7 +240,7 @@ def build_fig1(extra_dir: Path | None = None) -> None:
 
         y_cursor = yb_cat - cat_gap
 
-    ax_b.text(56.0, 0.35, "注：条长按 √独立缺陷根因位点数 缩放；括号为严重级位点数，右侧并列波及被测组件款数（全栈共 83 款）", fontsize=4.25, color=MUTED, va="center")
+    ax_b.text(56.0, 0.35, f"注：条长按 √独立缺陷根因位点数 缩放；括号为严重级位点数，右侧并列波及被测组件款数（全栈共 {n_sw_tot} 款）", fontsize=4.25, color=MUTED, va="center")
 
     save_plate(fig, "fig1_atlas_overview", extra_dir)
 

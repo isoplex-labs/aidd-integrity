@@ -215,8 +215,8 @@ def build_fig5(extra_dir: Path | None = None) -> None:
 def build_fig6(extra_dir: Path | None = None) -> None:
     fig = new_plate(214.0)
 
-    # --- Panel a (Top-Left): 268 Independent Public GitHub Repos Default Exposure ---
-    panel_tag(fig, 0.018, 0.988, "a", "268 个独立公开科研代码库的默认暴露率 (95% Wilson 区间)")
+    # --- Panel a (Top-Left): Independent Public GitHub Repos Default Exposure (268 W16 + 287 W19 = 555 total) ---
+    panel_tag(fig, 0.018, 0.988, "a", "公开科研代码库默认暴露率 (核心 268 库 · 扩展普查共 555 库)")
     ax_a = fig.add_axes([0.215, 0.722, 0.268, 0.232])
 
     w16 = json.loads((EVIDENCE / "supplementary_w16_w18/w16_wild_prevalence_audit.json").read_text())
@@ -355,12 +355,13 @@ def build_fig6(extra_dir: Path | None = None) -> None:
     b2 = ax_d.bar(xd, vals_r2, width=wd, color=VERMILION, alpha=0.88, label="OpenBabel .sdf / 无参考 mol")
     b3 = ax_d.bar(xd + wd, vals_r3, width=wd, color=BLUE, alpha=0.92, label="G1–G6 接口校验修复")
 
-    for bars, col in ((b1, "#8C5800"), (b2, VERMILION), (b3, BLUE)):
+    for bi, (bars, col) in enumerate(((b1, "#8C5800"), (b2, VERMILION), (b3, BLUE))):
+        dx = -0.018 if bi == 0 else (0.018 if bi == 1 else 0.0)
         for rect in bars:
             hv = rect.get_height()
-            ax_d.text(rect.get_x() + rect.get_width() / 2, hv + 1.6,
+            ax_d.text(rect.get_x() + rect.get_width() / 2 + dx, hv + 1.6,
                       f"{hv:.1f}%" if hv < 99.9 else "100%",
-                      ha="center", va="bottom", fontsize=4.35, fontweight="semibold" if col == BLUE else "normal", color=col)
+                      ha="center", va="bottom", fontsize=4.05, fontweight="semibold" if col == BLUE else "normal", color=col)
 
     ax_d.text(0.50, 0.985, "RTX PRO 6000 水合簇 (45–2,415 原子)：FP64 自能拆分使误差 3.92 → 4×10^-6 kcal/mol (0% 翻榜, 快 2.12×)",
               transform=ax_d.transAxes, fontsize=4.15, color=SLATE, ha="center", va="top",

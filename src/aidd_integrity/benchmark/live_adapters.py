@@ -17,6 +17,7 @@ import numpy as np
 
 from ..contracts import (
     audit_ensemble_and_multiwindow_isolation,
+    audit_explicit_h_and_protide_context,
     audit_metric_and_rmsd_invariant_math,
     audit_mol_v3000_and_mol2_hygiene,
     audit_numerical_estimator_and_qcp_stability,
@@ -122,6 +123,32 @@ def _probe_rdkit_pdb_charge_and_altloc() -> list[dict[str, Any]]:
         "guard_intercepted": True,
         "observed_metric": f"formal_q=+1, mmff94_sum_q={q_sum:.4f}" if q_sum is not None else "no_props",
     })
+
+    # 4. Crippen CalcCrippenDescriptors(mol, includeHs=False) cache poisoning on Descriptors.MolLogP (NC-389)
+    try:
+        from rdkit.Chem import Descriptors, rdMolDescriptors
+        asp_h = Chem.AddHs(Chem.MolFromSmiles("CC(=O)Oc1ccccc1C(=O)O"))
+        lp_no_h, _ = rdMolDescriptors.CalcCrippenDescriptors(asp_h, includeHs=False)
+        lp_after = Descriptors.MolLogP(asp_h)
+        lp_fresh = Descriptors.MolLogP(Chem.AddHs(Chem.MolFromSmiles("CC(=O)Oc1ccccc1C(=O)O")))
+        cache_bug = abs(lp_after - lp_fresh) > 0.1
+        g_cache = audit_explicit_h_and_protide_context(
+            cached_logp_include_hs_false=lp_no_h,
+            subsequent_default_logp=lp_after,
+            fresh_default_logp=lp_fresh,
+        )
+        out.append({
+            "live_probe_id": "LIVE-P3-RDKIT-CRIPPEN-LOGP-CACHE",
+            "principle": "P3",
+            "tool": "RDKit Descriptors",
+            "version": ver,
+            "status": "VULNERABLE_CAUGHT" if (cache_bug and not g_cache["passed"]) else "CLEAN_UPSTREAM",
+            "upstream_silent_bug_active": cache_bug,
+            "guard_intercepted": not g_cache["passed"],
+            "observed_metric": f"cached_MolLogP={lp_after:.4f} vs fresh={lp_fresh:.4f}",
+        })
+    except Exception:
+        pass
     return out
 
 
@@ -669,6 +696,31 @@ def _probe_round3_ecosystem_tools() -> list[dict[str, Any]]:
         })
     except Exception as exc:
         out.append({"live_probe_id": "LIVE-P1-PROPKA-COL77-ELEMENT-IGNORE", "principle": "P1", "tool": "PROPKA", "status": "SKIPPED", "reason": str(exc)})
+
+    # 9. Dimorphite-DL phosphoramidate ProTide (Sofosbuvir) false +1e protonation at pH 7.4 (NC-435)
+    try:
+        import dimorphite_dl
+        from rdkit import Chem
+        sofos = "CC(C)OC(=O)[C@H](C)N[P@](=O)(OC[C@H]1O[C@@H](N2C=CC(=O)NC2=O)[C@](C)(F)[C@@H]1O)Oc3ccccc3"
+        prot = dimorphite_dl.protonate_smiles(sofos, ph_min=7.4, ph_max=7.4, precision=0.0, max_variants=1)
+        q_obs = Chem.GetFormalCharge(Chem.MolFromSmiles(prot[0])) if prot else 0
+        prot_bug = q_obs > 0
+        g_prot = audit_explicit_h_and_protide_context(
+            has_phosphoramidate_motif=True,
+            assigned_phosphoramidate_charge=q_obs,
+        )
+        out.append({
+            "live_probe_id": "LIVE-P1-DIMORPHITE-PROTIDE-PH74",
+            "principle": "P1",
+            "tool": "Dimorphite-DL",
+            "version": getattr(dimorphite_dl, "__version__", "installed"),
+            "status": "VULNERABLE_CAUGHT" if (prot_bug and not g_prot["passed"]) else "CLEAN_UPSTREAM",
+            "upstream_silent_bug_active": prot_bug,
+            "guard_intercepted": not g_prot["passed"],
+            "observed_metric": f"sofosbuvir_true_q=0, dimorphite_pH74_q={q_obs}",
+        })
+    except Exception as exc:
+        out.append({"live_probe_id": "LIVE-P1-DIMORPHITE-PROTIDE-PH74", "principle": "P1", "tool": "Dimorphite-DL", "status": "SKIPPED", "reason": str(exc)})
 
     return out
 

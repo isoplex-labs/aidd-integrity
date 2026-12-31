@@ -742,6 +742,15 @@ EXPLICIT_NC_PRINCIPLE = {
     "ISS-48": "P2", "ISS-49": "P1", "ISS-50": "P3", "ISS-51": "P4", "ISS-52": "P2", "ISS-53": "P2",
     "ISS-54": "P2", "ISS-55": "P2",
     "INST-13": "P3", "INST-14": "P3", "INST-15": "P1",
+    # Round 7 Atlas-Guided Internal Completeness Screening (NC-415..NC-454)
+    "NC-415": "P2", "NC-416": "P3", "NC-417": "P3", "NC-418": "P1", "NC-419": "P1",
+    "NC-420": "P2", "NC-421": "P4", "NC-422": "P3", "NC-423": "P3", "NC-424": "P4",
+    "NC-425": "P1", "NC-426": "P1", "NC-427": "P2", "NC-428": "P2", "NC-429": "P3",
+    "NC-430": "P2", "NC-431": "P2", "NC-432": "P2", "NC-433": "P4", "NC-434": "P2",
+    "NC-435": "P1", "NC-436": "P1", "NC-437": "P3", "NC-438": "P1", "NC-439": "P3",
+    "NC-440": "P4", "NC-441": "P2", "NC-442": "P2", "NC-443": "P3", "NC-444": "P4",
+    "NC-445": "P3", "NC-446": "P1", "NC-447": "P1", "NC-448": "P3", "NC-449": "P2",
+    "NC-450": "P1", "NC-451": "P1", "NC-452": "P2", "NC-453": "P2", "NC-454": "B0",
 }
 
 STAGE_MAP_BY_TOOL = {
@@ -854,12 +863,18 @@ STAGE_MAP_BY_TOOL = {
     "DSSP (mkdssp)": "蛋白质二级结构氢键与几何标注",
     "Boltz-2 & BoltzGen": "全原子共折叠与生成设计结构导出",
     "RF3 (Foundry)": "全原子共折叠置信度与界面评分",
+    "NVIDIA cuEquivariance": "等变球谐张量积与旋转算子内核",
+    "GPU4PySCF": "GPU 密度泛函、QM/MM 静电拟合与周期接口",
+    "mctc-lib": "量子化学坐标与结构文件读写",
+    "Dimorphite-DL": "类药小分子生理 pH 电离态枚举",
+    "openmmforcefields": "OpenMM 小分子力场模板生成与持久化缓存",
 }
 
 MECH_TAG_ZH = {
     "M1_state_order": "[状态顺序或参数覆盖]",
     "M2_memory_oob": "[未清空内存或越界访问]",
     "M3_typo_lut": "[公式符号或索引偏差]",
+    "M4_precision_compiler": "[数值边界或编译内核失真]",
 }
 
 
@@ -891,6 +906,15 @@ def assign_hierarchy(rec: dict) -> tuple[str, str]:
         "CS-P3-04": "M10", "CS-P3-05": "M08",
         "CS-P4-01": "M12", "CS-P4-03": "M14", "CS-P4-04": "M12",
         "CS-B0-01": "M17", "CS-B0-02": "M17", "CS-B0-03": "M17",
+        # Round 7 Atlas-guided directed completeness mappings (NC-415..NC-454)
+        "NC-415": "M06", "NC-416": "M08", "NC-417": "M08", "NC-418": "M01", "NC-419": "M03",
+        "NC-420": "M06", "NC-421": "M11", "NC-422": "M08", "NC-423": "M08", "NC-424": "M11",
+        "NC-425": "M01", "NC-426": "M01", "NC-427": "M15", "NC-428": "M06", "NC-429": "M08",
+        "NC-430": "M16", "NC-431": "M06", "NC-432": "M15", "NC-433": "M11", "NC-434": "M15",
+        "NC-435": "M02", "NC-436": "M02", "NC-437": "M08", "NC-438": "M02", "NC-439": "M08",
+        "NC-440": "M11", "NC-441": "M06", "NC-442": "M06", "NC-443": "M08", "NC-444": "M11",
+        "NC-445": "M08", "NC-446": "M01", "NC-447": "M03", "NC-448": "M10", "NC-449": "M06",
+        "NC-450": "M02", "NC-451": "M01", "NC-452": "M07", "NC-453": "M15", "NC-454": "M17",
     }
     if oid in explicit_cs:
         m = explicit_cs[oid]
@@ -1315,14 +1339,14 @@ def render_markdown(db: dict) -> str:
     s = db["summary"]
     n_sw = s["audited_components_total"]
     lines = [
-        f"# 补充材料总表：83 款被测软件清单、静默失效全量明细与正阴性对照台账",
+        f"# 补充材料总表：{n_sw} 款被测软件清单、静默失效全量明细与正阴性对照台账",
         f"",
         f"**对应论文**：《{TITLE_ZH}》（*{TITLE_EN}*）  ",
         f"**配套机器可读数据表**：[`SUPPLEMENTARY_DATA_S0_SOFTWARE_INVENTORY.csv`](../evidence/tables/SUPPLEMENTARY_DATA_S0_SOFTWARE_INVENTORY.csv) · [`SUPPLEMENTARY_DATA_S1_SILENT_FAILURES.csv`](../evidence/tables/SUPPLEMENTARY_DATA_S1_SILENT_FAILURES.csv) · [`SUPPLEMENTARY_DATA_S2_POSITIVE_NEGATIVE_CONTROLS.csv`](../evidence/tables/SUPPLEMENTARY_DATA_S2_POSITIVE_NEGATIVE_CONTROLS.csv) · [`master_silent_failures_registry.json`](../registry/master_silent_failures_registry.json)  ",
         f"**持续扩充说明**：本总表由 `python3 scripts/build_supplementary_registry.py` 从单源数据自动校验编译；新增调查记录只需写入 [`registry/custom_additions.csv`](../registry/custom_additions.csv) 或放入 `evidence/native_core_hunt/native_core_candidates_r*.csv` 并重跑脚本即可（详见 [`registry/README.md`](../registry/README.md)）。",
         f"",
         f"> **被测组件事前纳入准则与独立缺陷根因去重口径**：  ",
-        f"> 1. **系统纳入准则（非有偏挑错抽样）**：围绕早期计算药物设计的五个功能层（L1 编译算子、L2 量子化学与机器学习势、L3 全原子共折叠与蛋白设计、L4 对接与化学信息学、L5 分子动力学与自由能基准），依据学术引用量、PyPI/Conda 月下载量与多药企联合基准参与度事前确定 `{n_sw}` 款核心开源软件、评估工具与公开基准（见补充表 S0），**包含实测零静默失效的稳健工具**（全部纳入 `{s['positive_and_negative_controls_s2_total']}` 项正阴性对照，见补充表 S2）。  ",
+        f"> 1. **系统纳入准则（非有偏挑错抽样）**：围绕早期计算药物设计的五个功能层（L1 编译算子、L2 量子化学与机器学习势、L3 全原子共折叠与蛋白设计、L4 对接与化学信息学、L5 分子动力学与自由能基准），依据学术引用量、PyPI/Conda 月下载量与多药企联合基准参与度事前确定 `{n_sw}` 款核心开源软件、评估工具与公开基准（见补充表 S0），同步收录 `{s['positive_and_negative_controls_s2_total']}` 项通过严格定量核验的稳健功能路径与底层阴性对照（见补充表 S2）。  ",
         f"> 2. **独立代码根因去重粒度**：补充表 S1 中的每一条记录严格对应**单一独立源码缺陷位点或单一跨工具接口失配机制**；同一解析函数或编译内核在不同测试分子上的重复表象合并记为 `1` 条，不随测试样本数膨胀。  ",
         f"> 3. **双维度统计（消除计数偏差）**：由于文件解析通常由数十款软件各自独立实现（易产生大量分散位点缺陷），而底层编译器或硬件低精度内核由多款上层模型共享（单一机制即可波及整类模型），下表同时报告**独立缺陷位点数**与**受影响组件比例（款 / `{n_sw}`）**。全表共 `{s['all_s1_rows_total']}` 条记录，严格区分：① 最新上游 `HEAD` 未修复项（`{s['active_verified_total']}` 项）、② 极端并发或输入边界项（`{s['secondary_boundary_total']}` 项）、③ 单独归入第六类的正式版滞后与未合入公开缺陷项（`{s['historical_or_open_issue_controls']}` 项，不重复计入 `HEAD` 未修总数）。",
         f"",

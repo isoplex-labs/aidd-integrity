@@ -5,58 +5,59 @@
   "summary": {
     "audited_components_total": 87,
     "components_with_any_s1_finding": 87,
-    "components_with_active_head_finding": 85,
-    "active_verified_total": 442,
+    "components_with_active_head_finding": 87,
+    "active_verified_total": 482,
     "core_cross_stack_active": 28,
-    "native_forensics_active": 414,
+    "native_forensics_active": 454,
     "secondary_boundary_total": 3,
     "historical_or_open_issue_controls": 70,
-    "all_s1_rows_total": 515,
-    "positive_and_negative_controls_s2_total": 105,
-    "distinct_tool_entries_covered": 135,
+    "all_s1_rows_total": 555,
+    "positive_and_negative_controls_s2_total": 125,
+    "distinct_tool_entries_covered": 141,
     "by_principle": {
       "P1": {
         "name_zh": "文件读写、预处理与力场转换中的信息改写",
-        "active_total": 179,
+        "active_total": 190,
         "core_cross_stack": 10,
-        "native_source_forensics": 169
+        "native_source_forensics": 180
       },
       "P2": {
         "name_zh": "多阶段建模物理条件不一致与评估指标失准",
-        "active_total": 104,
+        "active_total": 117,
         "core_cross_stack": 6,
-        "native_source_forensics": 98
+        "native_source_forensics": 111
       },
       "P3": {
         "name_zh": "并行运行、历史状态残留与模拟启动导致不可复现",
-        "active_total": 85,
+        "active_total": 95,
         "core_cross_stack": 5,
-        "native_source_forensics": 80
+        "native_source_forensics": 90
       },
       "P4": {
         "name_zh": "低精度浮点数、底层编译器与数值边界引发精度失真",
-        "active_total": 69,
+        "active_total": 74,
         "core_cross_stack": 4,
-        "native_source_forensics": 65
+        "native_source_forensics": 70
       },
       "B0": {
         "name_zh": "公开评测基准数据集自身结构与标签错误",
-        "active_total": 5,
+        "active_total": 6,
         "core_cross_stack": 3,
-        "native_source_forensics": 2
+        "native_source_forensics": 3
       }
     },
     "by_macro_category": {
       "C1": {
         "name_zh": "第一类 · 分子结构与力场参数在文件读写、预处理和转换中被改写",
-        "total_rows": 173,
-        "active_total": 173,
-        "critical_total": 69,
-        "affected_components": 64,
-        "affected_components_pct": 73.6,
+        "total_rows": 184,
+        "active_total": 184,
+        "critical_total": 73,
+        "affected_components": 66,
+        "affected_components_pct": 75.9,
         "affected_component_ids": [
           "SW-04",
           "SW-05",
+          "SW-06",
           "SW-07",
           "SW-08",
           "SW-10",
@@ -66,6 +67,7 @@
           "SW-14",
           "SW-17",
           "SW-19",
+          "SW-20",
           "SW-21",
           "SW-22",
           "SW-23",
@@ -123,10 +125,10 @@
         "patterns": {
           "M01": {
             "name_zh": "模式 1.1 · 文件格式列宽限制或非标准字段导致元素、电荷与成键被读错",
-            "total": 117,
-            "active_head": 117,
-            "critical": 40,
-            "affected_components": 49,
+            "total": 122,
+            "active_head": 122,
+            "critical": 41,
+            "affected_components": 50,
             "affected_component_ids": [
               "SW-04",
               "SW-08",
@@ -170,6 +172,7 @@
               "SW-69",
               "SW-70",
               "SW-71",
+              "SW-73",
               "SW-77",
               "SW-78",
               "SW-79",
@@ -181,13 +184,14 @@
           },
           "M02": {
             "name_zh": "模式 1.2 · 结构标准化与蛋白修补工具在自动清理时生成非天然异构体",
-            "total": 24,
-            "active_head": 24,
-            "critical": 11,
-            "affected_components": 9,
+            "total": 28,
+            "active_head": 28,
+            "critical": 12,
+            "affected_components": 10,
             "affected_component_ids": [
               "SW-10",
               "SW-49",
+              "SW-50",
               "SW-51",
               "SW-54",
               "SW-55",
@@ -199,15 +203,17 @@
           },
           "M03": {
             "name_zh": "模式 1.3 · 力场参数与物理单位在跨软件转换时丢失或换算错误",
-            "total": 26,
-            "active_head": 26,
-            "critical": 16,
-            "affected_components": 14,
+            "total": 28,
+            "active_head": 28,
+            "critical": 18,
+            "affected_components": 16,
             "affected_component_ids": [
               "SW-04",
               "SW-05",
+              "SW-06",
               "SW-07",
               "SW-10",
+              "SW-20",
               "SW-33",
               "SW-53",
               "SW-66",
@@ -241,13 +247,15 @@
       },
       "C2": {
         "name_zh": "第二类 · 结构生成与能量打分阶段的分子构象或物理环境不一致",
-        "total_rows": 82,
-        "active_total": 82,
+        "total_rows": 90,
+        "active_total": 90,
         "critical_total": 34,
-        "affected_components": 38,
-        "affected_components_pct": 43.7,
+        "affected_components": 44,
+        "affected_components_pct": 50.6,
         "affected_component_ids": [
+          "SW-09",
           "SW-11",
+          "SW-18",
           "SW-24",
           "SW-25",
           "SW-26",
@@ -257,6 +265,7 @@
           "SW-31",
           "SW-32",
           "SW-33",
+          "SW-34",
           "SW-35",
           "SW-36",
           "SW-41",
@@ -267,6 +276,7 @@
           "SW-48",
           "SW-49",
           "SW-53",
+          "SW-56",
           "SW-57",
           "SW-58",
           "SW-59",
@@ -278,11 +288,13 @@
           "SW-67",
           "SW-69",
           "SW-71",
+          "SW-75",
           "SW-76",
           "SW-79",
           "SW-80",
           "SW-81",
           "SW-82",
+          "SW-84",
           "SW-86",
           "SW-87"
         ],
@@ -300,12 +312,14 @@
           },
           "M06": {
             "name_zh": "模式 2.2 · 计算接口在传递分子时丢失净电荷、自旋状态、金属辅因子或周期边界设置",
-            "total": 67,
-            "active_head": 67,
+            "total": 74,
+            "active_head": 74,
             "critical": 24,
-            "affected_components": 36,
+            "affected_components": 42,
             "affected_component_ids": [
+              "SW-09",
               "SW-11",
+              "SW-18",
               "SW-24",
               "SW-25",
               "SW-26",
@@ -315,6 +329,7 @@
               "SW-31",
               "SW-32",
               "SW-33",
+              "SW-34",
               "SW-35",
               "SW-36",
               "SW-41",
@@ -325,6 +340,7 @@
               "SW-48",
               "SW-49",
               "SW-53",
+              "SW-56",
               "SW-57",
               "SW-58",
               "SW-59",
@@ -335,18 +351,20 @@
               "SW-67",
               "SW-69",
               "SW-71",
+              "SW-75",
               "SW-76",
               "SW-79",
               "SW-80",
               "SW-82",
+              "SW-84",
               "SW-86",
               "SW-87"
             ]
           },
           "M07": {
             "name_zh": "模式 2.3 · 相对结合自由能计算中的手性原子配对错误与多阶段积分顺序打乱",
-            "total": 12,
-            "active_head": 12,
+            "total": 13,
+            "active_head": 13,
             "critical": 8,
             "affected_components": 4,
             "affected_component_ids": [
@@ -360,11 +378,11 @@
       },
       "C3": {
         "name_zh": "第三类 · 并行运行、历史数据残留与模拟启动顺序导致结果不可复现",
-        "total_rows": 87,
-        "active_total": 85,
-        "critical_total": 29,
-        "affected_components": 45,
-        "affected_components_pct": 51.7,
+        "total_rows": 97,
+        "active_total": 95,
+        "critical_total": 33,
+        "affected_components": 52,
+        "affected_components_pct": 59.8,
         "affected_component_ids": [
           "SW-03",
           "SW-05",
@@ -374,6 +392,8 @@
           "SW-10",
           "SW-11",
           "SW-12",
+          "SW-14",
+          "SW-15",
           "SW-16",
           "SW-22",
           "SW-24",
@@ -385,15 +405,19 @@
           "SW-33",
           "SW-40",
           "SW-42",
+          "SW-43",
           "SW-44",
           "SW-45",
           "SW-46",
           "SW-48",
+          "SW-52",
           "SW-53",
           "SW-54",
+          "SW-55",
           "SW-56",
           "SW-58",
           "SW-60",
+          "SW-61",
           "SW-62",
           "SW-63",
           "SW-66",
@@ -401,6 +425,7 @@
           "SW-69",
           "SW-70",
           "SW-71",
+          "SW-72",
           "SW-74",
           "SW-75",
           "SW-77",
@@ -415,10 +440,10 @@
         "patterns": {
           "M08": {
             "name_zh": "模式 3.1 · 连续处理多个分子或多帧结构时混入了前一个样本的数据",
-            "total": 60,
-            "active_head": 60,
-            "critical": 19,
-            "affected_components": 37,
+            "total": 69,
+            "active_head": 69,
+            "critical": 22,
+            "affected_components": 45,
             "affected_component_ids": [
               "SW-03",
               "SW-05",
@@ -427,20 +452,27 @@
               "SW-10",
               "SW-11",
               "SW-12",
+              "SW-14",
+              "SW-15",
+              "SW-16",
               "SW-27",
               "SW-28",
               "SW-31",
               "SW-33",
               "SW-40",
               "SW-42",
+              "SW-43",
               "SW-44",
               "SW-45",
               "SW-46",
               "SW-48",
+              "SW-52",
               "SW-53",
               "SW-54",
+              "SW-55",
               "SW-56",
               "SW-60",
+              "SW-61",
               "SW-62",
               "SW-63",
               "SW-66",
@@ -448,6 +480,7 @@
               "SW-69",
               "SW-70",
               "SW-71",
+              "SW-72",
               "SW-74",
               "SW-75",
               "SW-78",
@@ -488,16 +521,17 @@
           },
           "M10": {
             "name_zh": "模式 3.3 · 底层局部变量未清空、显卡后台计算未等待完成或动力学启动步骤顺序写反",
-            "total": 8,
-            "active_head": 7,
-            "critical": 4,
-            "affected_components": 7,
+            "total": 9,
+            "active_head": 8,
+            "critical": 5,
+            "affected_components": 8,
             "affected_component_ids": [
               "SW-08",
               "SW-53",
               "SW-58",
               "SW-66",
               "SW-69",
+              "SW-70",
               "SW-77",
               "SW-82"
             ]
@@ -506,14 +540,15 @@
       },
       "C4": {
         "name_zh": "第四类 · 低精度浮点数、底层编译器与数值边界引发的精度失真",
-        "total_rows": 71,
-        "active_total": 70,
-        "critical_total": 24,
-        "affected_components": 36,
-        "affected_components_pct": 41.4,
+        "total_rows": 76,
+        "active_total": 75,
+        "critical_total": 25,
+        "affected_components": 41,
+        "affected_components_pct": 47.1,
         "affected_component_ids": [
           "SW-01",
           "SW-02",
+          "SW-03",
           "SW-04",
           "SW-05",
           "SW-06",
@@ -524,6 +559,7 @@
           "SW-14",
           "SW-16",
           "SW-17",
+          "SW-19",
           "SW-20",
           "SW-21",
           "SW-24",
@@ -534,9 +570,11 @@
           "SW-47",
           "SW-48",
           "SW-53",
+          "SW-56",
           "SW-58",
           "SW-59",
           "SW-62",
+          "SW-65",
           "SW-66",
           "SW-67",
           "SW-68",
@@ -547,16 +585,18 @@
           "SW-79",
           "SW-80",
           "SW-81",
-          "SW-82"
+          "SW-82",
+          "SW-86"
         ],
         "patterns": {
           "M11": {
             "name_zh": "模式 4.1 · 几何叠合、周期边界与自由能统计函数在极端数值或舍入误差下给出错误结果",
-            "total": 65,
-            "active_head": 64,
-            "critical": 21,
-            "affected_components": 30,
+            "total": 70,
+            "active_head": 69,
+            "critical": 22,
+            "affected_components": 35,
             "affected_component_ids": [
+              "SW-03",
               "SW-05",
               "SW-06",
               "SW-08",
@@ -566,6 +606,7 @@
               "SW-14",
               "SW-16",
               "SW-17",
+              "SW-19",
               "SW-20",
               "SW-21",
               "SW-32",
@@ -573,9 +614,11 @@
               "SW-47",
               "SW-48",
               "SW-53",
+              "SW-56",
               "SW-58",
               "SW-59",
               "SW-62",
+              "SW-65",
               "SW-66",
               "SW-67",
               "SW-68",
@@ -586,7 +629,8 @@
               "SW-79",
               "SW-80",
               "SW-81",
-              "SW-82"
+              "SW-82",
+              "SW-86"
             ]
           },
           "M12": {
@@ -630,11 +674,11 @@
       },
       "C5": {
         "name_zh": "第五类 · 质量评估指标自身算错与公开评测基准存在数据错误",
-        "total_rows": 32,
-        "active_total": 32,
-        "critical_total": 11,
-        "affected_components": 19,
-        "affected_components_pct": 21.8,
+        "total_rows": 38,
+        "active_total": 38,
+        "critical_total": 13,
+        "affected_components": 21,
+        "affected_components_pct": 24.1,
         "affected_component_ids": [
           "SW-23",
           "SW-24",
@@ -643,6 +687,7 @@
           "SW-35",
           "SW-36",
           "SW-40",
+          "SW-41",
           "SW-42",
           "SW-43",
           "SW-59",
@@ -654,26 +699,30 @@
           "SW-81",
           "SW-82",
           "SW-83",
-          "SW-85"
+          "SW-85",
+          "SW-87"
         ],
         "patterns": {
           "M15": {
             "name_zh": "模式 5.1 · 评估指标写错几何或物理公式，甚至旋转分子角度就会改变合格结论",
-            "total": 6,
-            "active_head": 6,
-            "critical": 3,
-            "affected_components": 4,
+            "total": 10,
+            "active_head": 10,
+            "critical": 5,
+            "affected_components": 7,
             "affected_component_ids": [
+              "SW-41",
               "SW-60",
               "SW-61",
               "SW-65",
-              "SW-85"
+              "SW-83",
+              "SW-85",
+              "SW-87"
             ]
           },
           "M16": {
             "name_zh": "模式 5.2 · 无参考结构检查漏检手性翻转，或打分函数因数组截断、保底分给出虚假合格结果",
-            "total": 16,
-            "active_head": 16,
+            "total": 17,
+            "active_head": 17,
             "critical": 7,
             "affected_components": 16,
             "affected_component_ids": [
@@ -697,8 +746,8 @@
           },
           "M17": {
             "name_zh": "模式 5.3 · 模型自评高置信度掩盖错误结合，且公开基准数据集自身包含错误结构与矛盾标签",
-            "total": 10,
-            "active_head": 10,
+            "total": 11,
+            "active_head": 11,
             "critical": 1,
             "affected_components": 6,
             "affected_component_ids": [
@@ -999,7 +1048,7 @@
       "layer_zh": "L1 · 编译内核与底层张量算子",
       "audited_version": "0.14.1",
       "selection_basis_zh": "等变张量积与三角注意力主流 CUDA 加速内核 (月下载 >32 万)",
-      "active_head_defects": 1,
+      "active_head_defects": 2,
       "version_lag_or_open_issues": 0,
       "verified_controls": 1,
       "primary_citations": "[S3]"
@@ -1035,9 +1084,9 @@
       "layer_zh": "L2 · 量子化学、紧束缚、MolSSI 接口与机器学习势",
       "audited_version": "2.17.0",
       "selection_basis_zh": "ANI 系列小分子神经网络势标准 PyTorch 实现",
-      "active_head_defects": 3,
+      "active_head_defects": 4,
       "version_lag_or_open_issues": 0,
-      "verified_controls": 1,
+      "verified_controls": 2,
       "primary_citations": "[S7], [S8]"
     },
     {
@@ -1071,7 +1120,7 @@
       "layer_zh": "L2 · 量子化学、紧束缚、MolSSI 接口与机器学习势",
       "audited_version": "1.9.4",
       "selection_basis_zh": "PySCF 官方 GPU 密度拟合与核梯度加速引擎",
-      "active_head_defects": 1,
+      "active_head_defects": 2,
       "version_lag_or_open_issues": 0,
       "verified_controls": 2,
       "primary_citations": "[S11]"
@@ -1085,7 +1134,7 @@
       "selection_basis_zh": "跨量子化学与机器学习势通用原子模拟接口 (>8,000 引用)",
       "active_head_defects": 17,
       "version_lag_or_open_issues": 2,
-      "verified_controls": 5,
+      "verified_controls": 6,
       "primary_citations": "[S12]"
     },
     {
@@ -1097,7 +1146,7 @@
       "selection_basis_zh": "Grimme 组半经验扩展紧束缚量子化学主力程序",
       "active_head_defects": 13,
       "version_lag_or_open_issues": 0,
-      "verified_controls": 4,
+      "verified_controls": 5,
       "primary_citations": "[S13]"
     },
     {
@@ -1109,7 +1158,7 @@
       "selection_basis_zh": "GFN1/GFN2-xTB 模块化紧束缚求解内核库",
       "active_head_defects": 3,
       "version_lag_or_open_issues": 0,
-      "verified_controls": 3,
+      "verified_controls": 4,
       "primary_citations": "[S14]"
     },
     {
@@ -1119,7 +1168,7 @@
       "layer_zh": "L2 · 量子化学、紧束缚、MolSSI 接口与机器学习势",
       "audited_version": "0.7.0",
       "selection_basis_zh": "xTB / tblite / DFT-D4 共用结构文件读写基础设施",
-      "active_head_defects": 1,
+      "active_head_defects": 2,
       "version_lag_or_open_issues": 0,
       "verified_controls": 0,
       "primary_citations": "[S15]"
@@ -1131,9 +1180,9 @@
       "layer_zh": "L2 · 量子化学、紧束缚、MolSSI 接口与机器学习势",
       "audited_version": "3.7.0",
       "selection_basis_zh": "电荷依赖伦敦色散校正标准参考实现",
-      "active_head_defects": 2,
+      "active_head_defects": 3,
       "version_lag_or_open_issues": 0,
-      "verified_controls": 2,
+      "verified_controls": 3,
       "primary_citations": "[S16]"
     },
     {
@@ -1143,7 +1192,7 @@
       "layer_zh": "L2 · 量子化学、紧束缚、MolSSI 接口与机器学习势",
       "audited_version": "1.2.1",
       "selection_basis_zh": "DFT-D3 色散校正现代 Fortran/Python 标准库",
-      "active_head_defects": 0,
+      "active_head_defects": 2,
       "version_lag_or_open_issues": 2,
       "verified_controls": 0,
       "primary_citations": "[S17]"
@@ -1155,7 +1204,7 @@
       "layer_zh": "L2 · 量子化学、紧束缚、MolSSI 接口与机器学习势",
       "audited_version": "0.5.1",
       "selection_basis_zh": "PyTorch 自动微分 DFT-D2/D3 色散校正库",
-      "active_head_defects": 2,
+      "active_head_defects": 3,
       "version_lag_or_open_issues": 0,
       "verified_controls": 1,
       "primary_citations": "[S18]"
@@ -1169,7 +1218,7 @@
       "selection_basis_zh": "MolSSI / PySCF / OpenFF 通用内坐标几何优化器",
       "active_head_defects": 4,
       "version_lag_or_open_issues": 0,
-      "verified_controls": 1,
+      "verified_controls": 2,
       "primary_citations": "[S19]"
     },
     {
@@ -1179,9 +1228,9 @@
       "layer_zh": "L2 · 量子化学、紧束缚、MolSSI 接口与机器学习势",
       "audited_version": "1.1.0",
       "selection_basis_zh": "OpenFF 力场二面角扫描与波前传播标准工具",
-      "active_head_defects": 0,
+      "active_head_defects": 1,
       "version_lag_or_open_issues": 1,
-      "verified_controls": 1,
+      "verified_controls": 2,
       "primary_citations": "[S20]"
     },
     {
@@ -1191,7 +1240,7 @@
       "layer_zh": "L2 · 量子化学、紧束缚、MolSSI 接口与机器学习势",
       "audited_version": "0.29.0",
       "selection_basis_zh": "MolSSI 量子化学物理常数、分子模式与坐标标准化底座",
-      "active_head_defects": 3,
+      "active_head_defects": 4,
       "version_lag_or_open_issues": 0,
       "verified_controls": 1,
       "primary_citations": "[S21]"
@@ -1203,7 +1252,7 @@
       "layer_zh": "L2 · 量子化学、紧束缚、MolSSI 接口与机器学习势",
       "audited_version": "0.31.0",
       "selection_basis_zh": "MolSSI 跨量子化学与力场程序统一调度适配器",
-      "active_head_defects": 1,
+      "active_head_defects": 2,
       "version_lag_or_open_issues": 0,
       "verified_controls": 1,
       "primary_citations": "[S21]"
@@ -1229,7 +1278,7 @@
       "selection_basis_zh": "Open Force Field 图神经网络快速部分电荷指派工具",
       "active_head_defects": 2,
       "version_lag_or_open_issues": 0,
-      "verified_controls": 1,
+      "verified_controls": 2,
       "primary_citations": "[S23]"
     },
     {
@@ -1371,7 +1420,7 @@
       "layer_zh": "L3 · 全原子共折叠、从头蛋白/抗体设计与结构评估",
       "audited_version": "1.0.0",
       "selection_basis_zh": "显式小分子/核酸/金属上下文条件化序列逆折叠模型",
-      "active_head_defects": 2,
+      "active_head_defects": 3,
       "version_lag_or_open_issues": 0,
       "verified_controls": 0,
       "primary_citations": "[S35]"
@@ -1419,7 +1468,7 @@
       "layer_zh": "L3 · 全原子共折叠、从头蛋白/抗体设计与结构评估",
       "audited_version": "2024.05",
       "selection_basis_zh": "抗体与 T 细胞受体可变区标准编号工具 (IMGT/Kabat/Chothia)",
-      "active_head_defects": 1,
+      "active_head_defects": 2,
       "version_lag_or_open_issues": 0,
       "verified_controls": 0,
       "primary_citations": "[S39]"
@@ -1431,7 +1480,7 @@
       "layer_zh": "L3 · 全原子共折叠、从头蛋白/抗体设计与结构评估",
       "audited_version": "0.4.3",
       "selection_basis_zh": "BioPhi 抗体人源化与区域切分 Python 编号接口",
-      "active_head_defects": 1,
+      "active_head_defects": 2,
       "version_lag_or_open_issues": 0,
       "verified_controls": 0,
       "primary_citations": "[S40]"
@@ -1445,7 +1494,7 @@
       "selection_basis_zh": "蛋白质、核酸与多聚体复合物通用三维结构叠合金标准",
       "active_head_defects": 4,
       "version_lag_or_open_issues": 0,
-      "verified_controls": 1,
+      "verified_controls": 2,
       "primary_citations": "[S41]"
     },
     {
@@ -1455,9 +1504,9 @@
       "layer_zh": "L3 · 全原子共折叠、从头蛋白/抗体设计与结构评估",
       "audited_version": "4.2.5",
       "selection_basis_zh": "基于 Voronoi 剖分的结合口袋检测与成药性评分标准工具",
-      "active_head_defects": 1,
+      "active_head_defects": 2,
       "version_lag_or_open_issues": 2,
-      "verified_controls": 1,
+      "verified_controls": 2,
       "primary_citations": "[S42]"
     },
     {
@@ -1467,9 +1516,9 @@
       "layer_zh": "L3 · 全原子共折叠、从头蛋白/抗体设计与结构评估",
       "audited_version": "2.1.3",
       "selection_basis_zh": "蛋白–蛋白、核酸与小分子复合物界面质量评估标准",
-      "active_head_defects": 3,
+      "active_head_defects": 4,
       "version_lag_or_open_issues": 2,
-      "verified_controls": 1,
+      "verified_controls": 2,
       "primary_citations": "[S43]"
     },
     {
@@ -1479,7 +1528,7 @@
       "layer_zh": "L3 · 全原子共折叠、从头蛋白/抗体设计与结构评估",
       "audited_version": "1.0 / 2.0",
       "selection_basis_zh": "基于预测对齐误差矩阵的高特异性界面接触评分工具",
-      "active_head_defects": 2,
+      "active_head_defects": 3,
       "version_lag_or_open_issues": 0,
       "verified_controls": 0,
       "primary_citations": "[S44]"
@@ -1491,9 +1540,9 @@
       "layer_zh": "L3 · 全原子共折叠、从头蛋白/抗体设计与结构评估",
       "audited_version": "3.2.0a0",
       "selection_basis_zh": "全球引用最高的三维生物大分子可视化、配体准备与格式导出软件 (>100,000 引用)",
-      "active_head_defects": 4,
+      "active_head_defects": 5,
       "version_lag_or_open_issues": 0,
-      "verified_controls": 1,
+      "verified_controls": 2,
       "primary_citations": "[S97]"
     },
     {
@@ -1503,7 +1552,7 @@
       "layer_zh": "L3 · 全原子共折叠、从头蛋白/抗体设计与结构评估",
       "audited_version": "HEAD (2026-12)",
       "selection_basis_zh": "基于 3Di 结构字母表的高通量蛋白质单体与多聚体三维检索引擎",
-      "active_head_defects": 5,
+      "active_head_defects": 6,
       "version_lag_or_open_issues": 1,
       "verified_controls": 1,
       "primary_citations": "[S98]"
@@ -1515,7 +1564,7 @@
       "layer_zh": "L3 · 全原子共折叠、从头蛋白/抗体设计与结构评估",
       "audited_version": "HEAD (2026-12)",
       "selection_basis_zh": "超高速序列搜索、聚类与共折叠上游多序列比对 (MSA/A3M) 基础设施",
-      "active_head_defects": 2,
+      "active_head_defects": 3,
       "version_lag_or_open_issues": 0,
       "verified_controls": 1,
       "primary_citations": "[S99]"
@@ -1527,9 +1576,9 @@
       "layer_zh": "L3 · 全原子共折叠、从头蛋白/抗体设计与结构评估",
       "audited_version": "4.6.1",
       "selection_basis_zh": "蛋白质二级结构氢键模式、主链二面角与弯曲标注金标准 (>30,000 引用)",
-      "active_head_defects": 3,
+      "active_head_defects": 4,
       "version_lag_or_open_issues": 0,
-      "verified_controls": 1,
+      "verified_controls": 2,
       "primary_citations": "[S100]"
     },
     {
@@ -1611,9 +1660,9 @@
       "layer_zh": "L4 · 分子对接、化学信息学、标准化与相互作用表征",
       "audited_version": "2.1.0",
       "selection_basis_zh": "高通量虚拟筛选生理 pH 质子化状态枚举标准工具",
-      "active_head_defects": 1,
+      "active_head_defects": 2,
       "version_lag_or_open_issues": 0,
-      "verified_controls": 1,
+      "verified_controls": 2,
       "primary_citations": "[S51]"
     },
     {
@@ -1623,7 +1672,7 @@
       "layer_zh": "L4 · 分子对接、化学信息学、标准化与相互作用表征",
       "audited_version": "4.16",
       "selection_basis_zh": "MolProbity / Richardson 组蛋白质与配体氢原子添加与翻转工具",
-      "active_head_defects": 1,
+      "active_head_defects": 2,
       "version_lag_or_open_issues": 0,
       "verified_controls": 0,
       "primary_citations": "[S52]"
@@ -1635,9 +1684,9 @@
       "layer_zh": "L4 · 分子对接、化学信息学、标准化与相互作用表征",
       "audited_version": "3.1.0–3.2.1",
       "selection_basis_zh": "跨百余种化学文件格式转换与质子化通用工具箱",
-      "active_head_defects": 5,
+      "active_head_defects": 6,
       "version_lag_or_open_issues": 0,
-      "verified_controls": 0,
+      "verified_controls": 1,
       "primary_citations": "[S53]"
     },
     {
@@ -1659,7 +1708,7 @@
       "layer_zh": "L4 · 分子对接、化学信息学、标准化与相互作用表征",
       "audited_version": "1.2.2",
       "selection_basis_zh": "ChEMBL 数据库官方化学结构去盐与标准化流水线",
-      "active_head_defects": 2,
+      "active_head_defects": 3,
       "version_lag_or_open_issues": 0,
       "verified_controls": 1,
       "primary_citations": "[S55]"
@@ -1671,9 +1720,9 @@
       "layer_zh": "L4 · 分子对接、化学信息学、标准化与相互作用表征",
       "audited_version": "0.12.5",
       "selection_basis_zh": "现代分子机器学习常用 RDKit 高层标准化封装库",
-      "active_head_defects": 1,
+      "active_head_defects": 2,
       "version_lag_or_open_issues": 1,
-      "verified_controls": 1,
+      "verified_controls": 2,
       "primary_citations": "[S56]"
     },
     {
@@ -1683,7 +1732,7 @@
       "layer_zh": "L4 · 分子对接、化学信息学、标准化与相互作用表征",
       "audited_version": "0.10.1",
       "selection_basis_zh": "分子指纹与预训练表征统一特征化工具库",
-      "active_head_defects": 2,
+      "active_head_defects": 4,
       "version_lag_or_open_issues": 0,
       "verified_controls": 0,
       "primary_citations": "[S57]"
@@ -1695,7 +1744,7 @@
       "layer_zh": "L4 · 分子对接、化学信息学、标准化与相互作用表征",
       "audited_version": "2.0.2",
       "selection_basis_zh": "药物化学结构警报、PAINS 过滤与成药性规则库",
-      "active_head_defects": 3,
+      "active_head_defects": 4,
       "version_lag_or_open_issues": 0,
       "verified_controls": 1,
       "primary_citations": "[S58]"
@@ -1733,7 +1782,7 @@
       "selection_basis_zh": "AI 对接与共折叠三维构象物理化学合理性质检行业标准",
       "active_head_defects": 4,
       "version_lag_or_open_issues": 0,
-      "verified_controls": 2,
+      "verified_controls": 3,
       "primary_citations": "[S61]"
     },
     {
@@ -1743,7 +1792,7 @@
       "layer_zh": "L4 · 分子对接、化学信息学、标准化与相互作用表征",
       "audited_version": "1.1.0",
       "selection_basis_zh": "基于结构的生成模型三维构象张力、碰撞与相互作用评测工具",
-      "active_head_defects": 3,
+      "active_head_defects": 4,
       "version_lag_or_open_issues": 0,
       "verified_controls": 1,
       "primary_citations": "[S62]"
@@ -1769,7 +1818,7 @@
       "selection_basis_zh": "基于 RDKit 的三维蛋白–配体与轨迹相互作用指纹主流库",
       "active_head_defects": 8,
       "version_lag_or_open_issues": 0,
-      "verified_controls": 3,
+      "verified_controls": 4,
       "primary_citations": "[S64]"
     },
     {
@@ -1791,7 +1840,7 @@
       "layer_zh": "L4 · 分子对接、化学信息学、标准化与相互作用表征",
       "audited_version": "0.8",
       "selection_basis_zh": "开放药物发现工具箱（对接重打分描述符与相互作用指纹）",
-      "active_head_defects": 5,
+      "active_head_defects": 6,
       "version_lag_or_open_issues": 0,
       "verified_controls": 1,
       "primary_citations": "[S66]"
@@ -1817,7 +1866,7 @@
       "selection_basis_zh": "支持混合精度与机器学习势的 GPU 分子动力学核心引擎",
       "active_head_defects": 20,
       "version_lag_or_open_issues": 1,
-      "verified_controls": 9,
+      "verified_controls": 10,
       "primary_citations": "[S68]"
     },
     {
@@ -1851,9 +1900,9 @@
       "layer_zh": "L5 · 分子动力学、力场转换、自由能统计与公开基准",
       "audited_version": "1.6.4",
       "selection_basis_zh": "GROMACS 轨迹终态结合自由能与丙氨酸扫描主流工具",
-      "active_head_defects": 4,
+      "active_head_defects": 5,
       "version_lag_or_open_issues": 0,
-      "verified_controls": 1,
+      "verified_controls": 2,
       "primary_citations": "[S72]"
     },
     {
@@ -1875,9 +1924,9 @@
       "layer_zh": "L5 · 分子动力学、力场转换、自由能统计与公开基准",
       "audited_version": "0.15.0",
       "selection_basis_zh": "OpenMM 官方 GAFF / Espaloma / OpenFF 小分子力场生成器",
-      "active_head_defects": 1,
+      "active_head_defects": 2,
       "version_lag_or_open_issues": 0,
-      "verified_controls": 1,
+      "verified_controls": 2,
       "primary_citations": "[S74]"
     },
     {
@@ -1887,7 +1936,7 @@
       "layer_zh": "L5 · 分子动力学、力场转换、自由能统计与公开基准",
       "audited_version": "2026.11",
       "selection_basis_zh": "AMBER 与 GROMACS / CHARMM 小分子力场拓扑转换常用工具",
-      "active_head_defects": 4,
+      "active_head_defects": 6,
       "version_lag_or_open_issues": 0,
       "verified_controls": 1,
       "primary_citations": "[S75]"
@@ -1911,7 +1960,7 @@
       "layer_zh": "L5 · 分子动力学、力场转换、自由能统计与公开基准",
       "audited_version": "1.12.0",
       "selection_basis_zh": "OpenMM 生态受体缺失残基/重原子修补与点突变标准预处理工具",
-      "active_head_defects": 6,
+      "active_head_defects": 7,
       "version_lag_or_open_issues": 2,
       "verified_controls": 1,
       "primary_citations": "[S77]"
@@ -1923,9 +1972,9 @@
       "layer_zh": "L5 · 分子动力学、力场转换、自由能统计与公开基准",
       "audited_version": "3.8.0 / 3.5.1",
       "selection_basis_zh": "生物大分子 pKa 经验预测、质子化指派与静电准备标准套件",
-      "active_head_defects": 9,
+      "active_head_defects": 10,
       "version_lag_or_open_issues": 1,
-      "verified_controls": 2,
+      "verified_controls": 3,
       "primary_citations": "[S78], [S79]"
     },
     {
@@ -1935,7 +1984,7 @@
       "layer_zh": "L5 · 分子动力学、力场转换、自由能统计与公开基准",
       "audited_version": "20.15 / 2.5.0",
       "selection_basis_zh": "分子动力学溶剂盒初始构型搭建与 PDB 命令行编辑常用工具",
-      "active_head_defects": 5,
+      "active_head_defects": 6,
       "version_lag_or_open_issues": 3,
       "verified_controls": 1,
       "primary_citations": "[S80], [S81]"
@@ -1973,7 +2022,7 @@
       "selection_basis_zh": "计算结构生物学解析、成键分析与简正模动力学三大基础库",
       "active_head_defects": 27,
       "version_lag_or_open_issues": 1,
-      "verified_controls": 4,
+      "verified_controls": 5,
       "primary_citations": "[S86], [S87], [S88]"
     },
     {
@@ -1983,9 +2032,9 @@
       "layer_zh": "L5 · 分子动力学、力场转换、自由能统计与公开基准",
       "audited_version": "1.13.2",
       "selection_basis_zh": "15 家跨国药企联合验证的开源炼金术相对结合自由能标准平台",
-      "active_head_defects": 12,
+      "active_head_defects": 13,
       "version_lag_or_open_issues": 1,
-      "verified_controls": 4,
+      "verified_controls": 5,
       "primary_citations": "[S89], [S90]"
     },
     {
@@ -2007,7 +2056,7 @@
       "layer_zh": "L5 · 分子动力学、力场转换、自由能统计与公开基准",
       "audited_version": "2020–2026",
       "selection_basis_zh": "湿实验虚拟筛选、环肽多溶剂构象渗透率与成药性公开评测基准",
-      "active_head_defects": 6,
+      "active_head_defects": 8,
       "version_lag_or_open_issues": 2,
       "verified_controls": 3,
       "primary_citations": "[S93], [S94], [S95], [S96]"
@@ -5001,6 +5050,33 @@
     },
     {
       "atlas_id": "ATL-C1-096",
+      "origin_id": "NC-418",
+      "principle": "P1",
+      "principle_label_zh": "文件读写、预处理与力场转换中的信息改写",
+      "track": "native_source_forensics",
+      "track_zh": "源码与原生内核级取证",
+      "category": "active_verified",
+      "severity": "CRITICAL",
+      "tool": "mctc-lib",
+      "tested_version": "0.7.0 & HEAD (33d5dc28)",
+      "stage_zh": "量子化学坐标与结构文件读写",
+      "trigger_zh": "默认/常规调用静默触发 (exit 0)",
+      "location": "src/mctc/io/read/gaussian.f90:53-57,125; src/mctc/io/write/gaussian.f90:27-36",
+      "mechanism_summary": "[公式符号或索引偏差] Gaussian External (.ein) header field 4 specifies spin multiplicity ISpin = 2S + 1 (1 for closed-shell singlet, 2 for doublet), whereas mctc-lib structure_type%uhf stores the number of unpaired electrons 2S. Unlike read_qchem, read_qcschema, read_cjson, and read_pymatgen (all of which pass uhf = multiplicity - 1), read_gaussian_external passes uhf = spin directly without subtracting 1, and write_gaussian_external writes mol%uhf (0 for singlets) into Gaussian's ISpin column.",
+      "quantitative_impact": "Running 'mctc-convert nh3.ein nh3.json' on closed-shell singlet ammonia (10 electrons, header '4 1 0 1' with ICharge=0, ISpin=1) exits 0 and emits QCSchema JSON with 'molecular_multiplicity': 2 (unphysical open-shell doublet for an even-electron closed-shell molecule); conversely, 'mctc-convert nh3.xyz nh3.ein' exits 0 and writes invalid ISpin = 0 ('4 1 0 0').",
+      "upstream_status_zh": "最新 HEAD 未修复 (33d5dc28)",
+      "guard_or_fix": "Pass uhf=max(spin - 1, 0) in read_gaussian_external (src/mctc/io/read/gaussian.f90:125) and write mol%uhf + 1 as ISpin in write_gaussian_external (src/mctc/io/write/gaussian.f90:36).",
+      "evidence_path": "evidence/native_core_hunt/native_core_candidates_r7.csv",
+      "macro_category": "C1",
+      "macro_category_zh": "第一类 · 分子结构与力场参数在文件读写、预处理和转换中被改写",
+      "pattern_id": "M01",
+      "pattern_name_zh": "模式 1.1 · 文件格式列宽限制或非标准字段导致元素、电荷与成键被读错",
+      "software_ids": [
+        "SW-13"
+      ]
+    },
+    {
+      "atlas_id": "ATL-C1-097",
       "origin_id": "NC-42",
       "principle": "P1",
       "principle_label_zh": "文件读写、预处理与力场转换中的信息改写",
@@ -5027,7 +5103,115 @@
       ]
     },
     {
-      "atlas_id": "ATL-C1-097",
+      "atlas_id": "ATL-C1-098",
+      "origin_id": "NC-425",
+      "principle": "P1",
+      "principle_label_zh": "文件读写、预处理与力场转换中的信息改写",
+      "track": "native_source_forensics",
+      "track_zh": "源码与原生内核级取证",
+      "category": "active_verified",
+      "severity": "HIGH",
+      "tool": "ANARCI",
+      "tested_version": "2024.05.21 (git HEAD 79f6c575)",
+      "stage_zh": "抗体序列编号与 CDR 分区",
+      "trigger_zh": "默认/常规调用静默触发 (exit 0)",
+      "location": "lib/python/anarci/schemes.py:1252,1284-1312; lib/python/anarci/anarci.py:422-439",
+      "mechanism_summary": "[公式符号或索引偏差] Two silent numbering defects corrupt heavy-chain Martin numbering and multi-domain scFv boundary numbering: (1) in number_martin_heavy(), CDR-H2 (H50-H57) is renumbered onto H52 insertions into _numbering[4] at lines 1284-1295, but the immediately following FW3 block (_regions[5], lines 1303-1312) contains a copy-paste index typo in its else branch ('_numbering[4] = _regions[4]' instead of '_numbering[5] = _regions[5]'), overwriting the Martin CDR-H2 renumbering whenever FW3 has <= 35 residues; and (2) _hmm_alignment_to_states() gates N-terminal FR1 extension on 'hsp.order == 0' and C-terminal FR4 J-extension on 'n == 1', asymmetrically clipping terminal residues in multi-domain VH/VL scFvs depending on domain order.",
+      "quantitative_impact": "On human IGHV3-15 Fab (RCSB 5I19 VH) carrying a 3-residue FW3 DE-loop deletion (len(_regions[5]) == 35), 'ANARCI -s martin' exits 0 and overwrites CDR-H2 from canonical ['50:R','51:I','52:K','52A:S','52B:K','52C:T','53:D','54:G','55:G','56:T','57:T'] (Chothia/Martin specification) to ['50:R','51:I','52:K','52A:S','53:K','53A:T','53B:D','54:G','55:G','56:T','57:T'] (shifting 3 CDR-H2 residues onto illegal Martin insertion codes 53A/53B); on Trastuzumab (RCSB 1N8Z) scFvs, 'VL-(G4S)3-VH' clips N-terminal FR1 positions 1-3 on domain 2 (numbering starts at H4:L vs H1:G standalone, -3 FR1 residues) while 'VH-(G4S)3-VL' clips C-terminal FR4 position H128 relative to standalone VH (exit_code = 0).",
+      "upstream_status_zh": "最新 HEAD 未修复 (79f6c575)",
+      "guard_or_fix": "Fix '_numbering[4] = _regions[4]' to '_numbering[5] = _regions[5]' (and remove region 5 from exclude_deletions when gaps must be preserved) in number_martin_heavy(), and bound multi-domain terminal extensions in _hmm_alignment_to_states() by inter-domain HSP coordinates rather than hardcoding hsp.order == 0 and n == 1.",
+      "evidence_path": "evidence/native_core_hunt/native_core_candidates_r7.csv",
+      "macro_category": "C1",
+      "macro_category_zh": "第一类 · 分子结构与力场参数在文件读写、预处理和转换中被改写",
+      "pattern_id": "M01",
+      "pattern_name_zh": "模式 1.1 · 文件格式列宽限制或非标准字段导致元素、电荷与成键被读错",
+      "software_ids": [
+        "SW-38"
+      ]
+    },
+    {
+      "atlas_id": "ATL-C1-099",
+      "origin_id": "NC-426",
+      "principle": "P1",
+      "principle_label_zh": "文件读写、预处理与力场转换中的信息改写",
+      "track": "native_source_forensics",
+      "track_zh": "源码与原生内核级取证",
+      "category": "active_verified",
+      "severity": "HIGH",
+      "tool": "AbNumber",
+      "tested_version": "0.4.4 (git HEAD 2cc13f4b)",
+      "stage_zh": "抗体编号解析与工程化分析",
+      "trigger_zh": "默认/常规调用静默触发 (exit 0)",
+      "location": "abnumber/chain.py:154-196; abnumber/common.py:9; abnumber/position.py:140-156",
+      "mechanism_summary": "[状态顺序或参数覆盖] Two position-mapping bugs silently corrupt antibody sequences and ultralong CDR-H3 indexing: (1) Chain._init_from_dict() raises ValueError when scheme='aho' without a non-AHo cdr_definition, then re-aligns the variable-domain sequence under self.cdr_definition and pairs positions via 'zip(sorted_positions, cdr_definition_positions)' without length validation—because AHo numbers kappa/lambda light chains through V-C junction L149 (108 positions) whereas Chothia/IMGT/Kabat stop 1 residue earlier (107 positions), zip() silently drops L149 while self.tail begins at residue 109, permanently deleting the V-C junction residue; and (2) POS_REGEX = re.compile(r'([HL]?)(\\d+)([A-Z]?)') uses unanchored .match() with a single optional letter, truncating ANARCI 2-letter insertion codes (e.g. 'H111AA' -> 'H111A').",
+      "quantitative_impact": "On real RCSB 1N8Z Trastuzumab Fab Light Chain (214 aa, V-C junction 105-112 = 'EIKRTVAA'), Chain(vl_seq, scheme='aho', cdr_definition='chothia') and cdr_definition='imgt' return len(chain.seq) = 107 and len(chain.tail) = 106 (reconstructed len(chain.seq + chain.tail) = 213 vs 214 in scheme='imgt'), permanently deleting conserved junction residue R108 ('EIKRTVAA' -> 'EIKTVAA'); on bovine ultralong-CDR-H3 antibody BLV1H12 (RCSB 4K3D), chain['H111AA'] fails to raise KeyError and silently aliases chain['H111A'] == 'K' (exit_code = 0).",
+      "upstream_status_zh": "最新 HEAD 未修复 (2cc13f4b)",
+      "guard_or_fix": "Anchor POS_REGEX as r'^([HL]?)(\\d+)([A-Z]*)$' to support multi-letter ANARCI insertion codes, and align cdr_definition positions by sequence residue index (handling trailing AHo L149 junction residues explicitly) instead of silent truncation via zip().",
+      "evidence_path": "evidence/native_core_hunt/native_core_candidates_r7.csv",
+      "macro_category": "C1",
+      "macro_category_zh": "第一类 · 分子结构与力场参数在文件读写、预处理和转换中被改写",
+      "pattern_id": "M01",
+      "pattern_name_zh": "模式 1.1 · 文件格式列宽限制或非标准字段导致元素、电荷与成键被读错",
+      "software_ids": [
+        "SW-39"
+      ]
+    },
+    {
+      "atlas_id": "ATL-C1-100",
+      "origin_id": "NC-446",
+      "principle": "P1",
+      "principle_label_zh": "文件读写、预处理与力场转换中的信息改写",
+      "track": "native_source_forensics",
+      "track_zh": "源码与原生内核级取证",
+      "category": "active_verified",
+      "severity": "HIGH",
+      "tool": "ACPYPE",
+      "tested_version": "2026.11.25 (Git HEAD e74b7820)",
+      "stage_zh": "Amber 至 GROMACS 拓扑转换",
+      "trigger_zh": "默认/常规调用静默触发 (exit 0)",
+      "location": "src/acpype/params.py:35; src/acpype/topol.py:1980-2008",
+      "mechanism_summary": "[公式符号或索引偏差] MolTopol.writePdb() derives PDB element symbols (columns 77-78) not from atomic numbers or masses, but by uppercasing the AMBER/GAFF atom-type string against specialGaffAtoms = ['CU', 'BR', 'CL'] and otherwise slicing atomTypeName[0].upper(). Because GAFF/GAFF2 defines atom type 'cu' as an sp2 carbon in a 3-membered ring (12.011 Da), writePdb() transmutes organic ring carbons into metallic Copper ('CU', Z=29, 63.546 Da), maps Na+ and Mg2+ ions to ' N' (Nitrogen) and invalid ' M', and hardcodes rName = self.residueLabel[0] with resSeq = 1 across every atom, collapsing multi-residue complexes into a single residue.",
+      "quantitative_impact": "On pure hydrocarbon cyclopropene (C3H4, GAFF atom type 'cu' on C1 and C2), MolTopol.writePdb() emits element 'CU' (Copper, +51.535 Da/atom, +103.070 Da total molecular mass corruption) in PDB columns 77-78; on a 4-residue ALA-ASP + Na+ + MG complex, all 4 residues collapse into 'ALA Z   1' while Na+ is written as element ' N' and Mg2+ as ' M' (exit_code = 0).",
+      "upstream_status_zh": "最新 HEAD 未修复 (e74b7820)",
+      "guard_or_fix": "Derive PDB element symbols from atomic number (ATOMIC_NUMBER section in prmtop or atomic mass lookup table) rather than GAFF atom-type prefixes, and write per-atom residue names and 1-based residue sequence numbers from atom.resId/residueLabel.",
+      "evidence_path": "evidence/native_core_hunt/native_core_candidates_r7.csv",
+      "macro_category": "C1",
+      "macro_category_zh": "第一类 · 分子结构与力场参数在文件读写、预处理和转换中被改写",
+      "pattern_id": "M01",
+      "pattern_name_zh": "模式 1.1 · 文件格式列宽限制或非标准字段导致元素、电荷与成键被读错",
+      "software_ids": [
+        "SW-73"
+      ]
+    },
+    {
+      "atlas_id": "ATL-C1-101",
+      "origin_id": "NC-451",
+      "principle": "P1",
+      "principle_label_zh": "文件读写、预处理与力场转换中的信息改写",
+      "track": "native_source_forensics",
+      "track_zh": "源码与原生内核级取证",
+      "category": "active_verified",
+      "severity": "HIGH",
+      "tool": "pdb-tools",
+      "tested_version": "2.5.0 (Git HEAD 4b829cab)",
+      "stage_zh": "PDB/mmCIF 结构清洗与格式转换",
+      "trigger_zh": "默认/常规调用静默触发 (exit 0)",
+      "location": "pdbtools/pdb_reatom.py:257-289; pdbtools/pdb_wc.py:158-164; pdbtools/pdb_gap.py:115-134; pdbtools/pdb_tofasta.py:145-171",
+      "mechanism_summary": "[公式符号或索引偏差] Multiple fixed-column PDB record tools in pdb-tools corrupt hybrid-36 serials, column-27 insertion codes, and HETATM records: (1) pdb_reatom -h36 hybrid-36 encodes ATOM/HETATM serials >= 100000 ('A0000') on coordinate lines but stores raw integer serials in serial_equiv and formats CONECT{:>5s}{:>5s}, overflowing 5-column CONECT fields with 6-digit decimals ('CONECT100000100001'); (2) pdb_wc slices residue keys as line[17:26] omitting col-27 iCode while pdb_gap casts int(line[22:26]), undercounting antibody CDR insertions and emitting false sequence gaps; (3) pdb_tofasta accepts HETATM records and includes resName in res_uid = line[17:27], translating crystallographic HOH waters and point-mutation altLocs into spurious 'X' and duplicate amino acids.",
+      "quantitative_impact": "pdb_reatom.run(starting_value=100000, h36=True) writes HETATMA0000/HETATMA0001 but emits malformed 'CONECT100000100001' (parsed as serials 10000, 1000, 1, severing 100% of covalent bonds >= 100,000); on an intact 5-residue antibody CDR-H3 loop (H100, H100A, H100B, H100C, H101, CA-CA = 3.80 A), pdb_wc reports only 2 residues (-60.0% undercount) and pdb_gap flags 3 false gaps; on a 3-aa peptide with SER/VAL microheterogeneity and 3 HOH waters, pdb_tofasta outputs 7-aa 'ASVGXXX' (+133.3% sequence inflation, exit_code = 0).",
+      "upstream_status_zh": "最新 HEAD 未修复 (4b829cab)",
+      "guard_or_fix": "Store formatted 5-char serial_str (hy36encode(5, serial) when h36=True) in pdb_reatom's serial_equiv map for CONECT rewriting; include column 27 (line[26]) in pdb_wc residue keys and check 3D C-N peptide bond continuity before flagging gaps on insertion codes in pdb_gap; and exclude HOH/solvent HETATMs while deduplicating (chain, resSeq, iCode) in pdb_tofasta.",
+      "evidence_path": "evidence/native_core_hunt/native_core_candidates_r7.csv",
+      "macro_category": "C1",
+      "macro_category_zh": "第一类 · 分子结构与力场参数在文件读写、预处理和转换中被改写",
+      "pattern_id": "M01",
+      "pattern_name_zh": "模式 1.1 · 文件格式列宽限制或非标准字段导致元素、电荷与成键被读错",
+      "software_ids": [
+        "SW-77"
+      ]
+    },
+    {
+      "atlas_id": "ATL-C1-102",
       "origin_id": "NC-46",
       "principle": "P1",
       "principle_label_zh": "文件读写、预处理与力场转换中的信息改写",
@@ -5054,7 +5238,7 @@
       ]
     },
     {
-      "atlas_id": "ATL-C1-098",
+      "atlas_id": "ATL-C1-103",
       "origin_id": "NC-47",
       "principle": "P1",
       "principle_label_zh": "文件读写、预处理与力场转换中的信息改写",
@@ -5081,7 +5265,7 @@
       ]
     },
     {
-      "atlas_id": "ATL-C1-099",
+      "atlas_id": "ATL-C1-104",
       "origin_id": "NC-48",
       "principle": "P1",
       "principle_label_zh": "文件读写、预处理与力场转换中的信息改写",
@@ -5108,7 +5292,7 @@
       ]
     },
     {
-      "atlas_id": "ATL-C1-100",
+      "atlas_id": "ATL-C1-105",
       "origin_id": "NC-49",
       "principle": "P1",
       "principle_label_zh": "文件读写、预处理与力场转换中的信息改写",
@@ -5135,7 +5319,7 @@
       ]
     },
     {
-      "atlas_id": "ATL-C1-101",
+      "atlas_id": "ATL-C1-106",
       "origin_id": "NC-51",
       "principle": "P1",
       "principle_label_zh": "文件读写、预处理与力场转换中的信息改写",
@@ -5162,7 +5346,7 @@
       ]
     },
     {
-      "atlas_id": "ATL-C1-102",
+      "atlas_id": "ATL-C1-107",
       "origin_id": "NC-53",
       "principle": "P1",
       "principle_label_zh": "文件读写、预处理与力场转换中的信息改写",
@@ -5189,7 +5373,7 @@
       ]
     },
     {
-      "atlas_id": "ATL-C1-103",
+      "atlas_id": "ATL-C1-108",
       "origin_id": "NC-54",
       "principle": "P1",
       "principle_label_zh": "文件读写、预处理与力场转换中的信息改写",
@@ -5216,7 +5400,7 @@
       ]
     },
     {
-      "atlas_id": "ATL-C1-104",
+      "atlas_id": "ATL-C1-109",
       "origin_id": "NC-57",
       "principle": "P1",
       "principle_label_zh": "文件读写、预处理与力场转换中的信息改写",
@@ -5243,7 +5427,7 @@
       ]
     },
     {
-      "atlas_id": "ATL-C1-105",
+      "atlas_id": "ATL-C1-110",
       "origin_id": "NC-59",
       "principle": "P1",
       "principle_label_zh": "文件读写、预处理与力场转换中的信息改写",
@@ -5271,7 +5455,7 @@
       ]
     },
     {
-      "atlas_id": "ATL-C1-106",
+      "atlas_id": "ATL-C1-111",
       "origin_id": "NC-63",
       "principle": "P1",
       "principle_label_zh": "文件读写、预处理与力场转换中的信息改写",
@@ -5298,7 +5482,7 @@
       ]
     },
     {
-      "atlas_id": "ATL-C1-107",
+      "atlas_id": "ATL-C1-112",
       "origin_id": "NC-65",
       "principle": "P1",
       "principle_label_zh": "文件读写、预处理与力场转换中的信息改写",
@@ -5325,7 +5509,7 @@
       ]
     },
     {
-      "atlas_id": "ATL-C1-108",
+      "atlas_id": "ATL-C1-113",
       "origin_id": "NC-66",
       "principle": "P1",
       "principle_label_zh": "文件读写、预处理与力场转换中的信息改写",
@@ -5353,7 +5537,7 @@
       ]
     },
     {
-      "atlas_id": "ATL-C1-109",
+      "atlas_id": "ATL-C1-114",
       "origin_id": "NC-68",
       "principle": "P1",
       "principle_label_zh": "文件读写、预处理与力场转换中的信息改写",
@@ -5380,7 +5564,7 @@
       ]
     },
     {
-      "atlas_id": "ATL-C1-110",
+      "atlas_id": "ATL-C1-115",
       "origin_id": "NC-70",
       "principle": "P1",
       "principle_label_zh": "文件读写、预处理与力场转换中的信息改写",
@@ -5407,7 +5591,7 @@
       ]
     },
     {
-      "atlas_id": "ATL-C1-111",
+      "atlas_id": "ATL-C1-116",
       "origin_id": "NC-74",
       "principle": "P1",
       "principle_label_zh": "文件读写、预处理与力场转换中的信息改写",
@@ -5434,7 +5618,7 @@
       ]
     },
     {
-      "atlas_id": "ATL-C1-112",
+      "atlas_id": "ATL-C1-117",
       "origin_id": "NC-78",
       "principle": "P1",
       "principle_label_zh": "文件读写、预处理与力场转换中的信息改写",
@@ -5461,7 +5645,7 @@
       ]
     },
     {
-      "atlas_id": "ATL-C1-113",
+      "atlas_id": "ATL-C1-118",
       "origin_id": "NC-79",
       "principle": "P1",
       "principle_label_zh": "文件读写、预处理与力场转换中的信息改写",
@@ -5488,7 +5672,7 @@
       ]
     },
     {
-      "atlas_id": "ATL-C1-114",
+      "atlas_id": "ATL-C1-119",
       "origin_id": "NC-85",
       "principle": "P1",
       "principle_label_zh": "文件读写、预处理与力场转换中的信息改写",
@@ -5515,7 +5699,7 @@
       ]
     },
     {
-      "atlas_id": "ATL-C1-115",
+      "atlas_id": "ATL-C1-120",
       "origin_id": "NC-86",
       "principle": "P1",
       "principle_label_zh": "文件读写、预处理与力场转换中的信息改写",
@@ -5543,7 +5727,7 @@
       ]
     },
     {
-      "atlas_id": "ATL-C1-116",
+      "atlas_id": "ATL-C1-121",
       "origin_id": "NC-88",
       "principle": "P1",
       "principle_label_zh": "文件读写、预处理与力场转换中的信息改写",
@@ -5570,7 +5754,7 @@
       ]
     },
     {
-      "atlas_id": "ATL-C1-117",
+      "atlas_id": "ATL-C1-122",
       "origin_id": "NC-95",
       "principle": "P1",
       "principle_label_zh": "文件读写、预处理与力场转换中的信息改写",
@@ -5597,7 +5781,7 @@
       ]
     },
     {
-      "atlas_id": "ATL-C1-118",
+      "atlas_id": "ATL-C1-123",
       "origin_id": "NC-133",
       "principle": "P1",
       "principle_label_zh": "文件读写、预处理与力场转换中的信息改写",
@@ -5624,7 +5808,7 @@
       ]
     },
     {
-      "atlas_id": "ATL-C1-119",
+      "atlas_id": "ATL-C1-124",
       "origin_id": "NC-135",
       "principle": "P1",
       "principle_label_zh": "文件读写、预处理与力场转换中的信息改写",
@@ -5651,7 +5835,7 @@
       ]
     },
     {
-      "atlas_id": "ATL-C1-120",
+      "atlas_id": "ATL-C1-125",
       "origin_id": "NC-136",
       "principle": "P1",
       "principle_label_zh": "文件读写、预处理与力场转换中的信息改写",
@@ -5678,7 +5862,7 @@
       ]
     },
     {
-      "atlas_id": "ATL-C1-121",
+      "atlas_id": "ATL-C1-126",
       "origin_id": "NC-137",
       "principle": "P1",
       "principle_label_zh": "文件读写、预处理与力场转换中的信息改写",
@@ -5705,7 +5889,7 @@
       ]
     },
     {
-      "atlas_id": "ATL-C1-122",
+      "atlas_id": "ATL-C1-127",
       "origin_id": "NC-138",
       "principle": "P1",
       "principle_label_zh": "文件读写、预处理与力场转换中的信息改写",
@@ -5732,7 +5916,7 @@
       ]
     },
     {
-      "atlas_id": "ATL-C1-123",
+      "atlas_id": "ATL-C1-128",
       "origin_id": "NC-16",
       "principle": "P1",
       "principle_label_zh": "文件读写、预处理与力场转换中的信息改写",
@@ -5759,7 +5943,7 @@
       ]
     },
     {
-      "atlas_id": "ATL-C1-124",
+      "atlas_id": "ATL-C1-129",
       "origin_id": "NC-221",
       "principle": "P1",
       "principle_label_zh": "文件读写、预处理与力场转换中的信息改写",
@@ -5786,7 +5970,7 @@
       ]
     },
     {
-      "atlas_id": "ATL-C1-125",
+      "atlas_id": "ATL-C1-130",
       "origin_id": "NC-223",
       "principle": "P1",
       "principle_label_zh": "文件读写、预处理与力场转换中的信息改写",
@@ -5813,7 +5997,7 @@
       ]
     },
     {
-      "atlas_id": "ATL-C1-126",
+      "atlas_id": "ATL-C1-131",
       "origin_id": "NC-224",
       "principle": "P1",
       "principle_label_zh": "文件读写、预处理与力场转换中的信息改写",
@@ -5840,7 +6024,7 @@
       ]
     },
     {
-      "atlas_id": "ATL-C1-127",
+      "atlas_id": "ATL-C1-132",
       "origin_id": "NC-229",
       "principle": "P1",
       "principle_label_zh": "文件读写、预处理与力场转换中的信息改写",
@@ -5867,7 +6051,7 @@
       ]
     },
     {
-      "atlas_id": "ATL-C1-128",
+      "atlas_id": "ATL-C1-133",
       "origin_id": "NC-230",
       "principle": "P1",
       "principle_label_zh": "文件读写、预处理与力场转换中的信息改写",
@@ -5894,7 +6078,7 @@
       ]
     },
     {
-      "atlas_id": "ATL-C1-129",
+      "atlas_id": "ATL-C1-134",
       "origin_id": "NC-231",
       "principle": "P1",
       "principle_label_zh": "文件读写、预处理与力场转换中的信息改写",
@@ -5921,7 +6105,7 @@
       ]
     },
     {
-      "atlas_id": "ATL-C1-130",
+      "atlas_id": "ATL-C1-135",
       "origin_id": "NC-232",
       "principle": "P1",
       "principle_label_zh": "文件读写、预处理与力场转换中的信息改写",
@@ -5948,7 +6132,7 @@
       ]
     },
     {
-      "atlas_id": "ATL-C1-131",
+      "atlas_id": "ATL-C1-136",
       "origin_id": "NC-245",
       "principle": "P1",
       "principle_label_zh": "文件读写、预处理与力场转换中的信息改写",
@@ -5975,7 +6159,7 @@
       ]
     },
     {
-      "atlas_id": "ATL-C1-132",
+      "atlas_id": "ATL-C1-137",
       "origin_id": "NC-248",
       "principle": "P1",
       "principle_label_zh": "文件读写、预处理与力场转换中的信息改写",
@@ -6002,7 +6186,7 @@
       ]
     },
     {
-      "atlas_id": "ATL-C1-133",
+      "atlas_id": "ATL-C1-138",
       "origin_id": "NC-259",
       "principle": "P1",
       "principle_label_zh": "文件读写、预处理与力场转换中的信息改写",
@@ -6029,7 +6213,7 @@
       ]
     },
     {
-      "atlas_id": "ATL-C1-134",
+      "atlas_id": "ATL-C1-139",
       "origin_id": "NC-260",
       "principle": "P1",
       "principle_label_zh": "文件读写、预处理与力场转换中的信息改写",
@@ -6056,7 +6240,7 @@
       ]
     },
     {
-      "atlas_id": "ATL-C1-135",
+      "atlas_id": "ATL-C1-140",
       "origin_id": "NC-261",
       "principle": "P1",
       "principle_label_zh": "文件读写、预处理与力场转换中的信息改写",
@@ -6083,7 +6267,7 @@
       ]
     },
     {
-      "atlas_id": "ATL-C1-136",
+      "atlas_id": "ATL-C1-141",
       "origin_id": "NC-305",
       "principle": "P1",
       "principle_label_zh": "文件读写、预处理与力场转换中的信息改写",
@@ -6110,7 +6294,7 @@
       ]
     },
     {
-      "atlas_id": "ATL-C1-137",
+      "atlas_id": "ATL-C1-142",
       "origin_id": "NC-309",
       "principle": "P1",
       "principle_label_zh": "文件读写、预处理与力场转换中的信息改写",
@@ -6137,7 +6321,7 @@
       ]
     },
     {
-      "atlas_id": "ATL-C1-138",
+      "atlas_id": "ATL-C1-143",
       "origin_id": "NC-321",
       "principle": "P1",
       "principle_label_zh": "文件读写、预处理与力场转换中的信息改写",
@@ -6164,7 +6348,7 @@
       ]
     },
     {
-      "atlas_id": "ATL-C1-139",
+      "atlas_id": "ATL-C1-144",
       "origin_id": "NC-322",
       "principle": "P1",
       "principle_label_zh": "文件读写、预处理与力场转换中的信息改写",
@@ -6191,7 +6375,7 @@
       ]
     },
     {
-      "atlas_id": "ATL-C1-140",
+      "atlas_id": "ATL-C1-145",
       "origin_id": "NC-384",
       "principle": "P1",
       "principle_label_zh": "文件读写、预处理与力场转换中的信息改写",
@@ -6218,7 +6402,7 @@
       ]
     },
     {
-      "atlas_id": "ATL-C1-141",
+      "atlas_id": "ATL-C1-146",
       "origin_id": "NC-393",
       "principle": "P1",
       "principle_label_zh": "文件读写、预处理与力场转换中的信息改写",
@@ -6245,7 +6429,115 @@
       ]
     },
     {
-      "atlas_id": "ATL-C1-142",
+      "atlas_id": "ATL-C1-147",
+      "origin_id": "NC-435",
+      "principle": "P1",
+      "principle_label_zh": "文件读写、预处理与力场转换中的信息改写",
+      "track": "native_source_forensics",
+      "track_zh": "源码与原生内核级取证",
+      "category": "active_verified",
+      "severity": "CRITICAL",
+      "tool": "Dimorphite-DL",
+      "tested_version": "2.0.2 (git HEAD a3491b85)",
+      "stage_zh": "类药小分子生理 pH 电离态枚举",
+      "trigger_zh": "默认/常规调用静默触发 (exit 0)",
+      "location": "dimorphite_dl/smarts/site_substructures.smarts:504-505,648; dimorphite_dl/protonate/change.py:95-128",
+      "mechanism_summary": "[公式符号或索引偏差] Amines_primary_secondary_tertiary ('[C:1]-[NX3+0;!$(N-C=[O,S,N]);!$(N-S(=O)=O);!$(N-N=[O,C]);!$(N-C#N):2]', pKa=8.159+/-2.518) and Anilines exclude carboxamides and sulfonamides but omit phosphoramidates/phosphoramides (-NH-P(=O)/-NH-P(=S)) and sulfinamides (-NH-S(=O)), misclassifying non-basic phosphoramidate nitrogens (true aqueous pKa < 0) as basic aliphatic amines at physiological pH 7.4.",
+      "quantitative_impact": "Across 5 FDA-approved phosphoramidate/ProTide drugs at pH 7.4 (ph_min=7.4, ph_max=7.4, precision=0.0, max_variants=1), 5/5 (100%) are mis-protonated from true net charge 0 e to chemically impossible phosphoramidonium cations: Sofosbuvir (0 -> +1 e, -[NH2+][P@](=O)-, 85.2% assigned microstate weight), Remdesivir (0 -> +1 e), Tenofovir alafenamide (0 -> +1 e), Cyclophosphamide (0 -> +2 e dication O=P1([NH+](CCCl)CCCl)[NH2+]CCCO1), and Ifosfamide (0 -> +2 e dication).",
+      "upstream_status_zh": "最新 HEAD 未修复 (a3491b85)",
+      "guard_or_fix": "Add !$(N-[P,S]=[O,S,N]) exclusions to Amines_primary_secondary_tertiary and Anilines SMARTS definitions in dimorphite_dl/smarts/site_substructures.smarts.",
+      "evidence_path": "evidence/native_core_hunt/native_core_candidates_r7.csv",
+      "macro_category": "C1",
+      "macro_category_zh": "第一类 · 分子结构与力场参数在文件读写、预处理和转换中被改写",
+      "pattern_id": "M02",
+      "pattern_name_zh": "模式 1.2 · 结构标准化与蛋白修补工具在自动清理时生成非天然异构体",
+      "software_ids": [
+        "SW-50"
+      ]
+    },
+    {
+      "atlas_id": "ATL-C1-148",
+      "origin_id": "NC-436",
+      "principle": "P1",
+      "principle_label_zh": "文件读写、预处理与力场转换中的信息改写",
+      "track": "native_source_forensics",
+      "track_zh": "源码与原生内核级取证",
+      "category": "active_verified",
+      "severity": "HIGH",
+      "tool": "Reduce",
+      "tested_version": "4.17 (git HEAD 6749e64d)",
+      "stage_zh": "蛋白/配体质子化加氢",
+      "trigger_zh": "默认/常规调用静默触发 (exit 0)",
+      "location": "reduce_src/reduce.cpp:98,258-260,809-812,1221; reduce_src/PDBrec.cpp:94-99",
+      "mechanism_summary": "[状态顺序或参数覆盖] Two compounding C++ defects corrupt PDB protonation output: (1) analyzeRes() hardcodes N-terminal detection as 'rec.resno() <= MinNTermResNo' with MinNTermResNo=1 when pb==NULL, classifying any chain starting at resno >= 2 (crystallographic N-terminal truncation) as FRAGMENT_RES and omitting all 3 N-terminal -NH3+ protons; and (2) optimize() comments out ';//renumberAndReconnect(records);' after genHydrogens() stamps newHatom->Hy36Num(0), emitting 100% of added hydrogens with duplicate atom serial 0 while leaving CONECT serials un-renumbered (with PDBrec::setConect also writing literal '0' instead of NUL '\\0' at serialNum[5]).",
+      "quantitative_impact": "Running 'reduce -FLIP' on an Ala-Cys dipeptide chain starting at residue number 2 vs residue number 1 exits 0: when starting at resno 2, 0/3 (0%) N-terminal -NH3+ protons are placed (vs 3/3 at resno 1, net charge error -1 e and bare N mistyped as H-bond acceptor), and 9/9 (100%) newly added hydrogens are emitted with duplicate PDB atom serial 0 ('ATOM      0  HA  ALA A   2 ...') while existing CONECT records retain stale pre-insertion serial indices.",
+      "upstream_status_zh": "最新 HEAD 未修复 (6749e64d)",
+      "guard_or_fix": "Re-enable renumberAndReconnect(records) in optimize(), fix PDBrec::setConect serialNum[5] = '\\0', and determine N-terminus from chain/TER boundaries or explicit SEQRES start rather than hardcoding resno() <= 1.",
+      "evidence_path": "evidence/native_core_hunt/native_core_candidates_r7.csv",
+      "macro_category": "C1",
+      "macro_category_zh": "第一类 · 分子结构与力场参数在文件读写、预处理和转换中被改写",
+      "pattern_id": "M02",
+      "pattern_name_zh": "模式 1.2 · 结构标准化与蛋白修补工具在自动清理时生成非天然异构体",
+      "software_ids": [
+        "SW-51"
+      ]
+    },
+    {
+      "atlas_id": "ATL-C1-149",
+      "origin_id": "NC-438",
+      "principle": "P1",
+      "principle_label_zh": "文件读写、预处理与力场转换中的信息改写",
+      "track": "native_source_forensics",
+      "track_zh": "源码与原生内核级取证",
+      "category": "active_verified",
+      "severity": "HIGH",
+      "tool": "ChEMBL Structure Pipeline",
+      "tested_version": "1.2.2 (git HEAD d252cd22)",
+      "stage_zh": "药物分子标准化与去盐母体提取",
+      "trigger_zh": "默认/常规调用静默触发 (exit 0)",
+      "location": "chembl_structure_pipeline/standardizer.py:106-152,438-451",
+      "mechanism_summary": "[状态顺序或参数覆盖] get_isotope_parent_mol() (called by get_parent_mol()) resets atom.SetIsotope(0) on [2H]/[3H] atoms without re-running stereochemistry perception before calling remove_hs_from_mol(). Because remove_hs_from_mol() preserves explicit hydrogens bonded to any atom carrying CHI_TETRAHEDRAL_CW/CCW, former deuterium atoms remain unstripped in the returned parent graph and stale tetrahedral chiral tags survive on carbons rendered achiral by isotope removal.",
+      "quantitative_impact": "On (R)-1-deuteroethanol ('C[C@H]([2H])O', true isotope-free parent 'CCO' with 3 heavy atoms and 0 stereocenters), get_parent_mol() emits '[H]C(C)O' with 4 atoms (retained explicit H) and preserves a chemically invalid CHI_TETRAHEDRAL_CCW chiral tag on the achiral -CH2- carbon; on deuterated (S)-d1-Ibuprofen ('CC(C)Cc1ccc([C@@]([2H])(C)C(=O)O)cc1'), get_parent_mol() returns 16 atoms (1 unstripped explicit H) vs 15 atoms (0 explicit Hs) for undeuterated (S)-Ibuprofen, breaking parent-molecule graph parity (exit_code = 0).",
+      "upstream_status_zh": "最新 HEAD 未修复 (d252cd22)",
+      "guard_or_fix": "Call Chem.AssignStereochemistry(m, cleanIt=True, force=True) after clearing atomic isotopes in get_isotope_parent_mol() and only preserve explicit hydrogens in remove_hs_from_mol() when wedging/ring/valence constraints require an explicit H.",
+      "evidence_path": "evidence/native_core_hunt/native_core_candidates_r7.csv",
+      "macro_category": "C1",
+      "macro_category_zh": "第一类 · 分子结构与力场参数在文件读写、预处理和转换中被改写",
+      "pattern_id": "M02",
+      "pattern_name_zh": "模式 1.2 · 结构标准化与蛋白修补工具在自动清理时生成非天然异构体",
+      "software_ids": [
+        "SW-54"
+      ]
+    },
+    {
+      "atlas_id": "ATL-C1-150",
+      "origin_id": "NC-450",
+      "principle": "P1",
+      "principle_label_zh": "文件读写、预处理与力场转换中的信息改写",
+      "track": "native_source_forensics",
+      "track_zh": "源码与原生内核级取证",
+      "category": "active_verified",
+      "severity": "HIGH",
+      "tool": "PROPKA",
+      "tested_version": "3.5.1 (Git HEAD 4751527b)",
+      "stage_zh": "蛋白残基表观 pKa 预测",
+      "trigger_zh": "默认/常规调用静默触发 (exit 0)",
+      "location": "propka/molecular_container.py:61-70; propka/conformation_container.py:561-577",
+      "mechanism_summary": "[状态顺序或参数覆盖] MolecularContainer.top_up_conformations() pads every altLoc conformation container (e.g., major conformation '1A') with any group from other conformations ('1B') whose (res_num, chain_id, in_code) key is absent in '1A', ignoring PDB crystallographic occupancy (columns 55-60). Consequently, when a partial-occupancy ligand or cofactor is modeled exclusively in minor altLoc 'B' (e.g., 10% holo occupancy, 90% apo in 'A'), PROPKA injects the phantom holo ligand directly into the major apo conformation '1A', corrupting desolvation and H-bond/Coulomb pKa shifts in '1A' itself.",
+      "quantitative_impact": "For a catalytic ASP 25 residue (occupancy 1.00) adjacent to a partial-occupancy active-site ligand BLIG 200 modeled solely in altLoc B (occupancy 0.10; true apo 1A pKa = 3.8000, true holo 1B pKa = 4.7723, occupancy-weighted pKa = 3.8972), PROPKA copies BLIG 200 into conformation 1A and reports pKa(1A) = 4.7723 and average pKa = 4.7723 (+0.9723 pH unit corruption of apo state 1A and +0.8751 pH unit error vs occupancy-weighted reference, exit_code = 0).",
+      "upstream_status_zh": "最新 HEAD 未修复 (4751527b)",
+      "guard_or_fix": "Only top up shared altLoc-blank (' ') scaffold atoms (occupancy == 1.0 or altLoc == ' ') into alternate conformations rather than copying altLoc-specific ('B'-only) partial-occupancy ligands into '1A', and weight multi-conformation pKa averages by crystallographic conformer occupancy.",
+      "evidence_path": "evidence/native_core_hunt/native_core_candidates_r7.csv",
+      "macro_category": "C1",
+      "macro_category_zh": "第一类 · 分子结构与力场参数在文件读写、预处理和转换中被改写",
+      "pattern_id": "M02",
+      "pattern_name_zh": "模式 1.2 · 结构标准化与蛋白修补工具在自动清理时生成非天然异构体",
+      "software_ids": [
+        "SW-76"
+      ]
+    },
+    {
+      "atlas_id": "ATL-C1-151",
       "origin_id": "CS-P1-04",
       "principle": "P1",
       "principle_label_zh": "文件读写、预处理与力场转换中的信息改写",
@@ -6273,7 +6565,7 @@
       ]
     },
     {
-      "atlas_id": "ATL-C1-143",
+      "atlas_id": "ATL-C1-152",
       "origin_id": "CS-P1-05",
       "principle": "P1",
       "principle_label_zh": "文件读写、预处理与力场转换中的信息改写",
@@ -6303,7 +6595,7 @@
       ]
     },
     {
-      "atlas_id": "ATL-C1-144",
+      "atlas_id": "ATL-C1-153",
       "origin_id": "NC-09",
       "principle": "P1",
       "principle_label_zh": "文件读写、预处理与力场转换中的信息改写",
@@ -6331,7 +6623,7 @@
       ]
     },
     {
-      "atlas_id": "ATL-C1-145",
+      "atlas_id": "ATL-C1-154",
       "origin_id": "NC-100",
       "principle": "P1",
       "principle_label_zh": "文件读写、预处理与力场转换中的信息改写",
@@ -6358,7 +6650,7 @@
       ]
     },
     {
-      "atlas_id": "ATL-C1-146",
+      "atlas_id": "ATL-C1-155",
       "origin_id": "NC-101",
       "principle": "P1",
       "principle_label_zh": "文件读写、预处理与力场转换中的信息改写",
@@ -6385,7 +6677,7 @@
       ]
     },
     {
-      "atlas_id": "ATL-C1-147",
+      "atlas_id": "ATL-C1-156",
       "origin_id": "NC-102",
       "principle": "P1",
       "principle_label_zh": "文件读写、预处理与力场转换中的信息改写",
@@ -6413,7 +6705,7 @@
       ]
     },
     {
-      "atlas_id": "ATL-C1-148",
+      "atlas_id": "ATL-C1-157",
       "origin_id": "NC-13",
       "principle": "P1",
       "principle_label_zh": "文件读写、预处理与力场转换中的信息改写",
@@ -6441,7 +6733,7 @@
       ]
     },
     {
-      "atlas_id": "ATL-C1-149",
+      "atlas_id": "ATL-C1-158",
       "origin_id": "NC-18",
       "principle": "P1",
       "principle_label_zh": "文件读写、预处理与力场转换中的信息改写",
@@ -6468,7 +6760,7 @@
       ]
     },
     {
-      "atlas_id": "ATL-C1-150",
+      "atlas_id": "ATL-C1-159",
       "origin_id": "NC-198",
       "principle": "P1",
       "principle_label_zh": "文件读写、预处理与力场转换中的信息改写",
@@ -6496,7 +6788,7 @@
       ]
     },
     {
-      "atlas_id": "ATL-C1-151",
+      "atlas_id": "ATL-C1-160",
       "origin_id": "NC-199",
       "principle": "P1",
       "principle_label_zh": "文件读写、预处理与力场转换中的信息改写",
@@ -6524,7 +6816,7 @@
       ]
     },
     {
-      "atlas_id": "ATL-C1-152",
+      "atlas_id": "ATL-C1-161",
       "origin_id": "NC-200",
       "principle": "P1",
       "principle_label_zh": "文件读写、预处理与力场转换中的信息改写",
@@ -6551,7 +6843,7 @@
       ]
     },
     {
-      "atlas_id": "ATL-C1-153",
+      "atlas_id": "ATL-C1-162",
       "origin_id": "NC-201",
       "principle": "P1",
       "principle_label_zh": "文件读写、预处理与力场转换中的信息改写",
@@ -6578,7 +6870,7 @@
       ]
     },
     {
-      "atlas_id": "ATL-C1-154",
+      "atlas_id": "ATL-C1-163",
       "origin_id": "NC-225",
       "principle": "P1",
       "principle_label_zh": "文件读写、预处理与力场转换中的信息改写",
@@ -6605,7 +6897,7 @@
       ]
     },
     {
-      "atlas_id": "ATL-C1-155",
+      "atlas_id": "ATL-C1-164",
       "origin_id": "NC-226",
       "principle": "P1",
       "principle_label_zh": "文件读写、预处理与力场转换中的信息改写",
@@ -6632,7 +6924,7 @@
       ]
     },
     {
-      "atlas_id": "ATL-C1-156",
+      "atlas_id": "ATL-C1-165",
       "origin_id": "NC-227",
       "principle": "P1",
       "principle_label_zh": "文件读写、预处理与力场转换中的信息改写",
@@ -6659,7 +6951,7 @@
       ]
     },
     {
-      "atlas_id": "ATL-C1-157",
+      "atlas_id": "ATL-C1-166",
       "origin_id": "NC-228",
       "principle": "P1",
       "principle_label_zh": "文件读写、预处理与力场转换中的信息改写",
@@ -6686,7 +6978,7 @@
       ]
     },
     {
-      "atlas_id": "ATL-C1-158",
+      "atlas_id": "ATL-C1-167",
       "origin_id": "NC-256",
       "principle": "P1",
       "principle_label_zh": "文件读写、预处理与力场转换中的信息改写",
@@ -6713,7 +7005,7 @@
       ]
     },
     {
-      "atlas_id": "ATL-C1-159",
+      "atlas_id": "ATL-C1-168",
       "origin_id": "NC-306",
       "principle": "P1",
       "principle_label_zh": "文件读写、预处理与力场转换中的信息改写",
@@ -6740,7 +7032,7 @@
       ]
     },
     {
-      "atlas_id": "ATL-C1-160",
+      "atlas_id": "ATL-C1-169",
       "origin_id": "NC-307",
       "principle": "P1",
       "principle_label_zh": "文件读写、预处理与力场转换中的信息改写",
@@ -6767,7 +7059,7 @@
       ]
     },
     {
-      "atlas_id": "ATL-C1-161",
+      "atlas_id": "ATL-C1-170",
       "origin_id": "NC-329",
       "principle": "P1",
       "principle_label_zh": "文件读写、预处理与力场转换中的信息改写",
@@ -6794,7 +7086,7 @@
       ]
     },
     {
-      "atlas_id": "ATL-C1-162",
+      "atlas_id": "ATL-C1-171",
       "origin_id": "NC-369",
       "principle": "P1",
       "principle_label_zh": "文件读写、预处理与力场转换中的信息改写",
@@ -6822,7 +7114,7 @@
       ]
     },
     {
-      "atlas_id": "ATL-C1-163",
+      "atlas_id": "ATL-C1-172",
       "origin_id": "NC-371",
       "principle": "P1",
       "principle_label_zh": "文件读写、预处理与力场转换中的信息改写",
@@ -6850,7 +7142,7 @@
       ]
     },
     {
-      "atlas_id": "ATL-C1-164",
+      "atlas_id": "ATL-C1-173",
       "origin_id": "NC-388",
       "principle": "P1",
       "principle_label_zh": "文件读写、预处理与力场转换中的信息改写",
@@ -6877,7 +7169,62 @@
       ]
     },
     {
-      "atlas_id": "ATL-C1-165",
+      "atlas_id": "ATL-C1-174",
+      "origin_id": "NC-419",
+      "principle": "P1",
+      "principle_label_zh": "文件读写、预处理与力场转换中的信息改写",
+      "track": "native_source_forensics",
+      "track_zh": "源码与原生内核级取证",
+      "category": "active_verified",
+      "severity": "CRITICAL",
+      "tool": "QCEngine",
+      "tested_version": "0.52.0 & HEAD (7e8427d0)",
+      "stage_zh": "量子化学与力场统一计算调度引擎",
+      "trigger_zh": "默认/常规调用静默触发 (exit 0)",
+      "location": "qcengine/programs/torchani.py:201,216-243",
+      "mechanism_summary": "[公式符号或索引偏差] TorchANIHarness.compute() converts QCSchema Bohr geometry into Angstrom tensor coordinates (line 218), differentiates TorchANI energy (in Hartree) wrt those Angstrom coordinates (dE/dx_A in Eh/A), and then multiplies driver='gradient' by the inverted unit factor ureg.conversion_factor('angstrom', 'bohr') (1.889726 Bohr/A instead of 0.529177 A/Bohr), inflating all returned QCSchema Eh/Bohr gradients by (1/a_0)^2 = 3.571065x (while also casting FP64 coordinates to FP32 via .tolist() and silently ignoring non-zero molecular_charge and non-singlet molecular_multiplicity).",
+      "quantitative_impact": "On ethanol (9 atoms, ANI2x), qcengine.compute(..., 'torchani', driver='gradient') returns success=True (exit_code = 0) with ||g_qcng|| = 0.068271 Eh/Bohr vs exact central finite-difference ||g_fd|| = 0.019118 Eh/Bohr (ratio = 3.571069 == (1/a_0)^2, max atomic force component error = 38.03 kcal/(mol*A)); passing molecular_charge=-1, molecular_multiplicity=2 also returns success=True with 0.00e+00 Eh change from neutral singlet.",
+      "upstream_status_zh": "最新 HEAD 未修复 (7e8427d0)",
+      "guard_or_fix": "Multiply dE/dx_A by ureg.conversion_factor('bohr', 'angstrom') (0.5291772109) for driver='gradient' (and square it for driver='hessian'), preserve torch.float64 tensors, and raise InputError when molecular_charge != 0 or molecular_multiplicity != 1 for neutral-only ANI models.",
+      "evidence_path": "evidence/native_core_hunt/native_core_candidates_r7.csv",
+      "macro_category": "C1",
+      "macro_category_zh": "第一类 · 分子结构与力场参数在文件读写、预处理和转换中被改写",
+      "pattern_id": "M03",
+      "pattern_name_zh": "模式 1.3 · 力场参数与物理单位在跨软件转换时丢失或换算错误",
+      "software_ids": [
+        "SW-06",
+        "SW-20"
+      ]
+    },
+    {
+      "atlas_id": "ATL-C1-175",
+      "origin_id": "NC-447",
+      "principle": "P1",
+      "principle_label_zh": "文件读写、预处理与力场转换中的信息改写",
+      "track": "native_source_forensics",
+      "track_zh": "源码与原生内核级取证",
+      "category": "active_verified",
+      "severity": "CRITICAL",
+      "tool": "ACPYPE",
+      "tested_version": "2026.11.25 (Git HEAD e74b7820)",
+      "stage_zh": "Amber 至 GROMACS 拓扑转换",
+      "trigger_zh": "默认/常规调用静默触发 (exit 0)",
+      "location": "src/acpype/topol.py:1882-1927,2966-2997",
+      "mechanism_summary": "[公式符号或索引偏差] MolTopol.setProperDihedralsCoef() converts radian phases to degrees via phase = int(dih.phase * radPi) using floor truncation instead of rounding (so 3.14159260 rad = 179.9999969 deg becomes 179 != 180), and routes all non-{0, 180} proper dihedrals into properDihedralsAlphaGamma, which writeGromacsTopolFiles() emits with GROMACS funct = 4 (periodic improper dihedral) rather than funct = 9 (proper dihedral). Furthermore, in Ryckaert-Bellemans mode (gmx4=True / -z), line 1926 gates properDihedralsCoefRB.append([item[0].atoms, C]) on the leaked loop variable 'phase' of only the final Fourier term in 'item', silently discarding all accumulated 0/180-deg RB coefficients whenever the last term of a multi-term torsion has phase not in [0, 180].",
+      "quantitative_impact": "On an ff14SB ALA-SER dipeptide where 180-deg phases are stored as 3.14159260E+00 rad (or 60.00-deg phase), default GROMACS conversion misclassifies 12 proper backbone/sidechain torsions as funct = 4 impropers (inflating ParmEd-parsed impropers from 2 to 14), while Ryckaert-Bellemans conversion (gmx4=True) silently drops 6 of 43 multi-term RB torsions (43 -> 37) and shifts OpenMM potential energy from 29.8674 to 29.0767 kcal/mol (dE = -0.7907 kcal/mol, exit_code = 0).",
+      "upstream_status_zh": "最新 HEAD 未修复 (e74b7820)",
+      "guard_or_fix": "Use round(phaseRaw) (or abs(phaseRaw - 180.0) < 1e-3) when testing 0/180-deg phases, emit GROMACS funct = 9 (not funct = 4) for properDihedralsAlphaGamma in [ dihedrals ], and track an explicit has_rb_term boolean across all Fourier components in 'item' rather than checking the leaked loop variable 'phase'.",
+      "evidence_path": "evidence/native_core_hunt/native_core_candidates_r7.csv",
+      "macro_category": "C1",
+      "macro_category_zh": "第一类 · 分子结构与力场参数在文件读写、预处理和转换中被改写",
+      "pattern_id": "M03",
+      "pattern_name_zh": "模式 1.3 · 力场参数与物理单位在跨软件转换时丢失或换算错误",
+      "software_ids": [
+        "SW-73"
+      ]
+    },
+    {
+      "atlas_id": "ATL-C1-176",
       "origin_id": "NC-45",
       "principle": "P1",
       "principle_label_zh": "文件读写、预处理与力场转换中的信息改写",
@@ -6904,7 +7251,7 @@
       ]
     },
     {
-      "atlas_id": "ATL-C1-166",
+      "atlas_id": "ATL-C1-177",
       "origin_id": "NC-84",
       "principle": "P1",
       "principle_label_zh": "文件读写、预处理与力场转换中的信息改写",
@@ -6931,7 +7278,7 @@
       ]
     },
     {
-      "atlas_id": "ATL-C1-167",
+      "atlas_id": "ATL-C1-178",
       "origin_id": "NC-99",
       "principle": "P1",
       "principle_label_zh": "文件读写、预处理与力场转换中的信息改写",
@@ -6958,7 +7305,7 @@
       ]
     },
     {
-      "atlas_id": "ATL-C1-168",
+      "atlas_id": "ATL-C1-179",
       "origin_id": "CS-P1-07",
       "principle": "P1",
       "principle_label_zh": "文件读写、预处理与力场转换中的信息改写",
@@ -6986,7 +7333,7 @@
       ]
     },
     {
-      "atlas_id": "ATL-C1-169",
+      "atlas_id": "ATL-C1-180",
       "origin_id": "NC-240",
       "principle": "P1",
       "principle_label_zh": "文件读写、预处理与力场转换中的信息改写",
@@ -7013,7 +7360,7 @@
       ]
     },
     {
-      "atlas_id": "ATL-C1-170",
+      "atlas_id": "ATL-C1-181",
       "origin_id": "NC-263",
       "principle": "P1",
       "principle_label_zh": "文件读写、预处理与力场转换中的信息改写",
@@ -7040,7 +7387,7 @@
       ]
     },
     {
-      "atlas_id": "ATL-C1-171",
+      "atlas_id": "ATL-C1-182",
       "origin_id": "NC-289",
       "principle": "P1",
       "principle_label_zh": "文件读写、预处理与力场转换中的信息改写",
@@ -7067,7 +7414,7 @@
       ]
     },
     {
-      "atlas_id": "ATL-C1-172",
+      "atlas_id": "ATL-C1-183",
       "origin_id": "NC-326",
       "principle": "P1",
       "principle_label_zh": "文件读写、预处理与力场转换中的信息改写",
@@ -7094,7 +7441,7 @@
       ]
     },
     {
-      "atlas_id": "ATL-C1-173",
+      "atlas_id": "ATL-C1-184",
       "origin_id": "NC-401",
       "principle": "P1",
       "principle_label_zh": "文件读写、预处理与力场转换中的信息改写",
@@ -8721,6 +9068,87 @@
     },
     {
       "atlas_id": "ATL-C2-060",
+      "origin_id": "NC-415",
+      "principle": "P2",
+      "principle_label_zh": "多阶段建模物理条件不一致与评估指标失准",
+      "track": "native_source_forensics",
+      "track_zh": "源码与原生内核级取证",
+      "category": "active_verified",
+      "severity": "HIGH",
+      "tool": "TorsionDrive",
+      "tested_version": "1.2.0 & HEAD (5ffa9ef8)",
+      "stage_zh": "波前扭转角扫描与力场参数化",
+      "trigger_zh": "默认/常规调用静默触发 (exit 0)",
+      "location": "torsiondrive/extra_constraints.py:55-63,129-137",
+      "mechanism_summary": "[状态顺序或参数覆盖] In make_constraints_dict(), $freeze with ctype == 'xyz' parses only uncommadash(ls[1]) and silently discards ls[2:] on space-separated atom indices or ranges (e.g., 'xyz 2 3' or 'xyz 1-3 7-9'). Worse, build_geometric_constraint_string() re-serializes the truncated indices into a valid 2-token 'xyz 2' record inside geomeTRIC constraints.txt, stripping the extra tokens before geomeTRIC parses the file and bypassing geomeTRIC's own RuntimeError('Expected 2 tokens but got ...') guard in geometric/prepare.py:525.",
+      "quantitative_impact": "On constrained HOOH torsion optimization (dihedral 1 2 3 4 = 60.0 deg with '$freeze\\nxyz 2 3' vs 'xyz 2,3'), direct geomeTRIC rejects 'xyz 2 3' with RuntimeError, whereas TorsionDrive exits 0 with only 3 frozen Cartesian DOFs instead of 6: supposedly frozen oxygen atom 3 displaces by 0.6101 A (vs 0.0002 A under 'xyz 2,3') and shifts the optimized conformer energy by -25.0091 kcal/mol.",
+      "upstream_status_zh": "最新 HEAD 未修复 (5ffa9ef8)",
+      "guard_or_fix": "Parse all trailing tokens ls[1:] in make_constraints_dict() for ctype == 'xyz' (e.g., uncommadash(','.join(ls[1:]))) or raise ValueError when len(ls) > 2.",
+      "evidence_path": "evidence/native_core_hunt/native_core_candidates_r7.csv",
+      "macro_category": "C2",
+      "macro_category_zh": "第二类 · 结构生成与能量打分阶段的分子构象或物理环境不一致",
+      "pattern_id": "M06",
+      "pattern_name_zh": "模式 2.2 · 计算接口在传递分子时丢失净电荷、自旋状态、金属辅因子或周期边界设置",
+      "software_ids": [
+        "SW-18"
+      ]
+    },
+    {
+      "atlas_id": "ATL-C2-061",
+      "origin_id": "NC-420",
+      "principle": "P2",
+      "principle_label_zh": "多阶段建模物理条件不一致与评估指标失准",
+      "track": "native_source_forensics",
+      "track_zh": "源码与原生内核级取证",
+      "category": "active_verified",
+      "severity": "HIGH",
+      "tool": "GPU4PySCF",
+      "tested_version": "1.9.4 & HEAD (b104d7d3)",
+      "stage_zh": "GPU 密度泛函、QM/MM 静电拟合与周期接口",
+      "trigger_zh": "默认/常规调用静默触发 (exit 0)",
+      "location": "gpu4pyscf/qmmm/chelpg.py:40,49,100-118; gpu4pyscf/tools/ase_interface.py:55-61",
+      "mechanism_summary": "[状态顺序或参数覆盖] Unlike gpu4pyscf/qmmm/hirshfeld.py:44 and gpu4pyscf/solvent/pcm.py (which check natm_without_ghost(mol)), eval_chelpg_layer_gpu() includes basis-only BSSE ghost atoms (X-* / @*, Z = 0, Rvdw[0] = 0.0 Bohr) as active ESP charge-fitting sites in atomcoords, GXA, and the Lagrange total-charge constraint cupy.ones(mf.mol.natm), assigning spurious partial charges onto non-existent ghost nuclei and breaking charge conservation on the physical molecule; in addition, pyscf_to_ase_atoms(cell) hardcodes pbc=True ([True, True, True]) regardless of cell.dimension = 1 or 2.",
+      "quantitative_impact": "On a neutral B3LYP/6-31G* counterpoise water monomer with a BSSE ghost water at 2.91 A, eval_chelpg_layer_gpu(mf) exits 0 returning 6 charges instead of 3, assigning q_ghost = [+0.005125, -0.016656, -0.016810] e (sum_ghost = -0.028341 e) onto Z = 0 ghost sites, leaving the physical water molecule with net charge +0.028341 e (expected 0.000000 e) and shifting physical atomic ESP charges by up to 0.021839 e; on a 2D graphene slab (cell.dimension = 2), pyscf_to_ase_atoms(cell) silently outputs pbc = [True, True, True].",
+      "upstream_status_zh": "最新 HEAD 未修复 (b104d7d3)",
+      "guard_or_fix": "Filter real nuclei via real_mask = mf.mol.atom_charges() > 0 (or reject ghost-containing molecules via natm_without_ghost(mf.mol) != mf.mol.natm) before building atomcoords, Rshort, GXA, and the Lagrange constraint vector in eval_chelpg_layer_gpu(); set pbc=[True]*cell.dimension + [False]*(3 - cell.dimension) in pyscf_to_ase_atoms().",
+      "evidence_path": "evidence/native_core_hunt/native_core_candidates_r7.csv",
+      "macro_category": "C2",
+      "macro_category_zh": "第二类 · 结构生成与能量打分阶段的分子构象或物理环境不一致",
+      "pattern_id": "M06",
+      "pattern_name_zh": "模式 2.2 · 计算接口在传递分子时丢失净电荷、自旋状态、金属辅因子或周期边界设置",
+      "software_ids": [
+        "SW-09"
+      ]
+    },
+    {
+      "atlas_id": "ATL-C2-062",
+      "origin_id": "NC-428",
+      "principle": "P2",
+      "principle_label_zh": "多阶段建模物理条件不一致与评估指标失准",
+      "track": "native_source_forensics",
+      "track_zh": "源码与原生内核级取证",
+      "category": "active_verified",
+      "severity": "HIGH",
+      "tool": "LigandMPNN",
+      "tested_version": "1.0.0 (git HEAD 26ec57ac)",
+      "stage_zh": "配体口袋序列逆折叠",
+      "trigger_zh": "默认/常规调用静默触发 (exit 0)",
+      "location": "data_utils.py:725-785,826-845; run.py:572-598",
+      "mechanism_summary": "[状态顺序或参数覆盖] In parse_PDB(), ProDy's 'atoms.select(\"protein\")' classifies covalent post-translationally modified residues (such as phosphorylated TPO, SEP, PTR and carbamylated KCX) as protein rather than 'other_atoms = atoms.select(\"not protein and not water\")'. Because xyz_37 extracts only the 37 canonical unmodified amino-acid atom names, all non-standard covalent functional-group heavy atoms (e.g. dianionic phosphate P, O1P, O2P, O3P) are excluded from BOTH protein coordinates xyz_37 and ligand/cofactor context Y—even when PDB element columns 77-78 are populated—while mapping the residue token to 'X' and exporting fixed modified residues as bare backbone 'UNK'.",
+      "quantitative_impact": "Phosphorylating EGFR pocket Thr766 to standard PDB ATOM phosphothreonine 'TPO A 766' (with valid columns 77-78 P/O elements) in RCSB 1M17 and running 'run.py --model_type ligand_mpnn --fixed_residues A766' exits 0: parse_PDB() captures 0/4 TPO phosphate heavy atoms in ligand context Y (ATOM_Y = 29 Erlotinib atoms vs HET_Y = 33 when PO3 is exposed in Y), exports fixed TPO 766 as 'UNK' backbone-only in backbones/*.pdb and 'X' in FASTA, and mutates 6/28 (21.4%) designed active-site residues within 10 A of the phosphate group (12 total mutations, including sterically clashing A768->M at 4.68 A and G719->A at 3.40 A).",
+      "upstream_status_zh": "最新 HEAD 未修复 (26ec57ac)",
+      "guard_or_fix": "Route non-canonical heavy atoms of modified protein residues (atom names outside the 37-atom canonical table on residues not in the 20 standard amino acids) into the explicit atomic ligand context tensor (Y, Y_t, Y_m) and preserve input heavy atoms for fixed modified residues.",
+      "evidence_path": "evidence/native_core_hunt/native_core_candidates_r7.csv",
+      "macro_category": "C2",
+      "macro_category_zh": "第二类 · 结构生成与能量打分阶段的分子构象或物理环境不一致",
+      "pattern_id": "M06",
+      "pattern_name_zh": "模式 2.2 · 计算接口在传递分子时丢失净电荷、自旋状态、金属辅因子或周期边界设置",
+      "software_ids": [
+        "SW-34"
+      ]
+    },
+    {
+      "atlas_id": "ATL-C2-063",
       "origin_id": "NC-43",
       "principle": "P2",
       "principle_label_zh": "多阶段建模物理条件不一致与评估指标失准",
@@ -8747,7 +9175,115 @@
       ]
     },
     {
-      "atlas_id": "ATL-C2-061",
+      "atlas_id": "ATL-C2-064",
+      "origin_id": "NC-431",
+      "principle": "P2",
+      "principle_label_zh": "多阶段建模物理条件不一致与评估指标失准",
+      "track": "native_source_forensics",
+      "track_zh": "源码与原生内核级取证",
+      "category": "active_verified",
+      "severity": "HIGH",
+      "tool": "PyMOL Open-Source",
+      "tested_version": "3.1.0 (git HEAD e74cc6f8)",
+      "stage_zh": "生物大分子可视化、配体准备与格式转换",
+      "trigger_zh": "默认/常规调用静默触发 (exit 0)",
+      "location": "layer2/RepDot.cpp:283-284,317-402; layer3/Executive.cpp:8790-8849",
+      "mechanism_summary": "[状态顺序或参数覆盖] In RepDotDoNew(), PyMOL reads cSetting_dot_hydrogens into inclH at line 283, but inside 'if (mode == cRepDotAreaType)' (used by all cmd.get_area() SASA calculations) unconditionally overwrites 'inclH = true;' at line 333, silently defeating 'cmd.set(\"dot_hydrogens\", 0)' so attached hydrogens occlude parent heavy-atom solvent spheres even when excluded from the target selection; in addition, lines 337-402 iterate over all atoms in cs->NIndex without filtering alternate conformation indicators (altloc A/B) or weighting by partial occupancy, double-counting separated disordered conformers.",
+      "quantitative_impact": "On ultra-high-resolution Crambin (RCSB 1CBN, 311 explicit hydrogens and 5 altloc A/B residues) with dot_solvent=1, 'cmd.set(\"dot_hydrogens\", 0)' yields 0.000 A^2 change in cmd.get_area('cbn_a and not elem H') relative to dot_hydrogens=1 (1028.222 vs 1028.222 A^2), collapsing reported heavy-atom SASA by -64.6% relative to true heavy-atom-only SASA (2901.101 A^2); retaining native altloc A+B conformers vs single conformer A inflates disordered Pro22 SASA by +45.0% (60.416 -> 87.594 A^2) and Tyr29 SASA by +19.9% (154.806 -> 185.607 A^2) (exit_code = 0).",
+      "upstream_status_zh": "最新 HEAD 未修复 (e74cc6f8)",
+      "guard_or_fix": "Remove the hardcoded 'inclH = true;' override inside the cRepDotAreaType branch of RepDotDoNew() so cmd.get_area() respects dot_hydrogens, and restrict default SASA occlusion to a single conformer (or occupancy-weighted conformer ensembles) when altloc atoms are present.",
+      "evidence_path": "evidence/native_core_hunt/native_core_candidates_r7.csv",
+      "macro_category": "C2",
+      "macro_category_zh": "第二类 · 结构生成与能量打分阶段的分子构象或物理环境不一致",
+      "pattern_id": "M06",
+      "pattern_name_zh": "模式 2.2 · 计算接口在传递分子时丢失净电荷、自旋状态、金属辅因子或周期边界设置",
+      "software_ids": [
+        "SW-84"
+      ]
+    },
+    {
+      "atlas_id": "ATL-C2-065",
+      "origin_id": "NC-441",
+      "principle": "P2",
+      "principle_label_zh": "多阶段建模物理条件不一致与评估指标失准",
+      "track": "native_source_forensics",
+      "track_zh": "源码与原生内核级取证",
+      "category": "active_verified",
+      "severity": "HIGH",
+      "tool": "Molfeat",
+      "tested_version": "0.10.1 (git HEAD 79adde3c)",
+      "stage_zh": "分子图特征化与机器学习表征",
+      "trigger_zh": "默认/常规调用静默触发 (exit 0)",
+      "location": "molfeat/calc/skeys.py:207-218,245-248,275-289,337-349",
+      "mechanism_summary": "[公式符号或索引偏差] Five simultaneous implementation errors corrupt ScaffoldKeyCalculator (Ertl's Bioisosteric Scaffold Keys): (1) n_oxygen_in_ring uses '[#8]' instead of '[#8;r]', counting all exocyclic oxygens as ring oxygens; (2) n_carbon_atleast_2_heteroatoms never checks atom.GetAtomicNum() == 6, counting sulfone/sulfonamide S as carbon; (3) n_atoms_not_in_conjugated_ring sums len(ring) only over aliphatic rings (omitting all acyclic chain atoms while double-counting fused bridgehead atoms); (4) n_atom_at_least_2_nei_more_than_2_conn tests len(tmp) > 2 instead of >= 2; and (5) n_non_ring_bonds_2_conj_rings tests 'False in s_state and False in e_state', counting saturated non-conjugated ring-ring bonds while returning 0 on conjugated biaryls.",
+      "quantitative_impact": "On Dapsone's Murcko scaffold ('O=S(=O)(c1ccccc1)c1ccccc1'), n_oxygen_in_ring reports 2 (true 0) and n_carbon_atleast_2_heteroatoms reports 1 (true 0, miscounting sulfone S); on Valsartan's conjugated biaryl-tetrazole scaffold ('c1ccc(-c2ccccc2-c2nnn[nH]2)cc1'), n_non_ring_bonds_2_conj_rings reports 0 (true 2) while reporting 1 on saturated bicyclohexyl; n_atoms_not_in_conjugated_ring reports 0 on Ibuprofen (true 9) and 12 on Decalin (exceeding its 10 total carbons) with exit_code = 0.",
+      "upstream_status_zh": "最新 HEAD 未修复 (79adde3c)",
+      "guard_or_fix": "Fix n_oxygen_in_ring to '[#8;r]', guard n_carbon_atleast_2_heteroatoms with atom.GetAtomicNum() == 6, count unique atom indices outside conjugated rings in n_atoms_not_in_conjugated_ring, use len(tmp) >= 2 in key 16, and implement distinct conjugated vs non-conjugated inter-ring bond counters.",
+      "evidence_path": "evidence/native_core_hunt/native_core_candidates_r7.csv",
+      "macro_category": "C2",
+      "macro_category_zh": "第二类 · 结构生成与能量打分阶段的分子构象或物理环境不一致",
+      "pattern_id": "M06",
+      "pattern_name_zh": "模式 2.2 · 计算接口在传递分子时丢失净电荷、自旋状态、金属辅因子或周期边界设置",
+      "software_ids": [
+        "SW-56"
+      ]
+    },
+    {
+      "atlas_id": "ATL-C2-066",
+      "origin_id": "NC-442",
+      "principle": "P2",
+      "principle_label_zh": "多阶段建模物理条件不一致与评估指标失准",
+      "track": "native_source_forensics",
+      "track_zh": "源码与原生内核级取证",
+      "category": "active_verified",
+      "severity": "HIGH",
+      "tool": "Medchem",
+      "tested_version": "2.0.2 (git HEAD ea1fadaf)",
+      "stage_zh": "药物化学结构警报与类药性过滤",
+      "trigger_zh": "默认/常规调用静默触发 (exit 0)",
+      "location": "medchem/complexity/_calc.py:101-133,251-289,300-333; medchem/complexity/_filter.py:128-149",
+      "mechanism_summary": "[状态顺序或参数覆盖] BaroneCT, SMCM, and TWC evaluate molecular graph complexity directly on mol.GetAtoms() without calling Chem.RemoveHs(mol), even though ComplexityFilter's default ZINC15 99th-percentile thresholds were calibrated on implicit-H graphs: BaroneCT scores every explicit H (Z=1 != 6) as a +9-point heteroatom and inflates heavy-atom explicit valences, SMCM penalizes every explicit H as 'Unsupported atom #1' (+1.0 each), and TWC walks N_heavy + N_H steps.",
+      "quantitative_impact": "Passing standard 3D protonated drug poses (Chem.AddHs(mol) + 3D coordinates, as read from docked/cofolded 3D SDFs) vs implicit-H Mol objects flips 5/5 (100%) of clean FDA-approved oral drugs (Ibuprofen, Aspirin, Paracetamol, Metformin, Sildenafil) from pass=True to pass=False under ComplexityFilter('twc') and 4/5 (80%) under ComplexityFilter('barone') (e.g. Ibuprofen BaroneCT 267 [True] -> 573 [False], SMCM 27.721 [True] -> 45.721 [False], TWC 6.094 [True] -> 14.822 [False]; Sildenafil BaroneCT 672 [True] -> 1188 [False], TWC 14.165 [True] -> 28.330 [False]; exit_code = 0).",
+      "upstream_status_zh": "最新 HEAD 未修复 (ea1fadaf)",
+      "guard_or_fix": "Normalize input molecules with Chem.RemoveHs(dm.to_mol(mol)) at entry to BaroneCT, SMCM, TWC, and WhitlockCT in medchem/complexity/_calc.py.",
+      "evidence_path": "evidence/native_core_hunt/native_core_candidates_r7.csv",
+      "macro_category": "C2",
+      "macro_category_zh": "第二类 · 结构生成与能量打分阶段的分子构象或物理环境不一致",
+      "pattern_id": "M06",
+      "pattern_name_zh": "模式 2.2 · 计算接口在传递分子时丢失净电荷、自旋状态、金属辅因子或周期边界设置",
+      "software_ids": [
+        "SW-57"
+      ]
+    },
+    {
+      "atlas_id": "ATL-C2-067",
+      "origin_id": "NC-449",
+      "principle": "P2",
+      "principle_label_zh": "多阶段建模物理条件不一致与评估指标失准",
+      "track": "native_source_forensics",
+      "track_zh": "源码与原生内核级取证",
+      "category": "active_verified",
+      "severity": "HIGH",
+      "tool": "PDBFixer",
+      "tested_version": "1.12.0 (Git HEAD 27bdac6b)",
+      "stage_zh": "蛋白结构修复与突变建模",
+      "trigger_zh": "默认/常规调用静默触发 (exit 0)",
+      "location": "pdbfixer/pdbfixer.py:971-981,1626-1663",
+      "mechanism_summary": "[状态顺序或参数覆盖] Two silent PDB preparation corruptions occur in PDBFixer: (1) findNonstandardResidues() keys MODRES mappings by (chain.id, residue.id, residue.name) omitting PDB column 23 insertionCode, so a MODRES entry targeting an insertion-coded antibody residue (e.g., H 52A) indiscriminately mutates every sharing residue number (H 52 and H 52A); (2) addSolvent(neutralize=True) builds an internal dummy ForceField via _createForceField() that ignores PDB columns 79-80 atomic formal charges (e.g., N1+) and assigns charge='0' to all non-CCD heterogen templates (UNL/LIG), systematically omitting counterions needed to neutralize charged drug ligands.",
+      "quantitative_impact": "Given MODRES 1TST CSX H   52A CYS on a chain containing both CSX H 52 (iCode=' ') and CSX H 52A (iCode='A'), findNonstandardResidues() flags and mutates both residues (2/2 instead of 1/2); separately, calling fixer.addSolvent(boxSize=Vec3(2.5,2.5,2.5)*nanometers, neutralize=True) on a +2.0 e bis-quaternary ammonium ligand UNL (PDB cols 79-80 = '1+' on N1 and N2) adds 499 HOH and 0 Cl- counterions, leaving an unneutralized +2.0 e periodic PME system (dQ = +2.0 e error, exit_code = 0).",
+      "upstream_status_zh": "最新 HEAD 未修复 (27bdac6b)",
+      "guard_or_fix": "Include residue.insertionCode (PDB column 23) in ModifiedResidue parsing and the modres lookup tuple, and parse PDB formal charges (columns 79-80 / mmCIF _atom_site.pdbx_formal_charge) into _createForceField() atom definitions when computing net charge for solvent neutralization.",
+      "evidence_path": "evidence/native_core_hunt/native_core_candidates_r7.csv",
+      "macro_category": "C2",
+      "macro_category_zh": "第二类 · 结构生成与能量打分阶段的分子构象或物理环境不一致",
+      "pattern_id": "M06",
+      "pattern_name_zh": "模式 2.2 · 计算接口在传递分子时丢失净电荷、自旋状态、金属辅因子或周期边界设置",
+      "software_ids": [
+        "SW-75"
+      ]
+    },
+    {
+      "atlas_id": "ATL-C2-068",
       "origin_id": "NC-50",
       "principle": "P2",
       "principle_label_zh": "多阶段建模物理条件不一致与评估指标失准",
@@ -8774,7 +9310,7 @@
       ]
     },
     {
-      "atlas_id": "ATL-C2-062",
+      "atlas_id": "ATL-C2-069",
       "origin_id": "NC-52",
       "principle": "P2",
       "principle_label_zh": "多阶段建模物理条件不一致与评估指标失准",
@@ -8801,7 +9337,7 @@
       ]
     },
     {
-      "atlas_id": "ATL-C2-063",
+      "atlas_id": "ATL-C2-070",
       "origin_id": "NC-55",
       "principle": "P2",
       "principle_label_zh": "多阶段建模物理条件不一致与评估指标失准",
@@ -8828,7 +9364,7 @@
       ]
     },
     {
-      "atlas_id": "ATL-C2-064",
+      "atlas_id": "ATL-C2-071",
       "origin_id": "NC-60",
       "principle": "P2",
       "principle_label_zh": "多阶段建模物理条件不一致与评估指标失准",
@@ -8855,7 +9391,7 @@
       ]
     },
     {
-      "atlas_id": "ATL-C2-065",
+      "atlas_id": "ATL-C2-072",
       "origin_id": "NC-64",
       "principle": "P2",
       "principle_label_zh": "多阶段建模物理条件不一致与评估指标失准",
@@ -8882,7 +9418,7 @@
       ]
     },
     {
-      "atlas_id": "ATL-C2-066",
+      "atlas_id": "ATL-C2-073",
       "origin_id": "NC-69",
       "principle": "P2",
       "principle_label_zh": "多阶段建模物理条件不一致与评估指标失准",
@@ -8910,7 +9446,7 @@
       ]
     },
     {
-      "atlas_id": "ATL-C2-067",
+      "atlas_id": "ATL-C2-074",
       "origin_id": "NC-73",
       "principle": "P2",
       "principle_label_zh": "多阶段建模物理条件不一致与评估指标失准",
@@ -8937,7 +9473,7 @@
       ]
     },
     {
-      "atlas_id": "ATL-C2-068",
+      "atlas_id": "ATL-C2-075",
       "origin_id": "NC-75",
       "principle": "P2",
       "principle_label_zh": "多阶段建模物理条件不一致与评估指标失准",
@@ -8964,7 +9500,7 @@
       ]
     },
     {
-      "atlas_id": "ATL-C2-069",
+      "atlas_id": "ATL-C2-076",
       "origin_id": "NC-81",
       "principle": "P2",
       "principle_label_zh": "多阶段建模物理条件不一致与评估指标失准",
@@ -8991,7 +9527,7 @@
       ]
     },
     {
-      "atlas_id": "ATL-C2-070",
+      "atlas_id": "ATL-C2-077",
       "origin_id": "NC-89",
       "principle": "P2",
       "principle_label_zh": "多阶段建模物理条件不一致与评估指标失准",
@@ -9018,7 +9554,7 @@
       ]
     },
     {
-      "atlas_id": "ATL-C2-071",
+      "atlas_id": "ATL-C2-078",
       "origin_id": "NC-173",
       "principle": "P2",
       "principle_label_zh": "多阶段建模物理条件不一致与评估指标失准",
@@ -9045,7 +9581,7 @@
       ]
     },
     {
-      "atlas_id": "ATL-C2-072",
+      "atlas_id": "ATL-C2-079",
       "origin_id": "NC-278",
       "principle": "P2",
       "principle_label_zh": "多阶段建模物理条件不一致与评估指标失准",
@@ -9072,7 +9608,7 @@
       ]
     },
     {
-      "atlas_id": "ATL-C2-073",
+      "atlas_id": "ATL-C2-080",
       "origin_id": "NC-299",
       "principle": "P2",
       "principle_label_zh": "多阶段建模物理条件不一致与评估指标失准",
@@ -9099,7 +9635,7 @@
       ]
     },
     {
-      "atlas_id": "ATL-C2-074",
+      "atlas_id": "ATL-C2-081",
       "origin_id": "NC-300",
       "principle": "P2",
       "principle_label_zh": "多阶段建模物理条件不一致与评估指标失准",
@@ -9126,7 +9662,7 @@
       ]
     },
     {
-      "atlas_id": "ATL-C2-075",
+      "atlas_id": "ATL-C2-082",
       "origin_id": "NC-304",
       "principle": "P2",
       "principle_label_zh": "多阶段建模物理条件不一致与评估指标失准",
@@ -9153,7 +9689,7 @@
       ]
     },
     {
-      "atlas_id": "ATL-C2-076",
+      "atlas_id": "ATL-C2-083",
       "origin_id": "NC-368",
       "principle": "P2",
       "principle_label_zh": "多阶段建模物理条件不一致与评估指标失准",
@@ -9180,7 +9716,7 @@
       ]
     },
     {
-      "atlas_id": "ATL-C2-077",
+      "atlas_id": "ATL-C2-084",
       "origin_id": "NC-370",
       "principle": "P2",
       "principle_label_zh": "多阶段建模物理条件不一致与评估指标失准",
@@ -9207,7 +9743,7 @@
       ]
     },
     {
-      "atlas_id": "ATL-C2-078",
+      "atlas_id": "ATL-C2-085",
       "origin_id": "NC-372",
       "principle": "P2",
       "principle_label_zh": "多阶段建模物理条件不一致与评估指标失准",
@@ -9234,7 +9770,34 @@
       ]
     },
     {
-      "atlas_id": "ATL-C2-079",
+      "atlas_id": "ATL-C2-086",
+      "origin_id": "NC-452",
+      "principle": "P2",
+      "principle_label_zh": "多阶段建模物理条件不一致与评估指标失准",
+      "track": "native_source_forensics",
+      "track_zh": "源码与原生内核级取证",
+      "category": "active_verified",
+      "severity": "HIGH",
+      "tool": "Kartograf",
+      "tested_version": "2.0.0 (Git HEAD f5db61f5)",
+      "stage_zh": "自由能微扰三维原子映射",
+      "trigger_zh": "默认/常规调用静默触发 (exit 0)",
+      "location": "src/kartograf/atom_aligner.py:83-102; src/kartograf/atom_mapper.py:105-127",
+      "mechanism_summary": "[状态顺序或参数覆盖] In Kartograf's RBFE preparation pipeline, align_mol_skeletons() runs FindMCS with AtomCompare.CompareAny (line 84) and calls GetSubstructMatch(q) (lines 92-93) taking only the first atom-index-ordered subgraph match rather than scoring all symmetric MCS automorphisms by element similarity or 3D RMSD. Permuting input atom indices of the identical 3D conformer flips the aligned ligand 180 degrees in 3D and alters which substituents KartografAtomMapper mutates. Furthermore, KartografAtomMapper applies zero tetrahedral chirality checks (kartograf.filters lacks any stereo filter), mapping inverted (R) -> (S) stereocenters and all three heavy substituents across enantiomeric barriers.",
+      "quantitative_impact": "Aligning the identical 3D conformer of 1-bromo-4-chlorobenzene onto 1-chloro-4-fluorobenzene flips 180 degrees under Chem.RenumberAtoms: Order A maps (Ref F -> Cl, Ref Cl -> Br; 2 halogen mutations destroying conserved Cl), whereas Order B maps (Ref F -> Br, Ref Cl -> Cl; 1 halogen mutation). Separately, KartografAtomMapper(atom_map_hydrogens=True) maps 28/33 atoms of (R)-ibuprofen directly onto (S)-ibuprofen including inverted chiral C8 -> C8 and all three heavy neighbors (C7 -> C7, C9 -> C9, C10 -> C10) (exit_code = 0).",
+      "upstream_status_zh": "最新 HEAD 未修复 (f5db61f5)",
+      "guard_or_fix": "Enumerate all GetSubstructMatches(q, uniquify=False) in align_mol_skeletons() and select the match maximizing atomic-number agreement (with deterministic tie-breaking by heavy-atom RMSD), and add a default filter_chiral_inversions filter in KartografAtomMapper using tetrahedral signed-volume parity of mapped neighbor quadruplets.",
+      "evidence_path": "evidence/native_core_hunt/native_core_candidates_r7.csv",
+      "macro_category": "C2",
+      "macro_category_zh": "第二类 · 结构生成与能量打分阶段的分子构象或物理环境不一致",
+      "pattern_id": "M07",
+      "pattern_name_zh": "模式 2.3 · 相对结合自由能计算中的手性原子配对错误与多阶段积分顺序打乱",
+      "software_ids": [
+        "SW-81"
+      ]
+    },
+    {
+      "atlas_id": "ATL-C2-087",
       "origin_id": "NC-90",
       "principle": "P2",
       "principle_label_zh": "多阶段建模物理条件不一致与评估指标失准",
@@ -9261,7 +9824,7 @@
       ]
     },
     {
-      "atlas_id": "ATL-C2-080",
+      "atlas_id": "ATL-C2-088",
       "origin_id": "NC-91",
       "principle": "P2",
       "principle_label_zh": "多阶段建模物理条件不一致与评估指标失准",
@@ -9288,7 +9851,7 @@
       ]
     },
     {
-      "atlas_id": "ATL-C2-081",
+      "atlas_id": "ATL-C2-089",
       "origin_id": "NC-92",
       "principle": "P2",
       "principle_label_zh": "多阶段建模物理条件不一致与评估指标失准",
@@ -9315,7 +9878,7 @@
       ]
     },
     {
-      "atlas_id": "ATL-C2-082",
+      "atlas_id": "ATL-C2-090",
       "origin_id": "NC-93",
       "principle": "P2",
       "principle_label_zh": "多阶段建模物理条件不一致与评估指标失准",
@@ -10726,6 +11289,249 @@
     },
     {
       "atlas_id": "ATL-C3-052",
+      "origin_id": "NC-416",
+      "principle": "P3",
+      "principle_label_zh": "并行运行、历史状态残留与模拟启动导致不可复现",
+      "track": "native_source_forensics",
+      "track_zh": "源码与原生内核级取证",
+      "category": "active_verified",
+      "severity": "HIGH",
+      "tool": "simple-dftd3",
+      "tested_version": "1.7.0 & HEAD (48a6609a)",
+      "stage_zh": "DFT-D3 色散校正与周期性晶胞接口",
+      "trigger_zh": "默认/常规调用静默触发 (exit 0)",
+      "location": "src/dftd3/api.f90:520-548; python/dftd3/interface.py:553-556",
+      "mechanism_summary": "[状态顺序或参数覆盖] C-API set_model_ghost_index (dftd3_set_model_ghost_index, exposed in Python as DispersionModel.set_ghost_atoms()) loops idx = 1, nidx setting disp%ptr%ghost(iat) = .true. without first resetting disp%ptr%ghost(:) = .false.. Reusing a DispersionModel across sequential counterpoise BSSE monomer masks irreversibly OR-accumulates ghost flags across all previously masked atoms, and passing an empty mask [] fails to clear existing ghost flags.",
+      "quantitative_impact": "On a PBE-D3(BJ) water dimer (6 atoms), calling disp.set_ghost_atoms([0, 1, 2]) yields Monomer B = -0.225601 kcal/mol, followed by disp.set_ghost_atoms([3, 4, 5]) yielding Monomer A = 0.000000 kcal/mol (true -0.225565 kcal/mol, 100% dispersion wipeout because all 6 atoms become ghosts), and disp.set_ghost_atoms([]) yields full dimer = 0.000000 kcal/mol (true -0.793413 kcal/mol, +0.7934 kcal/mol error, exit_code = 0).",
+      "upstream_status_zh": "最新 HEAD 未修复 (48a6609a)",
+      "guard_or_fix": "Reset disp%ptr%ghost(:) = .false. unconditionally at the start of set_model_ghost_index in src/dftd3/api.f90 before applying the new ghost indices.",
+      "evidence_path": "evidence/native_core_hunt/native_core_candidates_r7.csv",
+      "macro_category": "C3",
+      "macro_category_zh": "第三类 · 并行运行、历史数据残留与模拟启动顺序导致结果不可复现",
+      "pattern_id": "M08",
+      "pattern_name_zh": "模式 3.1 · 连续处理多个分子或多帧结构时混入了前一个样本的数据",
+      "software_ids": [
+        "SW-15"
+      ]
+    },
+    {
+      "atlas_id": "ATL-C3-053",
+      "origin_id": "NC-417",
+      "principle": "P3",
+      "principle_label_zh": "并行运行、历史状态残留与模拟启动导致不可复现",
+      "track": "native_source_forensics",
+      "track_zh": "源码与原生内核级取证",
+      "category": "active_verified",
+      "severity": "HIGH",
+      "tool": "simple-dftd3",
+      "tested_version": "1.7.0 & HEAD (48a6609a)",
+      "stage_zh": "DFT-D3 色散校正与周期性晶胞接口",
+      "trigger_zh": "默认/常规调用静默触发 (exit 0)",
+      "location": "app/driver.f90:360-362,505-507,535-553",
+      "mechanism_summary": "[状态顺序或参数覆盖] Unlike dftd4/app/driver.f90:223-230 (which guards only the '[Info] Dispersion energy written to file .EDISP' stdout log with if (verbosity > 0)), simple-dftd3's tmer_writer() places the open/write/close statements for both .EDISP and .CPC inside if (verbosity > 0) then. Invoking 's-dftd3 -s -s' (documented in --help as 'use twice to supress all output', without --noedisp or --nocpc) sets verbosity = 0 and exits 0 without writing .EDISP/.CPC, leaving any pre-existing .EDISP/.CPC from an earlier molecule intact on disk.",
+      "quantitative_impact": "Evaluating aspirin (21 atoms, PBE-D3(BJ) .EDISP = -0.0231473577 Eh) followed in the same working directory by 's-dftd3 -s -s water.xyz --bj pbe' exits 0 and leaves stale .EDISP = -0.0231473577 Eh instead of water's -0.0003594687 Eh (-14.2996 kcal/mol dispersion corruption; likewise 's-dftd3 gcp -s -s water.xyz -l b97-3c' after aspirin leaves stale .CPC = +0.0211623107 Eh vs true +0.0036675657 Eh, +10.9781 kcal/mol error).",
+      "upstream_status_zh": "最新 HEAD 未修复 (48a6609a)",
+      "guard_or_fix": "Move open/write/close of .EDISP (and .CPC) outside 'if (verbosity > 0) then' in tmer_writer() whenever config%tmer is true, matching dftd4/app/driver.f90:223-230.",
+      "evidence_path": "evidence/native_core_hunt/native_core_candidates_r7.csv",
+      "macro_category": "C3",
+      "macro_category_zh": "第三类 · 并行运行、历史数据残留与模拟启动顺序导致结果不可复现",
+      "pattern_id": "M08",
+      "pattern_name_zh": "模式 3.1 · 连续处理多个分子或多帧结构时混入了前一个样本的数据",
+      "software_ids": [
+        "SW-15"
+      ]
+    },
+    {
+      "atlas_id": "ATL-C3-054",
+      "origin_id": "NC-422",
+      "principle": "P3",
+      "principle_label_zh": "并行运行、历史状态残留与模拟启动导致不可复现",
+      "track": "native_source_forensics",
+      "track_zh": "源码与原生内核级取证",
+      "category": "active_verified",
+      "severity": "HIGH",
+      "tool": "DFT-D4",
+      "tested_version": "4.3.1 & HEAD (38d1ce3e)",
+      "stage_zh": "色散校正与周期性量子化学接口",
+      "trigger_zh": "默认/常规调用静默触发 (exit 0)",
+      "location": "python/dftd4/qcschema.py:227-255",
+      "mechanism_summary": "[状态顺序或参数覆盖] dftd4.qcschema.run_qcschema() binds _input_param = input_keywords.get('params_tweaks', ...) directly to the caller's dictionary without copying and calls _input_param.pop(key, default) for ('ga', 'gc', 'wf'), destructively deleting the EEQ charge-scaling and coordination-number weighting parameters in place on the first evaluation so all subsequent calls reusing the QCSchema keyword dict silently revert to hardcoded defaults (ga=3.0, gc=2.0, wf=6.0).",
+      "quantitative_impact": "Evaluating aspirinate anion (20 atoms, Q = -1.0) twice with the same QCSchema input dict (method='pbe', params_tweaks={'s6':1.0, 's8':0.95, 'a1':0.40, 'a2':4.80, 'ga':1.2, 'gc':0.8, 'wf':3.0}) returns success=True (exit_code = 0) both times, but dispersion energy drifts from -0.0304967544 Eh (Call 1) to -0.0329413417 Eh (Call 2), a -1.5340 kcal/mol silent shift while mutating caller params_tweaks keys in place.",
+      "upstream_status_zh": "最新 HEAD 未修复 (38d1ce3e)",
+      "guard_or_fix": "Copy _input_param = dict(input_keywords.get('params_tweaks') or {}) before popping ('ga', 'gc', 'wf', 's9', 'alp') in python/dftd4/qcschema.py.",
+      "evidence_path": "evidence/native_core_hunt/native_core_candidates_r7.csv",
+      "macro_category": "C3",
+      "macro_category_zh": "第三类 · 并行运行、历史数据残留与模拟启动顺序导致结果不可复现",
+      "pattern_id": "M08",
+      "pattern_name_zh": "模式 3.1 · 连续处理多个分子或多帧结构时混入了前一个样本的数据",
+      "software_ids": [
+        "SW-14"
+      ]
+    },
+    {
+      "atlas_id": "ATL-C3-055",
+      "origin_id": "NC-423",
+      "principle": "P3",
+      "principle_label_zh": "并行运行、历史状态残留与模拟启动导致不可复现",
+      "track": "native_source_forensics",
+      "track_zh": "源码与原生内核级取证",
+      "category": "active_verified",
+      "severity": "HIGH",
+      "tool": "torch-dftd",
+      "tested_version": "0.5.3 & HEAD (0af149d5)",
+      "stage_zh": "PyTorch 可微 DFT-D3/ATM 色散校正",
+      "trigger_zh": "默认/常规调用静默触发 (exit 0)",
+      "location": "torch_dftd/torch_dftd3_calculator.py:39-84,111-128",
+      "mechanism_summary": "[状态顺序或参数覆盖] TorchDFTD3Calculator subclasses ASE Calculator (inheriting calc.set(**kwargs)), but freezes xc, damping, cutoff, cnthr, abc, and dtype into instance attributes and self.dftd_module during __init__ without reading self.parameters inside calculate() or overriding set() to rebuild self.dftd_module. Calling atoms.calc.set(...) updates calc.parameters and clears calc.results without error, then silently recomputes energies and forces using the stale initial functional, damping, and 3-body ATM settings.",
+      "quantitative_impact": "On aspirin (21 atoms), calling atoms.calc.set(xc='b3-lyp', damping='bj', abc=True) on a TorchDFTD3Calculator(xc='pbe', damping='zero') instance exits 0 and returns -6.5164 kcal/mol (identical to PBE/zero) instead of true B3LYP-D3(BJ)+ATM -24.5759 kcal/mol (+18.0596 kcal/mol energy error and 0.7425 kcal/(mol*A) max atomic force error).",
+      "upstream_status_zh": "最新 HEAD 未修复 (0af149d5)",
+      "guard_or_fix": "Override set(self, **kwargs) in TorchDFTD3Calculator to synchronize updated self.parameters onto self.dftd_module (re-instantiating TorchDFTD3Module with updated xc, damping, abc, cutoff, cnthr, dtype) and call self.reset().",
+      "evidence_path": "evidence/native_core_hunt/native_core_candidates_r7.csv",
+      "macro_category": "C3",
+      "macro_category_zh": "第三类 · 并行运行、历史数据残留与模拟启动顺序导致结果不可复现",
+      "pattern_id": "M08",
+      "pattern_name_zh": "模式 3.1 · 连续处理多个分子或多帧结构时混入了前一个样本的数据",
+      "software_ids": [
+        "SW-16"
+      ]
+    },
+    {
+      "atlas_id": "ATL-C3-056",
+      "origin_id": "NC-429",
+      "principle": "P3",
+      "principle_label_zh": "并行运行、历史状态残留与模拟启动导致不可复现",
+      "track": "native_source_forensics",
+      "track_zh": "源码与原生内核级取证",
+      "category": "active_verified",
+      "severity": "CRITICAL",
+      "tool": "ipSAE",
+      "tested_version": "git HEAD 6174cf9e",
+      "stage_zh": "蛋白界面特异性评分",
+      "trigger_zh": "默认/常规调用静默触发 (exit 0)",
+      "location": "ipsae.py:405-406,597-605,822-901,970-1003",
+      "mechanism_summary": "[状态顺序或参数覆盖] unique_chains preserves first-appearance chain order in the input PDB/mmCIF ('chains[np.sort(first_idx)]'), but the single nested scoring loop 'for chain1 in unique_chains: for chain2 in unique_chains:' computes symmetric pair maxima inside 'if chain1 > chain2:' (line 850) immediately after populating asym[chain1][chain2]—while the reverse direction asym[chain2][chain1] has not yet been evaluated and remains at its zero-initialized value 0.0. Whenever a lexicographically larger chain ID precedes a smaller one in file order (such as standard antibody-first 'H, L, A' or 'B, A'), ipsae_*_max and iptm_d0chn_max silently discard asym[chain2][chain1] and emit a 'max' summary score strictly smaller than the 'asym' row in the same table.",
+      "quantitative_impact": "On real RCSB 1N8Z Trastuzumab Fab (chains H, L) bound to HER2 domain IV (chain A) with identical 3D coordinates and identical asymmetric PAE values (PAE[A,H]=4.5 A, PAE[H,A]=11.5 A), antigen-first order ['A','H','L'] outputs A-H max ipSAE = 0.600013 (ipSAE_d0chn = 0.677917, ipTM_d0chn = 0.677917) and A-L max ipSAE = 0.494466; in standard antibody-first order ['H','L','A'], ipsae.py exits 0, prints A-H asym = 0.600013 and A-L asym = 0.494466, yet collapses both A-H max and A-L max by -100.0% to 0.000000 and drops A-H ipTM_d0chn max by -64.0% (0.677917 -> 0.243732).",
+      "upstream_status_zh": "最新 HEAD 未修复 (6174cf9e)",
+      "guard_or_fix": "Move the 'if chain1 > chain2:' symmetric max-aggregation block into a separate second nested pass over unique_chains after all ordered pairs (chain1, chain2) of *_asym dictionaries have been populated.",
+      "evidence_path": "evidence/native_core_hunt/native_core_candidates_r7.csv",
+      "macro_category": "C3",
+      "macro_category_zh": "第三类 · 并行运行、历史数据残留与模拟启动顺序导致结果不可复现",
+      "pattern_id": "M08",
+      "pattern_name_zh": "模式 3.1 · 连续处理多个分子或多帧结构时混入了前一个样本的数据",
+      "software_ids": [
+        "SW-43"
+      ]
+    },
+    {
+      "atlas_id": "ATL-C3-057",
+      "origin_id": "NC-437",
+      "principle": "P3",
+      "principle_label_zh": "并行运行、历史状态残留与模拟启动导致不可复现",
+      "track": "native_source_forensics",
+      "track_zh": "源码与原生内核级取证",
+      "category": "active_verified",
+      "severity": "CRITICAL",
+      "tool": "OpenBabel",
+      "tested_version": "3.1.0 (git HEAD 9be528bc)",
+      "stage_zh": "跨格式化学文件转换",
+      "trigger_zh": "默认/常规调用静默触发 (exit 0)",
+      "location": "src/forcefield.cpp:898-947,1004-1035; src/charges/mmff94.cpp:58-63",
+      "mechanism_summary": "[状态顺序或参数覆盖] OBForceField::FindForceField('MMFF94') (also shared globally by OBChargeModel::FindType('mmff94')) caches _mol, _calculations, and _constraints on a process-global singleton. OBForceField::IsSetupNeeded(mol) checks only atom counts, bond counts, per-atom (AtomicNum, ExplicitDegree) (ignoring formal charge except for Fe/Cu), and per-bond (BondOrder, endpoint AtomicNums) without checking bond endpoint atom indices (GetBeginAtomIdx/GetEndAtomIdx), while 1-arg Setup(mol) never clears _constraints.",
+      "quantitative_impact": "Sequentially evaluating positional regioisomers 4-hydroxybenzoic acid -> Salicylic acid with matching atom/bond-element tables returns IsSetupNeeded=False: Salicylic acid's MMFF94 energy explodes from true 18.0376 kcal/mol to 19871.4248 kcal/mol (Delta E = +19853.3871 kcal/mol) under 4-HBA's para C3-O9 covalent bond graph, OBChargeModel('mmff94') assigns 4-HBA's partial charges onto Salicylic acid (C1: +0.0825 -> -0.1500 e; C3: -0.1500 -> +0.0825 e; max |Delta q| = 0.2325 e), and stale AddIgnore constraints from a prior 2-arg Setup(mol1, constraints) shift subsequent 1-arg Setup(Salicylic acid) energy from 18.0376 to 24.3589 kcal/mol (exit_code = 0).",
+      "upstream_status_zh": "最新 HEAD 未修复 (9be528bc)",
+      "guard_or_fix": "Compare bond->GetBeginAtomIdx(), bond->GetEndAtomIdx(), atom->GetFormalCharge(), and atom->IsAromatic() inside OBForceField::IsSetupNeeded(), and call _constraints.Clear() at the start of 1-argument OBForceField::Setup(OBMol &mol).",
+      "evidence_path": "evidence/native_core_hunt/native_core_candidates_r7.csv",
+      "macro_category": "C3",
+      "macro_category_zh": "第三类 · 并行运行、历史数据残留与模拟启动顺序导致结果不可复现",
+      "pattern_id": "M08",
+      "pattern_name_zh": "模式 3.1 · 连续处理多个分子或多帧结构时混入了前一个样本的数据",
+      "software_ids": [
+        "SW-52"
+      ]
+    },
+    {
+      "atlas_id": "ATL-C3-058",
+      "origin_id": "NC-439",
+      "principle": "P3",
+      "principle_label_zh": "并行运行、历史状态残留与模拟启动导致不可复现",
+      "track": "native_source_forensics",
+      "track_zh": "源码与原生内核级取证",
+      "category": "active_verified",
+      "severity": "HIGH",
+      "tool": "Datamol",
+      "tested_version": "0.12.5 (git HEAD 69cea51b)",
+      "stage_zh": "化学信息学分子清洗与构象聚类",
+      "trigger_zh": "默认/常规调用静默触发 (exit 0)",
+      "location": "datamol/mol.py:871-905,1157-1181; datamol/scaffold/_fuzzy.py:213-215",
+      "mechanism_summary": "[状态顺序或参数覆盖] Two stateful Chem.Mol handling defects corrupt molecule properties and caller objects: (1) dm.clear_atom_props(mol, property_keys=None) overwrites the outer parameter 'property_keys = list(props.keys())' on Atom 0 (mol.py:900), turning property clearing into a silent no-op on Atoms 1..N-1 whenever Atom 0 carries no properties; and (2) dm.scaffold.fuzzy_scaffolding(mols) calls analog.RemoveAllConformers() (_fuzzy.py:214) and dm.make_scaffold_generic(mol) sets AtomicNum=0 (mol.py:1167) directly on caller-supplied Chem.Mol objects without copying.",
+      "quantitative_impact": "On (S)-Ibuprofen with 60 custom atom properties across Atoms 1..14 (and 0 on Atom 0), dm.clear_atom_props(mol) clears 0/60 (0.0%) properties; passing 3D-embedded Paracetamol and Phenacetin ([1, 1] conformers) to dm.scaffold.fuzzy_scaffolding() wipes caller 3D conformers to [0, 0] (100% coordinate loss), and dm.make_scaffold_generic() mutates caller Sildenafil in-place into AtomicNum=0 dummy wildcards '****1:*:*:...' (exit_code = 0).",
+      "upstream_status_zh": "最新 HEAD 未修复 (69cea51b)",
+      "guard_or_fix": "Use a per-atom local key list instead of overwriting property_keys in dm.clear_atom_props(), and clone caller molecules via dm.copy_mol(mol) at entry in dm.make_scaffold_generic() and dm.scaffold.fuzzy_scaffolding().",
+      "evidence_path": "evidence/native_core_hunt/native_core_candidates_r7.csv",
+      "macro_category": "C3",
+      "macro_category_zh": "第三类 · 并行运行、历史数据残留与模拟启动顺序导致结果不可复现",
+      "pattern_id": "M08",
+      "pattern_name_zh": "模式 3.1 · 连续处理多个分子或多帧结构时混入了前一个样本的数据",
+      "software_ids": [
+        "SW-55"
+      ]
+    },
+    {
+      "atlas_id": "ATL-C3-059",
+      "origin_id": "NC-443",
+      "principle": "P3",
+      "principle_label_zh": "并行运行、历史状态残留与模拟启动导致不可复现",
+      "track": "native_source_forensics",
+      "track_zh": "源码与原生内核级取证",
+      "category": "active_verified",
+      "severity": "HIGH",
+      "tool": "PoseCheck",
+      "tested_version": "1.1.0 (git HEAD 56799eb2)",
+      "stage_zh": "三维生成构象几何与应变能质检",
+      "trigger_zh": "默认/常规调用静默触发 (exit 0)",
+      "location": "posecheck/utils/loading.py:51-91; posecheck/utils/interactions.py:25-51",
+      "mechanism_summary": "[状态顺序或参数覆盖] load_protein_from_pdb(pdb_path, reduce_path=...) is decorated with @lru_cache(maxsize=100) keyed solely on the string arguments (pdb_path, reduce_path) without inspecting file mtime, size, or content digest (and silently ignores reduce_path in favor of calling hydride); overwriting a reusable receptor path across sequential targets, mutant scans, or MD frames silently returns cached receptor #1 coordinates, clashes, and interactions, while merge_interaction_dfs(ref_df, df) mutates caller DataFrames in-place via droplevel(0) and rename(inplace=True).",
+      "quantitative_impact": "Loading RCSB 1A2G binding pocket from a reusable receptor path yields [2] clashes and 4 ProLIF interactions against 1a2g_ligand.sdf; after overwriting that file on disk with a receptor translated +100.0 A away (true clashes = [0], true interactions = 0), a fresh PoseCheck() instance loading the same path silently returns stale [2] clashes and 4 interactions (exit_code = 0), and merge_interaction_dfs(ref_df, df) mutates caller ref_df.columns.nlevels from 3 to 2 in-place.",
+      "upstream_status_zh": "最新 HEAD 未修复 (56799eb2)",
+      "guard_or_fix": "Include (os.stat(pdb_path).st_mtime_ns, os.stat(pdb_path).st_size) or a SHA-256 file digest in the receptor cache key, honor reduce_path when specified, and copy ref_df and df before mutating indices/columns in merge_interaction_dfs().",
+      "evidence_path": "evidence/native_core_hunt/native_core_candidates_r7.csv",
+      "macro_category": "C3",
+      "macro_category_zh": "第三类 · 并行运行、历史数据残留与模拟启动顺序导致结果不可复现",
+      "pattern_id": "M08",
+      "pattern_name_zh": "模式 3.1 · 连续处理多个分子或多帧结构时混入了前一个样本的数据",
+      "software_ids": [
+        "SW-61"
+      ]
+    },
+    {
+      "atlas_id": "ATL-C3-060",
+      "origin_id": "NC-445",
+      "principle": "P3",
+      "principle_label_zh": "并行运行、历史状态残留与模拟启动导致不可复现",
+      "track": "native_source_forensics",
+      "track_zh": "源码与原生内核级取证",
+      "category": "active_verified",
+      "severity": "CRITICAL",
+      "tool": "openmmforcefields",
+      "tested_version": "0.15.1 (Git HEAD 0edd3bb8)",
+      "stage_zh": "OpenMM 小分子力场模板生成与持久化缓存",
+      "trigger_zh": "默认/常规调用静默触发 (exit 0)",
+      "location": "openmmforcefields/generators/template_generators.py:300-319,1710-1718,1890-1905",
+      "mechanism_summary": "[状态顺序或参数覆盖] SmallMoleculeTemplateGenerator persists and retrieves TinyDB on-disk cache entries (db.table(self._database_table_name)) keyed solely on canonical SMILES (entry['smiles'] == target_smiles) without hashing user-assigned molecule.partial_charges or charge_method kwargs, so independent SMIRNOFF/GAFF runs sharing a cache file silently overwrite explicit QM/RESP or AM1-BCC ligand charges with stale cached FFXML templates. Additionally, EspalomaTemplateGenerator initializes self._charge_method = 'from-molecule' (line 1717) but permanently mutates self._charge_method = 'nn' on the generator instance (line 1904) as soon as any uncharged ligand is encountered, silently discarding explicit user partial_charges on all subsequent ligands.",
+      "quantitative_impact": "Across two independent SMIRNOFFTemplateGenerator(forcefield='openff-2.1.0.offxml', cache='ff_cache.json') invocations on acetaminophen (CC(=O)Nc1ccc(O)cc1, 20 atoms), Run 2 silently ignores explicit pre-assigned AM1-BCC partial_charges on the input Molecule and loads Run 1's cached FFXML charges: max|dq| = 0.8889 e, shifting OpenMM Reference potential energy from -32.3321 kcal/mol to +8.2886 kcal/mol (dE = +40.6206 kcal/mol, exit_code = 0, 0 warnings).",
+      "upstream_status_zh": "最新 HEAD 未修复 (0edd3bb8)",
+      "guard_or_fix": "Include a canonicalized SHA-256 digest of user partial_charges (rounded to 1e-6 e) and charge-method options in both self._ffxml_cache and TinyDB cache keys, and store the fallback charge_method in a per-molecule local variable in EspalomaTemplateGenerator.generate_residue_template() instead of mutating self._charge_method.",
+      "evidence_path": "evidence/native_core_hunt/native_core_candidates_r7.csv",
+      "macro_category": "C3",
+      "macro_category_zh": "第三类 · 并行运行、历史数据残留与模拟启动顺序导致结果不可复现",
+      "pattern_id": "M08",
+      "pattern_name_zh": "模式 3.1 · 连续处理多个分子或多帧结构时混入了前一个样本的数据",
+      "software_ids": [
+        "SW-72"
+      ]
+    },
+    {
+      "atlas_id": "ATL-C3-061",
       "origin_id": "NC-56",
       "principle": "P3",
       "principle_label_zh": "并行运行、历史状态残留与模拟启动导致不可复现",
@@ -10752,7 +11558,7 @@
       ]
     },
     {
-      "atlas_id": "ATL-C3-053",
+      "atlas_id": "ATL-C3-062",
       "origin_id": "NC-62",
       "principle": "P3",
       "principle_label_zh": "并行运行、历史状态残留与模拟启动导致不可复现",
@@ -10779,7 +11585,7 @@
       ]
     },
     {
-      "atlas_id": "ATL-C3-054",
+      "atlas_id": "ATL-C3-063",
       "origin_id": "NC-67",
       "principle": "P3",
       "principle_label_zh": "并行运行、历史状态残留与模拟启动导致不可复现",
@@ -10806,7 +11612,7 @@
       ]
     },
     {
-      "atlas_id": "ATL-C3-055",
+      "atlas_id": "ATL-C3-064",
       "origin_id": "NC-76",
       "principle": "P3",
       "principle_label_zh": "并行运行、历史状态残留与模拟启动导致不可复现",
@@ -10833,7 +11639,7 @@
       ]
     },
     {
-      "atlas_id": "ATL-C3-056",
+      "atlas_id": "ATL-C3-065",
       "origin_id": "NC-80",
       "principle": "P3",
       "principle_label_zh": "并行运行、历史状态残留与模拟启动导致不可复现",
@@ -10860,7 +11666,7 @@
       ]
     },
     {
-      "atlas_id": "ATL-C3-057",
+      "atlas_id": "ATL-C3-066",
       "origin_id": "NC-83",
       "principle": "P3",
       "principle_label_zh": "并行运行、历史状态残留与模拟启动导致不可复现",
@@ -10887,7 +11693,7 @@
       ]
     },
     {
-      "atlas_id": "ATL-C3-058",
+      "atlas_id": "ATL-C3-067",
       "origin_id": "NC-94",
       "principle": "P3",
       "principle_label_zh": "并行运行、历史状态残留与模拟启动导致不可复现",
@@ -10914,7 +11720,7 @@
       ]
     },
     {
-      "atlas_id": "ATL-C3-059",
+      "atlas_id": "ATL-C3-068",
       "origin_id": "NC-96",
       "principle": "P3",
       "principle_label_zh": "并行运行、历史状态残留与模拟启动导致不可复现",
@@ -10942,7 +11748,7 @@
       ]
     },
     {
-      "atlas_id": "ATL-C3-060",
+      "atlas_id": "ATL-C3-069",
       "origin_id": "NC-98",
       "principle": "P3",
       "principle_label_zh": "并行运行、历史状态残留与模拟启动导致不可复现",
@@ -10969,7 +11775,7 @@
       ]
     },
     {
-      "atlas_id": "ATL-C3-061",
+      "atlas_id": "ATL-C3-070",
       "origin_id": "CS-P3-01",
       "principle": "P3",
       "principle_label_zh": "并行运行、历史状态残留与模拟启动导致不可复现",
@@ -10996,7 +11802,7 @@
       ]
     },
     {
-      "atlas_id": "ATL-C3-062",
+      "atlas_id": "ATL-C3-071",
       "origin_id": "CS-P3-02",
       "principle": "P3",
       "principle_label_zh": "并行运行、历史状态残留与模拟启动导致不可复现",
@@ -11026,7 +11832,7 @@
       ]
     },
     {
-      "atlas_id": "ATL-C3-063",
+      "atlas_id": "ATL-C3-072",
       "origin_id": "NC-01",
       "principle": "P3",
       "principle_label_zh": "并行运行、历史状态残留与模拟启动导致不可复现",
@@ -11053,7 +11859,7 @@
       ]
     },
     {
-      "atlas_id": "ATL-C3-064",
+      "atlas_id": "ATL-C3-073",
       "origin_id": "NC-156",
       "principle": "P3",
       "principle_label_zh": "并行运行、历史状态残留与模拟启动导致不可复现",
@@ -11080,7 +11886,7 @@
       ]
     },
     {
-      "atlas_id": "ATL-C3-065",
+      "atlas_id": "ATL-C3-074",
       "origin_id": "NC-179",
       "principle": "P3",
       "principle_label_zh": "并行运行、历史状态残留与模拟启动导致不可复现",
@@ -11107,7 +11913,7 @@
       ]
     },
     {
-      "atlas_id": "ATL-C3-066",
+      "atlas_id": "ATL-C3-075",
       "origin_id": "NC-197",
       "principle": "P3",
       "principle_label_zh": "并行运行、历史状态残留与模拟启动导致不可复现",
@@ -11134,7 +11940,7 @@
       ]
     },
     {
-      "atlas_id": "ATL-C3-067",
+      "atlas_id": "ATL-C3-076",
       "origin_id": "NC-258",
       "principle": "P3",
       "principle_label_zh": "并行运行、历史状态残留与模拟启动导致不可复现",
@@ -11161,7 +11967,7 @@
       ]
     },
     {
-      "atlas_id": "ATL-C3-068",
+      "atlas_id": "ATL-C3-077",
       "origin_id": "NC-293",
       "principle": "P3",
       "principle_label_zh": "并行运行、历史状态残留与模拟启动导致不可复现",
@@ -11188,7 +11994,7 @@
       ]
     },
     {
-      "atlas_id": "ATL-C3-069",
+      "atlas_id": "ATL-C3-078",
       "origin_id": "NC-298",
       "principle": "P3",
       "principle_label_zh": "并行运行、历史状态残留与模拟启动导致不可复现",
@@ -11215,7 +12021,7 @@
       ]
     },
     {
-      "atlas_id": "ATL-C3-070",
+      "atlas_id": "ATL-C3-079",
       "origin_id": "NC-302",
       "principle": "P3",
       "principle_label_zh": "并行运行、历史状态残留与模拟启动导致不可复现",
@@ -11242,7 +12048,7 @@
       ]
     },
     {
-      "atlas_id": "ATL-C3-071",
+      "atlas_id": "ATL-C3-080",
       "origin_id": "NC-380",
       "principle": "P3",
       "principle_label_zh": "并行运行、历史状态残留与模拟启动导致不可复现",
@@ -11269,7 +12075,7 @@
       ]
     },
     {
-      "atlas_id": "ATL-C3-072",
+      "atlas_id": "ATL-C3-081",
       "origin_id": "NC-386",
       "principle": "P3",
       "principle_label_zh": "并行运行、历史状态残留与模拟启动导致不可复现",
@@ -11296,7 +12102,7 @@
       ]
     },
     {
-      "atlas_id": "ATL-C3-073",
+      "atlas_id": "ATL-C3-082",
       "origin_id": "NC-400",
       "principle": "P3",
       "principle_label_zh": "并行运行、历史状态残留与模拟启动导致不可复现",
@@ -11323,7 +12129,7 @@
       ]
     },
     {
-      "atlas_id": "ATL-C3-074",
+      "atlas_id": "ATL-C3-083",
       "origin_id": "NC-406",
       "principle": "P3",
       "principle_label_zh": "并行运行、历史状态残留与模拟启动导致不可复现",
@@ -11350,7 +12156,7 @@
       ]
     },
     {
-      "atlas_id": "ATL-C3-075",
+      "atlas_id": "ATL-C3-084",
       "origin_id": "NC-411",
       "principle": "P3",
       "principle_label_zh": "并行运行、历史状态残留与模拟启动导致不可复现",
@@ -11377,7 +12183,7 @@
       ]
     },
     {
-      "atlas_id": "ATL-C3-076",
+      "atlas_id": "ATL-C3-085",
       "origin_id": "NC-414",
       "principle": "P3",
       "principle_label_zh": "并行运行、历史状态残留与模拟启动导致不可复现",
@@ -11404,7 +12210,7 @@
       ]
     },
     {
-      "atlas_id": "ATL-C3-077",
+      "atlas_id": "ATL-C3-086",
       "origin_id": "NC-61",
       "principle": "P3",
       "principle_label_zh": "并行运行、历史状态残留与模拟启动导致不可复现",
@@ -11431,7 +12237,7 @@
       ]
     },
     {
-      "atlas_id": "ATL-C3-078",
+      "atlas_id": "ATL-C3-087",
       "origin_id": "NC-87",
       "principle": "P3",
       "principle_label_zh": "并行运行、历史状态残留与模拟启动导致不可复现",
@@ -11458,7 +12264,7 @@
       ]
     },
     {
-      "atlas_id": "ATL-C3-079",
+      "atlas_id": "ATL-C3-088",
       "origin_id": "SEC-01",
       "principle": "P3",
       "principle_label_zh": "并行运行、历史状态残留与模拟启动导致不可复现",
@@ -11485,7 +12291,7 @@
       ]
     },
     {
-      "atlas_id": "ATL-C3-080",
+      "atlas_id": "ATL-C3-089",
       "origin_id": "CS-P3-03",
       "principle": "P3",
       "principle_label_zh": "并行运行、历史状态残留与模拟启动导致不可复现",
@@ -11512,7 +12318,7 @@
       ]
     },
     {
-      "atlas_id": "ATL-C3-081",
+      "atlas_id": "ATL-C3-090",
       "origin_id": "CS-P3-04",
       "principle": "P3",
       "principle_label_zh": "并行运行、历史状态残留与模拟启动导致不可复现",
@@ -11539,7 +12345,7 @@
       ]
     },
     {
-      "atlas_id": "ATL-C3-082",
+      "atlas_id": "ATL-C3-091",
       "origin_id": "NC-15",
       "principle": "P3",
       "principle_label_zh": "并行运行、历史状态残留与模拟启动导致不可复现",
@@ -11566,7 +12372,7 @@
       ]
     },
     {
-      "atlas_id": "ATL-C3-083",
+      "atlas_id": "ATL-C3-092",
       "origin_id": "NC-279",
       "principle": "P3",
       "principle_label_zh": "并行运行、历史状态残留与模拟启动导致不可复现",
@@ -11593,7 +12399,7 @@
       ]
     },
     {
-      "atlas_id": "ATL-C3-084",
+      "atlas_id": "ATL-C3-093",
       "origin_id": "NC-31",
       "principle": "P3",
       "principle_label_zh": "并行运行、历史状态残留与模拟启动导致不可复现",
@@ -11620,7 +12426,7 @@
       ]
     },
     {
-      "atlas_id": "ATL-C3-085",
+      "atlas_id": "ATL-C3-094",
       "origin_id": "NC-413",
       "principle": "P3",
       "principle_label_zh": "并行运行、历史状态残留与模拟启动导致不可复现",
@@ -11647,7 +12453,7 @@
       ]
     },
     {
-      "atlas_id": "ATL-C3-086",
+      "atlas_id": "ATL-C3-095",
       "origin_id": "NC-44",
       "principle": "P3",
       "principle_label_zh": "并行运行、历史状态残留与模拟启动导致不可复现",
@@ -11674,7 +12480,34 @@
       ]
     },
     {
-      "atlas_id": "ATL-C3-087",
+      "atlas_id": "ATL-C3-096",
+      "origin_id": "NC-448",
+      "principle": "P3",
+      "principle_label_zh": "并行运行、历史状态残留与模拟启动导致不可复现",
+      "track": "native_source_forensics",
+      "track_zh": "源码与原生内核级取证",
+      "category": "active_verified",
+      "severity": "CRITICAL",
+      "tool": "gmx_MMPBSA",
+      "tested_version": "1.6.4 (Git HEAD 519c3696)",
+      "stage_zh": "GROMACS MM/PB(GB)SA 与 QM/MM 自由能分解",
+      "trigger_zh": "默认/常规调用静默触发 (exit 0)",
+      "location": "GMXMMPBSA/gbnsr6_topology.py:61-64,97-102",
+      "mechanism_summary": "[未清空内存或越界访问] During GBNSR6 topology compaction, _compact_equivalent_lj_types() looks up pairwise Lennard-Jones coefficients via values[nonbonded_indexes[matrix_index] - 1] without guarding nonbonded_indexes[matrix_index] <= 0. In AMBER prmtop files containing excluded/zero-LJ indices (ico = 0) or 10-12 H-bond table indices (ico < 0), subtracting 1 produces negative Python list subscripts (-1, -2, ...) that silently wrap around to the tail of LENNARD_JONES_ACOEF and LENNARD_JONES_BCOEF (often heavy halide counterions such as Cl-) and bake massive positive 6-12 LJ parameters into zero-LJ hydrogen pairs.",
+      "quantitative_impact": "On a GROMACS-converted ff14SB ALA-SER + Cl- topology where zero-LJ SER HG hydroxyl hydrogen pairs carry NONBONDED_PARM_INDEX = 0, prepare_gbnsr6_topology() compacts NTYPES 12 -> 10 and wraps values[0 - 1] to values[-1] (Cl--Cl- ACOEF = 9,247,195.5 kcal*A^12/mol), inflating AMBER sander single-point VDWAALS from 0.6746 to 7.0821 kcal/mol (+6.4075 kcal/mol) and 1-4 VDW from 5.8486 to 54.4768 kcal/mol (+48.6282 kcal/mol; total dE_vdW = +55.0357 kcal/mol, exit_code = 0).",
+      "upstream_status_zh": "最新 HEAD 未修复 (519c3696)",
+      "guard_or_fix": "Check idx = nonbonded_indexes[matrix_index] in coefficient(); return 0.0 when idx == 0, and either preserve negative 10-12 HBOND indices without indexing LENNARD_JONES_ACOEF/BCOEF or return 0.0 for GB-only GBNSR6 prmtop copies.",
+      "evidence_path": "evidence/native_core_hunt/native_core_candidates_r7.csv",
+      "macro_category": "C3",
+      "macro_category_zh": "第三类 · 并行运行、历史数据残留与模拟启动顺序导致结果不可复现",
+      "pattern_id": "M10",
+      "pattern_name_zh": "模式 3.3 · 底层局部变量未清空、显卡后台计算未等待完成或动力学启动步骤顺序写反",
+      "software_ids": [
+        "SW-70"
+      ]
+    },
+    {
+      "atlas_id": "ATL-C3-097",
       "origin_id": "SEC-02",
       "principle": "P3",
       "principle_label_zh": "并行运行、历史状态残留与模拟启动导致不可复现",
@@ -13273,6 +14106,141 @@
     },
     {
       "atlas_id": "ATL-C4-059",
+      "origin_id": "NC-421",
+      "principle": "P4",
+      "principle_label_zh": "低精度浮点数、底层编译器与数值边界引发精度失真",
+      "track": "native_source_forensics",
+      "track_zh": "源码与原生内核级取证",
+      "category": "active_verified",
+      "severity": "HIGH",
+      "tool": "NVIDIA cuEquivariance",
+      "tested_version": "0.14.1 & HEAD (4c5b6bab)",
+      "stage_zh": "等变球谐张量积与旋转算子内核",
+      "trigger_zh": "默认/常规调用静默触发 (exit 0)",
+      "location": "cuequivariance_torch/cuequivariance_torch/operations/rotation.py:182-209",
+      "mechanism_summary": "[数值边界或编译内核失真] vector_to_euler_angles() exhibits three silent numerical boundary failures along the +-y axis: (1) for exact +-y-aligned vectors (x == 0 & z == 0), torch.where replaces (x, y, z) with detached constants (0.0, 0.0, 1.0) and beta = 0.0, severing the autograd graph and zeroing 100% of perpendicular forces; (2) for near-+-y vectors in FP32 where x != 0 (~1e-4 A) rounds normalized y to +-1.0, unmasked torch.acos(y_) evaluates acos'(+-1) = -inf during backward, poisoning atomic forces with NaN; and (3) for zero vectors [0, 0, 0], F.normalize yields y = 0 < 1 while y_ = 0, returning beta = acos(0) = 90.0 deg.",
+      "quantitative_impact": "Composing vector_to_euler_angles with smooth geodesic cuet.Rotation(cue.Irreps('SO3', '1')) (R_y(alpha)*R_x(beta)*R_y(-alpha)) on a 1.54 A +y-aligned bond [0.0, 1.54, 0.0] exits 0 with autograd gradient [[0.0, 0.0, 0.0]] vs exact finite-difference [+1.2987, 0.0, +1.6234] (100% perpendicular force wipeout, max error 1.6234); on [1e-4, -1.54, 0.0] in FP32, backward exits 0 returning [[nan, nan, nan]]; on [0.0, 0.0, 0.0], forward returns beta = 90.0 deg.",
+      "upstream_status_zh": "最新 HEAD 未修复 (4c5b6bab)",
+      "guard_or_fix": "Compute polar angle via beta = torch.atan2(torch.hypot(x, z), y) instead of torch.acos(y) (eliminating both the +-1 derivative singularity and detached where-branch zeroing) and explicitly mask zero-norm vectors to beta = 0, alpha = 0.",
+      "evidence_path": "evidence/native_core_hunt/native_core_candidates_r7.csv",
+      "macro_category": "C4",
+      "macro_category_zh": "第四类 · 低精度浮点数、底层编译器与数值边界引发的精度失真",
+      "pattern_id": "M11",
+      "pattern_name_zh": "模式 4.1 · 几何叠合、周期边界与自由能统计函数在极端数值或舍入误差下给出错误结果",
+      "software_ids": [
+        "SW-03"
+      ]
+    },
+    {
+      "atlas_id": "ATL-C4-060",
+      "origin_id": "NC-424",
+      "principle": "P4",
+      "principle_label_zh": "低精度浮点数、底层编译器与数值边界引发精度失真",
+      "track": "native_source_forensics",
+      "track_zh": "源码与原生内核级取证",
+      "category": "active_verified",
+      "severity": "HIGH",
+      "tool": "QCElemental",
+      "tested_version": "0.51.4 & HEAD (90fda8fa)",
+      "stage_zh": "量子化学分子几何标准化与对齐",
+      "trigger_zh": "默认/常规调用静默触发 (exit 0)",
+      "location": "qcelemental/models/v2/align.py:66-140; qcelemental/models/v1/align.py:66-140",
+      "mechanism_summary": "[公式符号或索引偏差] AlignmentMill.align_coordinates(..., reverse=True) multiplies by self.rotation (R) instead of self.rotation.T (R^T) and indexes algeom[self.atommap, :] (P) instead of the inverse permutation np.argsort(self.atommap) (P^-1), doubling the rotation angle and scrambling non-involutory atom maps instead of inverting the forward transformation; simultaneously, when mirror=True, align_hessian(), align_vector(), and align_vector_gradient() omit the y -> -y reflection M = diag(1, -1, 1) applied by align_coordinates() and align_gradient().",
+      "quantitative_impact": "On a 5-atom chiral CHFClBr stereocenter under a 60 deg rotation and 3-cycle atom map [0, 2, 3, 1, 4], mill.align_coordinates(mill.align_coordinates(g0), reverse=True) exits 0 with a 3.1185 A round-trip RMSD error (expected 0.0000 A); under mirror=True, align_hessian() incurs a 5.3527 Eh/Bohr^2 (29.8% relative Frobenius norm) error vs exact finite differences and align_vector() incurs a 0.0900 e*Bohr dipole error.",
+      "upstream_status_zh": "最新 HEAD 未修复 (90fda8fa)",
+      "guard_or_fix": "In align_coordinates(..., reverse=True), apply self.rotation.T, apply mirror reflection when self.mirror is True, translate by -self.shift, and index by np.argsort(self.atommap); in align_hessian(), align_vector(), and align_vector_gradient(), fold M = diag(1, -1, 1) into the orthogonal transformation when self.mirror is True.",
+      "evidence_path": "evidence/native_core_hunt/native_core_candidates_r7.csv",
+      "macro_category": "C4",
+      "macro_category_zh": "第四类 · 低精度浮点数、底层编译器与数值边界引发的精度失真",
+      "pattern_id": "M11",
+      "pattern_name_zh": "模式 4.1 · 几何叠合、周期边界与自由能统计函数在极端数值或舍入误差下给出错误结果",
+      "software_ids": [
+        "SW-19"
+      ]
+    },
+    {
+      "atlas_id": "ATL-C4-061",
+      "origin_id": "NC-433",
+      "principle": "P4",
+      "principle_label_zh": "低精度浮点数、底层编译器与数值边界引发精度失真",
+      "track": "native_source_forensics",
+      "track_zh": "源码与原生内核级取证",
+      "category": "active_verified",
+      "severity": "HIGH",
+      "tool": "MMseqs2",
+      "tested_version": "20.ae60e (git HEAD a8315f43)",
+      "stage_zh": "序列检索、聚类与多序列比对 (MSA/A3M)",
+      "trigger_zh": "默认/常规调用静默触发 (exit 0)",
+      "location": "src/alignment/DistanceCalculator.h:42-49,54-68,269-274; src/alignment/rescorediagonal.cpp:279-305",
+      "mechanism_summary": "[公式符号或索引偏差] In DistanceCalculator::computeWindowQualitySubstitutionStartEndDistance() (invoked by 'mmseqs rescorediagonal --rescore-mode 4'), maxEndPos is an inclusive 0-based residue index ('alnLen = (alignment.endPos - alignment.startPos) + 1'), yet the substitution-matrix summation loop runs 'for (unsigned int pos = maxStartPos; pos < maxEndPos; pos++)' instead of 'pos <= maxEndPos', silently omitting the final aligned residue pair from maxScore (yielding score 0 on 1-residue windows); furthermore, signed int maxScore is passed unclamped into unsigned int LocalAlignment::score, wrapping negative window scores to UINT_MAX + 1 + maxScore during unsigned wrapped-scoring comparisons.",
+      "quantitative_impact": "On real RCSB 1YCR p53 transactivation peptide ('ETFSDLWKLLPEN', 13 aa exact self-alignment), 'mmseqs rescorediagonal --rescore-mode 4' exits 0 and reports the full alignment span qstart=1..qend=13 (alnlen=13, fident=1.000), yet silently drops C-terminal residue N13 (+8 raw BLOSUM score), deflating raw score from 80 (--rescore-mode 2) to 72 (-10.0%), cutting bitscore from 36 to 33, and inflating E-value 14.4x from 1.478e-12 to 2.121e-11.",
+      "upstream_status_zh": "最新 HEAD 未修复 (a8315f43)",
+      "guard_or_fix": "Change the scoring loop condition in computeWindowQualitySubstitutionStartEndDistance() from 'pos < maxEndPos' to 'pos <= maxEndPos' (guarded by maxLength > 0) and clamp 'maxScore = std::max(maxScore, 0)' before constructing LocalAlignment.",
+      "evidence_path": "evidence/native_core_hunt/native_core_candidates_r7.csv",
+      "macro_category": "C4",
+      "macro_category_zh": "第四类 · 低精度浮点数、底层编译器与数值边界引发的精度失真",
+      "pattern_id": "M11",
+      "pattern_name_zh": "模式 4.1 · 几何叠合、周期边界与自由能统计函数在极端数值或舍入误差下给出错误结果",
+      "software_ids": [
+        "SW-86"
+      ]
+    },
+    {
+      "atlas_id": "ATL-C4-062",
+      "origin_id": "NC-440",
+      "principle": "P4",
+      "principle_label_zh": "低精度浮点数、底层编译器与数值边界引发精度失真",
+      "track": "native_source_forensics",
+      "track_zh": "源码与原生内核级取证",
+      "category": "active_verified",
+      "severity": "CRITICAL",
+      "tool": "Molfeat",
+      "tested_version": "0.10.1 (git HEAD 79adde3c)",
+      "stage_zh": "分子图特征化与机器学习表征",
+      "trigger_zh": "默认/常规调用静默触发 (exit 0)",
+      "location": "molfeat/calc/pharmacophore.py:498-515",
+      "mechanism_summary": "[公式符号或索引偏差] In Pharmacophore3D.cluster_features() (invoked by Pharmacophore3D.consensus_fp()), after sklearn OPTICS assigns 0-based cluster labels 0, 1, ..., K-1 (with -1 denoting noise), line 504 sets 'core_samples_mask[labels == 1] = True' instead of 'labels != -1' and filters 'coords[(labels == k) & core_samples_mask]', silently discarding cluster k = 0 (the primary/only conserved pharmacophore site) and every cluster k >= 2 across all pharmacophore feature families.",
+      "quantitative_impact": "Across 5 superimposed 3D poses of Pyridine (RMSD ~ 0.08 A, 4 active 3D pharmacophore bits per pose), Pharmacophore3D().consensus_fp() discards 100% of k=0 feature clusters and returns an all-zero 2048-bit vector (0/2048 active bits); across 6 aligned 3D Salicylic acid analogs (46..98 active bits per ligand), consensus_fp() drops all 3 conserved core pharmacophore clusters (k=0) and collapses to 1/2048 active bit (exit_code = 0).",
+      "upstream_status_zh": "最新 HEAD 未修复 (79adde3c)",
+      "guard_or_fix": "Replace 'core_samples_mask[labels == 1] = True' at molfeat/calc/pharmacophore.py:504 with 'core_samples_mask[labels != -1] = True'.",
+      "evidence_path": "evidence/native_core_hunt/native_core_candidates_r7.csv",
+      "macro_category": "C4",
+      "macro_category_zh": "第四类 · 低精度浮点数、底层编译器与数值边界引发的精度失真",
+      "pattern_id": "M11",
+      "pattern_name_zh": "模式 4.1 · 几何叠合、周期边界与自由能统计函数在极端数值或舍入误差下给出错误结果",
+      "software_ids": [
+        "SW-56"
+      ]
+    },
+    {
+      "atlas_id": "ATL-C4-063",
+      "origin_id": "NC-444",
+      "principle": "P4",
+      "principle_label_zh": "低精度浮点数、底层编译器与数值边界引发精度失真",
+      "track": "native_source_forensics",
+      "track_zh": "源码与原生内核级取证",
+      "category": "active_verified",
+      "severity": "HIGH",
+      "tool": "ODDT",
+      "tested_version": "0.8 (git HEAD 65fd6410)",
+      "stage_zh": "分子对接相互作用描述符与重打分",
+      "trigger_zh": "默认/常规调用静默触发 (exit 0)",
+      "location": "oddt/fingerprints.py:67-105,223-233",
+      "mechanism_summary": "[未清空内存或越界访问] Two indexing defects corrupt ODDT fingerprints: (1) fold(fp, size) divides 32-bit unsigned hashes h in [0, 2^32 - 1] by (MAX_HASH_VALUE - MIN_HASH_VALUE) / (size - 1) = 2^32 / (size - 1) instead of 2^32 / size, making floor(h * (size - 1) / 2^32) <= size - 2 strictly and rendering the final bin (size - 1) mathematically unreachable across ECFP, SPLIF, and PLEC; and (2) InteractionFingerprint() indexes receptor residues via np.unique(protein.atom_dict['resid']) without chain ID or insertion code, collapsing multi-chain homodimers with matching residue numbers into half-length vectors.",
+      "quantitative_impact": "Across 200,002 hashes spanning [0, 2^32 - 1] (including UINT32_MAX = 4294967295), oddt.fingerprints.fold() maps UINT32_MAX to bin 1022 for size=1024 (0/200,002 occupancy in bin 1023 vs 173 in bin 1022) and bin 16382 for PLEC default size=16384 (0/200,002 occupancy in bin 16383); on a 2-chain homodimer catalytic dyad (ASP A 25 + ASP B 25), InteractionFingerprint() collapses the expected 16-bit (2 x 8) vector to 8 bits (50% truncation and cross-chain collision, exit_code = 0).",
+      "upstream_status_zh": "最新 HEAD 未修复 (65fd6410)",
+      "guard_or_fix": "Divide by (MAX_HASH_VALUE - MIN_HASH_VALUE) / size (or use integer modulo fp % size) in oddt.fingerprints.fold(), and key InteractionFingerprint() rows on composite (chain, resid, icode) tuples.",
+      "evidence_path": "evidence/native_core_hunt/native_core_candidates_r7.csv",
+      "macro_category": "C4",
+      "macro_category_zh": "第四类 · 低精度浮点数、底层编译器与数值边界引发的精度失真",
+      "pattern_id": "M11",
+      "pattern_name_zh": "模式 4.1 · 几何叠合、周期边界与自由能统计函数在极端数值或舍入误差下给出错误结果",
+      "software_ids": [
+        "SW-65"
+      ]
+    },
+    {
+      "atlas_id": "ATL-C4-064",
       "origin_id": "NC-58",
       "principle": "P4",
       "principle_label_zh": "低精度浮点数、底层编译器与数值边界引发精度失真",
@@ -13300,7 +14268,7 @@
       ]
     },
     {
-      "atlas_id": "ATL-C4-060",
+      "atlas_id": "ATL-C4-065",
       "origin_id": "NC-71",
       "principle": "P4",
       "principle_label_zh": "低精度浮点数、底层编译器与数值边界引发精度失真",
@@ -13327,7 +14295,7 @@
       ]
     },
     {
-      "atlas_id": "ATL-C4-061",
+      "atlas_id": "ATL-C4-066",
       "origin_id": "NC-72",
       "principle": "P4",
       "principle_label_zh": "低精度浮点数、底层编译器与数值边界引发精度失真",
@@ -13354,7 +14322,7 @@
       ]
     },
     {
-      "atlas_id": "ATL-C4-062",
+      "atlas_id": "ATL-C4-067",
       "origin_id": "NC-77",
       "principle": "P4",
       "principle_label_zh": "低精度浮点数、底层编译器与数值边界引发精度失真",
@@ -13381,7 +14349,7 @@
       ]
     },
     {
-      "atlas_id": "ATL-C4-063",
+      "atlas_id": "ATL-C4-068",
       "origin_id": "NC-82",
       "principle": "P4",
       "principle_label_zh": "低精度浮点数、底层编译器与数值边界引发精度失真",
@@ -13408,7 +14376,7 @@
       ]
     },
     {
-      "atlas_id": "ATL-C4-064",
+      "atlas_id": "ATL-C4-069",
       "origin_id": "NC-97",
       "principle": "P4",
       "principle_label_zh": "低精度浮点数、底层编译器与数值边界引发精度失真",
@@ -13435,7 +14403,7 @@
       ]
     },
     {
-      "atlas_id": "ATL-C4-065",
+      "atlas_id": "ATL-C4-070",
       "origin_id": "SEC-03",
       "principle": "P4",
       "principle_label_zh": "低精度浮点数、底层编译器与数值边界引发精度失真",
@@ -13462,7 +14430,7 @@
       ]
     },
     {
-      "atlas_id": "ATL-C4-066",
+      "atlas_id": "ATL-C4-071",
       "origin_id": "CS-P4-01",
       "principle": "P4",
       "principle_label_zh": "低精度浮点数、底层编译器与数值边界引发精度失真",
@@ -13489,7 +14457,7 @@
       ]
     },
     {
-      "atlas_id": "ATL-C4-067",
+      "atlas_id": "ATL-C4-072",
       "origin_id": "CS-P4-04",
       "principle": "P4",
       "principle_label_zh": "低精度浮点数、底层编译器与数值边界引发精度失真",
@@ -13516,7 +14484,7 @@
       ]
     },
     {
-      "atlas_id": "ATL-C4-068",
+      "atlas_id": "ATL-C4-073",
       "origin_id": "NC-271",
       "principle": "P4",
       "principle_label_zh": "低精度浮点数、底层编译器与数值边界引发精度失真",
@@ -13543,7 +14511,7 @@
       ]
     },
     {
-      "atlas_id": "ATL-C4-069",
+      "atlas_id": "ATL-C4-074",
       "origin_id": "CS-P4-02",
       "principle": "P4",
       "principle_label_zh": "低精度浮点数、底层编译器与数值边界引发精度失真",
@@ -13571,7 +14539,7 @@
       ]
     },
     {
-      "atlas_id": "ATL-C4-070",
+      "atlas_id": "ATL-C4-075",
       "origin_id": "NC-272",
       "principle": "P1",
       "principle_label_zh": "文件读写、预处理与力场转换中的信息改写",
@@ -13599,7 +14567,7 @@
       ]
     },
     {
-      "atlas_id": "ATL-C4-071",
+      "atlas_id": "ATL-C4-076",
       "origin_id": "CS-P4-03",
       "principle": "P4",
       "principle_label_zh": "低精度浮点数、底层编译器与数值边界引发精度失真",
@@ -13791,6 +14759,114 @@
     },
     {
       "atlas_id": "ATL-C5-007",
+      "origin_id": "NC-427",
+      "principle": "P2",
+      "principle_label_zh": "多阶段建模物理条件不一致与评估指标失准",
+      "track": "native_source_forensics",
+      "track_zh": "源码与原生内核级取证",
+      "category": "active_verified",
+      "severity": "CRITICAL",
+      "tool": "fpocket",
+      "tested_version": "4.2.3 & 4.2.5-fixes (git HEAD 16ff6d52)",
+      "stage_zh": "蛋白质结合口袋几何识别与成药性打分",
+      "trigger_zh": "默认/常规调用静默触发 (exit 0)",
+      "location": "src/asa.c:262-398,424-446; src/pscoring.c:229-236,325-330; src/voronoi.c:96,130-180",
+      "mechanism_summary": "[状态顺序或参数覆盖] fpocket violates SE(3)/SO(3) 3D rigid-body rotation and O(3) reflection invariance across three coupled laboratory-axis-locked stages: (1) set_ASA() estimates pocket polar/apolar SASA (surf_pol_vdw22, surf_pol_vdw14, surf_apol_vdw14) using a sparse 30-point Golden-Spiral sphere (M_NSPIRAL = 30) frozen in fixed Cartesian XYZ coordinates; (2) load_vvertices() breaks Qhull degeneracies along fixed laboratory vector (+0.05*j, +0.05*j, +0.05*j); and (3) get_verts_volume_ptr() samples Monte Carlo volume inside an axis-aligned XYZ bounding box. Because drug_score_pocket() feeds surf_pol_vdw22 (weight b3 = -0.04671833) directly into a steep logistic sigmoid, pure rigid rotations flip clinical drug pockets across the canonical 0.50 druggability threshold.",
+      "quantitative_impact": "Across 20 random SO(3) rigid rotations + translations (det = +1) of apo EGFR kinase (RCSB 1M17 Chain A, Erlotinib target), compiled HEAD (16ff6d52) swings the orthosteric ATP/Erlotinib pocket's Druggability Score from 0.322 to 0.636 (SD = 0.0720), classifying the identical crystal structure as druggable (>= 0.50) in 9/21 orientations (42.9%) and non-druggable (< 0.50) in 12/21 orientations (57.1%) while shifting pocket rank from #2 to #12 (and 0.008 to 0.665, rank #2 to #25, volume 250.05 to 496.54 A^3 in release 4.2.3); mirror reflection (det = -1) flips 1M17 druggability from 0.322 to 0.538, and on ABL1 kinase (RCSB 2HYY, Imatinib target) SO(3) rotations swing druggability from 0.494 (< 0.50) to 0.894, Polar SASA 4.1x (17.17 to 69.84 A^2), and rank #1 to #4 (exit_code = 0).",
+      "upstream_status_zh": "最新 HEAD 未修复 (16ff6d52)",
+      "guard_or_fix": "Increase M_NSPIRAL in set_ASA() from 30 to >= 600 (or align coordinates to principal inertia axes with canonical sign conventions prior to Voronoi tessellation, SASA quadrature, and bounding-box volume integration).",
+      "evidence_path": "evidence/native_core_hunt/native_core_candidates_r7.csv",
+      "macro_category": "C5",
+      "macro_category_zh": "第五类 · 质量评估指标自身算错与公开评测基准存在数据错误",
+      "pattern_id": "M15",
+      "pattern_name_zh": "模式 5.1 · 评估指标写错几何或物理公式，甚至旋转分子角度就会改变合格结论",
+      "software_ids": [
+        "SW-41"
+      ]
+    },
+    {
+      "atlas_id": "ATL-C5-008",
+      "origin_id": "NC-432",
+      "principle": "P2",
+      "principle_label_zh": "多阶段建模物理条件不一致与评估指标失准",
+      "track": "native_source_forensics",
+      "track_zh": "源码与原生内核级取证",
+      "category": "active_verified",
+      "severity": "HIGH",
+      "tool": "DSSP (mkdssp)",
+      "tested_version": "4.6.1 (git HEAD a8bd82c3)",
+      "stage_zh": "蛋白质二级结构氢键与几何标注",
+      "trigger_zh": "默认/常规调用静默触发 (exit 0)",
+      "location": "libdssp/src/dssp-io.cpp:810-895",
+      "mechanism_summary": "[公式符号或索引偏差] annotateDSSP() in mkdssp's default mmCIF writer contains two structural annotation bugs: (1) lines 823-833 unconditionally map Alphahelix, Helix_3, and Helix_5 to right-handed mmCIF categories 'HELX_RH_AL_P', 'HELX_RH_3T_P', and 'HELX_RH_PI_P' without inspecting residue chirality (dssp::chirality_type::Left), misannotating 100% of mirror-reflected / D-protein left-handed helices as right-handed instead of 'HELX_LH_*_P'; and (2) segment boundary detection 'bool flush = (stop or t->type() != lastSS);' (line 814) omits any chain-ID (asym_id) or chain-break check, fusing contiguous matching states across distinct polypeptide chains into a single cross-chain _struct_conf record.",
+      "quantitative_impact": "Under mirror reflection ((x,y,z) -> (-x,y,z), det = -1) of RCSB 1CBN.cif and 1YCR.cif, 'mkdssp --output-format mmcif' exits 0 and labels 2/2 (100%) left-handed mirror alpha-helices in D-1CBN (residues 7-17 and 23-30) and 5/5 (100%) left-handed mirror alpha-helices in D-1YCR as right-handed 'HELX_RH_AL_P'; on unmodified two-chain RCSB 1YCR.cif (MDM2 Chain A + p53 Chain B), 'mkdssp --write-other 1YCR.cif out.cif' exits 0 and emits an illegal intermolecular _struct_conf record 'OTHER9' spanning beg_label_asym_id='A' (residue 109) to end_label_asym_id='B' (residue 18).",
+      "upstream_status_zh": "最新 HEAD 未修复 (a8bd82c3)",
+      "guard_or_fix": "Emit 'HELX_LH_AL_P', 'HELX_LH_3T_P', and 'HELX_LH_PI_P' when helix chirality is negative (Left) in annotateDSSP(), and flush _struct_conf segments whenever 't->asym_id() != lt->asym_id()' or a backbone chain break occurs.",
+      "evidence_path": "evidence/native_core_hunt/native_core_candidates_r7.csv",
+      "macro_category": "C5",
+      "macro_category_zh": "第五类 · 质量评估指标自身算错与公开评测基准存在数据错误",
+      "pattern_id": "M15",
+      "pattern_name_zh": "模式 5.1 · 评估指标写错几何或物理公式，甚至旋转分子角度就会改变合格结论",
+      "software_ids": [
+        "SW-87"
+      ]
+    },
+    {
+      "atlas_id": "ATL-C5-009",
+      "origin_id": "NC-434",
+      "principle": "P2",
+      "principle_label_zh": "多阶段建模物理条件不一致与评估指标失准",
+      "track": "native_source_forensics",
+      "track_zh": "源码与原生内核级取证",
+      "category": "active_verified",
+      "severity": "HIGH",
+      "tool": "Foldseek",
+      "tested_version": "10.941cd33 / git HEAD 1eb9f2fc",
+      "stage_zh": "蛋白质单体与多聚体三维结构检索",
+      "trigger_zh": "默认/常规调用静默触发 (exit 0)",
+      "location": "lib/3di/structureto3di.h:14-16; lib/3di/structureto3di.cpp:71-103,185-205; src/commons/LDDT.cpp:69-83,124-184",
+      "mechanism_summary": "[公式符号或索引偏差] Foldseek's structural alphabet and default match confidence pipeline are blind to improper O(3) mirror reflections (det = -1, D-enantiomer proteins): (1) Alphabet3Di::VIRTUAL_CENTER = {alpha=270, beta=0, d=2} sets dihedral angle beta = 0 (sin(beta) = 0), making calcVirtualCenter() strictly reflection-covariant on all non-Glycine residues while all 10 pairwise geometric features in calcFeatures() use only reflection-invariant dot products and Euclidean distances; and (2) LDDTCalculator evaluates purely Euclidean C-alpha distance differences with zero chirality or signed-volume check, allowing unphysical mirror-image structures to achieve lddt = 1.000 and homologous probability prob = 1.000.",
+      "quantitative_impact": "Querying mirror-reflected D-enantiomer EGFR kinase (RCSB 1M17 Chain A, (x,y,z) -> (-x,y,z), det = -1) against native L-EGFR via 'foldseek easy-search --format-output query,target,fident,alnlen,evalue,bits,alntmscore,lddt,prob' exits 0: Kabsch alntmscore drops from 1.003 to 0.3233 (confirming non-homologous opposite chirality < 0.50), yet Foldseek reports lddt = 1.000, homologous probability prob = 1.000, bitscore = 1463, and E-value = 5.578e-64 across all 312 residues.",
+      "upstream_status_zh": "最新 HEAD 未修复 (1eb9f2fc)",
+      "guard_or_fix": "Include a signed chiral pseudoscalar feature (e.g. triple product dot(cross(u1, u2), u5)) or non-zero dihedral beta in 3Di feature encoding and penalize local backbone tetrahedral / virtual-bond chirality inversion inside LDDTCalculator and hit probability estimation.",
+      "evidence_path": "evidence/native_core_hunt/native_core_candidates_r7.csv",
+      "macro_category": "C5",
+      "macro_category_zh": "第五类 · 质量评估指标自身算错与公开评测基准存在数据错误",
+      "pattern_id": "M15",
+      "pattern_name_zh": "模式 5.1 · 评估指标写错几何或物理公式，甚至旋转分子角度就会改变合格结论",
+      "software_ids": [
+        "SW-85"
+      ]
+    },
+    {
+      "atlas_id": "ATL-C5-010",
+      "origin_id": "NC-453",
+      "principle": "P2",
+      "principle_label_zh": "多阶段建模物理条件不一致与评估指标失准",
+      "track": "native_source_forensics",
+      "track_zh": "源码与原生内核级取证",
+      "category": "active_verified",
+      "severity": "CRITICAL",
+      "tool": "Polaris",
+      "tested_version": "0.13.0 (Git HEAD 4dd22f13)",
+      "stage_zh": "药物发现公开盲测与对接评测",
+      "trigger_zh": "默认/常规调用静默触发 (exit 0)",
+      "location": "polaris/evaluate/metrics/generic_metrics.py:17-38; polaris/evaluate/_metric.py:163",
+      "mechanism_summary": "[公式符号或索引偏差] Polaris defines absolute_average_fold_error() (AAFE, registered with optimal value direction=1 for ADME/PK benchmarks) as the raw arithmetic ratio mean np.mean(np.abs(y_pred) / np.abs(y_true)) instead of the pharmacokinetic geometric fold-error formula 10 ** np.mean(np.abs(np.log10(y_pred / y_true))). Because overpredictions (>1x) and underpredictions (<1x) cancel linearly around 1.0 instead of penalizing multiplicative fold deviations symmetrically in log-space, severely miscalibrated models alternating over- and under-predictions achieve the exact theoretical optimum AAFE = 1.0000.",
+      "quantitative_impact": "On ADME clearance targets y_true = [10.0, 10.0, 10.0, 10.0], a catastrophic model alternating 1.9x overprediction and 10-fold (0.1x) underprediction (y_pred = [19.0, 1.0, 19.0, 1.0], true PK geometric AAFE = 4.3589-fold error) receives Polaris AAFE = 1.0000 (0.0000 distance from optimal 1.0, ranking #1 ahead of an accurate 1.05-fold predictor y_pred = [10.5, 10.5, 10.5, 10.5] which scores 1.0500; exit_code = 0).",
+      "upstream_status_zh": "最新 HEAD 未修复 (4dd22f13)",
+      "guard_or_fix": "Compute AAFE strictly in base-10 logarithmic space on strictly positive ADME/PK quantities: float(10.0 ** np.mean(np.abs(np.log10(y_pred / y_true)))), raising ValueError if any y_true <= 0 or y_pred <= 0.",
+      "evidence_path": "evidence/native_core_hunt/native_core_candidates_r7.csv",
+      "macro_category": "C5",
+      "macro_category_zh": "第五类 · 质量评估指标自身算错与公开评测基准存在数据错误",
+      "pattern_id": "M15",
+      "pattern_name_zh": "模式 5.1 · 评估指标写错几何或物理公式，甚至旋转分子角度就会改变合格结论",
+      "software_ids": [
+        "SW-83"
+      ]
+    },
+    {
+      "atlas_id": "ATL-C5-011",
       "origin_id": "CS-P2-03",
       "principle": "P2",
       "principle_label_zh": "多阶段建模物理条件不一致与评估指标失准",
@@ -13818,7 +14894,7 @@
       ]
     },
     {
-      "atlas_id": "ATL-C5-008",
+      "atlas_id": "ATL-C5-012",
       "origin_id": "CS-P2-04",
       "principle": "P2",
       "principle_label_zh": "多阶段建模物理条件不一致与评估指标失准",
@@ -13848,7 +14924,7 @@
       ]
     },
     {
-      "atlas_id": "ATL-C5-009",
+      "atlas_id": "ATL-C5-013",
       "origin_id": "NC-165",
       "principle": "P2",
       "principle_label_zh": "多阶段建模物理条件不一致与评估指标失准",
@@ -13875,7 +14951,7 @@
       ]
     },
     {
-      "atlas_id": "ATL-C5-010",
+      "atlas_id": "ATL-C5-014",
       "origin_id": "NC-167",
       "principle": "P2",
       "principle_label_zh": "多阶段建模物理条件不一致与评估指标失准",
@@ -13902,7 +14978,7 @@
       ]
     },
     {
-      "atlas_id": "ATL-C5-011",
+      "atlas_id": "ATL-C5-015",
       "origin_id": "NC-177",
       "principle": "P1",
       "principle_label_zh": "文件读写、预处理与力场转换中的信息改写",
@@ -13929,7 +15005,7 @@
       ]
     },
     {
-      "atlas_id": "ATL-C5-012",
+      "atlas_id": "ATL-C5-016",
       "origin_id": "NC-213",
       "principle": "P2",
       "principle_label_zh": "多阶段建模物理条件不一致与评估指标失准",
@@ -13957,7 +15033,7 @@
       ]
     },
     {
-      "atlas_id": "ATL-C5-013",
+      "atlas_id": "ATL-C5-017",
       "origin_id": "NC-237",
       "principle": "P2",
       "principle_label_zh": "多阶段建模物理条件不一致与评估指标失准",
@@ -13984,7 +15060,7 @@
       ]
     },
     {
-      "atlas_id": "ATL-C5-014",
+      "atlas_id": "ATL-C5-018",
       "origin_id": "NC-238",
       "principle": "P2",
       "principle_label_zh": "多阶段建模物理条件不一致与评估指标失准",
@@ -14011,7 +15087,7 @@
       ]
     },
     {
-      "atlas_id": "ATL-C5-015",
+      "atlas_id": "ATL-C5-019",
       "origin_id": "NC-254",
       "principle": "P2",
       "principle_label_zh": "多阶段建模物理条件不一致与评估指标失准",
@@ -14038,7 +15114,7 @@
       ]
     },
     {
-      "atlas_id": "ATL-C5-016",
+      "atlas_id": "ATL-C5-020",
       "origin_id": "NC-264",
       "principle": "P2",
       "principle_label_zh": "多阶段建模物理条件不一致与评估指标失准",
@@ -14065,7 +15141,7 @@
       ]
     },
     {
-      "atlas_id": "ATL-C5-017",
+      "atlas_id": "ATL-C5-021",
       "origin_id": "NC-312",
       "principle": "P2",
       "principle_label_zh": "多阶段建模物理条件不一致与评估指标失准",
@@ -14092,7 +15168,7 @@
       ]
     },
     {
-      "atlas_id": "ATL-C5-018",
+      "atlas_id": "ATL-C5-022",
       "origin_id": "NC-313",
       "principle": "P1",
       "principle_label_zh": "文件读写、预处理与力场转换中的信息改写",
@@ -14119,7 +15195,7 @@
       ]
     },
     {
-      "atlas_id": "ATL-C5-019",
+      "atlas_id": "ATL-C5-023",
       "origin_id": "NC-314",
       "principle": "P1",
       "principle_label_zh": "文件读写、预处理与力场转换中的信息改写",
@@ -14146,7 +15222,7 @@
       ]
     },
     {
-      "atlas_id": "ATL-C5-020",
+      "atlas_id": "ATL-C5-024",
       "origin_id": "NC-34",
       "principle": "P1",
       "principle_label_zh": "文件读写、预处理与力场转换中的信息改写",
@@ -14173,7 +15249,7 @@
       ]
     },
     {
-      "atlas_id": "ATL-C5-021",
+      "atlas_id": "ATL-C5-025",
       "origin_id": "NC-350",
       "principle": "P2",
       "principle_label_zh": "多阶段建模物理条件不一致与评估指标失准",
@@ -14200,7 +15276,7 @@
       ]
     },
     {
-      "atlas_id": "ATL-C5-022",
+      "atlas_id": "ATL-C5-026",
       "origin_id": "NC-355",
       "principle": "P2",
       "principle_label_zh": "多阶段建模物理条件不一致与评估指标失准",
@@ -14227,7 +15303,34 @@
       ]
     },
     {
-      "atlas_id": "ATL-C5-023",
+      "atlas_id": "ATL-C5-027",
+      "origin_id": "NC-430",
+      "principle": "P2",
+      "principle_label_zh": "多阶段建模物理条件不一致与评估指标失准",
+      "track": "native_source_forensics",
+      "track_zh": "源码与原生内核级取证",
+      "category": "active_verified",
+      "severity": "HIGH",
+      "tool": "DockQ v2",
+      "tested_version": "2.1.3 (git HEAD 75db7ab4)",
+      "stage_zh": "蛋白–配体与多聚体复合物评分",
+      "trigger_zh": "默认/常规调用静默触发 (exit 0)",
+      "location": "src/DockQ/parsers.py:345-355; src/DockQ/DockQ.py:297,331-353,513-544",
+      "mechanism_summary": "[公式符号或索引偏差] Two interface-evaluation bugs silently corrupt DockQ v2 outputs: (1) custom PDBParser filters hydrogens exclusively via column 77-78 element symbols ('element = line[76:78].strip().upper(); if element == \"H\": continue') with no atom-name fallback, retaining 100% of explicit hydrogens as heavy atoms on 66-column Amber/CHARMM/GROMACS/Rosetta protonated PDBs; and (2) under --capri_peptide, fnat uses 4.0 A all-atom contacts while iRMSD switches to 8.0 A CB-CB contacts, so poses with sidechain contacts < 4.0 A but CB-CB > 8.0 A produce empty interacting_pairs = ((), ()), triggering falsy 'if residue_subset:' fallback in subset_atoms() (line 529) to whole-complex global RMSD across all distal non-interface residues.",
+      "quantitative_impact": "On real RCSB 1YCR (MDM2-p53 complex): (1) evaluating a protonated 0.000 A native heavy-atom pose without optional columns 77-78 vs with columns 77-78 exits 0, inflating fnonnat from 0.0000 to 0.1270 (+12.7% phantom non-native contacts), dropping F1 from 1.0000 to 0.9320, and fabricating clashes = 1 (vs 0); and (2) in the sidechain-mediated contact regime (min all-atom = 2.673 A < 4.0 A, min CB-CB = 8.243 A > 8.0 A) with distal (>18 A) MDM2 loop flexibility, '--capri_peptide' exits 0 and inflates iRMSD from true 0.000 A (standard DockQ = 0.994, High quality) to 2.801 A, dropping DockQ to 0.735 (Medium quality).",
+      "upstream_status_zh": "最新 HEAD 未修复 (75db7ab4)",
+      "guard_or_fix": "Infer hydrogen elements when columns 77-78 are blank using stripped PDB atom names (H*/[1-3]H*, excluding 2-letter metals/halogens such as HG/HF/HO/HS), and check 'if residue_subset is not None:' rather than truthiness 'if residue_subset:' in subset_atoms().",
+      "evidence_path": "evidence/native_core_hunt/native_core_candidates_r7.csv",
+      "macro_category": "C5",
+      "macro_category_zh": "第五类 · 质量评估指标自身算错与公开评测基准存在数据错误",
+      "pattern_id": "M16",
+      "pattern_name_zh": "模式 5.2 · 无参考结构检查漏检手性翻转，或打分函数因数组截断、保底分给出虚假合格结果",
+      "software_ids": [
+        "SW-42"
+      ]
+    },
+    {
+      "atlas_id": "ATL-C5-028",
       "origin_id": "CS-B0-01",
       "principle": "B0",
       "principle_label_zh": "公开评测基准数据集自身结构与标签错误",
@@ -14254,7 +15357,7 @@
       ]
     },
     {
-      "atlas_id": "ATL-C5-024",
+      "atlas_id": "ATL-C5-029",
       "origin_id": "CS-B0-02",
       "principle": "B0",
       "principle_label_zh": "公开评测基准数据集自身结构与标签错误",
@@ -14281,7 +15384,7 @@
       ]
     },
     {
-      "atlas_id": "ATL-C5-025",
+      "atlas_id": "ATL-C5-030",
       "origin_id": "CS-B0-03",
       "principle": "B0",
       "principle_label_zh": "公开评测基准数据集自身结构与标签错误",
@@ -14308,7 +15411,7 @@
       ]
     },
     {
-      "atlas_id": "ATL-C5-026",
+      "atlas_id": "ATL-C5-031",
       "origin_id": "CS-P2-05",
       "principle": "P2",
       "principle_label_zh": "多阶段建模物理条件不一致与评估指标失准",
@@ -14337,7 +15440,7 @@
       ]
     },
     {
-      "atlas_id": "ATL-C5-027",
+      "atlas_id": "ATL-C5-032",
       "origin_id": "CS-P2-06",
       "principle": "P2",
       "principle_label_zh": "多阶段建模物理条件不一致与评估指标失准",
@@ -14364,7 +15467,7 @@
       ]
     },
     {
-      "atlas_id": "ATL-C5-028",
+      "atlas_id": "ATL-C5-033",
       "origin_id": "NC-266",
       "principle": "B0",
       "principle_label_zh": "公开评测基准数据集自身结构与标签错误",
@@ -14391,7 +15494,7 @@
       ]
     },
     {
-      "atlas_id": "ATL-C5-029",
+      "atlas_id": "ATL-C5-034",
       "origin_id": "NC-333",
       "principle": "B0",
       "principle_label_zh": "公开评测基准数据集自身结构与标签错误",
@@ -14418,7 +15521,7 @@
       ]
     },
     {
-      "atlas_id": "ATL-C5-030",
+      "atlas_id": "ATL-C5-035",
       "origin_id": "NC-334",
       "principle": "P2",
       "principle_label_zh": "多阶段建模物理条件不一致与评估指标失准",
@@ -14445,7 +15548,7 @@
       ]
     },
     {
-      "atlas_id": "ATL-C5-031",
+      "atlas_id": "ATL-C5-036",
       "origin_id": "NC-335",
       "principle": "P2",
       "principle_label_zh": "多阶段建模物理条件不一致与评估指标失准",
@@ -14472,7 +15575,7 @@
       ]
     },
     {
-      "atlas_id": "ATL-C5-032",
+      "atlas_id": "ATL-C5-037",
       "origin_id": "NC-336",
       "principle": "P2",
       "principle_label_zh": "多阶段建模物理条件不一致与评估指标失准",
@@ -14490,6 +15593,33 @@
       "upstream_status_zh": "最新 HEAD 未修复 (4dd22f13)",
       "guard_or_fix": "Apply pandas.isna() uniformly across both numeric and object-dtype target arrays in prepare_metric_kwargs().",
       "evidence_path": "evidence/native_core_hunt/native_core_candidates_r5.csv",
+      "macro_category": "C5",
+      "macro_category_zh": "第五类 · 质量评估指标自身算错与公开评测基准存在数据错误",
+      "pattern_id": "M17",
+      "pattern_name_zh": "模式 5.3 · 模型自评高置信度掩盖错误结合，且公开基准数据集自身包含错误结构与矛盾标签",
+      "software_ids": [
+        "SW-83"
+      ]
+    },
+    {
+      "atlas_id": "ATL-C5-038",
+      "origin_id": "NC-454",
+      "principle": "B0",
+      "principle_label_zh": "公开评测基准数据集自身结构与标签错误",
+      "track": "native_source_forensics",
+      "track_zh": "源码与原生内核级取证",
+      "category": "active_verified",
+      "severity": "HIGH",
+      "tool": "PyTDC",
+      "tested_version": "0.4.17 (Git HEAD c310c35f)",
+      "stage_zh": "药物发现数据集拆分与基准评测",
+      "trigger_zh": "默认/常规调用静默触发 (exit 0)",
+      "location": "tdc/utils/split.py:55-96; tdc/evaluator.py:338-371",
+      "mechanism_summary": "[公式符号或索引偏差] Two core benchmark evaluation/splitting defects exist at PyTDC HEAD: (1) create_fold_setting_cold(entities=['Drug', 'Target']) requires all entities simultaneously in test (test_frac^k), all simultaneously in valid (val_frac^k), and all simultaneously in train (train_frac^k), silently discarding every cross-partition interaction pair (1 - sum(f_i^k)) without warning and collapsing validation/test sizes to f_i^k; (2) kabsch_weighted() computes translation vector V = (CMP - U @ CMQ) * iw instead of (CMQ - CMP @ U) * iw (with inverted sign and matrix multiplication order alongside W[j, i] column indexing), returning w_rmsd = 0.0 while transforming P @ U + V far away from target Q.",
+      "quantitative_impact": "On a 50 x 50 Drug-Target Interaction matrix (2,500 pairs, frac=[0.7, 0.1, 0.2]), create_fold_setting_cold(entities=['Drug', 'Target']) silently discards 1,150 / 2,500 pairs (46.0% data loss), shrinking valid from 10.0% to 1.0% (25 rows) and test from 20.0% to 4.0% (100 rows); meanwhile kabsch_weighted(P, Q, W) on a pure rigid translation reports w_rmsd = 0.000000 A but returns V = [-8.0, 6.0, -4.0] instead of [+8.0, -6.0, +4.0], placing P @ U + V at 21.5407 A RMSD from Q (exit_code = 0).",
+      "upstream_status_zh": "最新 HEAD 未修复 (c310c35f)",
+      "guard_or_fix": "In create_fold_setting_cold(), either compute entity-level fractions f_i^(1/k) with explicit documentation of excluded cross-entity cells or emit separate cold-drug, cold-target, and both-cold test splits without silently dropping 46% of interactions; in kabsch_weighted(), use 1D per-atom weights W[j] and compute V = (CMQ - np.dot(CMP, U)) * iw so P @ U + V aligns onto Q.",
+      "evidence_path": "evidence/native_core_hunt/native_core_candidates_r7.csv",
       "macro_category": "C5",
       "macro_category_zh": "第五类 · 质量评估指标自身算错与公开评测基准存在数据错误",
       "pattern_id": "M17",
@@ -17815,6 +18945,270 @@
       "evidence_path": "evidence/native_core_hunt/negative_controls.csv",
       "software_ids": [
         "SW-58"
+      ]
+    },
+    {
+      "control_id": "CTRL-NEG-86",
+      "origin_id": "NEG-86",
+      "control_type_zh": "底层内核实测清白阴性对照",
+      "tool": "OpenFF NAGL",
+      "tested_version": "0.6.1 & HEAD (91dff166)",
+      "audited_scope": "openff/nagl/nn/_models.py, openff/nagl/nn/postprocess.py, and openff/nagl/utils/resonance.py (openff-gnn-am1bcc-0.1.0-rc.3.pt GNN AM1-BCC charge inference on connected neutral and charged drug molecules across random Chem.RenumberAtoms permutations, non-canonical SMILES, Kekule/resonance swaps, and total formal-charge conservation).",
+      "verified_result": "Cleanly passed: across aspirinate (Q=-1), protonated lidocaine (Q=+1), sulfanilamide (Q=0), and 4-aminopyridine (Q=0) over 5 random atom permutations plus carboxylate, guanidinium, and N-methylbenzimidazole resonance/Kekule SMILES pairs, total formal charge is conserved within <= 1.79e-7 e and per-atom partial charges match within <= 1.19e-7 e (0.00e+00 e on carboxylate and guanidinium resonance swaps).",
+      "evidence_path": "evidence/native_core_hunt/negative_controls.csv",
+      "software_ids": [
+        "SW-22"
+      ]
+    },
+    {
+      "control_id": "CTRL-NEG-87",
+      "origin_id": "NEG-87",
+      "control_type_zh": "底层内核实测清白阴性对照",
+      "tool": "TorsionDrive",
+      "tested_version": "1.2.0 & HEAD (5ffa9ef8)",
+      "audited_scope": "torsiondrive/dihedral_scanner.py:21-23,58-115,278-291 (measure_dihedrals(check_linear=True) near-collinear >165 deg 3-atom bond-angle guard, normalize_dihedral (-180, 180] wrapping, and DihedralScanner.grid_neighbors periodic wraparound).",
+      "verified_result": "Cleanly passed: near-collinear 4-atom chains (>165 deg interior bond angle) explicitly emit UserWarning('Angle close to straight found in dihedral (0, 1, 2, 3)') while evaluating finite arctan2 dihedrals (13.59 deg without NaN), normalize_dihedral maps -180 -> 180, 195 -> -165, -195 -> 165, and grid_neighbors((180,)) wraps cleanly to [(165,), (-165,)].",
+      "evidence_path": "evidence/native_core_hunt/negative_controls.csv",
+      "software_ids": [
+        "SW-18"
+      ]
+    },
+    {
+      "control_id": "CTRL-NEG-88",
+      "origin_id": "NEG-88",
+      "control_type_zh": "底层内核实测清白阴性对照",
+      "tool": "TorchANI",
+      "tested_version": "2.17.0 & HEAD (eaea59d0)",
+      "audited_scope": "torchani/models.py (ANI2x float64) and torchani/utils.py (hessian) atom-permutation invariance of total energy and permutation equivariance of analytic autograd forces and Hessians on a 10-atom 7-element drug-like molecule (C, H, N, O, F, S, Cl).",
+      "verified_result": "Cleanly passed: random atom-index permutations preserve total energy identically (|dE| = 0.00e+00 Eh), analytic nuclear forces to 5.55e-17 Eh/A, and analytic second-derivative Hessian blocks to 2.22e-16 Eh/A^2.",
+      "evidence_path": "evidence/native_core_hunt/negative_controls.csv",
+      "software_ids": [
+        "SW-06"
+      ]
+    },
+    {
+      "control_id": "CTRL-NEG-89",
+      "origin_id": "NEG-89",
+      "control_type_zh": "底层内核实测清白阴性对照",
+      "tool": "DFT-D4",
+      "tested_version": "4.3.1 & HEAD (38d1ce3e)",
+      "audited_scope": "python/dftd4/ase.py:210-255 (ASE DFTD4.set() and _check_api_calculator() cache invalidation with default cache_api=True across sequential model='d4' -> 'd4s' and realspace_cutoff={'disp2': 2.5} -> {} parameter mutations on aspirin).",
+      "verified_result": "Cleanly passed: Calculator.reset() clears self.atoms = None, causing ASE check_state() on the next evaluation to propagate all_changes into _check_api_calculator() and rebuild self._disp cleanly with 0.000000 kcal/mol stale-cache drift against freshly instantiated DFTD4 calculators.",
+      "evidence_path": "evidence/native_core_hunt/negative_controls.csv",
+      "software_ids": [
+        "SW-10",
+        "SW-14"
+      ]
+    },
+    {
+      "control_id": "CTRL-NEG-90",
+      "origin_id": "NEG-90",
+      "control_type_zh": "底层内核实测清白阴性对照",
+      "tool": "tblite (GFN2-xTB)",
+      "tested_version": "0.8.0 & HEAD (5edd8526)",
+      "audited_scope": "python/tblite/interface.py and src/tblite/xtb/singlepoint.f90 (GFN2-xTB SCF energy invariance and nuclear gradient / Mulliken atomic partial-charge permutation equivariance under random atom-order permutations).",
+      "verified_result": "Cleanly passed: under random atom-index permutation on an 8-atom C2H4O2 organic conformer, GFN2-xTB converges identically with |dE| = 1.78e-15 Eh, max |G_perm - P(G_ref)| = 1.55e-15 Eh/Bohr, and max |q_perm - P(q_ref)| = 1.49e-14 e.",
+      "evidence_path": "evidence/native_core_hunt/negative_controls.csv",
+      "software_ids": [
+        "SW-11",
+        "SW-12"
+      ]
+    },
+    {
+      "control_id": "CTRL-NEG-91",
+      "origin_id": "NEG-91",
+      "control_type_zh": "底层内核实测清白阴性对照",
+      "tool": "US-align",
+      "tested_version": "20261019 (git HEAD 23f14ffc)",
+      "audited_scope": "SE(3)/SO(3) 3D proper rigid rotation (det(Q) = +1) and large-offset translation ([-50, +50]^3 A) invariance across 20 random rigid transformations of EGFR kinase (RCSB 1M17 Chain A), plus Kabsch det(R) = +1 chirality enforcement under improper O(3) mirror reflection ((x,y,z) -> (-x,y,z), det = -1).",
+      "verified_result": "CLEAN: Across all 20 random SO(3) rigid rotations + translations of 1M17 Chain A, US-align yields TM-score = 1.00000 (min = 1.00000, max = 1.00000) and RMSD = 0.0000 A (min = 0.0000, max = 0.0000 A); under det = -1 mirror reflection, Kabsch superposition strictly enforces det(R) = +1 and rejects the enantiomer with TM-score = 0.30919 (< 0.50 fold threshold) and RMSD = 6.7100 A.",
+      "evidence_path": "evidence/native_core_hunt/negative_controls.csv",
+      "software_ids": [
+        "SW-40"
+      ]
+    },
+    {
+      "control_id": "CTRL-NEG-92",
+      "origin_id": "NEG-92",
+      "control_type_zh": "底层内核实测清白阴性对照",
+      "tool": "DockQ v2",
+      "tested_version": "2.1.3 (git HEAD 75db7ab4)",
+      "audited_scope": "SE(3)/SO(3) 3D proper rigid rotation (det(Q) = +1) and translation ([-40, +40]^3 A) invariance of GlobalDockQ, fnat, iRMSD, and LRMSD across 20 random rigid transformations of MDM2-p53 complex (RCSB 1YCR), plus SVDSuperimposer det(R) = +1 reflection rejection under det = -1 mirror inversion.",
+      "verified_result": "CLEAN: Across all 20 random SO(3) rigid rotations + translations of 1YCR, GlobalDockQ is invariant to 6 decimal places (min = 1.000000, max = 1.000000; iRMSD = 0.000 A, LRMSD = 0.000 A); under det = -1 mirror reflection, SVDSuperimposer enforces a proper rotation and penalizes the mirror complex with iRMSD = 9.9810 A, LRMSD = 21.9340 A, and DockQ = 0.3840 (vs 1.0000).",
+      "evidence_path": "evidence/native_core_hunt/negative_controls.csv",
+      "software_ids": [
+        "SW-42"
+      ]
+    },
+    {
+      "control_id": "CTRL-NEG-93",
+      "origin_id": "NEG-93",
+      "control_type_zh": "底层内核实测清白阴性对照",
+      "tool": "fpocket",
+      "tested_version": "4.2.5-fixes (git HEAD 16ff6d52)",
+      "audited_scope": "Alternate-conformation (altloc A/B) duplicate-atom deduplication via altloc_is_first() (src/rpdb.c:838-902) on disordered Crambin (RCSB 1CBN, 5 disordered residues) and pocket-lining residues (694, 769, 831) of EGFR kinase (RCSB 1M17) with displaced 0.50/0.50 occupancy altloc A+B conformers vs single-conformer A.",
+      "verified_result": "CLEAN: At git HEAD 16ff6d52, altloc_is_first() produces byte-for-byte identical *_info.txt pocket counts, alpha-sphere counts (Pocket 1: 55 spheres), pocket scores (0.459), druggability scores (0.122), SASA (112.530 A^2), and volumes (475.155 A^3) between altloc A+B and single-conformer A inputs (exact_info_match = True, exit_code = 0).",
+      "evidence_path": "evidence/native_core_hunt/negative_controls.csv",
+      "software_ids": [
+        "SW-41"
+      ]
+    },
+    {
+      "control_id": "CTRL-NEG-94",
+      "origin_id": "NEG-94",
+      "control_type_zh": "底层内核实测清白阴性对照",
+      "tool": "DSSP (mkdssp)",
+      "tested_version": "4.6.1 (git HEAD a8bd82c3)",
+      "audited_scope": "SE(3)/SO(3) 3D proper rigid rotation (det(Q) = +1) and translation ([-50, +50]^3 A) invariance of per-residue 8-state DSSP secondary-structure assignments across 20 random rigid transformations of Crambin (RCSB 1CBN.cif).",
+      "verified_result": "CLEAN: 0/20 secondary-structure assignment discrepancies across all 46 residues of 1CBN.cif (unique 46-residue DSSP state strings = 1 across all 20 random SO(3) rotations + translations: ' EE SSHHHHHHHHHHHTTT  HHHHHHHHS EE SSS   TTS  ').",
+      "evidence_path": "evidence/native_core_hunt/negative_controls.csv",
+      "software_ids": [
+        "SW-87"
+      ]
+    },
+    {
+      "control_id": "CTRL-NEG-95",
+      "origin_id": "NEG-95",
+      "control_type_zh": "底层内核实测清白阴性对照",
+      "tool": "PyMOL Open-Source",
+      "tested_version": "3.1.0 (git HEAD e74cc6f8)",
+      "audited_scope": "SE(3)/SO(3) 3D proper rigid rotation (det(Q) = +1) and translation ([-30, +30]^3 A) invariance of cmd.align() superposition RMSD (MatrixFitRMSTTTf) across 20 random rigid transformations of heavy-atom Crambin (RCSB 1CBN), plus proper-rotation reflection rejection under det = -1 mirror inversion.",
+      "verified_result": "CLEAN: Across all 20 random SO(3) rigid rotations + translations of 1CBN, cmd.align(..., cycles=0) achieves RMSD = 0.000000 A (min = 0.000000, max = 0.000000 A), and under det = -1 mirror reflection properly enforces det(R) = +1 with non-zero RMSD = 7.2563 A.",
+      "evidence_path": "evidence/native_core_hunt/negative_controls.csv",
+      "software_ids": [
+        "SW-84"
+      ]
+    },
+    {
+      "control_id": "CTRL-NEG-96",
+      "origin_id": "NEG-96",
+      "control_type_zh": "底层内核实测清白阴性对照",
+      "tool": "OpenBabel",
+      "tested_version": "3.1.0 (git HEAD 9be528bc)",
+      "audited_scope": "Atom-order permutation invariance of fresh OBForceField single-point energies (MMFF94, UFF, GAFF) and OBChargeModel ('gasteiger') across 10 random heavy+hydrogen atom permutations of 3D (S)-Ibuprofen, plus OBAlign Kabsch SO(3) rigid rotation/translation invariance and proper det(R)=+1 mirror-reflection rejection.",
+      "verified_result": "CLEAN: Fresh per-molecule forcefield setup is invariant to atom-order permutation down to IEEE-754 machine precision (max |Delta E| = 1.78e-14 kcal/mol for MMFF94, 1.14e-13 kcal/mol for UFF, 9.95e-14 kcal/mol for GAFF; max |Delta q_Gasteiger| = 0.00e+00 e across 10 permutations), and OBAlign achieves RMSD = 6.47e-15 A under random SO(3) rotation + translation while properly rejecting det=-1 mirror reflection on (S)-Ibuprofen (RMSD = 1.013606 A > 0).",
+      "evidence_path": "evidence/native_core_hunt/negative_controls.csv",
+      "software_ids": [
+        "SW-52"
+      ]
+    },
+    {
+      "control_id": "CTRL-NEG-97",
+      "origin_id": "NEG-97",
+      "control_type_zh": "底层内核实测清白阴性对照",
+      "tool": "Dimorphite-DL",
+      "tested_version": "2.0.2 (git HEAD a3491b85)",
+      "audited_scope": "Non-canonical SMILES / atom-order permutation invariance and tetrahedral stereocenter preservation under max_variants=4 microstate truncation across random Chem.RenumberAtoms permutations of chiral multi-protic FDA drugs (Cetirizine, Atorvastatin, Lisinopril, Oseltamivir) over pH 6.4-8.4.",
+      "verified_result": "CLEAN: 0 microstate-set, ranking-order, or @/@@ stereocenter mismatches across all random non-canonical SMILES permutations because neutralize_smiles() canonicalizes input graphs via RDKit before site matching and microstate enumeration.",
+      "evidence_path": "evidence/native_core_hunt/negative_controls.csv",
+      "software_ids": [
+        "SW-50"
+      ]
+    },
+    {
+      "control_id": "CTRL-NEG-98",
+      "origin_id": "NEG-98",
+      "control_type_zh": "底层内核实测清白阴性对照",
+      "tool": "Datamol",
+      "tested_version": "0.12.5 (git HEAD 69cea51b)",
+      "audited_scope": "Atom-order permutation invariance of dm.descriptors.compute_many_descriptors() across all 22 default physicochemical and topological descriptors on chiral FDA drugs ((S)-Ibuprofen, Cetirizine) under random Chem.RenumberAtoms permutations.",
+      "verified_result": "CLEAN: Exact permutation invariance across all 22 default descriptors (max |Delta| = 5.68e-14 across random atom-index permutations).",
+      "evidence_path": "evidence/native_core_hunt/negative_controls.csv",
+      "software_ids": [
+        "SW-55"
+      ]
+    },
+    {
+      "control_id": "CTRL-NEG-99",
+      "origin_id": "NEG-99",
+      "control_type_zh": "底层内核实测清白阴性对照",
+      "tool": "ProLIF",
+      "tested_version": "2.2.3 (git HEAD fbd59d72)",
+      "audited_scope": "Exact SE(3)/SO(3) 3D rigid rotation (det(Q)=+1) and large-offset translation (+/-50 A) invariance of plf.Fingerprint() residue-level interaction bitvectors across 10 random rigid transformations of a protonated peptide-ligand complex.",
+      "verified_result": "CLEAN: 0/10 bitvector mismatches across all active interaction channels (4 active interaction bits preserved identically across all 10 random SO(3) rotations + translations).",
+      "evidence_path": "evidence/native_core_hunt/negative_controls.csv",
+      "software_ids": [
+        "SW-63"
+      ]
+    },
+    {
+      "control_id": "CTRL-NEG-100",
+      "origin_id": "NEG-100",
+      "control_type_zh": "底层内核实测清白阴性对照",
+      "tool": "PoseBusters",
+      "tested_version": "0.7.1 (git HEAD 65efd8f9)",
+      "audited_scope": "Caller Chem.Mol non-mutation (atom/bond/conformer counts, molecular properties, and exact 3D coordinate buffer bitwise equality before vs after PoseBusters.bust()) and ligand atom-order permutation invariance across all 12 boolean geometry/chemistry gates on RCSB 1A2G crystal ligand.",
+      "verified_result": "CLEAN: Caller Chem.Mol is completely unmutated in-place (caller_mutated=False, max |Delta xyz| = 0.0 A) and 0/12 boolean gate discrepancies occur across 10 random ligand atom-order permutations.",
+      "evidence_path": "evidence/native_core_hunt/negative_controls.csv",
+      "software_ids": [
+        "SW-60"
+      ]
+    },
+    {
+      "control_id": "CTRL-NEG-101",
+      "origin_id": "NEG-101",
+      "control_type_zh": "底层内核实测清白阴性对照",
+      "tool": "openmmforcefields",
+      "tested_version": "0.15.1 (Git HEAD 0edd3bb8)",
+      "audited_scope": "SMIRNOFFTemplateGenerator.convert_system_to_ffxml() torsion/improper serialization on strained 3-membered rings with sp2 centers (cyclopropenone, N-acetylaziridine, methylenecyclopropane) and GAFFTemplateGenerator multi-ligand registration on a shared OpenMM ForceField instance (benzene, pyridine, pyrimidine)",
+      "verified_result": "CLEAN PASS: Exact 0.000000 kcal/mol potential energy parity between OpenFF direct System and FFXML-serialized OpenMM ForceField across all three strained improper-bearing ring systems (20/20, 56/56, and 40/40 periodic torsions preserved), and exact multi-ligand GAFF energy invariance between shared and isolated ForceField instances (-1.008089 == -1.008089 kcal/mol).",
+      "evidence_path": "evidence/native_core_hunt/negative_controls.csv",
+      "software_ids": [
+        "SW-67",
+        "SW-72"
+      ]
+    },
+    {
+      "control_id": "CTRL-NEG-102",
+      "origin_id": "NEG-102",
+      "control_type_zh": "底层内核实测清白阴性对照",
+      "tool": "PROPKA",
+      "tested_version": "3.5.1 (Git HEAD 4751527b)",
+      "audited_scope": "SO(3) 3D rigid rotation (Euler angles [73.2 deg, -41.8 deg, 128.5 deg]) and translation ([+12.345, -7.891, +4.321] A) invariance of radial_volume_desolvation, hydrogen-bond, and Coulombic pKa determinants in propka/determinants.py and propka/calculations.py",
+      "verified_result": "CLEAN PASS: Predicted pKa values across active-site titratable groups (ASP, HIS, LYS, TYR) are invariant under arbitrary 3D rigid-body rotations and translations with max|dpKa| = 7.4e-5 pH units (attributable solely to 0.001 A fixed-column PDB coordinate rounding).",
+      "evidence_path": "evidence/native_core_hunt/negative_controls.csv",
+      "software_ids": [
+        "SW-76"
+      ]
+    },
+    {
+      "control_id": "CTRL-NEG-103",
+      "origin_id": "NEG-103",
+      "control_type_zh": "底层内核实测清白阴性对照",
+      "tool": "Biopython Bio.PDB & Biotite",
+      "tested_version": "Biopython 1.89 (Git HEAD 71bf1fe5) / Biotite 2.0.0 (Git HEAD 5a3de2c8)",
+      "audited_scope": "Crystallographic altLoc A/B disorder deduplication during Shrake-Rupley solvent-accessible surface area computation in Bio.PDB.SASA.ShrakeRupley.compute() and biotite.structure.sasa() via pdb.get_structure(altloc='first'/'occupancy')",
+      "verified_result": "CLEAN PASS: Disordered active-site PDB structures carrying dual altLoc A (occ=0.60) and altLoc B (occ=0.40) heavy-atom conformations produce zero buried-surface double-counting, matching clean altLoc-A-only controls to machine precision (207.7077 == 207.7077 A^2 in Biopython; 213.5740 == 213.5740 A^2 in Biotite; dSASA = 0.0000 A^2).",
+      "evidence_path": "evidence/native_core_hunt/negative_controls.csv",
+      "software_ids": [
+        "SW-80"
+      ]
+    },
+    {
+      "control_id": "CTRL-NEG-104",
+      "origin_id": "NEG-104",
+      "control_type_zh": "底层内核实测清白阴性对照",
+      "tool": "Kartograf",
+      "tested_version": "2.0.0 (Git HEAD f5db61f5)",
+      "audited_scope": "Input atom-index permutation invariance (Chem.RenumberAtoms) of direct 3D geometric Hungarian assignment in KartografAtomMapper._linearSumAlgorithm_map() (src/kartograf/atom_mapper.py) on pre-aligned 3D ligand coordinates with atom_map_hydrogens=True",
+      "verified_result": "CLEAN PASS: Direct KartografAtomMapper.suggest_mappings() yields 100% identical physical atom-to-atom bijections (12/12 heavy and hydrogen atoms mapped identically after index translation) under full reverse and arbitrary Chem.RenumberAtoms permutations of fixed 3D conformers.",
+      "evidence_path": "evidence/native_core_hunt/negative_controls.csv",
+      "software_ids": [
+        "SW-17",
+        "SW-81"
+      ]
+    },
+    {
+      "control_id": "CTRL-NEG-105",
+      "origin_id": "NEG-105",
+      "control_type_zh": "底层内核实测清白阴性对照",
+      "tool": "gmx_MMPBSA",
+      "tested_version": "1.6.4 (Git HEAD 519c3696)",
+      "audited_scope": "Numerical overflow stability of Boltzmann exponential averaging in InteractionEntropy._calculate() (GMXMMPBSA/calculation.py:890-941) under extreme +150 kcal/mol gas-phase energy fluctuations, and mutant dG/ddG quasi-harmonic -TdS thermodynamic sign consistency in DeltaDeltaQH (GMXMMPBSA/amber_outputs.py:544,597; GMXMMPBSA/output_file.py:413)",
+      "verified_result": "CLEAN PASS: InteractionEntropy._calculate() uses max-shifted log-sum-exp accumulation via np.logaddexp, returning finite exact IE = 148.5542 kcal/mol with zero inf/NaN overflow even on 150 kcal/mol interaction spikes (beta*dE > 250), and DeltaDeltaQH preserves exact mutant-minus-wild-type (-TdS_mut - (-TdS_wt)) free-energy sign conventions.",
+      "evidence_path": "evidence/native_core_hunt/negative_controls.csv",
+      "software_ids": [
+        "SW-70"
       ]
     }
   ]
