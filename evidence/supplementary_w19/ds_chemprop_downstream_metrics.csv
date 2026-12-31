@@ -1,0 +1,221 @@
+experiment,mechanism,sample,setting,metric,unit,reference,observed,observed_minus_reference,note
+4D,NC-413,NR-AR,Platt training_targets,AUROC,score,0.5553879310344827,,,continuous format is not supported
+4D,NC-413,NR-AR,Platt training_targets,AP,score,0.10497022863569658,,,continuous format is not supported
+4D,NC-413,NR-AR,Platt training_targets,Chemprop_AUROC,score,0.5553879141807556,0.0,-0.5553879141807556,no positives after integer cast
+4D,NC-413,NR-AR,Platt training_targets,AP_after_long,score,0.10497023165225983,-0.0,-0.10497023165225983,no positives after integer cast
+4D,NC-413,NR-AR,Platt training_targets,Brier,score,0.03928561166744802,0.02977332585214354,-0.009512285815304479,
+4D,NC-413,NR-AR,Platt training_targets,BCE,nats,0.16911464146548055,0.16656787852465157,-0.0025467629408289782,
+4D,NC-413,NR-AR,Platt training_targets,ECE10,score,0.004349307119071016,0.003244384188538026,-0.0011049229305329904,
+4D,NC-413,NR-AR,Platt training_targets,changed_labels,count,0,242,242,
+4D,NC-413,NR-AR,long cast,positives,count,10,0,-10,
+4D,NC-413,NR-AR,threshold at 0.5,AP,score,0.10497022863569658,0.10497022863569658,0.0,
+4D,NC-413,NR-AR,threshold at 0.5,AUROC,score,0.5553879310344827,0.5553879310344827,0.0,
+4D,NC-413,NR-AR-LBD,Platt training_targets,AUROC,score,0.6773700305810397,,,continuous format is not supported
+4D,NC-413,NR-AR-LBD,Platt training_targets,AP,score,0.06269285420955764,,,continuous format is not supported
+4D,NC-413,NR-AR-LBD,Platt training_targets,Chemprop_AUROC,score,0.6773700714111328,0.0,-0.6773700714111328,no positives after integer cast
+4D,NC-413,NR-AR-LBD,Platt training_targets,AP_after_long,score,0.06269285827875137,-0.0,-0.06269285827875137,no positives after integer cast
+4D,NC-413,NR-AR-LBD,Platt training_targets,Brier,score,0.025811277954596364,0.017717474787105492,-0.008093803167490872,
+4D,NC-413,NR-AR-LBD,Platt training_targets,BCE,nats,0.11789792917788663,0.12005994478700437,0.0021620156091177317,
+4D,NC-413,NR-AR-LBD,Platt training_targets,ECE10,score,0.00010465214499395605,1.428280811657404e-07,-0.0001045093169127903,
+4D,NC-413,NR-AR-LBD,Platt training_targets,changed_labels,count,0,224,224,
+4D,NC-413,NR-AR-LBD,long cast,positives,count,6,0,-6,
+4D,NC-413,NR-AR-LBD,threshold at 0.5,AP,score,0.06269285420955764,0.06269285420955764,0.0,
+4D,NC-413,NR-AR-LBD,threshold at 0.5,AUROC,score,0.6773700305810397,0.6773700305810397,0.0,
+4D,NC-413,NR-AhR,Platt training_targets,AUROC,score,0.8111155859846959,,,continuous format is not supported
+4D,NC-413,NR-AhR,Platt training_targets,AP,score,0.45554531941684784,,,continuous format is not supported
+4D,NC-413,NR-AhR,Platt training_targets,Chemprop_AUROC,score,0.811115562915802,0.0,-0.811115562915802,no positives after integer cast
+4D,NC-413,NR-AhR,Platt training_targets,AP_after_long,score,0.4555453360080719,-0.0,-0.4555453360080719,no positives after integer cast
+4D,NC-413,NR-AhR,Platt training_targets,Brier,score,0.08309222656163426,0.07786463853332781,-0.005227588028306446,
+4D,NC-413,NR-AhR,Platt training_targets,BCE,nats,0.285819805861019,0.29497728055590805,0.009157474694889034,
+4D,NC-413,NR-AhR,Platt training_targets,ECE10,score,0.032373017737794406,0.033694406122731134,0.001321388384936728,
+4D,NC-413,NR-AhR,Platt training_targets,changed_labels,count,0,217,217,
+4D,NC-413,NR-AhR,long cast,positives,count,26,0,-26,
+4D,NC-413,NR-AhR,threshold at 0.5,AP,score,0.45554531941684784,0.45554531941684784,0.0,
+4D,NC-413,NR-AhR,threshold at 0.5,AUROC,score,0.8111155859846959,0.8111155859846959,0.0,
+4D,NC-413,NR-Aromatase,Platt training_targets,AUROC,score,0.5497237569060773,,,continuous format is not supported
+4D,NC-413,NR-Aromatase,Platt training_targets,AP,score,0.10895162756864883,,,continuous format is not supported
+4D,NC-413,NR-Aromatase,Platt training_targets,Chemprop_AUROC,score,0.549723744392395,0.0,-0.549723744392395,no positives after integer cast
+4D,NC-413,NR-Aromatase,Platt training_targets,AP_after_long,score,0.1089516282081604,-0.0,-0.1089516282081604,no positives after integer cast
+4D,NC-413,NR-Aromatase,Platt training_targets,Brier,score,0.021133293139189754,0.017760130775171287,-0.003373162364018467,
+4D,NC-413,NR-Aromatase,Platt training_targets,BCE,nats,0.10398438555610899,0.11926669210106655,0.01528230654495756,
+4D,NC-413,NR-Aromatase,Platt training_targets,ECE10,score,0.004160521333963802,4.196587558959299e-08,-0.004160479368088213,
+4D,NC-413,NR-Aromatase,Platt training_targets,changed_labels,count,0,185,185,
+4D,NC-413,NR-Aromatase,long cast,positives,count,4,0,-4,
+4D,NC-413,NR-Aromatase,threshold at 0.5,AP,score,0.10895162756864883,0.10895162756864883,0.0,
+4D,NC-413,NR-Aromatase,threshold at 0.5,AUROC,score,0.5497237569060773,0.5497237569060773,0.0,
+4D,NC-413,NR-ER,Platt training_targets,AUROC,score,0.5631449631449632,,,continuous format is not supported
+4D,NC-413,NR-ER,Platt training_targets,AP,score,0.1900643642896751,,,continuous format is not supported
+4D,NC-413,NR-ER,Platt training_targets,Chemprop_AUROC,score,0.5631449222564697,0.0,-0.5631449222564697,no positives after integer cast
+4D,NC-413,NR-ER,Platt training_targets,AP_after_long,score,0.19006437063217163,-0.0,-0.19006437063217163,no positives after integer cast
+4D,NC-413,NR-ER,Platt training_targets,Brier,score,0.09432145854943869,0.08760691612990733,-0.006714542419531358,
+4D,NC-413,NR-ER,Platt training_targets,BCE,nats,0.3364133158560915,0.3408946387499096,0.004481322893818085,
+4D,NC-413,NR-ER,Platt training_targets,ECE10,score,0.00972516547032956,0.007432380276315292,-0.0022927851940142668,
+4D,NC-413,NR-ER,Platt training_targets,changed_labels,count,0,207,207,
+4D,NC-413,NR-ER,long cast,positives,count,22,0,-22,
+4D,NC-413,NR-ER,threshold at 0.5,AP,score,0.1900643642896751,0.1900643642896751,0.0,
+4D,NC-413,NR-ER,threshold at 0.5,AUROC,score,0.5631449631449632,0.5631449631449632,0.0,
+4D,NC-413,NR-ER-LBD,Platt training_targets,AUROC,score,0.49747201155651866,,,continuous format is not supported
+4D,NC-413,NR-ER-LBD,Platt training_targets,AP,score,0.10136257567505967,,,continuous format is not supported
+4D,NC-413,NR-ER-LBD,Platt training_targets,Chemprop_AUROC,score,0.49747198820114136,0.0,-0.49747198820114136,no positives after integer cast
+4D,NC-413,NR-ER-LBD,Platt training_targets,AP_after_long,score,0.10136257112026215,-0.0,-0.10136257112026215,no positives after integer cast
+4D,NC-413,NR-ER-LBD,Platt training_targets,Brier,score,0.054181400102375744,0.04624101326397496,-0.007940386838400787,
+4D,NC-413,NR-ER-LBD,Platt training_targets,BCE,nats,0.2198990140096797,0.22092627394897207,0.0010272599392923687,
+4D,NC-413,NR-ER-LBD,Platt training_targets,ECE10,score,0.0003585000239604826,5.046702554224429e-07,-0.0003579953537050602,
+4D,NC-413,NR-ER-LBD,Platt training_targets,changed_labels,count,0,226,226,
+4D,NC-413,NR-ER-LBD,long cast,positives,count,13,0,-13,
+4D,NC-413,NR-ER-LBD,threshold at 0.5,AP,score,0.10136257567505967,0.10136257567505967,0.0,
+4D,NC-413,NR-ER-LBD,threshold at 0.5,AUROC,score,0.49747201155651866,0.49747201155651866,0.0,
+4D,NC-413,NR-PPAR-gamma,Platt training_targets,AUROC,score,0.6887206058190514,,,continuous format is not supported
+4D,NC-413,NR-PPAR-gamma,Platt training_targets,AP,score,0.39499598577156547,,,continuous format is not supported
+4D,NC-413,NR-PPAR-gamma,Platt training_targets,Chemprop_AUROC,score,0.6887205839157104,0.0,-0.6887205839157104,no positives after integer cast
+4D,NC-413,NR-PPAR-gamma,Platt training_targets,AP_after_long,score,0.3949959874153137,-0.0,-0.3949959874153137,no positives after integer cast
+4D,NC-413,NR-PPAR-gamma,Platt training_targets,Brier,score,0.04988439235198649,0.03573531845293224,-0.014149073899054246,
+4D,NC-413,NR-PPAR-gamma,Platt training_targets,BCE,nats,0.20320259986563546,0.19782281752238196,-0.005379782343253509,
+4D,NC-413,NR-PPAR-gamma,Platt training_targets,ECE10,score,0.027382087746681025,0.02210910137496102,-0.005272986371720006,
+4D,NC-413,NR-PPAR-gamma,Platt training_targets,changed_labels,count,0,206,206,
+4D,NC-413,NR-PPAR-gamma,long cast,positives,count,13,0,-13,
+4D,NC-413,NR-PPAR-gamma,threshold at 0.5,AP,score,0.39499598577156547,0.39499598577156547,0.0,
+4D,NC-413,NR-PPAR-gamma,threshold at 0.5,AUROC,score,0.6887206058190514,0.6887206058190514,0.0,
+4D,NC-413,SR-ARE,Platt training_targets,AUROC,score,0.6645021645021645,,,continuous format is not supported
+4D,NC-413,SR-ARE,Platt training_targets,AP,score,0.2773932474131958,,,continuous format is not supported
+4D,NC-413,SR-ARE,Platt training_targets,Chemprop_AUROC,score,0.6645022034645081,0.0,-0.6645022034645081,no positives after integer cast
+4D,NC-413,SR-ARE,Platt training_targets,AP_after_long,score,0.27739325165748596,-0.0,-0.27739325165748596,no positives after integer cast
+4D,NC-413,SR-ARE,Platt training_targets,Brier,score,0.1109095104060349,0.10389761891423878,-0.007011891491796124,
+4D,NC-413,SR-ARE,Platt training_targets,BCE,nats,0.37461571244971276,0.3799519734573375,0.005336261007624743,
+4D,NC-413,SR-ARE,Platt training_targets,ECE10,score,0.043588426879968126,0.042580071988667256,-0.0010083548913008694,
+4D,NC-413,SR-ARE,Platt training_targets,changed_labels,count,0,178,178,
+4D,NC-413,SR-ARE,long cast,positives,count,24,0,-24,
+4D,NC-413,SR-ARE,threshold at 0.5,AP,score,0.2773932474131958,0.2773932474131958,0.0,
+4D,NC-413,SR-ARE,threshold at 0.5,AUROC,score,0.6645021645021645,0.6645021645021645,0.0,
+4D,NC-413,SR-ATAD5,Platt training_targets,AUROC,score,0.6702479338842975,,,continuous format is not supported
+4D,NC-413,SR-ATAD5,Platt training_targets,AP,score,0.21660329294003655,,,continuous format is not supported
+4D,NC-413,SR-ATAD5,Platt training_targets,Chemprop_AUROC,score,0.6702479124069214,0.0,-0.6702479124069214,no positives after integer cast
+4D,NC-413,SR-ATAD5,Platt training_targets,AP_after_long,score,0.21660329401493073,-0.0,-0.21660329401493073,no positives after integer cast
+4D,NC-413,SR-ATAD5,Platt training_targets,Brier,score,0.043005767773182255,0.036668316044693464,-0.006337451728488791,
+4D,NC-413,SR-ATAD5,Platt training_targets,BCE,nats,0.17888672183881593,0.1833897653320916,0.004503043493275655,
+4D,NC-413,SR-ATAD5,Platt training_targets,ECE10,score,0.008443683504786487,0.00946087276692298,0.001017189262136493,
+4D,NC-413,SR-ATAD5,Platt training_targets,changed_labels,count,0,231,231,
+4D,NC-413,SR-ATAD5,long cast,positives,count,11,0,-11,
+4D,NC-413,SR-ATAD5,threshold at 0.5,AP,score,0.21660329294003655,0.21660329294003655,0.0,
+4D,NC-413,SR-ATAD5,threshold at 0.5,AUROC,score,0.6702479338842975,0.6702479338842975,0.0,
+4D,NC-413,SR-HSE,Platt training_targets,AUROC,score,0.6382882882882883,,,continuous format is not supported
+4D,NC-413,SR-HSE,Platt training_targets,AP,score,0.1876767664378367,,,continuous format is not supported
+4D,NC-413,SR-HSE,Platt training_targets,Chemprop_AUROC,score,0.6382883191108704,0.0,-0.6382883191108704,no positives after integer cast
+4D,NC-413,SR-HSE,Platt training_targets,AP_after_long,score,0.18767675757408142,-0.0,-0.18767675757408142,no positives after integer cast
+4D,NC-413,SR-HSE,Platt training_targets,Brier,score,0.07903175875985342,0.06655742185985257,-0.012474336900000854,
+4D,NC-413,SR-HSE,Platt training_targets,BCE,nats,0.29172556758740936,0.28754796541621985,-0.0041776021711895095,
+4D,NC-413,SR-HSE,Platt training_targets,ECE10,score,0.00469068489561766,0.0032840455147875453,-0.0014066393808301152,
+4D,NC-413,SR-HSE,Platt training_targets,changed_labels,count,0,203,203,
+4D,NC-413,SR-HSE,long cast,positives,count,18,0,-18,
+4D,NC-413,SR-HSE,threshold at 0.5,AP,score,0.1876767664378367,0.1876767664378367,0.0,
+4D,NC-413,SR-HSE,threshold at 0.5,AUROC,score,0.6382882882882883,0.6382882882882883,0.0,
+4D,NC-413,SR-MMP,Platt training_targets,AUROC,score,0.7801864801864802,,,continuous format is not supported
+4D,NC-413,SR-MMP,Platt training_targets,AP,score,0.45978802674625724,,,continuous format is not supported
+4D,NC-413,SR-MMP,Platt training_targets,Chemprop_AUROC,score,0.7801864743232727,0.0,-0.7801864743232727,no positives after integer cast
+4D,NC-413,SR-MMP,Platt training_targets,AP_after_long,score,0.4597880244255066,-0.0,-0.4597880244255066,no positives after integer cast
+4D,NC-413,SR-MMP,Platt training_targets,Brier,score,0.09385226370940114,0.08625988528572258,-0.007592378423678561,
+4D,NC-413,SR-MMP,Platt training_targets,BCE,nats,0.321767688005364,0.3296078477599989,0.007840159754634923,
+4D,NC-413,SR-MMP,Platt training_targets,ECE10,score,0.028861216889167082,0.02872897454473024,-0.00013224234443684132,
+4D,NC-413,SR-MMP,Platt training_targets,changed_labels,count,0,191,191,
+4D,NC-413,SR-MMP,long cast,positives,count,26,0,-26,
+4D,NC-413,SR-MMP,threshold at 0.5,AP,score,0.45978802674625724,0.45978802674625724,0.0,
+4D,NC-413,SR-MMP,threshold at 0.5,AUROC,score,0.7801864801864802,0.7801864801864802,0.0,
+4D,NC-413,SR-p53,Platt training_targets,AUROC,score,0.6130338733431517,,,continuous format is not supported
+4D,NC-413,SR-p53,Platt training_targets,AP,score,0.21345411955832666,,,continuous format is not supported
+4D,NC-413,SR-p53,Platt training_targets,Chemprop_AUROC,score,0.6130338311195374,0.0,-0.6130338311195374,no positives after integer cast
+4D,NC-413,SR-p53,Platt training_targets,AP_after_long,score,0.21345409750938416,-0.0,-0.21345409750938416,no positives after integer cast
+4D,NC-413,SR-p53,Platt training_targets,Brier,score,0.10763242265025398,0.08795008755362463,-0.019682335096629353,
+4D,NC-413,SR-p53,Platt training_targets,BCE,nats,0.3686940195971779,0.3555813913268275,-0.013112628270350424,
+4D,NC-413,SR-p53,Platt training_targets,ECE10,score,0.02174953482335693,0.01487071875797005,-0.006878816065386879,
+4D,NC-413,SR-p53,Platt training_targets,changed_labels,count,0,222,222,
+4D,NC-413,SR-p53,long cast,positives,count,28,0,-28,
+4D,NC-413,SR-p53,threshold at 0.5,AP,score,0.21345411955832666,0.21345411955832666,0.0,
+4D,NC-413,SR-p53,threshold at 0.5,AUROC,score,0.6130338733431517,0.6130338733431517,0.0,
+4D,NC-414,seed 0,first pass interrupted after 50,dropped_pct,%,0,27,27,
+4D,NC-414,seed 0,first pass interrupted after 50,duplicated_pct,%,0,27,27,
+4D,NC-414,seed 0,first pass interrupted after 50,unique,count,100,73,-27,
+4D,NC-414,seed 1,first pass interrupted after 50,dropped_pct,%,0,23,23,
+4D,NC-414,seed 1,first pass interrupted after 50,duplicated_pct,%,0,23,23,
+4D,NC-414,seed 1,first pass interrupted after 50,unique,count,100,77,-23,
+4D,NC-414,seed 2,first pass interrupted after 50,dropped_pct,%,0,24,24,
+4D,NC-414,seed 2,first pass interrupted after 50,duplicated_pct,%,0,24,24,
+4D,NC-414,seed 2,first pass interrupted after 50,unique,count,100,76,-24,
+4D,NC-414,seed 3,first pass interrupted after 50,dropped_pct,%,0,25,25,
+4D,NC-414,seed 3,first pass interrupted after 50,duplicated_pct,%,0,25,25,
+4D,NC-414,seed 3,first pass interrupted after 50,unique,count,100,75,-25,
+4D,NC-414,seed 4,first pass interrupted after 50,dropped_pct,%,0,24,24,
+4D,NC-414,seed 4,first pass interrupted after 50,duplicated_pct,%,0,24,24,
+4D,NC-414,seed 4,first pass interrupted after 50,unique,count,100,76,-24,
+4D,NC-414,seed 5,first pass interrupted after 50,dropped_pct,%,0,23,23,
+4D,NC-414,seed 5,first pass interrupted after 50,duplicated_pct,%,0,23,23,
+4D,NC-414,seed 5,first pass interrupted after 50,unique,count,100,77,-23,
+4D,NC-414,seed 6,first pass interrupted after 50,dropped_pct,%,0,23,23,
+4D,NC-414,seed 6,first pass interrupted after 50,duplicated_pct,%,0,23,23,
+4D,NC-414,seed 6,first pass interrupted after 50,unique,count,100,77,-23,
+4D,NC-414,seed 7,first pass interrupted after 50,dropped_pct,%,0,23,23,
+4D,NC-414,seed 7,first pass interrupted after 50,duplicated_pct,%,0,23,23,
+4D,NC-414,seed 7,first pass interrupted after 50,unique,count,100,77,-23,
+4D,NC-414,seed 8,first pass interrupted after 50,dropped_pct,%,0,24,24,
+4D,NC-414,seed 8,first pass interrupted after 50,duplicated_pct,%,0,24,24,
+4D,NC-414,seed 8,first pass interrupted after 50,unique,count,100,76,-24,
+4D,NC-414,seed 9,first pass interrupted after 50,dropped_pct,%,0,27,27,
+4D,NC-414,seed 9,first pass interrupted after 50,duplicated_pct,%,0,27,27,
+4D,NC-414,seed 9,first pass interrupted after 50,unique,count,100,73,-27,
+4D,NC-414,seed 10,first pass interrupted after 50,dropped_pct,%,0,23,23,
+4D,NC-414,seed 10,first pass interrupted after 50,duplicated_pct,%,0,23,23,
+4D,NC-414,seed 10,first pass interrupted after 50,unique,count,100,77,-23,
+4D,NC-414,seed 11,first pass interrupted after 50,dropped_pct,%,0,26,26,
+4D,NC-414,seed 11,first pass interrupted after 50,duplicated_pct,%,0,26,26,
+4D,NC-414,seed 11,first pass interrupted after 50,unique,count,100,74,-26,
+4D,NC-414,seed 12,first pass interrupted after 50,dropped_pct,%,0,28,28,
+4D,NC-414,seed 12,first pass interrupted after 50,duplicated_pct,%,0,28,28,
+4D,NC-414,seed 12,first pass interrupted after 50,unique,count,100,72,-28,
+4D,NC-414,seed 13,first pass interrupted after 50,dropped_pct,%,0,25,25,
+4D,NC-414,seed 13,first pass interrupted after 50,duplicated_pct,%,0,25,25,
+4D,NC-414,seed 13,first pass interrupted after 50,unique,count,100,75,-25,
+4D,NC-414,seed 14,first pass interrupted after 50,dropped_pct,%,0,27,27,
+4D,NC-414,seed 14,first pass interrupted after 50,duplicated_pct,%,0,27,27,
+4D,NC-414,seed 14,first pass interrupted after 50,unique,count,100,73,-27,
+4D,NC-414,seed 15,first pass interrupted after 50,dropped_pct,%,0,24,24,
+4D,NC-414,seed 15,first pass interrupted after 50,duplicated_pct,%,0,24,24,
+4D,NC-414,seed 15,first pass interrupted after 50,unique,count,100,76,-24,
+4D,NC-414,seed 16,first pass interrupted after 50,dropped_pct,%,0,28,28,
+4D,NC-414,seed 16,first pass interrupted after 50,duplicated_pct,%,0,28,28,
+4D,NC-414,seed 16,first pass interrupted after 50,unique,count,100,72,-28,
+4D,NC-414,seed 17,first pass interrupted after 50,dropped_pct,%,0,26,26,
+4D,NC-414,seed 17,first pass interrupted after 50,duplicated_pct,%,0,26,26,
+4D,NC-414,seed 17,first pass interrupted after 50,unique,count,100,74,-26,
+4D,NC-414,seed 18,first pass interrupted after 50,dropped_pct,%,0,28,28,
+4D,NC-414,seed 18,first pass interrupted after 50,duplicated_pct,%,0,28,28,
+4D,NC-414,seed 18,first pass interrupted after 50,unique,count,100,72,-28,
+4D,NC-414,seed 19,first pass interrupted after 50,dropped_pct,%,0,27,27,
+4D,NC-414,seed 19,first pass interrupted after 50,duplicated_pct,%,0,27,27,
+4D,NC-414,seed 19,first pass interrupted after 50,unique,count,100,73,-27,
+4D,NC-412,n=20,alpha=0.1,order,rank,19,20,1,
+4D,NC-412,n=20,alpha=0.1,qhat,logS,1.8184218406677246,1.8601634502410889,0.04174160957336426,
+4D,NC-412,n=20,alpha=0.1,width,logS,4.136843681335449,4.220326900482178,0.08348321914672852,
+4D,NC-412,n=20,alpha=0.1,hits,count,158,159,1,
+4D,NC-412,n=20,alpha=0.1,coverage,%,79.79797979797979,80.3030303030303,0.5050505050505052,
+4D,NC-412,n=20,alpha=0.1,width_inflation,%,0,2.018041424271999,2.018041424271999,
+4D,NC-412,n=50,alpha=0.1,order,rank,46,47,1,
+4D,NC-412,n=50,alpha=0.1,qhat,logS,2.5078673362731934,2.7340781688690186,0.2262108325958252,
+4D,NC-412,n=50,alpha=0.1,width,logS,5.515734672546387,5.968156337738037,0.4524216651916504,
+4D,NC-412,n=50,alpha=0.1,hits,count,183,185,2,
+4D,NC-412,n=50,alpha=0.1,coverage,%,92.42424242424242,93.43434343434343,1.0101010101010104,
+4D,NC-412,n=50,alpha=0.1,width_inflation,%,0,8.202382675212805,8.202382675212805,
+4D,NC-412,n=100,alpha=0.1,order,rank,91,92,1,
+4D,NC-412,n=100,alpha=0.1,qhat,logS,2.5385313034057617,2.7340781688690186,0.19554686546325684,
+4D,NC-412,n=100,alpha=0.1,width,logS,5.577062606811523,5.968156337738037,0.39109373092651367,
+4D,NC-412,n=100,alpha=0.1,hits,count,185,185,0,
+4D,NC-412,n=100,alpha=0.1,coverage,%,93.43434343434343,93.43434343434343,0.0,
+4D,NC-412,n=100,alpha=0.1,width_inflation,%,0,7.012539727433809,7.012539727433809,
+4D,NC-412,n=200,alpha=0.1,order,rank,181,182,1,
+4D,NC-412,n=200,alpha=0.1,qhat,logS,2.523367404937744,2.5385313034057617,0.015163898468017578,
+4D,NC-412,n=200,alpha=0.1,width,logS,5.546734809875488,5.577062606811523,0.030327796936035156,
+4D,NC-412,n=200,alpha=0.1,hits,count,184,185,1,
+4D,NC-412,n=200,alpha=0.1,coverage,%,92.92929292929293,93.43434343434343,0.5050505050505052,
+4D,NC-412,n=200,alpha=0.1,width_inflation,%,0,0.5467684678567952,0.5467684678567952,
+4D,ISS-54,classification,any observed 1,positive_rows,count,185,341,156,
+4D,ISS-54,classification,class balanced,epoch_length,count,370,318,-52,
+4D,ISS-55,mol_multitask,homo+gap,R2,score,-1.27675647831893e-15,0.9722861458341117,0.972286145834113,endpoint macro vs flattened
+4D,ISS-55,mol_multitask,mu+alpha+homo+lumo+gap+r2+zpve+cv+u0+u298+h298+g298,R2,score,3.3306690738754696e-16,0.939344156631117,0.9393441566311167,endpoint macro vs flattened

@@ -1,0 +1,15 @@
+test,system,selection,image,scope,frames,true_frame0,first_frame0,explicit_frame0,first_total,explicit_total,recall_pct,recall_frame0_pct,true_total,mixed_total,nitrogen_total,hydroxyl_total,per_mask_lost_pct,lost_pct,affected_frames,true_nonempty,mixed_nonempty
+NC-376,TZ2,1:SER 11:TRP,wrap,pair,10,18,18,0,168,0,0,0,,,,,,,,,
+NC-376,TZ2,1:SER 11:TRP,whole,pair,10,18,18,18,168,168,100,100,,,,,,,,,
+NC-377,TZ2,all protein,wrap,,10,,,,,,,,0,0,0,0,,,0,0,0
+NC-377,TZ2,all protein,whole,,10,,,,,,,,0,0,0,0,,,0,0,0
+NC-376,DPDP,12:THR 19:ILE,wrap,pair,100,17,17,0,1362,0,0,0,,,,,,,,,
+NC-376,DPDP,12:THR 19:ILE,whole,pair,100,17,17,17,1362,1362,100,100,,,,,,,,,
+NC-377,DPDP,all protein,wrap,,100,,,,,,,,47,2,43,2,95.5555555556,95.7446808511,39,41,2
+NC-377,DPDP,all protein,whole,,100,,,,,,,,47,2,45,2,95.7446808511,95.7446808511,39,41,2
+NC-376,2PTC,22:TYR 242:ILE,wrap,pair,51,16,16,0,692,0,0,0,,,,,,,,,
+NC-376,2PTC,E/I,wrap,full,51,312,312,267,11856,10174,85.8130904184,85.5769230769,,,,,,,,,
+NC-376,2PTC,22:TYR 242:ILE,whole,pair,51,16,16,16,692,692,100,100,,,,,,,,,
+NC-376,2PTC,E/I,whole,full,51,312,312,312,11856,11856,100,100,,,,,,,,,
+NC-377,2PTC,all protein,wrap,,51,,,,,,,,250,43,205,43,82.6612903226,82.8,51,51,39
+NC-377,2PTC,all protein,whole,,51,,,,,,,,250,43,207,43,82.8,82.8,51,51,39

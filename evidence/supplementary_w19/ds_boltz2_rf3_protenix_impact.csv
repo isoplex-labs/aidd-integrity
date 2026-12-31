@@ -1,0 +1,1016 @@
+experiment,mechanism,sample,setting,metric,unit,reference,observed,observed_minus_reference,note
+4A,NC-401,1BJU,protein pdb,element_1,symbol,CA,C,,CA246
+4A,NC-401,1BJU,protein pdb,site_recognized_1,count,1,0,-1,
+4A,NC-401,1BJU,protein pdb,geometry_neighbors_1,count,4,4,0,
+4A,NC-401,1BJU,protein pdb,openmm_full_failure,indicator,1,1,0,
+4A,NC-401,1BJU,protein pdb,openmm_ions_only_failure,indicator,0,1,1,
+4A,NC-401,1BJU,protein pdb,prepared_failure,indicator,0,1,1,Modeller.addHydrogens
+4A,NC-401,1BJU,protein pdb,rdkit_default_failure,indicator,0,0,0,
+4A,NC-401,1BJU,protein pdb,rdkit_sanitize_failure,indicator,0,0,0,
+4A,NC-401,1BJU,protein pdb,prolif_default_sites,count,1,0,-1,
+4A,NC-401,1BJU,protein pdb,prolif_Na_Ca_sites,count,1,0,-1,
+4A,NC-401,1BJU,protein cif,element_1,symbol,CA,C,,CA246
+4A,NC-401,1BJU,protein cif,site_recognized_1,count,1,0,-1,
+4A,NC-401,1BJU,protein cif,geometry_neighbors_1,count,4,4,0,
+4A,NC-401,1BJU,protein cif,openmm_full_failure,indicator,1,1,0,
+4A,NC-401,1BJU,protein cif,openmm_ions_only_failure,indicator,0,1,1,
+4A,NC-401,1BJU,protein cif,prepared_failure,indicator,0,1,1,Modeller.addHydrogens
+4A,NC-401,2PTC,protein pdb,element_1,symbol,CA,C,,CA462
+4A,NC-401,2PTC,protein pdb,site_recognized_1,count,1,0,-1,
+4A,NC-401,2PTC,protein pdb,geometry_neighbors_1,count,4,4,0,
+4A,NC-401,2PTC,protein pdb,openmm_full_failure,indicator,1,1,0,
+4A,NC-401,2PTC,protein pdb,openmm_ions_only_failure,indicator,0,1,1,
+4A,NC-401,2PTC,protein pdb,prepared_failure,indicator,0,1,1,Modeller.addHydrogens
+4A,NC-401,2PTC,protein pdb,rdkit_default_failure,indicator,0,0,0,
+4A,NC-401,2PTC,protein pdb,rdkit_sanitize_failure,indicator,0,0,0,
+4A,NC-401,2PTC,protein pdb,prolif_default_sites,count,1,0,-1,
+4A,NC-401,2PTC,protein pdb,prolif_Na_Ca_sites,count,1,0,-1,
+4A,NC-401,2PTC,protein cif,element_1,symbol,CA,C,,CA462
+4A,NC-401,2PTC,protein cif,site_recognized_1,count,1,0,-1,
+4A,NC-401,2PTC,protein cif,geometry_neighbors_1,count,4,4,0,
+4A,NC-401,2PTC,protein cif,openmm_full_failure,indicator,1,1,0,
+4A,NC-401,2PTC,protein cif,openmm_ions_only_failure,indicator,0,1,1,
+4A,NC-401,2PTC,protein cif,prepared_failure,indicator,0,1,1,Modeller.addHydrogens
+4A,NC-401,1AVX,protein pdb,element_1,symbol,CA,C,,CA700
+4A,NC-401,1AVX,protein pdb,site_recognized_1,count,1,0,-1,
+4A,NC-401,1AVX,protein pdb,geometry_neighbors_1,count,3,3,0,
+4A,NC-401,1AVX,protein pdb,openmm_full_failure,indicator,1,1,0,
+4A,NC-401,1AVX,protein pdb,openmm_ions_only_failure,indicator,0,1,1,
+4A,NC-401,1AVX,protein pdb,prepared_failure,indicator,1,1,0,Modeller.addHydrogens
+4A,NC-401,1AVX,protein pdb,rdkit_default_failure,indicator,0,0,0,
+4A,NC-401,1AVX,protein pdb,rdkit_sanitize_failure,indicator,0,0,0,
+4A,NC-401,1AVX,protein pdb,prolif_default_sites,count,1,0,-1,
+4A,NC-401,1AVX,protein pdb,prolif_Na_Ca_sites,count,1,0,-1,
+4A,NC-401,1AVX,protein cif,element_1,symbol,CA,C,,CA700
+4A,NC-401,1AVX,protein cif,site_recognized_1,count,1,0,-1,
+4A,NC-401,1AVX,protein cif,geometry_neighbors_1,count,3,3,0,
+4A,NC-401,1AVX,protein cif,openmm_full_failure,indicator,1,1,0,
+4A,NC-401,1AVX,protein cif,openmm_ions_only_failure,indicator,0,1,1,
+4A,NC-401,1AVX,protein cif,prepared_failure,indicator,1,1,0,Modeller.addHydrogens
+4A,NC-401,1BZX,protein pdb,element_1,symbol,CA,C,,CA700
+4A,NC-401,1BZX,protein pdb,site_recognized_1,count,1,0,-1,
+4A,NC-401,1BZX,protein pdb,geometry_neighbors_1,count,5,5,0,
+4A,NC-401,1BZX,protein pdb,openmm_full_failure,indicator,1,1,0,
+4A,NC-401,1BZX,protein pdb,openmm_ions_only_failure,indicator,0,1,1,
+4A,NC-401,1BZX,protein pdb,prepared_failure,indicator,0,1,1,Modeller.addHydrogens
+4A,NC-401,1BZX,protein pdb,rdkit_default_failure,indicator,0,0,0,
+4A,NC-401,1BZX,protein pdb,rdkit_sanitize_failure,indicator,0,0,0,
+4A,NC-401,1BZX,protein pdb,prolif_default_sites,count,1,0,-1,
+4A,NC-401,1BZX,protein pdb,prolif_Na_Ca_sites,count,1,0,-1,
+4A,NC-401,1BZX,protein cif,element_1,symbol,CA,C,,CA700
+4A,NC-401,1BZX,protein cif,site_recognized_1,count,1,0,-1,
+4A,NC-401,1BZX,protein cif,geometry_neighbors_1,count,5,5,0,
+4A,NC-401,1BZX,protein cif,openmm_full_failure,indicator,1,1,0,
+4A,NC-401,1BZX,protein cif,openmm_ions_only_failure,indicator,0,1,1,
+4A,NC-401,1BZX,protein cif,prepared_failure,indicator,0,1,1,Modeller.addHydrogens
+4A,NC-401,1CLL,protein pdb,element_1,symbol,CA,C,,CA149
+4A,NC-401,1CLL,protein pdb,site_recognized_1,count,1,0,-1,
+4A,NC-401,1CLL,protein pdb,geometry_neighbors_1,count,6,6,0,
+4A,NC-401,1CLL,protein pdb,element_2,symbol,CA,C,,CA150
+4A,NC-401,1CLL,protein pdb,site_recognized_2,count,1,0,-1,
+4A,NC-401,1CLL,protein pdb,geometry_neighbors_2,count,6,6,0,
+4A,NC-401,1CLL,protein pdb,element_3,symbol,CA,C,,CA151
+4A,NC-401,1CLL,protein pdb,site_recognized_3,count,1,0,-1,
+4A,NC-401,1CLL,protein pdb,geometry_neighbors_3,count,6,6,0,
+4A,NC-401,1CLL,protein pdb,element_4,symbol,CA,C,,CA152
+4A,NC-401,1CLL,protein pdb,site_recognized_4,count,1,0,-1,
+4A,NC-401,1CLL,protein pdb,geometry_neighbors_4,count,6,6,0,
+4A,NC-401,1CLL,protein pdb,openmm_full_failure,indicator,1,1,0,
+4A,NC-401,1CLL,protein pdb,openmm_ions_only_failure,indicator,0,1,1,
+4A,NC-401,1CLL,protein pdb,prepared_failure,indicator,1,1,0,Modeller.addHydrogens
+4A,NC-401,1CLL,protein pdb,rdkit_default_failure,indicator,0,0,0,
+4A,NC-401,1CLL,protein pdb,rdkit_sanitize_failure,indicator,0,0,0,
+4A,NC-401,1CLL,protein pdb,prolif_default_sites,count,4,0,-4,
+4A,NC-401,1CLL,protein pdb,prolif_Na_Ca_sites,count,4,0,-4,
+4A,NC-401,1CLL,protein cif,element_1,symbol,CA,C,,CA149
+4A,NC-401,1CLL,protein cif,site_recognized_1,count,1,0,-1,
+4A,NC-401,1CLL,protein cif,geometry_neighbors_1,count,6,6,0,
+4A,NC-401,1CLL,protein cif,element_2,symbol,CA,C,,CA150
+4A,NC-401,1CLL,protein cif,site_recognized_2,count,1,0,-1,
+4A,NC-401,1CLL,protein cif,geometry_neighbors_2,count,6,6,0,
+4A,NC-401,1CLL,protein cif,element_3,symbol,CA,C,,CA151
+4A,NC-401,1CLL,protein cif,site_recognized_3,count,1,0,-1,
+4A,NC-401,1CLL,protein cif,geometry_neighbors_3,count,6,6,0,
+4A,NC-401,1CLL,protein cif,element_4,symbol,CA,C,,CA152
+4A,NC-401,1CLL,protein cif,site_recognized_4,count,1,0,-1,
+4A,NC-401,1CLL,protein cif,geometry_neighbors_4,count,6,6,0,
+4A,NC-401,1CLL,protein cif,openmm_full_failure,indicator,1,1,0,
+4A,NC-401,1CLL,protein cif,openmm_ions_only_failure,indicator,0,1,1,
+4A,NC-401,1CLL,protein cif,prepared_failure,indicator,1,1,0,Modeller.addHydrogens
+4A,NC-401,1SMD,protein pdb,element_1,symbol,CA,C,,CA497
+4A,NC-401,1SMD,protein pdb,site_recognized_1,count,1,0,-1,
+4A,NC-401,1SMD,protein pdb,geometry_neighbors_1,count,5,5,0,
+4A,NC-401,1SMD,protein pdb,openmm_full_failure,indicator,1,1,0,
+4A,NC-401,1SMD,protein pdb,openmm_ions_only_failure,indicator,0,1,1,
+4A,NC-401,1SMD,protein pdb,prepared_failure,indicator,1,1,0,Modeller.addHydrogens
+4A,NC-401,1SMD,protein pdb,rdkit_default_failure,indicator,0,0,0,
+4A,NC-401,1SMD,protein pdb,rdkit_sanitize_failure,indicator,0,0,0,
+4A,NC-401,1SMD,protein pdb,prolif_default_sites,count,1,0,-1,
+4A,NC-401,1SMD,protein pdb,prolif_Na_Ca_sites,count,1,0,-1,
+4A,NC-401,1SMD,protein cif,element_1,symbol,CA,C,,CA497
+4A,NC-401,1SMD,protein cif,site_recognized_1,count,1,0,-1,
+4A,NC-401,1SMD,protein cif,geometry_neighbors_1,count,5,5,0,
+4A,NC-401,1SMD,protein cif,openmm_full_failure,indicator,1,1,0,
+4A,NC-401,1SMD,protein cif,openmm_ions_only_failure,indicator,0,1,1,
+4A,NC-401,1SMD,protein cif,prepared_failure,indicator,1,1,0,Modeller.addHydrogens
+4A,NC-401,1SGT,protein pdb,element_1,symbol,CA,C,,CA246
+4A,NC-401,1SGT,protein pdb,site_recognized_1,count,1,0,-1,
+4A,NC-401,1SGT,protein pdb,geometry_neighbors_1,count,5,5,0,
+4A,NC-401,1SGT,protein pdb,openmm_full_failure,indicator,1,1,0,
+4A,NC-401,1SGT,protein pdb,openmm_ions_only_failure,indicator,0,1,1,
+4A,NC-401,1SGT,protein pdb,prepared_failure,indicator,0,1,1,Modeller.addHydrogens
+4A,NC-401,1SGT,protein pdb,rdkit_default_failure,indicator,0,0,0,
+4A,NC-401,1SGT,protein pdb,rdkit_sanitize_failure,indicator,0,0,0,
+4A,NC-401,1SGT,protein pdb,prolif_default_sites,count,1,0,-1,
+4A,NC-401,1SGT,protein pdb,prolif_Na_Ca_sites,count,1,0,-1,
+4A,NC-401,1SGT,protein cif,element_1,symbol,CA,C,,CA246
+4A,NC-401,1SGT,protein cif,site_recognized_1,count,1,0,-1,
+4A,NC-401,1SGT,protein cif,geometry_neighbors_1,count,5,5,0,
+4A,NC-401,1SGT,protein cif,openmm_full_failure,indicator,1,1,0,
+4A,NC-401,1SGT,protein cif,openmm_ions_only_failure,indicator,0,1,1,
+4A,NC-401,1SGT,protein cif,prepared_failure,indicator,0,1,1,Modeller.addHydrogens
+4A,NC-401,1A2C,protein pdb,element_1,symbol,NA,N,,NA626
+4A,NC-401,1A2C,protein pdb,site_recognized_1,count,1,0,-1,
+4A,NC-401,1A2C,protein pdb,geometry_neighbors_1,count,2,2,0,
+4A,NC-401,1A2C,protein pdb,openmm_full_failure,indicator,1,1,0,
+4A,NC-401,1A2C,protein pdb,openmm_ions_only_failure,indicator,0,1,1,
+4A,NC-401,1A2C,protein pdb,prepared_failure,indicator,0,1,1,Modeller.addHydrogens
+4A,NC-401,1A2C,protein pdb,rdkit_default_failure,indicator,0,0,0,
+4A,NC-401,1A2C,protein pdb,rdkit_sanitize_failure,indicator,0,0,0,
+4A,NC-401,1A2C,protein pdb,prolif_default_sites,count,0,0,0,
+4A,NC-401,1A2C,protein pdb,prolif_Na_Ca_sites,count,1,0,-1,
+4A,NC-401,1A2C,protein cif,element_1,symbol,NA,N,,NA626
+4A,NC-401,1A2C,protein cif,site_recognized_1,count,1,0,-1,
+4A,NC-401,1A2C,protein cif,geometry_neighbors_1,count,2,2,0,
+4A,NC-401,1A2C,protein cif,openmm_full_failure,indicator,1,1,0,
+4A,NC-401,1A2C,protein cif,openmm_ions_only_failure,indicator,0,1,1,
+4A,NC-401,1A2C,protein cif,prepared_failure,indicator,0,1,1,Modeller.addHydrogens
+4A,NC-401,1D3D,protein pdb,element_1,symbol,NA,N,,NA398
+4A,NC-401,1D3D,protein pdb,site_recognized_1,count,1,0,-1,
+4A,NC-401,1D3D,protein pdb,geometry_neighbors_1,count,2,2,0,
+4A,NC-401,1D3D,protein pdb,element_2,symbol,NA,N,,NA399
+4A,NC-401,1D3D,protein pdb,site_recognized_2,count,1,0,-1,
+4A,NC-401,1D3D,protein pdb,geometry_neighbors_2,count,2,2,0,
+4A,NC-401,1D3D,protein pdb,openmm_full_failure,indicator,1,1,0,
+4A,NC-401,1D3D,protein pdb,openmm_ions_only_failure,indicator,0,1,1,
+4A,NC-401,1D3D,protein pdb,prepared_failure,indicator,1,1,0,Modeller.addHydrogens
+4A,NC-401,1D3D,protein pdb,rdkit_default_failure,indicator,0,0,0,
+4A,NC-401,1D3D,protein pdb,rdkit_sanitize_failure,indicator,0,0,0,
+4A,NC-401,1D3D,protein pdb,prolif_default_sites,count,0,0,0,
+4A,NC-401,1D3D,protein pdb,prolif_Na_Ca_sites,count,2,0,-2,
+4A,NC-401,1D3D,protein cif,element_1,symbol,NA,N,,NA398
+4A,NC-401,1D3D,protein cif,site_recognized_1,count,1,0,-1,
+4A,NC-401,1D3D,protein cif,geometry_neighbors_1,count,2,2,0,
+4A,NC-401,1D3D,protein cif,element_2,symbol,NA,N,,NA399
+4A,NC-401,1D3D,protein cif,site_recognized_2,count,1,0,-1,
+4A,NC-401,1D3D,protein cif,geometry_neighbors_2,count,2,2,0,
+4A,NC-401,1D3D,protein cif,openmm_full_failure,indicator,1,1,0,
+4A,NC-401,1D3D,protein cif,openmm_ions_only_failure,indicator,0,1,1,
+4A,NC-401,1D3D,protein cif,prepared_failure,indicator,1,1,0,Modeller.addHydrogens
+4A,NC-401,1OYT,protein pdb,element_1,symbol,NA,N,,NA601
+4A,NC-401,1OYT,protein pdb,site_recognized_1,count,1,0,-1,
+4A,NC-401,1OYT,protein pdb,geometry_neighbors_1,count,2,2,0,
+4A,NC-401,1OYT,protein pdb,element_2,symbol,CA,C,,CA701
+4A,NC-401,1OYT,protein pdb,site_recognized_2,count,1,0,-1,
+4A,NC-401,1OYT,protein pdb,geometry_neighbors_2,count,2,2,0,
+4A,NC-401,1OYT,protein pdb,openmm_full_failure,indicator,1,1,0,
+4A,NC-401,1OYT,protein pdb,openmm_ions_only_failure,indicator,0,1,1,
+4A,NC-401,1OYT,protein pdb,prepared_failure,indicator,1,1,0,Modeller.addHydrogens
+4A,NC-401,1OYT,protein pdb,rdkit_default_failure,indicator,0,0,0,
+4A,NC-401,1OYT,protein pdb,rdkit_sanitize_failure,indicator,0,0,0,
+4A,NC-401,1OYT,protein pdb,prolif_default_sites,count,1,0,-1,
+4A,NC-401,1OYT,protein pdb,prolif_Na_Ca_sites,count,2,0,-2,
+4A,NC-401,1OYT,protein cif,element_1,symbol,NA,N,,NA601
+4A,NC-401,1OYT,protein cif,site_recognized_1,count,1,0,-1,
+4A,NC-401,1OYT,protein cif,geometry_neighbors_1,count,2,2,0,
+4A,NC-401,1OYT,protein cif,element_2,symbol,CA,C,,CA701
+4A,NC-401,1OYT,protein cif,site_recognized_2,count,1,0,-1,
+4A,NC-401,1OYT,protein cif,geometry_neighbors_2,count,2,2,0,
+4A,NC-401,1OYT,protein cif,openmm_full_failure,indicator,1,1,0,
+4A,NC-401,1OYT,protein cif,openmm_ions_only_failure,indicator,0,1,1,
+4A,NC-401,1OYT,protein cif,prepared_failure,indicator,1,1,0,Modeller.addHydrogens
+4A,NC-401,alendronate,salt pdb,element_1,symbol,NA,N,,alendronate sodium
+4A,NC-401,alendronate,salt pdb,openmm_full_failure,indicator,1,1,0,
+4A,NC-401,alendronate,salt pdb,rdkit_default_failure,indicator,0,0,0,
+4A,NC-401,alendronate,salt pdb,rdkit_sanitize_failure,indicator,0,0,0,
+4A,NC-401,alendronate,salt cif,element_1,symbol,NA,N,,alendronate sodium
+4A,NC-401,alendronate,salt cif,openmm_full_failure,indicator,1,1,0,
+4A,NC-401,atorvastatin,salt pdb,element_1,symbol,CA,C,,atorvastatin calcium
+4A,NC-401,atorvastatin,salt pdb,openmm_full_failure,indicator,1,1,0,
+4A,NC-401,atorvastatin,salt pdb,rdkit_default_failure,indicator,0,0,0,
+4A,NC-401,atorvastatin,salt pdb,rdkit_sanitize_failure,indicator,0,0,0,
+4A,NC-401,atorvastatin,salt cif,element_1,symbol,CA,C,,atorvastatin calcium
+4A,NC-401,atorvastatin,salt cif,openmm_full_failure,indicator,1,1,0,
+4A,NC-401,diclofenac,salt pdb,element_1,symbol,NA,N,,diclofenac sodium
+4A,NC-401,diclofenac,salt pdb,openmm_full_failure,indicator,1,1,0,
+4A,NC-401,diclofenac,salt pdb,rdkit_default_failure,indicator,0,0,0,
+4A,NC-401,diclofenac,salt pdb,rdkit_sanitize_failure,indicator,0,0,0,
+4A,NC-401,diclofenac,salt cif,element_1,symbol,NA,N,,diclofenac sodium
+4A,NC-401,diclofenac,salt cif,openmm_full_failure,indicator,1,1,0,
+4A,NC-401,fluvastatin,salt pdb,element_1,symbol,NA,N,,fluvastatin sodium
+4A,NC-401,fluvastatin,salt pdb,openmm_full_failure,indicator,1,1,0,
+4A,NC-401,fluvastatin,salt pdb,rdkit_default_failure,indicator,0,0,0,
+4A,NC-401,fluvastatin,salt pdb,rdkit_sanitize_failure,indicator,0,0,0,
+4A,NC-401,fluvastatin,salt cif,element_1,symbol,NA,N,,fluvastatin sodium
+4A,NC-401,fluvastatin,salt cif,openmm_full_failure,indicator,1,1,0,
+4A,NC-401,ibuprofen,salt pdb,element_1,symbol,NA,N,,ibuprofen sodium
+4A,NC-401,ibuprofen,salt pdb,openmm_full_failure,indicator,1,1,0,
+4A,NC-401,ibuprofen,salt pdb,rdkit_default_failure,indicator,0,0,0,
+4A,NC-401,ibuprofen,salt pdb,rdkit_sanitize_failure,indicator,0,0,0,
+4A,NC-401,ibuprofen,salt cif,element_1,symbol,NA,N,,ibuprofen sodium
+4A,NC-401,ibuprofen,salt cif,openmm_full_failure,indicator,1,1,0,
+4A,NC-401,naproxen,salt pdb,element_1,symbol,NA,N,,naproxen sodium
+4A,NC-401,naproxen,salt pdb,openmm_full_failure,indicator,1,1,0,
+4A,NC-401,naproxen,salt pdb,rdkit_default_failure,indicator,0,0,0,
+4A,NC-401,naproxen,salt pdb,rdkit_sanitize_failure,indicator,0,0,0,
+4A,NC-401,naproxen,salt cif,element_1,symbol,NA,N,,naproxen sodium
+4A,NC-401,naproxen,salt cif,openmm_full_failure,indicator,1,1,0,
+4A,NC-401,pantoprazole,salt pdb,element_1,symbol,NA,N,,pantoprazole sodium
+4A,NC-401,pantoprazole,salt pdb,openmm_full_failure,indicator,1,1,0,
+4A,NC-401,pantoprazole,salt pdb,rdkit_default_failure,indicator,0,0,0,
+4A,NC-401,pantoprazole,salt pdb,rdkit_sanitize_failure,indicator,0,0,0,
+4A,NC-401,pantoprazole,salt cif,element_1,symbol,NA,N,,pantoprazole sodium
+4A,NC-401,pantoprazole,salt cif,openmm_full_failure,indicator,1,1,0,
+4A,NC-401,pravastatin,salt pdb,element_1,symbol,NA,N,,pravastatin sodium
+4A,NC-401,pravastatin,salt pdb,openmm_full_failure,indicator,1,1,0,
+4A,NC-401,pravastatin,salt pdb,rdkit_default_failure,indicator,0,0,0,
+4A,NC-401,pravastatin,salt pdb,rdkit_sanitize_failure,indicator,0,0,0,
+4A,NC-401,pravastatin,salt cif,element_1,symbol,NA,N,,pravastatin sodium
+4A,NC-401,pravastatin,salt cif,openmm_full_failure,indicator,1,1,0,
+4A,NC-401,rosuvastatin,salt pdb,element_1,symbol,CA,C,,rosuvastatin calcium
+4A,NC-401,rosuvastatin,salt pdb,openmm_full_failure,indicator,1,1,0,
+4A,NC-401,rosuvastatin,salt pdb,rdkit_default_failure,indicator,0,0,0,
+4A,NC-401,rosuvastatin,salt pdb,rdkit_sanitize_failure,indicator,0,0,0,
+4A,NC-401,rosuvastatin,salt cif,element_1,symbol,CA,C,,rosuvastatin calcium
+4A,NC-401,rosuvastatin,salt cif,openmm_full_failure,indicator,1,1,0,
+4A,NC-401,warfarin,salt pdb,element_1,symbol,NA,N,,warfarin sodium
+4A,NC-401,warfarin,salt pdb,openmm_full_failure,indicator,1,1,0,
+4A,NC-401,warfarin,salt pdb,rdkit_default_failure,indicator,0,0,0,
+4A,NC-401,warfarin,salt pdb,rdkit_sanitize_failure,indicator,0,0,0,
+4A,NC-401,warfarin,salt cif,element_1,symbol,NA,N,,warfarin sodium
+4A,NC-401,warfarin,salt cif,openmm_full_failure,indicator,1,1,0,
+4B,NC-406,1A3N:AB,spread,complex_iplddt,,0.8326770663261414,0.8351792097091675,0.002502143383026123,
+4B,NC-406,1A3N:AB,spread,abs_delta,,0,0.002502143383026123,0.002502143383026123,
+4B,NC-406,1A3N:AB,spread,rank,,11,11,0,
+4B,NC-406,1A3N:AB,spread,interface_tokens,,46,48,2,
+4B,NC-406,1A3N:AB,spread,length,,286,414,128,
+4B,NC-406,1A3N:AB,spread,masked_iplddt,,0.8326770663261414,0.8326770067214966,-5.960464477539063e-08,
+4B,NC-406,1A3N:AB,spread,complex_plddt,,0.9125644564628601,0.9125644564628601,0.0,
+4B,NC-406,1HVR:AB,spread,complex_iplddt,,0.8113470673561096,0.8126590847969055,0.0013120174407958984,
+4B,NC-406,1HVR:AB,spread,abs_delta,,0,0.0013120174407958984,0.0013120174407958984,
+4B,NC-406,1HVR:AB,spread,rank,,12,12,0,
+4B,NC-406,1HVR:AB,spread,interface_tokens,,78,79,1,
+4B,NC-406,1HVR:AB,spread,length,,198,414,216,
+4B,NC-406,1HVR:AB,spread,masked_iplddt,,0.8113470673561096,0.8113470673561096,0.0,
+4B,NC-406,1HVR:AB,spread,complex_plddt,,0.8811948895454407,0.881195068359375,1.7881393432617188e-07,
+4B,NC-406,1ACB:EI,spread,complex_iplddt,,0.8521710634231567,0.8521710634231567,0.0,
+4B,NC-406,1ACB:EI,spread,abs_delta,,0,0.0,0.0,
+4B,NC-406,1ACB:EI,spread,rank,,10,10,0,
+4B,NC-406,1ACB:EI,spread,interface_tokens,,45,45,0,
+4B,NC-406,1ACB:EI,spread,length,,304,414,110,
+4B,NC-406,1ACB:EI,spread,masked_iplddt,,0.8521710634231567,0.8521710634231567,0.0,
+4B,NC-406,1ACB:EI,spread,complex_plddt,,0.917991042137146,0.917991042137146,0.0,
+4B,NC-406,2PTC:EI,spread,complex_iplddt,,0.8604264855384827,0.8604264259338379,-5.960464477539063e-08,
+4B,NC-406,2PTC:EI,spread,abs_delta,,0,5.960464477539063e-08,5.960464477539063e-08,
+4B,NC-406,2PTC:EI,spread,rank,,8,9,1,
+4B,NC-406,2PTC:EI,spread,interface_tokens,,41,41,0,
+4B,NC-406,2PTC:EI,spread,length,,281,414,133,
+4B,NC-406,2PTC:EI,spread,masked_iplddt,,0.8604264855384827,0.8604264259338379,-5.960464477539063e-08,
+4B,NC-406,2PTC:EI,spread,complex_plddt,,0.9209149479866028,0.9209149479866028,0.0,
+4B,NC-406,1BRS:AD,spread,complex_iplddt,,0.8576592206954956,0.8615331053733826,0.003873884677886963,
+4B,NC-406,1BRS:AD,spread,abs_delta,,0,0.003873884677886963,0.003873884677886963,
+4B,NC-406,1BRS:AD,spread,rank,,9,8,-1,
+4B,NC-406,1BRS:AD,spread,interface_tokens,,39,42,3,
+4B,NC-406,1BRS:AD,spread,length,,195,414,219,
+4B,NC-406,1BRS:AD,spread,masked_iplddt,,0.8576592206954956,0.8576592206954956,0.0,
+4B,NC-406,1BRS:AD,spread,complex_plddt,,0.9162340760231018,0.9162340760231018,0.0,
+4B,NC-406,1CGI:EI,spread,complex_iplddt,,0.8691397309303284,0.8691398501396179,1.1920928955078125e-07,
+4B,NC-406,1CGI:EI,spread,abs_delta,,0,1.1920928955078125e-07,1.1920928955078125e-07,
+4B,NC-406,1CGI:EI,spread,rank,,7,7,0,
+4B,NC-406,1CGI:EI,spread,interface_tokens,,51,51,0,
+4B,NC-406,1CGI:EI,spread,length,,301,414,113,
+4B,NC-406,1CGI:EI,spread,masked_iplddt,,0.8691397309303284,0.8691398501396179,1.1920928955078125e-07,
+4B,NC-406,1CGI:EI,spread,complex_plddt,,0.9212793707847595,0.9212793707847595,0.0,
+4B,NC-406,1PPF:EI,spread,complex_iplddt,,0.878311038017273,0.878311038017273,0.0,
+4B,NC-406,1PPF:EI,spread,abs_delta,,0,0.0,0.0,
+4B,NC-406,1PPF:EI,spread,rank,,6,6,0,
+4B,NC-406,1PPF:EI,spread,interface_tokens,,42,42,0,
+4B,NC-406,1PPF:EI,spread,length,,274,414,140,
+4B,NC-406,1PPF:EI,spread,masked_iplddt,,0.878311038017273,0.878311038017273,0.0,
+4B,NC-406,1PPF:EI,spread,complex_plddt,,0.9239146709442139,0.9239146709442139,0.0,
+4B,NC-406,1VFB:ABC,spread,complex_iplddt,,0.8785402774810791,0.8798332214355469,0.0012929439544677734,
+4B,NC-406,1VFB:ABC,spread,abs_delta,,0,0.0012929439544677734,0.0012929439544677734,
+4B,NC-406,1VFB:ABC,spread,rank,,5,5,0,
+4B,NC-406,1VFB:ABC,spread,interface_tokens,,71,73,2,
+4B,NC-406,1VFB:ABC,spread,length,,352,414,62,
+4B,NC-406,1VFB:ABC,spread,masked_iplddt,,0.8785402774810791,0.8785402774810791,0.0,
+4B,NC-406,1VFB:ABC,spread,complex_plddt,,0.9218977093696594,0.9218977093696594,0.0,
+4B,NC-406,1A22:AB,spread,complex_iplddt,,0.8925660848617554,0.8938953876495361,0.0013293027877807617,
+4B,NC-406,1A22:AB,spread,abs_delta,,0,0.0013293027877807617,0.0013293027877807617,
+4B,NC-406,1A22:AB,spread,rank,,4,4,0,
+4B,NC-406,1A22:AB,spread,interface_tokens,,59,62,3,
+4B,NC-406,1A22:AB,spread,length,,371,414,43,
+4B,NC-406,1A22:AB,spread,masked_iplddt,,0.8925660848617554,0.8925660848617554,0.0,
+4B,NC-406,1A22:AB,spread,complex_plddt,,0.9282545447349548,0.9282545447349548,0.0,
+4B,NC-406,1AHW:BC,spread,complex_iplddt,,0.9067771434783936,0.9067771434783936,0.0,
+4B,NC-406,1AHW:BC,spread,abs_delta,,0,0.0,0.0,
+4B,NC-406,1AHW:BC,spread,rank,,3,3,0,
+4B,NC-406,1AHW:BC,spread,interface_tokens,,35,35,0,
+4B,NC-406,1AHW:BC,spread,length,,414,414,0,
+4B,NC-406,1AHW:BC,spread,masked_iplddt,,0.9067771434783936,0.9067771434783936,0.0,
+4B,NC-406,1AHW:BC,spread,complex_plddt,,0.9329964518547058,0.9329964518547058,0.0,
+4B,NC-406,1WEJ:HF,spread,complex_iplddt,,0.9226647019386292,0.9226647615432739,5.960464477539063e-08,
+4B,NC-406,1WEJ:HF,spread,abs_delta,,0,5.960464477539063e-08,5.960464477539063e-08,
+4B,NC-406,1WEJ:HF,spread,rank,,2,2,0,
+4B,NC-406,1WEJ:HF,spread,interface_tokens,,14,14,0,
+4B,NC-406,1WEJ:HF,spread,length,,327,414,87,
+4B,NC-406,1WEJ:HF,spread,masked_iplddt,,0.9226647019386292,0.9226647615432739,5.960464477539063e-08,
+4B,NC-406,1WEJ:HF,spread,complex_plddt,,0.9368668794631958,0.9368668794631958,0.0,
+4B,NC-406,1JPS:HT,spread,complex_iplddt,,0.9230798482894897,0.9230798482894897,0.0,
+4B,NC-406,1JPS:HT,spread,abs_delta,,0,0.0,0.0,
+4B,NC-406,1JPS:HT,spread,rank,,1,1,0,
+4B,NC-406,1JPS:HT,spread,interface_tokens,,34,34,0,
+4B,NC-406,1JPS:HT,spread,length,,413,414,1,
+4B,NC-406,1JPS:HT,spread,masked_iplddt,,0.9230798482894897,0.9230798482894897,0.0,
+4B,NC-406,1JPS:HT,spread,complex_plddt,,0.9357861876487732,0.9357861876487732,0.0,
+4B,NC-406,panel,spread,rho,,1,0.9930069930069931,-0.006993006993006867,
+4B,NC-406,panel,spread,tau,,1,0.9696969696969696,-0.030303030303030387,
+4B,NC-406,panel,spread,inversions,,0,1,1,
+4B,NC-406,panel,spread,top3,Jaccard,1,1.0,0.0,
+4B,NC-406,panel,spread,top5,Jaccard,1,1.0,0.0,
+4B,NC-406,1A3N:AB,near_tie,complex_iplddt,,0.8688199520111084,0.8704160451889038,0.0015960931777954102,
+4B,NC-406,1A3N:AB,near_tie,abs_delta,,0,0.0015960931777954102,0.0015960931777954102,
+4B,NC-406,1A3N:AB,near_tie,rank,,9,10,1,
+4B,NC-406,1A3N:AB,near_tie,interface_tokens,,46,48,2,
+4B,NC-406,1A3N:AB,near_tie,length,,286,414,128,
+4B,NC-406,1A3N:AB,near_tie,masked_iplddt,,0.8688199520111084,0.8688199520111084,0.0,
+4B,NC-406,1A3N:AB,near_tie,complex_plddt,,0.9214106202125549,0.9214106202125549,0.0,
+4B,NC-406,1HVR:AB,near_tie,complex_iplddt,,0.850347101688385,0.8512729406356812,0.0009258389472961426,
+4B,NC-406,1HVR:AB,near_tie,abs_delta,,0,0.0009258389472961426,0.0009258389472961426,
+4B,NC-406,1HVR:AB,near_tie,rank,,12,12,0,
+4B,NC-406,1HVR:AB,near_tie,interface_tokens,,78,79,1,
+4B,NC-406,1HVR:AB,near_tie,length,,198,414,216,
+4B,NC-406,1HVR:AB,near_tie,masked_iplddt,,0.850347101688385,0.850347101688385,0.0,
+4B,NC-406,1HVR:AB,near_tie,complex_plddt,,0.898922324180603,0.898922324180603,0.0,
+4B,NC-406,1ACB:EI,near_tie,complex_iplddt,,0.8743853569030762,0.8743853569030762,0.0,
+4B,NC-406,1ACB:EI,near_tie,abs_delta,,0,0.0,0.0,
+4B,NC-406,1ACB:EI,near_tie,rank,,7,7,0,
+4B,NC-406,1ACB:EI,near_tie,interface_tokens,,45,45,0,
+4B,NC-406,1ACB:EI,near_tie,length,,304,414,110,
+4B,NC-406,1ACB:EI,near_tie,masked_iplddt,,0.8743853569030762,0.8743853569030762,0.0,
+4B,NC-406,1ACB:EI,near_tie,complex_plddt,,0.923171877861023,0.923171877861023,0.0,
+4B,NC-406,2PTC:EI,near_tie,complex_iplddt,,0.8761957287788391,0.8761957287788391,0.0,
+4B,NC-406,2PTC:EI,near_tie,abs_delta,,0,0.0,0.0,
+4B,NC-406,2PTC:EI,near_tie,rank,,5,5,0,
+4B,NC-406,2PTC:EI,near_tie,interface_tokens,,41,41,0,
+4B,NC-406,2PTC:EI,near_tie,length,,281,414,133,
+4B,NC-406,2PTC:EI,near_tie,masked_iplddt,,0.8761957287788391,0.8761957287788391,0.0,
+4B,NC-406,2PTC:EI,near_tie,complex_plddt,,0.9245626330375671,0.9245625138282776,-1.1920928955078125e-07,
+4B,NC-406,1BRS:AD,near_tie,complex_iplddt,,0.8683735132217407,0.8717426061630249,0.0033690929412841797,
+4B,NC-406,1BRS:AD,near_tie,abs_delta,,0,0.0033690929412841797,0.0033690929412841797,
+4B,NC-406,1BRS:AD,near_tie,rank,,10,9,-1,
+4B,NC-406,1BRS:AD,near_tie,interface_tokens,,39,42,3,
+4B,NC-406,1BRS:AD,near_tie,length,,195,414,219,
+4B,NC-406,1BRS:AD,near_tie,masked_iplddt,,0.8683735132217407,0.868373453617096,-5.960464477539063e-08,
+4B,NC-406,1BRS:AD,near_tie,complex_plddt,,0.9192342162132263,0.919234037399292,-1.7881393432617188e-07,
+4B,NC-406,1CGI:EI,near_tie,complex_iplddt,,0.8724949955940247,0.8724949955940247,0.0,
+4B,NC-406,1CGI:EI,near_tie,abs_delta,,0,0.0,0.0,
+4B,NC-406,1CGI:EI,near_tie,rank,,8,8,0,
+4B,NC-406,1CGI:EI,near_tie,interface_tokens,,51,51,0,
+4B,NC-406,1CGI:EI,near_tie,length,,301,414,113,
+4B,NC-406,1CGI:EI,near_tie,masked_iplddt,,0.8724949955940247,0.8724949955940247,0.0,
+4B,NC-406,1CGI:EI,near_tie,complex_plddt,,0.9221265316009521,0.9221265316009521,0.0,
+4B,NC-406,1PPF:EI,near_tie,complex_iplddt,,0.8750901222229004,0.8750901222229004,0.0,
+4B,NC-406,1PPF:EI,near_tie,abs_delta,,0,0.0,0.0,
+4B,NC-406,1PPF:EI,near_tie,rank,,6,6,0,
+4B,NC-406,1PPF:EI,near_tie,interface_tokens,,42,42,0,
+4B,NC-406,1PPF:EI,near_tie,length,,274,414,140,
+4B,NC-406,1PPF:EI,near_tie,masked_iplddt,,0.8750901222229004,0.8750901222229004,0.0,
+4B,NC-406,1PPF:EI,near_tie,complex_plddt,,0.9231482744216919,0.9231482744216919,0.0,
+4B,NC-406,1VFB:ABC,near_tie,complex_iplddt,,0.8677936792373657,0.8692781925201416,0.001484513282775879,
+4B,NC-406,1VFB:ABC,near_tie,abs_delta,,0,0.001484513282775879,0.001484513282775879,
+4B,NC-406,1VFB:ABC,near_tie,rank,,11,11,0,
+4B,NC-406,1VFB:ABC,near_tie,interface_tokens,,71,73,2,
+4B,NC-406,1VFB:ABC,near_tie,length,,352,414,62,
+4B,NC-406,1VFB:ABC,near_tie,masked_iplddt,,0.8677936792373657,0.8677936792373657,0.0,
+4B,NC-406,1VFB:ABC,near_tie,complex_plddt,,0.9188722372055054,0.9188722372055054,0.0,
+4B,NC-406,1A22:AB,near_tie,complex_iplddt,,0.8762137293815613,0.8780182600021362,0.0018045306205749512,
+4B,NC-406,1A22:AB,near_tie,abs_delta,,0,0.0018045306205749512,0.0018045306205749512,
+4B,NC-406,1A22:AB,near_tie,rank,,4,4,0,
+4B,NC-406,1A22:AB,near_tie,interface_tokens,,59,62,3,
+4B,NC-406,1A22:AB,near_tie,length,,371,414,43,
+4B,NC-406,1A22:AB,near_tie,masked_iplddt,,0.8762137293815613,0.8762137293815613,0.0,
+4B,NC-406,1A22:AB,near_tie,complex_plddt,,0.9242789149284363,0.9242789149284363,0.0,
+4B,NC-406,1AHW:BC,near_tie,complex_iplddt,,0.8899736404418945,0.8899736404418945,0.0,
+4B,NC-406,1AHW:BC,near_tie,abs_delta,,0,0.0,0.0,
+4B,NC-406,1AHW:BC,near_tie,rank,,3,3,0,
+4B,NC-406,1AHW:BC,near_tie,interface_tokens,,35,35,0,
+4B,NC-406,1AHW:BC,near_tie,length,,414,414,0,
+4B,NC-406,1AHW:BC,near_tie,masked_iplddt,,0.8899736404418945,0.8899736404418945,0.0,
+4B,NC-406,1AHW:BC,near_tie,complex_plddt,,0.9300374984741211,0.9300374984741211,0.0,
+4B,NC-406,1WEJ:HF,near_tie,complex_iplddt,,0.9087586998939514,0.908758819103241,1.1920928955078125e-07,
+4B,NC-406,1WEJ:HF,near_tie,abs_delta,,0,1.1920928955078125e-07,1.1920928955078125e-07,
+4B,NC-406,1WEJ:HF,near_tie,rank,,1,1,0,
+4B,NC-406,1WEJ:HF,near_tie,interface_tokens,,14,14,0,
+4B,NC-406,1WEJ:HF,near_tie,length,,327,414,87,
+4B,NC-406,1WEJ:HF,near_tie,masked_iplddt,,0.9087586998939514,0.908758819103241,1.1920928955078125e-07,
+4B,NC-406,1WEJ:HF,near_tie,complex_plddt,,0.9349404573440552,0.9349404573440552,0.0,
+4B,NC-406,1JPS:HT,near_tie,complex_iplddt,,0.8970935940742493,0.8970935940742493,0.0,
+4B,NC-406,1JPS:HT,near_tie,abs_delta,,0,0.0,0.0,
+4B,NC-406,1JPS:HT,near_tie,rank,,2,2,0,
+4B,NC-406,1JPS:HT,near_tie,interface_tokens,,34,34,0,
+4B,NC-406,1JPS:HT,near_tie,length,,413,414,1,
+4B,NC-406,1JPS:HT,near_tie,masked_iplddt,,0.8970935940742493,0.8970935940742493,0.0,
+4B,NC-406,1JPS:HT,near_tie,complex_plddt,,0.931262195110321,0.931262195110321,0.0,
+4B,NC-406,panel,near_tie,rho,,1,0.9930069930069931,-0.006993006993006867,
+4B,NC-406,panel,near_tie,tau,,1,0.9696969696969696,-0.030303030303030387,
+4B,NC-406,panel,near_tie,inversions,,0,1,1,
+4B,NC-406,panel,near_tie,top3,Jaccard,1,1.0,0.0,
+4B,NC-406,panel,near_tie,top5,Jaccard,1,1.0,0.0,
+4C,NC-403,1BNA,A polymer,n,tokens,12,12,0,
+4C,NC-403,1BNA,A polymer,wrong,tokens,0,12,12,
+4C,NC-403,1BNA,A polymer,absent,tokens,0,1,1,
+4C,NC-403,1BNA,A polymer,wrong_existing,tokens,0,11,11,
+4C,NC-403,1BNA,A polymer,wrong_pct,%,0,100.0,100.0,
+4C,NC-403,1BNA,B polymer,n,tokens,12,12,0,
+4C,NC-403,1BNA,B polymer,wrong,tokens,0,12,12,
+4C,NC-403,1BNA,B polymer,absent,tokens,0,11,11,
+4C,NC-403,1BNA,B polymer,wrong_existing,tokens,0,1,1,
+4C,NC-403,1BNA,B polymer,wrong_pct,%,0,100.0,100.0,
+4C,NC-403,1AAY,A polymer,n,tokens,11,11,0,
+4C,NC-403,1AAY,A polymer,wrong,tokens,0,11,11,
+4C,NC-403,1AAY,A polymer,absent,tokens,0,1,1,
+4C,NC-403,1AAY,A polymer,wrong_existing,tokens,0,10,10,
+4C,NC-403,1AAY,A polymer,wrong_pct,%,0,100.0,100.0,
+4C,NC-403,1AAY,B polymer,n,tokens,11,11,0,
+4C,NC-403,1AAY,B polymer,wrong,tokens,0,11,11,
+4C,NC-403,1AAY,B polymer,absent,tokens,0,10,10,
+4C,NC-403,1AAY,B polymer,wrong_existing,tokens,0,1,1,
+4C,NC-403,1AAY,B polymer,wrong_pct,%,0,100.0,100.0,
+4C,NC-403,1AAY,C polymer,n,tokens,85,85,0,
+4C,NC-403,1AAY,C polymer,wrong,tokens,0,85,85,
+4C,NC-403,1AAY,C polymer,absent,tokens,0,19,19,
+4C,NC-403,1AAY,C polymer,wrong_existing,tokens,0,66,66,
+4C,NC-403,1AAY,C polymer,wrong_pct,%,0,100.0,100.0,
+4C,NC-403,1AAY,D ligand_atom,n,tokens,1,1,0,
+4C,NC-403,1AAY,D ligand_atom,wrong,tokens,0,1,1,
+4C,NC-403,1AAY,D ligand_atom,absent,tokens,0,1,1,
+4C,NC-403,1AAY,D ligand_atom,wrong_existing,tokens,0,0,0,
+4C,NC-403,1AAY,D ligand_atom,wrong_pct,%,0,100.0,100.0,
+4C,NC-403,1AAY,E ligand_atom,n,tokens,1,1,0,
+4C,NC-403,1AAY,E ligand_atom,wrong,tokens,0,1,1,
+4C,NC-403,1AAY,E ligand_atom,absent,tokens,0,1,1,
+4C,NC-403,1AAY,E ligand_atom,wrong_existing,tokens,0,0,0,
+4C,NC-403,1AAY,E ligand_atom,wrong_pct,%,0,100.0,100.0,
+4C,NC-403,1AAY,F ligand_atom,n,tokens,1,1,0,
+4C,NC-403,1AAY,F ligand_atom,wrong,tokens,0,1,1,
+4C,NC-403,1AAY,F ligand_atom,absent,tokens,0,1,1,
+4C,NC-403,1AAY,F ligand_atom,wrong_existing,tokens,0,0,0,
+4C,NC-403,1AAY,F ligand_atom,wrong_pct,%,0,100.0,100.0,
+4C,NC-403,2PTC,A polymer,n,tokens,223,223,0,
+4C,NC-403,2PTC,A polymer,wrong,tokens,0,223,223,
+4C,NC-403,2PTC,A polymer,absent,tokens,0,1,1,
+4C,NC-403,2PTC,A polymer,wrong_existing,tokens,0,222,222,
+4C,NC-403,2PTC,A polymer,wrong_pct,%,0,100.0,100.0,
+4C,NC-403,2PTC,B polymer,n,tokens,58,58,0,
+4C,NC-403,2PTC,B polymer,wrong,tokens,0,58,58,
+4C,NC-403,2PTC,B polymer,absent,tokens,0,58,58,
+4C,NC-403,2PTC,B polymer,wrong_existing,tokens,0,0,0,
+4C,NC-403,2PTC,B polymer,wrong_pct,%,0,100.0,100.0,
+4C,NC-403,2PTC,C ligand_atom,n,tokens,1,1,0,
+4C,NC-403,2PTC,C ligand_atom,wrong,tokens,0,1,1,
+4C,NC-403,2PTC,C ligand_atom,absent,tokens,0,1,1,
+4C,NC-403,2PTC,C ligand_atom,wrong_existing,tokens,0,0,0,
+4C,NC-403,2PTC,C ligand_atom,wrong_pct,%,0,100.0,100.0,
+4C,NC-403,1MBO,A polymer,n,tokens,153,153,0,
+4C,NC-403,1MBO,A polymer,wrong,tokens,0,153,153,
+4C,NC-403,1MBO,A polymer,absent,tokens,0,1,1,
+4C,NC-403,1MBO,A polymer,wrong_existing,tokens,0,152,152,
+4C,NC-403,1MBO,A polymer,wrong_pct,%,0,100.0,100.0,
+4C,NC-403,1MBO,C ligand_atom,n,tokens,43,43,0,
+4C,NC-403,1MBO,C ligand_atom,wrong,tokens,0,43,43,
+4C,NC-403,1MBO,C ligand_atom,absent,tokens,0,43,43,
+4C,NC-403,1MBO,C ligand_atom,wrong_existing,tokens,0,0,0,
+4C,NC-403,1MBO,C ligand_atom,wrong_pct,%,0,100.0,100.0,
+4C,NC-403,1MBO,D ligand_atom,n,tokens,2,2,0,
+4C,NC-403,1MBO,D ligand_atom,wrong,tokens,0,2,2,
+4C,NC-403,1MBO,D ligand_atom,absent,tokens,0,2,2,
+4C,NC-403,1MBO,D ligand_atom,wrong_existing,tokens,0,0,0,
+4C,NC-403,1MBO,D ligand_atom,wrong_pct,%,0,100.0,100.0,
+4C,NC-403,1HHO,A polymer,n,tokens,141,141,0,
+4C,NC-403,1HHO,A polymer,wrong,tokens,0,141,141,
+4C,NC-403,1HHO,A polymer,absent,tokens,0,1,1,
+4C,NC-403,1HHO,A polymer,wrong_existing,tokens,0,140,140,
+4C,NC-403,1HHO,A polymer,wrong_pct,%,0,100.0,100.0,
+4C,NC-403,1HHO,B polymer,n,tokens,146,146,0,
+4C,NC-403,1HHO,B polymer,wrong,tokens,0,146,146,
+4C,NC-403,1HHO,B polymer,absent,tokens,0,140,140,
+4C,NC-403,1HHO,B polymer,wrong_existing,tokens,0,6,6,
+4C,NC-403,1HHO,B polymer,wrong_pct,%,0,100.0,100.0,
+4C,NC-403,1HHO,D ligand_atom,n,tokens,43,43,0,
+4C,NC-403,1HHO,D ligand_atom,wrong,tokens,0,43,43,
+4C,NC-403,1HHO,D ligand_atom,absent,tokens,0,43,43,
+4C,NC-403,1HHO,D ligand_atom,wrong_existing,tokens,0,0,0,
+4C,NC-403,1HHO,D ligand_atom,wrong_pct,%,0,100.0,100.0,
+4C,NC-403,1HHO,E ligand_atom,n,tokens,2,2,0,
+4C,NC-403,1HHO,E ligand_atom,wrong,tokens,0,2,2,
+4C,NC-403,1HHO,E ligand_atom,absent,tokens,0,2,2,
+4C,NC-403,1HHO,E ligand_atom,wrong_existing,tokens,0,0,0,
+4C,NC-403,1HHO,E ligand_atom,wrong_pct,%,0,100.0,100.0,
+4C,NC-403,1HHO,F ligand_atom,n,tokens,43,43,0,
+4C,NC-403,1HHO,F ligand_atom,wrong,tokens,0,43,43,
+4C,NC-403,1HHO,F ligand_atom,absent,tokens,0,43,43,
+4C,NC-403,1HHO,F ligand_atom,wrong_existing,tokens,0,0,0,
+4C,NC-403,1HHO,F ligand_atom,wrong_pct,%,0,100.0,100.0,
+4C,NC-403,1HHO,G ligand_atom,n,tokens,2,2,0,
+4C,NC-403,1HHO,G ligand_atom,wrong,tokens,0,2,2,
+4C,NC-403,1HHO,G ligand_atom,absent,tokens,0,2,2,
+4C,NC-403,1HHO,G ligand_atom,wrong_existing,tokens,0,0,0,
+4C,NC-403,1HHO,G ligand_atom,wrong_pct,%,0,100.0,100.0,
+4C,NC-403,1BRS,A polymer,n,tokens,108,108,0,
+4C,NC-403,1BRS,A polymer,wrong,tokens,0,108,108,
+4C,NC-403,1BRS,A polymer,absent,tokens,0,3,3,
+4C,NC-403,1BRS,A polymer,wrong_existing,tokens,0,105,105,
+4C,NC-403,1BRS,A polymer,wrong_pct,%,0,100.0,100.0,
+4C,NC-403,1BRS,D polymer,n,tokens,87,87,0,
+4C,NC-403,1BRS,D polymer,wrong,tokens,0,87,87,
+4C,NC-403,1BRS,D polymer,absent,tokens,0,87,87,
+4C,NC-403,1BRS,D polymer,wrong_existing,tokens,0,0,0,
+4C,NC-403,1BRS,D polymer,wrong_pct,%,0,100.0,100.0,
+4C,NC-403,4HHB,A polymer,n,tokens,141,141,0,
+4C,NC-403,4HHB,A polymer,wrong,tokens,0,141,141,
+4C,NC-403,4HHB,A polymer,absent,tokens,0,1,1,
+4C,NC-403,4HHB,A polymer,wrong_existing,tokens,0,140,140,
+4C,NC-403,4HHB,A polymer,wrong_pct,%,0,100.0,100.0,
+4C,NC-403,4HHB,B polymer,n,tokens,146,146,0,
+4C,NC-403,4HHB,B polymer,wrong,tokens,0,146,146,
+4C,NC-403,4HHB,B polymer,absent,tokens,0,140,140,
+4C,NC-403,4HHB,B polymer,wrong_existing,tokens,0,6,6,
+4C,NC-403,4HHB,B polymer,wrong_pct,%,0,100.0,100.0,
+4C,NC-403,4HHB,C polymer,n,tokens,141,141,0,
+4C,NC-403,4HHB,C polymer,wrong,tokens,0,141,141,
+4C,NC-403,4HHB,C polymer,absent,tokens,0,141,141,
+4C,NC-403,4HHB,C polymer,wrong_existing,tokens,0,0,0,
+4C,NC-403,4HHB,C polymer,wrong_pct,%,0,100.0,100.0,
+4C,NC-403,4HHB,D polymer,n,tokens,146,146,0,
+4C,NC-403,4HHB,D polymer,wrong,tokens,0,146,146,
+4C,NC-403,4HHB,D polymer,absent,tokens,0,146,146,
+4C,NC-403,4HHB,D polymer,wrong_existing,tokens,0,0,0,
+4C,NC-403,4HHB,D polymer,wrong_pct,%,0,100.0,100.0,
+4C,NC-403,4HHB,E ligand_atom,n,tokens,43,43,0,
+4C,NC-403,4HHB,E ligand_atom,wrong,tokens,0,43,43,
+4C,NC-403,4HHB,E ligand_atom,absent,tokens,0,43,43,
+4C,NC-403,4HHB,E ligand_atom,wrong_existing,tokens,0,0,0,
+4C,NC-403,4HHB,E ligand_atom,wrong_pct,%,0,100.0,100.0,
+4C,NC-403,4HHB,G ligand_atom,n,tokens,43,43,0,
+4C,NC-403,4HHB,G ligand_atom,wrong,tokens,0,43,43,
+4C,NC-403,4HHB,G ligand_atom,absent,tokens,0,43,43,
+4C,NC-403,4HHB,G ligand_atom,wrong_existing,tokens,0,0,0,
+4C,NC-403,4HHB,G ligand_atom,wrong_pct,%,0,100.0,100.0,
+4C,NC-403,4HHB,H ligand_atom,n,tokens,43,43,0,
+4C,NC-403,4HHB,H ligand_atom,wrong,tokens,0,43,43,
+4C,NC-403,4HHB,H ligand_atom,absent,tokens,0,43,43,
+4C,NC-403,4HHB,H ligand_atom,wrong_existing,tokens,0,0,0,
+4C,NC-403,4HHB,H ligand_atom,wrong_pct,%,0,100.0,100.0,
+4C,NC-403,4HHB,J ligand_atom,n,tokens,43,43,0,
+4C,NC-403,4HHB,J ligand_atom,wrong,tokens,0,43,43,
+4C,NC-403,4HHB,J ligand_atom,absent,tokens,0,43,43,
+4C,NC-403,4HHB,J ligand_atom,wrong_existing,tokens,0,0,0,
+4C,NC-403,4HHB,J ligand_atom,wrong_pct,%,0,100.0,100.0,
+4C,NC-403,1ACB,A polymer,n,tokens,241,241,0,
+4C,NC-403,1ACB,A polymer,wrong,tokens,0,241,241,
+4C,NC-403,1ACB,A polymer,absent,tokens,0,5,5,
+4C,NC-403,1ACB,A polymer,wrong_existing,tokens,0,236,236,
+4C,NC-403,1ACB,A polymer,wrong_pct,%,0,100.0,100.0,
+4C,NC-403,1ACB,B polymer,n,tokens,63,63,0,
+4C,NC-403,1ACB,B polymer,wrong,tokens,0,63,63,
+4C,NC-403,1ACB,B polymer,absent,tokens,0,63,63,
+4C,NC-403,1ACB,B polymer,wrong_existing,tokens,0,0,0,
+4C,NC-403,1ACB,B polymer,wrong_pct,%,0,100.0,100.0,
+4C,NC-403,1VFB,A polymer,n,tokens,107,107,0,
+4C,NC-403,1VFB,A polymer,wrong,tokens,0,107,107,
+4C,NC-403,1VFB,A polymer,absent,tokens,0,1,1,
+4C,NC-403,1VFB,A polymer,wrong_existing,tokens,0,106,106,
+4C,NC-403,1VFB,A polymer,wrong_pct,%,0,100.0,100.0,
+4C,NC-403,1VFB,B polymer,n,tokens,116,116,0,
+4C,NC-403,1VFB,B polymer,wrong,tokens,0,116,116,
+4C,NC-403,1VFB,B polymer,absent,tokens,0,106,106,
+4C,NC-403,1VFB,B polymer,wrong_existing,tokens,0,10,10,
+4C,NC-403,1VFB,B polymer,wrong_pct,%,0,100.0,100.0,
+4C,NC-403,1VFB,C polymer,n,tokens,129,129,0,
+4C,NC-403,1VFB,C polymer,wrong,tokens,0,129,129,
+4C,NC-403,1VFB,C polymer,absent,tokens,0,129,129,
+4C,NC-403,1VFB,C polymer,wrong_existing,tokens,0,0,0,
+4C,NC-403,1VFB,C polymer,wrong_pct,%,0,100.0,100.0,
+4C,NC-403,1A3N,A polymer,n,tokens,141,141,0,
+4C,NC-403,1A3N,A polymer,wrong,tokens,0,141,141,
+4C,NC-403,1A3N,A polymer,absent,tokens,0,1,1,
+4C,NC-403,1A3N,A polymer,wrong_existing,tokens,0,140,140,
+4C,NC-403,1A3N,A polymer,wrong_pct,%,0,100.0,100.0,
+4C,NC-403,1A3N,B polymer,n,tokens,145,145,0,
+4C,NC-403,1A3N,B polymer,wrong,tokens,0,145,145,
+4C,NC-403,1A3N,B polymer,absent,tokens,0,139,139,
+4C,NC-403,1A3N,B polymer,wrong_existing,tokens,0,6,6,
+4C,NC-403,1A3N,B polymer,wrong_pct,%,0,100.0,100.0,
+4C,NC-403,1A3N,C polymer,n,tokens,141,141,0,
+4C,NC-403,1A3N,C polymer,wrong,tokens,0,141,141,
+4C,NC-403,1A3N,C polymer,absent,tokens,0,141,141,
+4C,NC-403,1A3N,C polymer,wrong_existing,tokens,0,0,0,
+4C,NC-403,1A3N,C polymer,wrong_pct,%,0,100.0,100.0,
+4C,NC-403,1A3N,D polymer,n,tokens,145,145,0,
+4C,NC-403,1A3N,D polymer,wrong,tokens,0,145,145,
+4C,NC-403,1A3N,D polymer,absent,tokens,0,145,145,
+4C,NC-403,1A3N,D polymer,wrong_existing,tokens,0,0,0,
+4C,NC-403,1A3N,D polymer,wrong_pct,%,0,100.0,100.0,
+4C,NC-403,1A3N,E ligand_atom,n,tokens,43,43,0,
+4C,NC-403,1A3N,E ligand_atom,wrong,tokens,0,43,43,
+4C,NC-403,1A3N,E ligand_atom,absent,tokens,0,43,43,
+4C,NC-403,1A3N,E ligand_atom,wrong_existing,tokens,0,0,0,
+4C,NC-403,1A3N,E ligand_atom,wrong_pct,%,0,100.0,100.0,
+4C,NC-403,1A3N,F ligand_atom,n,tokens,43,43,0,
+4C,NC-403,1A3N,F ligand_atom,wrong,tokens,0,43,43,
+4C,NC-403,1A3N,F ligand_atom,absent,tokens,0,43,43,
+4C,NC-403,1A3N,F ligand_atom,wrong_existing,tokens,0,0,0,
+4C,NC-403,1A3N,F ligand_atom,wrong_pct,%,0,100.0,100.0,
+4C,NC-403,1A3N,G ligand_atom,n,tokens,43,43,0,
+4C,NC-403,1A3N,G ligand_atom,wrong,tokens,0,43,43,
+4C,NC-403,1A3N,G ligand_atom,absent,tokens,0,43,43,
+4C,NC-403,1A3N,G ligand_atom,wrong_existing,tokens,0,0,0,
+4C,NC-403,1A3N,G ligand_atom,wrong_pct,%,0,100.0,100.0,
+4C,NC-403,1A3N,H ligand_atom,n,tokens,43,43,0,
+4C,NC-403,1A3N,H ligand_atom,wrong,tokens,0,43,43,
+4C,NC-403,1A3N,H ligand_atom,absent,tokens,0,43,43,
+4C,NC-403,1A3N,H ligand_atom,wrong_existing,tokens,0,0,0,
+4C,NC-403,1A3N,H ligand_atom,wrong_pct,%,0,100.0,100.0,
+4C,NC-404,1BNA,AB 1.0/10.0,pooled_min,angstrom,10.0,1.0,-9.0,worse direction used as reference
+4C,NC-404,1BNA,AB 1.0/10.0,pass_min,indicator,0,1,1,
+4C,NC-404,1BNA,AB 1.0/10.0,reverse_min,angstrom,10.0,,,null in RF3
+4C,NC-404,1BNA,AB 1.0/10.0,pooled_mean,angstrom,10.0,5.5,-4.5,worse direction used as reference
+4C,NC-404,1BNA,AB 1.0/10.0,pass_mean,indicator,0,0,0,
+4C,NC-404,1BNA,AB 1.0/10.0,reverse_mean,angstrom,10.0,,,null in RF3
+4C,NC-404,1BNA,AB 1.0/15.0,pooled_min,angstrom,15.0,1.0,-14.0,worse direction used as reference
+4C,NC-404,1BNA,AB 1.0/15.0,pass_min,indicator,0,1,1,
+4C,NC-404,1BNA,AB 1.0/15.0,reverse_min,angstrom,15.0,,,null in RF3
+4C,NC-404,1BNA,AB 1.0/15.0,pooled_mean,angstrom,15.0,8.0,-7.0,worse direction used as reference
+4C,NC-404,1BNA,AB 1.0/15.0,pass_mean,indicator,0,0,0,
+4C,NC-404,1BNA,AB 1.0/15.0,reverse_mean,angstrom,15.0,,,null in RF3
+4C,NC-404,1BNA,AB 1.0/20.0,pooled_min,angstrom,20.0,1.0,-19.0,worse direction used as reference
+4C,NC-404,1BNA,AB 1.0/20.0,pass_min,indicator,0,1,1,
+4C,NC-404,1BNA,AB 1.0/20.0,reverse_min,angstrom,20.0,,,null in RF3
+4C,NC-404,1BNA,AB 1.0/20.0,pooled_mean,angstrom,20.0,10.5,-9.5,worse direction used as reference
+4C,NC-404,1BNA,AB 1.0/20.0,pass_mean,indicator,0,0,0,
+4C,NC-404,1BNA,AB 1.0/20.0,reverse_mean,angstrom,20.0,,,null in RF3
+4C,NC-404,1BNA,AB 1.0/1.0,pooled_min,angstrom,1.0,1.0,0.0,worse direction used as reference
+4C,NC-404,1BNA,AB 1.0/1.0,pass_min,indicator,1,1,0,
+4C,NC-404,1BNA,AB 1.0/1.0,reverse_min,angstrom,1.0,,,null in RF3
+4C,NC-404,1BNA,AB 1.0/1.0,pooled_mean,angstrom,1.0,1.0,0.0,worse direction used as reference
+4C,NC-404,1BNA,AB 1.0/1.0,pass_mean,indicator,1,1,0,
+4C,NC-404,1BNA,AB 1.0/1.0,reverse_mean,angstrom,1.0,,,null in RF3
+4C,NC-404,1BNA,AB 15.0/15.0,pooled_min,angstrom,15.0,15.0,0.0,worse direction used as reference
+4C,NC-404,1BNA,AB 15.0/15.0,pass_min,indicator,0,0,0,
+4C,NC-404,1BNA,AB 15.0/15.0,reverse_min,angstrom,15.0,,,null in RF3
+4C,NC-404,1BNA,AB 15.0/15.0,pooled_mean,angstrom,15.0,15.0,0.0,worse direction used as reference
+4C,NC-404,1BNA,AB 15.0/15.0,pass_mean,indicator,0,0,0,
+4C,NC-404,1BNA,AB 15.0/15.0,reverse_mean,angstrom,15.0,,,null in RF3
+4C,NC-404,1AAY,AC 1.0/10.0,pooled_min,angstrom,10.0,1.0,-9.0,worse direction used as reference
+4C,NC-404,1AAY,AC 1.0/10.0,pass_min,indicator,0,1,1,
+4C,NC-404,1AAY,AC 1.0/10.0,reverse_min,angstrom,10.0,,,null in RF3
+4C,NC-404,1AAY,AC 1.0/10.0,pooled_mean,angstrom,10.0,5.5,-4.5,worse direction used as reference
+4C,NC-404,1AAY,AC 1.0/10.0,pass_mean,indicator,0,0,0,
+4C,NC-404,1AAY,AC 1.0/10.0,reverse_mean,angstrom,10.0,,,null in RF3
+4C,NC-404,1AAY,AC 1.0/15.0,pooled_min,angstrom,15.0,1.0,-14.0,worse direction used as reference
+4C,NC-404,1AAY,AC 1.0/15.0,pass_min,indicator,0,1,1,
+4C,NC-404,1AAY,AC 1.0/15.0,reverse_min,angstrom,15.0,,,null in RF3
+4C,NC-404,1AAY,AC 1.0/15.0,pooled_mean,angstrom,15.0,8.0,-7.0,worse direction used as reference
+4C,NC-404,1AAY,AC 1.0/15.0,pass_mean,indicator,0,0,0,
+4C,NC-404,1AAY,AC 1.0/15.0,reverse_mean,angstrom,15.0,,,null in RF3
+4C,NC-404,1AAY,AC 1.0/20.0,pooled_min,angstrom,20.0,1.0,-19.0,worse direction used as reference
+4C,NC-404,1AAY,AC 1.0/20.0,pass_min,indicator,0,1,1,
+4C,NC-404,1AAY,AC 1.0/20.0,reverse_min,angstrom,20.0,,,null in RF3
+4C,NC-404,1AAY,AC 1.0/20.0,pooled_mean,angstrom,20.0,10.5,-9.5,worse direction used as reference
+4C,NC-404,1AAY,AC 1.0/20.0,pass_mean,indicator,0,0,0,
+4C,NC-404,1AAY,AC 1.0/20.0,reverse_mean,angstrom,20.0,,,null in RF3
+4C,NC-404,1AAY,AC 1.0/1.0,pooled_min,angstrom,1.0,1.0,0.0,worse direction used as reference
+4C,NC-404,1AAY,AC 1.0/1.0,pass_min,indicator,1,1,0,
+4C,NC-404,1AAY,AC 1.0/1.0,reverse_min,angstrom,1.0,,,null in RF3
+4C,NC-404,1AAY,AC 1.0/1.0,pooled_mean,angstrom,1.0,1.0,0.0,worse direction used as reference
+4C,NC-404,1AAY,AC 1.0/1.0,pass_mean,indicator,1,1,0,
+4C,NC-404,1AAY,AC 1.0/1.0,reverse_mean,angstrom,1.0,,,null in RF3
+4C,NC-404,1AAY,AC 15.0/15.0,pooled_min,angstrom,15.0,15.0,0.0,worse direction used as reference
+4C,NC-404,1AAY,AC 15.0/15.0,pass_min,indicator,0,0,0,
+4C,NC-404,1AAY,AC 15.0/15.0,reverse_min,angstrom,15.0,,,null in RF3
+4C,NC-404,1AAY,AC 15.0/15.0,pooled_mean,angstrom,15.0,15.0,0.0,worse direction used as reference
+4C,NC-404,1AAY,AC 15.0/15.0,pass_mean,indicator,0,0,0,
+4C,NC-404,1AAY,AC 15.0/15.0,reverse_mean,angstrom,15.0,,,null in RF3
+4C,NC-404,2PTC,AB 1.0/10.0,pooled_min,angstrom,10.0,1.0,-9.0,worse direction used as reference
+4C,NC-404,2PTC,AB 1.0/10.0,pass_min,indicator,0,1,1,
+4C,NC-404,2PTC,AB 1.0/10.0,reverse_min,angstrom,10.0,,,null in RF3
+4C,NC-404,2PTC,AB 1.0/10.0,pooled_mean,angstrom,10.0,5.5,-4.5,worse direction used as reference
+4C,NC-404,2PTC,AB 1.0/10.0,pass_mean,indicator,0,0,0,
+4C,NC-404,2PTC,AB 1.0/10.0,reverse_mean,angstrom,10.0,,,null in RF3
+4C,NC-404,2PTC,AB 1.0/15.0,pooled_min,angstrom,15.0,1.0,-14.0,worse direction used as reference
+4C,NC-404,2PTC,AB 1.0/15.0,pass_min,indicator,0,1,1,
+4C,NC-404,2PTC,AB 1.0/15.0,reverse_min,angstrom,15.0,,,null in RF3
+4C,NC-404,2PTC,AB 1.0/15.0,pooled_mean,angstrom,15.0,8.0,-7.0,worse direction used as reference
+4C,NC-404,2PTC,AB 1.0/15.0,pass_mean,indicator,0,0,0,
+4C,NC-404,2PTC,AB 1.0/15.0,reverse_mean,angstrom,15.0,,,null in RF3
+4C,NC-404,2PTC,AB 1.0/20.0,pooled_min,angstrom,20.0,1.0,-19.0,worse direction used as reference
+4C,NC-404,2PTC,AB 1.0/20.0,pass_min,indicator,0,1,1,
+4C,NC-404,2PTC,AB 1.0/20.0,reverse_min,angstrom,20.0,,,null in RF3
+4C,NC-404,2PTC,AB 1.0/20.0,pooled_mean,angstrom,20.0,10.5,-9.5,worse direction used as reference
+4C,NC-404,2PTC,AB 1.0/20.0,pass_mean,indicator,0,0,0,
+4C,NC-404,2PTC,AB 1.0/20.0,reverse_mean,angstrom,20.0,,,null in RF3
+4C,NC-404,2PTC,AB 1.0/1.0,pooled_min,angstrom,1.0,1.0,0.0,worse direction used as reference
+4C,NC-404,2PTC,AB 1.0/1.0,pass_min,indicator,1,1,0,
+4C,NC-404,2PTC,AB 1.0/1.0,reverse_min,angstrom,1.0,,,null in RF3
+4C,NC-404,2PTC,AB 1.0/1.0,pooled_mean,angstrom,1.0,1.0,0.0,worse direction used as reference
+4C,NC-404,2PTC,AB 1.0/1.0,pass_mean,indicator,1,1,0,
+4C,NC-404,2PTC,AB 1.0/1.0,reverse_mean,angstrom,1.0,,,null in RF3
+4C,NC-404,2PTC,AB 15.0/15.0,pooled_min,angstrom,15.0,15.0,0.0,worse direction used as reference
+4C,NC-404,2PTC,AB 15.0/15.0,pass_min,indicator,0,0,0,
+4C,NC-404,2PTC,AB 15.0/15.0,reverse_min,angstrom,15.0,,,null in RF3
+4C,NC-404,2PTC,AB 15.0/15.0,pooled_mean,angstrom,15.0,15.0,0.0,worse direction used as reference
+4C,NC-404,2PTC,AB 15.0/15.0,pass_mean,indicator,0,0,0,
+4C,NC-404,2PTC,AB 15.0/15.0,reverse_mean,angstrom,15.0,,,null in RF3
+4C,NC-404,1MBO,AC 1.0/10.0,pooled_min,angstrom,10.0,1.0,-9.0,worse direction used as reference
+4C,NC-404,1MBO,AC 1.0/10.0,pass_min,indicator,0,1,1,
+4C,NC-404,1MBO,AC 1.0/10.0,reverse_min,angstrom,10.0,,,null in RF3
+4C,NC-404,1MBO,AC 1.0/10.0,pooled_mean,angstrom,10.0,5.5,-4.5,worse direction used as reference
+4C,NC-404,1MBO,AC 1.0/10.0,pass_mean,indicator,0,0,0,
+4C,NC-404,1MBO,AC 1.0/10.0,reverse_mean,angstrom,10.0,,,null in RF3
+4C,NC-404,1MBO,AC 1.0/15.0,pooled_min,angstrom,15.0,1.0,-14.0,worse direction used as reference
+4C,NC-404,1MBO,AC 1.0/15.0,pass_min,indicator,0,1,1,
+4C,NC-404,1MBO,AC 1.0/15.0,reverse_min,angstrom,15.0,,,null in RF3
+4C,NC-404,1MBO,AC 1.0/15.0,pooled_mean,angstrom,15.0,8.0,-7.0,worse direction used as reference
+4C,NC-404,1MBO,AC 1.0/15.0,pass_mean,indicator,0,0,0,
+4C,NC-404,1MBO,AC 1.0/15.0,reverse_mean,angstrom,15.0,,,null in RF3
+4C,NC-404,1MBO,AC 1.0/20.0,pooled_min,angstrom,20.0,1.0,-19.0,worse direction used as reference
+4C,NC-404,1MBO,AC 1.0/20.0,pass_min,indicator,0,1,1,
+4C,NC-404,1MBO,AC 1.0/20.0,reverse_min,angstrom,20.0,,,null in RF3
+4C,NC-404,1MBO,AC 1.0/20.0,pooled_mean,angstrom,20.0,10.5,-9.5,worse direction used as reference
+4C,NC-404,1MBO,AC 1.0/20.0,pass_mean,indicator,0,0,0,
+4C,NC-404,1MBO,AC 1.0/20.0,reverse_mean,angstrom,20.0,,,null in RF3
+4C,NC-404,1MBO,AC 1.0/1.0,pooled_min,angstrom,1.0,1.0,0.0,worse direction used as reference
+4C,NC-404,1MBO,AC 1.0/1.0,pass_min,indicator,1,1,0,
+4C,NC-404,1MBO,AC 1.0/1.0,reverse_min,angstrom,1.0,,,null in RF3
+4C,NC-404,1MBO,AC 1.0/1.0,pooled_mean,angstrom,1.0,1.0,0.0,worse direction used as reference
+4C,NC-404,1MBO,AC 1.0/1.0,pass_mean,indicator,1,1,0,
+4C,NC-404,1MBO,AC 1.0/1.0,reverse_mean,angstrom,1.0,,,null in RF3
+4C,NC-404,1MBO,AC 15.0/15.0,pooled_min,angstrom,15.0,15.0,0.0,worse direction used as reference
+4C,NC-404,1MBO,AC 15.0/15.0,pass_min,indicator,0,0,0,
+4C,NC-404,1MBO,AC 15.0/15.0,reverse_min,angstrom,15.0,,,null in RF3
+4C,NC-404,1MBO,AC 15.0/15.0,pooled_mean,angstrom,15.0,15.0,0.0,worse direction used as reference
+4C,NC-404,1MBO,AC 15.0/15.0,pass_mean,indicator,0,0,0,
+4C,NC-404,1MBO,AC 15.0/15.0,reverse_mean,angstrom,15.0,,,null in RF3
+4C,NC-404,1HHO,AB 1.0/10.0,pooled_min,angstrom,10.0,1.0,-9.0,worse direction used as reference
+4C,NC-404,1HHO,AB 1.0/10.0,pass_min,indicator,0,1,1,
+4C,NC-404,1HHO,AB 1.0/10.0,reverse_min,angstrom,10.0,,,null in RF3
+4C,NC-404,1HHO,AB 1.0/10.0,pooled_mean,angstrom,10.0,5.5,-4.5,worse direction used as reference
+4C,NC-404,1HHO,AB 1.0/10.0,pass_mean,indicator,0,0,0,
+4C,NC-404,1HHO,AB 1.0/10.0,reverse_mean,angstrom,10.0,,,null in RF3
+4C,NC-404,1HHO,AB 1.0/15.0,pooled_min,angstrom,15.0,1.0,-14.0,worse direction used as reference
+4C,NC-404,1HHO,AB 1.0/15.0,pass_min,indicator,0,1,1,
+4C,NC-404,1HHO,AB 1.0/15.0,reverse_min,angstrom,15.0,,,null in RF3
+4C,NC-404,1HHO,AB 1.0/15.0,pooled_mean,angstrom,15.0,8.0,-7.0,worse direction used as reference
+4C,NC-404,1HHO,AB 1.0/15.0,pass_mean,indicator,0,0,0,
+4C,NC-404,1HHO,AB 1.0/15.0,reverse_mean,angstrom,15.0,,,null in RF3
+4C,NC-404,1HHO,AB 1.0/20.0,pooled_min,angstrom,20.0,1.0,-19.0,worse direction used as reference
+4C,NC-404,1HHO,AB 1.0/20.0,pass_min,indicator,0,1,1,
+4C,NC-404,1HHO,AB 1.0/20.0,reverse_min,angstrom,20.0,,,null in RF3
+4C,NC-404,1HHO,AB 1.0/20.0,pooled_mean,angstrom,20.0,10.5,-9.5,worse direction used as reference
+4C,NC-404,1HHO,AB 1.0/20.0,pass_mean,indicator,0,0,0,
+4C,NC-404,1HHO,AB 1.0/20.0,reverse_mean,angstrom,20.0,,,null in RF3
+4C,NC-404,1HHO,AB 1.0/1.0,pooled_min,angstrom,1.0,1.0,0.0,worse direction used as reference
+4C,NC-404,1HHO,AB 1.0/1.0,pass_min,indicator,1,1,0,
+4C,NC-404,1HHO,AB 1.0/1.0,reverse_min,angstrom,1.0,,,null in RF3
+4C,NC-404,1HHO,AB 1.0/1.0,pooled_mean,angstrom,1.0,1.0,0.0,worse direction used as reference
+4C,NC-404,1HHO,AB 1.0/1.0,pass_mean,indicator,1,1,0,
+4C,NC-404,1HHO,AB 1.0/1.0,reverse_mean,angstrom,1.0,,,null in RF3
+4C,NC-404,1HHO,AB 15.0/15.0,pooled_min,angstrom,15.0,15.0,0.0,worse direction used as reference
+4C,NC-404,1HHO,AB 15.0/15.0,pass_min,indicator,0,0,0,
+4C,NC-404,1HHO,AB 15.0/15.0,reverse_min,angstrom,15.0,,,null in RF3
+4C,NC-404,1HHO,AB 15.0/15.0,pooled_mean,angstrom,15.0,15.0,0.0,worse direction used as reference
+4C,NC-404,1HHO,AB 15.0/15.0,pass_mean,indicator,0,0,0,
+4C,NC-404,1HHO,AB 15.0/15.0,reverse_mean,angstrom,15.0,,,null in RF3
+4C,NC-404,1BRS,AD 1.0/10.0,pooled_min,angstrom,10.0,1.0,-9.0,worse direction used as reference
+4C,NC-404,1BRS,AD 1.0/10.0,pass_min,indicator,0,1,1,
+4C,NC-404,1BRS,AD 1.0/10.0,reverse_min,angstrom,10.0,,,null in RF3
+4C,NC-404,1BRS,AD 1.0/10.0,pooled_mean,angstrom,10.0,5.5,-4.5,worse direction used as reference
+4C,NC-404,1BRS,AD 1.0/10.0,pass_mean,indicator,0,0,0,
+4C,NC-404,1BRS,AD 1.0/10.0,reverse_mean,angstrom,10.0,,,null in RF3
+4C,NC-404,1BRS,AD 1.0/15.0,pooled_min,angstrom,15.0,1.0,-14.0,worse direction used as reference
+4C,NC-404,1BRS,AD 1.0/15.0,pass_min,indicator,0,1,1,
+4C,NC-404,1BRS,AD 1.0/15.0,reverse_min,angstrom,15.0,,,null in RF3
+4C,NC-404,1BRS,AD 1.0/15.0,pooled_mean,angstrom,15.0,8.0,-7.0,worse direction used as reference
+4C,NC-404,1BRS,AD 1.0/15.0,pass_mean,indicator,0,0,0,
+4C,NC-404,1BRS,AD 1.0/15.0,reverse_mean,angstrom,15.0,,,null in RF3
+4C,NC-404,1BRS,AD 1.0/20.0,pooled_min,angstrom,20.0,1.0,-19.0,worse direction used as reference
+4C,NC-404,1BRS,AD 1.0/20.0,pass_min,indicator,0,1,1,
+4C,NC-404,1BRS,AD 1.0/20.0,reverse_min,angstrom,20.0,,,null in RF3
+4C,NC-404,1BRS,AD 1.0/20.0,pooled_mean,angstrom,20.0,10.5,-9.5,worse direction used as reference
+4C,NC-404,1BRS,AD 1.0/20.0,pass_mean,indicator,0,0,0,
+4C,NC-404,1BRS,AD 1.0/20.0,reverse_mean,angstrom,20.0,,,null in RF3
+4C,NC-404,1BRS,AD 1.0/1.0,pooled_min,angstrom,1.0,1.0,0.0,worse direction used as reference
+4C,NC-404,1BRS,AD 1.0/1.0,pass_min,indicator,1,1,0,
+4C,NC-404,1BRS,AD 1.0/1.0,reverse_min,angstrom,1.0,,,null in RF3
+4C,NC-404,1BRS,AD 1.0/1.0,pooled_mean,angstrom,1.0,1.0,0.0,worse direction used as reference
+4C,NC-404,1BRS,AD 1.0/1.0,pass_mean,indicator,1,1,0,
+4C,NC-404,1BRS,AD 1.0/1.0,reverse_mean,angstrom,1.0,,,null in RF3
+4C,NC-404,1BRS,AD 15.0/15.0,pooled_min,angstrom,15.0,15.0,0.0,worse direction used as reference
+4C,NC-404,1BRS,AD 15.0/15.0,pass_min,indicator,0,0,0,
+4C,NC-404,1BRS,AD 15.0/15.0,reverse_min,angstrom,15.0,,,null in RF3
+4C,NC-404,1BRS,AD 15.0/15.0,pooled_mean,angstrom,15.0,15.0,0.0,worse direction used as reference
+4C,NC-404,1BRS,AD 15.0/15.0,pass_mean,indicator,0,0,0,
+4C,NC-404,1BRS,AD 15.0/15.0,reverse_mean,angstrom,15.0,,,null in RF3
+4C,NC-404,4HHB,AB 1.0/10.0,pooled_min,angstrom,10.0,1.0,-9.0,worse direction used as reference
+4C,NC-404,4HHB,AB 1.0/10.0,pass_min,indicator,0,1,1,
+4C,NC-404,4HHB,AB 1.0/10.0,reverse_min,angstrom,10.0,,,null in RF3
+4C,NC-404,4HHB,AB 1.0/10.0,pooled_mean,angstrom,10.0,5.5,-4.5,worse direction used as reference
+4C,NC-404,4HHB,AB 1.0/10.0,pass_mean,indicator,0,0,0,
+4C,NC-404,4HHB,AB 1.0/10.0,reverse_mean,angstrom,10.0,,,null in RF3
+4C,NC-404,4HHB,AB 1.0/15.0,pooled_min,angstrom,15.0,1.0,-14.0,worse direction used as reference
+4C,NC-404,4HHB,AB 1.0/15.0,pass_min,indicator,0,1,1,
+4C,NC-404,4HHB,AB 1.0/15.0,reverse_min,angstrom,15.0,,,null in RF3
+4C,NC-404,4HHB,AB 1.0/15.0,pooled_mean,angstrom,15.0,8.0,-7.0,worse direction used as reference
+4C,NC-404,4HHB,AB 1.0/15.0,pass_mean,indicator,0,0,0,
+4C,NC-404,4HHB,AB 1.0/15.0,reverse_mean,angstrom,15.0,,,null in RF3
+4C,NC-404,4HHB,AB 1.0/20.0,pooled_min,angstrom,20.0,1.0,-19.0,worse direction used as reference
+4C,NC-404,4HHB,AB 1.0/20.0,pass_min,indicator,0,1,1,
+4C,NC-404,4HHB,AB 1.0/20.0,reverse_min,angstrom,20.0,,,null in RF3
+4C,NC-404,4HHB,AB 1.0/20.0,pooled_mean,angstrom,20.0,10.5,-9.5,worse direction used as reference
+4C,NC-404,4HHB,AB 1.0/20.0,pass_mean,indicator,0,0,0,
+4C,NC-404,4HHB,AB 1.0/20.0,reverse_mean,angstrom,20.0,,,null in RF3
+4C,NC-404,4HHB,AB 1.0/1.0,pooled_min,angstrom,1.0,1.0,0.0,worse direction used as reference
+4C,NC-404,4HHB,AB 1.0/1.0,pass_min,indicator,1,1,0,
+4C,NC-404,4HHB,AB 1.0/1.0,reverse_min,angstrom,1.0,,,null in RF3
+4C,NC-404,4HHB,AB 1.0/1.0,pooled_mean,angstrom,1.0,1.0,0.0,worse direction used as reference
+4C,NC-404,4HHB,AB 1.0/1.0,pass_mean,indicator,1,1,0,
+4C,NC-404,4HHB,AB 1.0/1.0,reverse_mean,angstrom,1.0,,,null in RF3
+4C,NC-404,4HHB,AB 15.0/15.0,pooled_min,angstrom,15.0,15.0,0.0,worse direction used as reference
+4C,NC-404,4HHB,AB 15.0/15.0,pass_min,indicator,0,0,0,
+4C,NC-404,4HHB,AB 15.0/15.0,reverse_min,angstrom,15.0,,,null in RF3
+4C,NC-404,4HHB,AB 15.0/15.0,pooled_mean,angstrom,15.0,15.0,0.0,worse direction used as reference
+4C,NC-404,4HHB,AB 15.0/15.0,pass_mean,indicator,0,0,0,
+4C,NC-404,4HHB,AB 15.0/15.0,reverse_mean,angstrom,15.0,,,null in RF3
+4C,NC-404,1ACB,AB 1.0/10.0,pooled_min,angstrom,10.0,1.0,-9.0,worse direction used as reference
+4C,NC-404,1ACB,AB 1.0/10.0,pass_min,indicator,0,1,1,
+4C,NC-404,1ACB,AB 1.0/10.0,reverse_min,angstrom,10.0,,,null in RF3
+4C,NC-404,1ACB,AB 1.0/10.0,pooled_mean,angstrom,10.0,5.5,-4.5,worse direction used as reference
+4C,NC-404,1ACB,AB 1.0/10.0,pass_mean,indicator,0,0,0,
+4C,NC-404,1ACB,AB 1.0/10.0,reverse_mean,angstrom,10.0,,,null in RF3
+4C,NC-404,1ACB,AB 1.0/15.0,pooled_min,angstrom,15.0,1.0,-14.0,worse direction used as reference
+4C,NC-404,1ACB,AB 1.0/15.0,pass_min,indicator,0,1,1,
+4C,NC-404,1ACB,AB 1.0/15.0,reverse_min,angstrom,15.0,,,null in RF3
+4C,NC-404,1ACB,AB 1.0/15.0,pooled_mean,angstrom,15.0,8.0,-7.0,worse direction used as reference
+4C,NC-404,1ACB,AB 1.0/15.0,pass_mean,indicator,0,0,0,
+4C,NC-404,1ACB,AB 1.0/15.0,reverse_mean,angstrom,15.0,,,null in RF3
+4C,NC-404,1ACB,AB 1.0/20.0,pooled_min,angstrom,20.0,1.0,-19.0,worse direction used as reference
+4C,NC-404,1ACB,AB 1.0/20.0,pass_min,indicator,0,1,1,
+4C,NC-404,1ACB,AB 1.0/20.0,reverse_min,angstrom,20.0,,,null in RF3
+4C,NC-404,1ACB,AB 1.0/20.0,pooled_mean,angstrom,20.0,10.5,-9.5,worse direction used as reference
+4C,NC-404,1ACB,AB 1.0/20.0,pass_mean,indicator,0,0,0,
+4C,NC-404,1ACB,AB 1.0/20.0,reverse_mean,angstrom,20.0,,,null in RF3
+4C,NC-404,1ACB,AB 1.0/1.0,pooled_min,angstrom,1.0,1.0,0.0,worse direction used as reference
+4C,NC-404,1ACB,AB 1.0/1.0,pass_min,indicator,1,1,0,
+4C,NC-404,1ACB,AB 1.0/1.0,reverse_min,angstrom,1.0,,,null in RF3
+4C,NC-404,1ACB,AB 1.0/1.0,pooled_mean,angstrom,1.0,1.0,0.0,worse direction used as reference
+4C,NC-404,1ACB,AB 1.0/1.0,pass_mean,indicator,1,1,0,
+4C,NC-404,1ACB,AB 1.0/1.0,reverse_mean,angstrom,1.0,,,null in RF3
+4C,NC-404,1ACB,AB 15.0/15.0,pooled_min,angstrom,15.0,15.0,0.0,worse direction used as reference
+4C,NC-404,1ACB,AB 15.0/15.0,pass_min,indicator,0,0,0,
+4C,NC-404,1ACB,AB 15.0/15.0,reverse_min,angstrom,15.0,,,null in RF3
+4C,NC-404,1ACB,AB 15.0/15.0,pooled_mean,angstrom,15.0,15.0,0.0,worse direction used as reference
+4C,NC-404,1ACB,AB 15.0/15.0,pass_mean,indicator,0,0,0,
+4C,NC-404,1ACB,AB 15.0/15.0,reverse_mean,angstrom,15.0,,,null in RF3
+4C,NC-404,1VFB,BC 1.0/10.0,pooled_min,angstrom,10.0,1.0,-9.0,worse direction used as reference
+4C,NC-404,1VFB,BC 1.0/10.0,pass_min,indicator,0,1,1,
+4C,NC-404,1VFB,BC 1.0/10.0,reverse_min,angstrom,10.0,,,null in RF3
+4C,NC-404,1VFB,BC 1.0/10.0,pooled_mean,angstrom,10.0,5.5,-4.5,worse direction used as reference
+4C,NC-404,1VFB,BC 1.0/10.0,pass_mean,indicator,0,0,0,
+4C,NC-404,1VFB,BC 1.0/10.0,reverse_mean,angstrom,10.0,,,null in RF3
+4C,NC-404,1VFB,BC 1.0/15.0,pooled_min,angstrom,15.0,1.0,-14.0,worse direction used as reference
+4C,NC-404,1VFB,BC 1.0/15.0,pass_min,indicator,0,1,1,
+4C,NC-404,1VFB,BC 1.0/15.0,reverse_min,angstrom,15.0,,,null in RF3
+4C,NC-404,1VFB,BC 1.0/15.0,pooled_mean,angstrom,15.0,8.0,-7.0,worse direction used as reference
+4C,NC-404,1VFB,BC 1.0/15.0,pass_mean,indicator,0,0,0,
+4C,NC-404,1VFB,BC 1.0/15.0,reverse_mean,angstrom,15.0,,,null in RF3
+4C,NC-404,1VFB,BC 1.0/20.0,pooled_min,angstrom,20.0,1.0,-19.0,worse direction used as reference
+4C,NC-404,1VFB,BC 1.0/20.0,pass_min,indicator,0,1,1,
+4C,NC-404,1VFB,BC 1.0/20.0,reverse_min,angstrom,20.0,,,null in RF3
+4C,NC-404,1VFB,BC 1.0/20.0,pooled_mean,angstrom,20.0,10.5,-9.5,worse direction used as reference
+4C,NC-404,1VFB,BC 1.0/20.0,pass_mean,indicator,0,0,0,
+4C,NC-404,1VFB,BC 1.0/20.0,reverse_mean,angstrom,20.0,,,null in RF3
+4C,NC-404,1VFB,BC 1.0/1.0,pooled_min,angstrom,1.0,1.0,0.0,worse direction used as reference
+4C,NC-404,1VFB,BC 1.0/1.0,pass_min,indicator,1,1,0,
+4C,NC-404,1VFB,BC 1.0/1.0,reverse_min,angstrom,1.0,,,null in RF3
+4C,NC-404,1VFB,BC 1.0/1.0,pooled_mean,angstrom,1.0,1.0,0.0,worse direction used as reference
+4C,NC-404,1VFB,BC 1.0/1.0,pass_mean,indicator,1,1,0,
+4C,NC-404,1VFB,BC 1.0/1.0,reverse_mean,angstrom,1.0,,,null in RF3
+4C,NC-404,1VFB,BC 15.0/15.0,pooled_min,angstrom,15.0,15.0,0.0,worse direction used as reference
+4C,NC-404,1VFB,BC 15.0/15.0,pass_min,indicator,0,0,0,
+4C,NC-404,1VFB,BC 15.0/15.0,reverse_min,angstrom,15.0,,,null in RF3
+4C,NC-404,1VFB,BC 15.0/15.0,pooled_mean,angstrom,15.0,15.0,0.0,worse direction used as reference
+4C,NC-404,1VFB,BC 15.0/15.0,pass_mean,indicator,0,0,0,
+4C,NC-404,1VFB,BC 15.0/15.0,reverse_mean,angstrom,15.0,,,null in RF3
+4C,NC-404,1A3N,AB 1.0/10.0,pooled_min,angstrom,10.0,1.0,-9.0,worse direction used as reference
+4C,NC-404,1A3N,AB 1.0/10.0,pass_min,indicator,0,1,1,
+4C,NC-404,1A3N,AB 1.0/10.0,reverse_min,angstrom,10.0,,,null in RF3
+4C,NC-404,1A3N,AB 1.0/10.0,pooled_mean,angstrom,10.0,5.5,-4.5,worse direction used as reference
+4C,NC-404,1A3N,AB 1.0/10.0,pass_mean,indicator,0,0,0,
+4C,NC-404,1A3N,AB 1.0/10.0,reverse_mean,angstrom,10.0,,,null in RF3
+4C,NC-404,1A3N,AB 1.0/15.0,pooled_min,angstrom,15.0,1.0,-14.0,worse direction used as reference
+4C,NC-404,1A3N,AB 1.0/15.0,pass_min,indicator,0,1,1,
+4C,NC-404,1A3N,AB 1.0/15.0,reverse_min,angstrom,15.0,,,null in RF3
+4C,NC-404,1A3N,AB 1.0/15.0,pooled_mean,angstrom,15.0,8.0,-7.0,worse direction used as reference
+4C,NC-404,1A3N,AB 1.0/15.0,pass_mean,indicator,0,0,0,
+4C,NC-404,1A3N,AB 1.0/15.0,reverse_mean,angstrom,15.0,,,null in RF3
+4C,NC-404,1A3N,AB 1.0/20.0,pooled_min,angstrom,20.0,1.0,-19.0,worse direction used as reference
+4C,NC-404,1A3N,AB 1.0/20.0,pass_min,indicator,0,1,1,
+4C,NC-404,1A3N,AB 1.0/20.0,reverse_min,angstrom,20.0,,,null in RF3
+4C,NC-404,1A3N,AB 1.0/20.0,pooled_mean,angstrom,20.0,10.5,-9.5,worse direction used as reference
+4C,NC-404,1A3N,AB 1.0/20.0,pass_mean,indicator,0,0,0,
+4C,NC-404,1A3N,AB 1.0/20.0,reverse_mean,angstrom,20.0,,,null in RF3
+4C,NC-404,1A3N,AB 1.0/1.0,pooled_min,angstrom,1.0,1.0,0.0,worse direction used as reference
+4C,NC-404,1A3N,AB 1.0/1.0,pass_min,indicator,1,1,0,
+4C,NC-404,1A3N,AB 1.0/1.0,reverse_min,angstrom,1.0,,,null in RF3
+4C,NC-404,1A3N,AB 1.0/1.0,pooled_mean,angstrom,1.0,1.0,0.0,worse direction used as reference
+4C,NC-404,1A3N,AB 1.0/1.0,pass_mean,indicator,1,1,0,
+4C,NC-404,1A3N,AB 1.0/1.0,reverse_mean,angstrom,1.0,,,null in RF3
+4C,NC-404,1A3N,AB 15.0/15.0,pooled_min,angstrom,15.0,15.0,0.0,worse direction used as reference
+4C,NC-404,1A3N,AB 15.0/15.0,pass_min,indicator,0,0,0,
+4C,NC-404,1A3N,AB 15.0/15.0,reverse_min,angstrom,15.0,,,null in RF3
+4C,NC-404,1A3N,AB 15.0/15.0,pooled_mean,angstrom,15.0,15.0,0.0,worse direction used as reference
+4C,NC-404,1A3N,AB 15.0/15.0,pass_mean,indicator,0,0,0,
+4C,NC-404,1A3N,AB 15.0/15.0,reverse_mean,angstrom,15.0,,,null in RF3
+4C,NC-405,1MBO,A to HEM155,mean,angstrom,0.75,0.75,0.0,framed control
+4C,NC-405,1MBO,A to HEM155,min,angstrom,0.75,0.75,0.0,framed control
+4C,NC-405,1MBO,A to HEM155,finite_full_entries,count,6579,6579,0,
+4C,NC-405,1MBO,A to OXY555,mean,angstrom,6.25,,,NaN
+4C,NC-405,1MBO,A to OXY555,min,angstrom,6.25,,,NaN
+4C,NC-405,1MBO,A to OXY555,finite_full_entries,count,306,306,0,
+4C,NC-405,1HHO,A to HEM143,mean,angstrom,0.75,0.75,0.0,framed control
+4C,NC-405,1HHO,A to HEM143,min,angstrom,0.75,0.75,0.0,framed control
+4C,NC-405,1HHO,A to HEM143,finite_full_entries,count,6063,6063,0,
+4C,NC-405,1HHO,A to OXY150,mean,angstrom,6.25,,,NaN
+4C,NC-405,1HHO,A to OXY150,min,angstrom,6.25,,,NaN
+4C,NC-405,1HHO,A to OXY150,finite_full_entries,count,282,282,0,
+4C,NC-405,1U4H,A to HEM500,mean,angstrom,0.75,0.75,0.0,framed control
+4C,NC-405,1U4H,A to HEM500,min,angstrom,0.75,0.75,0.0,framed control
+4C,NC-405,1U4H,A to HEM500,finite_full_entries,count,8084,8084,0,
+4C,NC-405,1U4H,A to OXY501,mean,angstrom,6.25,,,NaN
+4C,NC-405,1U4H,A to OXY501,min,angstrom,6.25,,,NaN
+4C,NC-405,1U4H,A to OXY501,finite_full_entries,count,376,376,0,
+4C,NC-405,1AAY,A to ZN201,mean,angstrom,6.25,,,NaN
+4C,NC-405,1AAY,A to ZN201,min,angstrom,6.25,,,NaN
+4C,NC-405,1AAY,A to ZN201,finite_full_entries,count,85,85,0,
+4C,NC-405,1AAY,A to ZN202,mean,angstrom,6.25,,,NaN
+4C,NC-405,1AAY,A to ZN202,min,angstrom,6.25,,,NaN
+4C,NC-405,1AAY,A to ZN202,finite_full_entries,count,85,85,0,
+4C,NC-405,1AAY,A to ZN203,mean,angstrom,6.25,,,NaN
+4C,NC-405,1AAY,A to ZN203,min,angstrom,6.25,,,NaN
+4C,NC-405,1AAY,A to ZN203,finite_full_entries,count,85,85,0,
+4C,NC-405,1CLL,A to CA149,mean,angstrom,6.25,,,NaN
+4C,NC-405,1CLL,A to CA149,min,angstrom,6.25,,,NaN
+4C,NC-405,1CLL,A to CA149,finite_full_entries,count,144,144,0,
+4C,NC-405,1CLL,A to CA150,mean,angstrom,6.25,,,NaN
+4C,NC-405,1CLL,A to CA150,min,angstrom,6.25,,,NaN
+4C,NC-405,1CLL,A to CA150,finite_full_entries,count,144,144,0,
+4C,NC-405,1CLL,A to CA151,mean,angstrom,6.25,,,NaN
+4C,NC-405,1CLL,A to CA151,min,angstrom,6.25,,,NaN
+4C,NC-405,1CLL,A to CA151,finite_full_entries,count,144,144,0,
+4C,NC-405,1CLL,A to CA152,mean,angstrom,6.25,,,NaN
+4C,NC-405,1CLL,A to CA152,min,angstrom,6.25,,,NaN
+4C,NC-405,1CLL,A to CA152,finite_full_entries,count,144,144,0,
+4C,NC-405,2PTC,E to CA462,mean,angstrom,6.25,,,NaN
+4C,NC-405,2PTC,E to CA462,min,angstrom,6.25,,,NaN
+4C,NC-405,2PTC,E to CA462,finite_full_entries,count,223,223,0,
+4C,NC-405,1D3D,B to NA398,mean,angstrom,6.25,,,NaN
+4C,NC-405,1D3D,B to NA398,min,angstrom,6.25,,,NaN
+4C,NC-405,1D3D,B to NA398,finite_full_entries,count,250,250,0,
+4C,NC-405,1D3D,B to NA399,mean,angstrom,6.25,,,NaN
+4C,NC-405,1D3D,B to NA399,min,angstrom,6.25,,,NaN
+4C,NC-405,1D3D,B to NA399,finite_full_entries,count,250,250,0,
+4C,NC-405,1A2C,H to NA626,mean,angstrom,6.25,,,NaN
+4C,NC-405,1A2C,H to NA626,min,angstrom,6.25,,,NaN
+4C,NC-405,1A2C,H to NA626,finite_full_entries,count,252,252,0,
+4C,NC-405,1J1Y,A to MG1002,mean,angstrom,6.25,,,NaN
+4C,NC-405,1J1Y,A to MG1002,min,angstrom,6.25,,,NaN
+4C,NC-405,1J1Y,A to MG1002,finite_full_entries,count,116,116,0,
+4C,NC-405,1CA2,A to ZN262,mean,angstrom,6.25,,,NaN
+4C,NC-405,1CA2,A to ZN262,min,angstrom,6.25,,,NaN
+4C,NC-405,1CA2,A to ZN262,finite_full_entries,count,256,256,0,
+4C,NC-407,1AAY:C,single chain,ranking_score,,0.6840125918388367,0.13680251836776733,-0.5472100734710693,
+4C,NC-407,2PTC:A,single chain,ranking_score,,0.8587141633033752,0.17174283266067505,-0.6869713306427002,
+4C,NC-407,1MBO:A,single chain,ranking_score,,0.8074735999107362,0.16149471998214723,-0.6459788799285889,
+4C,NC-407,1HHO:A,single chain,ranking_score,,0.7939381599426271,0.1587876319885254,-0.6351505279541017,
+4C,NC-407,1BRS:A,single chain,ranking_score,,0.7422314882278442,0.14844629764556885,-0.5937851905822754,
+4C,NC-407,4HHB:A,single chain,ranking_score,,0.7939381599426271,0.1587876319885254,-0.6351505279541017,
+4C,NC-407,1ACB:A,single chain,ranking_score,,0.8673366308212281,0.17346732616424562,-0.6938693046569825,
+4C,NC-407,1VFB:A,single chain,ranking_score,,0.7401955723762512,0.14803911447525026,-0.592156457901001,
+4C,NC-407,1A3N:A,single chain,ranking_score,,0.7939381599426271,0.1587876319885254,-0.6351505279541017,
+4C,NC-407,1UBQ:A,single chain,ranking_score,,0.6522206664085388,0.13044413328170776,-0.521776533126831,
+4C,NC-409,1BNA,polymer only,pp_iptm,score,,0.10711367428302765,,no protein-protein pairs
+4C,NC-409,1AAY,polymer only,pp_iptm,score,,0.7401955723762512,,no protein-protein pairs
+4C,NC-410,1MBO,HEM first vs OXY first,bespoke_iptm,score,0.7482254505157471,0.3202033042907715,-0.4280221462249756,"permutation, neither is ground truth"
+4C,NC-410,1HHO,HEM first vs OXY first,bespoke_iptm,score,0.7473829388618469,0.3107706904411316,-0.43661224842071533,"permutation, neither is ground truth"
+4C,NC-410,1U4H,HEM first vs OXY first,bespoke_iptm,score,0.7501544952392578,0.34414583444595337,-0.40600866079330444,"permutation, neither is ground truth"

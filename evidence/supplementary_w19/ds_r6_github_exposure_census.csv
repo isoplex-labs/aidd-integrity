@@ -1,0 +1,15 @@
+query_id,query,utc,pages,api_total_files,sampled_hits,incomplete,distinct_repos_files_viewed,skipped_files,unread_files,inspected,exposed,pct,wilson_low_pct,wilson_high_pct,additional_later_matches,n_pressure_positional,n_pressure_keyword,no_pressure_keyword_pct,tool_pattern,mechanism,nonmatching,observed_hits_per_viewed_pct
+355,"""easy-multimersearch"" in:file",2026-12-31T07:06:10Z,2,110,100,False,21,12,0,14,1,7.142857142857143,1.272221524789094,31.468704424151117,1,,,,Foldseek easy-multimersearch,NC-355,13,4.761904761904762
+358,"""exact-tmscore"" foldseek in:file",2026-12-31T07:06:26Z,2,188,100,False,24,19,0,13,4,30.76923076923077,12.680703655710515,57.63065681945096,,,,,Foldseek exact TM,NC-358,9,16.666666666666668
+373,"""gmx bar"" in:file",2026-12-31T07:06:42Z,2,2324,100,False,27,64,0,6,2,33.333333333333336,9.677141110578042,70.0006684861608,,,,,GROMACS bar,NC-373,4,7.407407407407407
+380,"""gmx cluster"" in:file",2026-12-31T07:06:59Z,2,676,100,False,27,37,0,7,0,0.0,2.7755575615628914e-15,35.433043506668746,,,,,GROMACS cluster,NC-380,7,0.0
+387,compute_contacts mdtraj language:Python,2026-12-31T07:07:17Z,2,509,100,False,63,37,0,45,19,42.22222222222222,28.9687024672703,56.69921129079686,,,,,MDTraj contacts,NC-387,26,30.158730158730158
+385,AssignBondOrdersFromTemplate rdkit language:Python,2026-12-31T07:07:37Z,2,958,100,False,64,25,0,45,45,100.0,92.13484012671117,100.0,,,,,RDKit template,NC-385,0,70.3125
+386,TautomerEnumerator Canonicalize language:Python,2026-12-31T07:07:53Z,2,1672,100,False,77,61,0,27,27,100.0,87.54449702581327,99.99999999999999,,,,,RDKit tautomer,NC-386,0,35.064935064935064
+pymol,"""cmd.save"" pymol language:Python",2026-12-31T07:08:10Z,2,2972,100,False,62,18,0,45,1,2.2222222222222223,0.3933598882833428,11.56668176841488,,,,,PyMOL export,NC-357/359/360,44,1.6129032258064515
+391,IdealGasThermo get_entropy language:Python,2026-12-31T07:08:28Z,2,184,100,False,73,35,0,45,0,0.0,0.0,7.865159873288838,,18,27,40.0,ASE entropy,NC-391,45,0.0
+384,write_lammps_data ase language:Python,2026-12-31T07:08:45Z,2,725,100,False,73,85,0,2,2,100.0,34.2380227506653,100.0,,,,,ASE writer,NC-384,0,2.73972602739726
+384b,reduce_cell lammps ase language:Python,2026-12-31T07:09:03Z,2,98,98,False,24,54,0,6,0,0.0,0.0,39.03342879021653,1,,,,ASE reduce_cell,NC-384,6,0.0
+373s,"""gmx bar"" language:Shell",2026-12-31T07:11:24Z,2,57,57,False,14,4,0,13,6,46.15384615384615,23.2060678095383,70.85620428549399,,,,,GROMACS bar,NC-373,7,42.857142857142854
+380s,"""gmx cluster"" language:Shell",2026-12-31T07:11:40Z,2,64,64,False,24,9,0,20,0,0.0,0.0,16.112515805281937,,,,,GROMACS cluster,NC-380,20,0.0
+384c,"""from ase.io.lammpsdata import write_lammps_data"" language:Python",2026-12-31T07:25:32Z,2,142,100,False,61,19,0,45,45,100.0,92.13484012671117,100.0,,,,,ASE writer import,NC-384,0,73.77049180327869

@@ -34,6 +34,7 @@
    - [`W12_linked_end_to_end_campaign.md`](W12_linked_end_to_end_campaign.md)：同队列 `120` 个 `PKM2` 湿实验化合物五步串联筛选与能耗实测
    - [`W14_atlas_sdk_and_cli.md`](W14_atlas_sdk_and_cli.md)：`aidd-integrity` 跨接口离线校验工具包说明
    - [`W18_round4_ecosystem_expansion_and_probebench.md`](W18_round4_ecosystem_expansion_and_probebench.md)：第四轮工具链扩充、`RTX PRO 6000 Blackwell` 多药物修复消融与配套轻量诊断探针集
+   - [`W19_round6_downstream_decision_impact.md`](W19_round6_downstream_decision_impact.md)：第六轮核心工具静默失效（`NC-355`–`NC-414`）的端到端下游反事实决策影响实测（`525` 去重真实药物、`90+` RCSB 结构、`20` Pfam 家族、显式水 MD/BAR 模拟）及 `555` 个公开 GitHub 仓库代码暴露率普查（原始表见 [`evidence/tables/TABLE_19_R6_DOWNSTREAM_DECISION_IMPACT.md`](../evidence/tables/TABLE_19_R6_DOWNSTREAM_DECISION_IMPACT.md) 与 [`evidence/supplementary_w19/`](../evidence/supplementary_w19/README.md)）
 
 ---
 
