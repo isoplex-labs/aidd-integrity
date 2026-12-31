@@ -1,4 +1,4 @@
-> **Archival Curation Note**: Mapped into `../native_core_candidates_r8.csv` and `Supplementary Data S1/S2` as **14 active `HEAD`-unfixed items (`NC-490`–`NC-503`, P01–P02, P05–P14, P16–P17)**, **2 open-issue controls (`ISS-59` deepmd-kit#6275, `ISS-60` openadmet-models#516)**, and **5 verified clean controls (`NEG-122`–`NEG-126`)**. Items `P03` (PyG isotope omission) and `P15` (group vs row budget) were conservatively excluded from `live_hit`.
+> **Archival Curation Note**: Mapped into `../native_core_candidates_r8.csv` and `Supplementary Data S1/S2` as **12 active `HEAD`-unfixed items (`NC-490`–`NC-501`: PyG P01/P02, DeePMD-kit P05/P06, BioNeMo P07/P08, MatterSim P10/P11, PLINDER P12/P13, OpenADMET P15/P16)**, **4 open-issue/PR controls (`ISS-59` deepmd-kit#6275, `ISS-60` openadmet-models#516, `ISS-61` mattersim#200, `ISS-62` mattersim#182)**, and **5 verified clean controls (`NEG-122`–`NEG-126`)**. The AST-only `packing.py` diagnostic (Section 6) and convention/file-boundary items `P03`, `P04`, `P09`, `P14` were conservatively excluded from `live_hit`.
 
 # Scientific fidelity in six molecular machine-learning packages
 

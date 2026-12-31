@@ -44,8 +44,9 @@ def test_supplementary_registry_in_sync_and_evidence_paths_exist():
     hist = [r for r in records if r["category"] == "historical_or_open_issue"]
     sec = [r for r in records if r["category"] == "secondary_boundary"]
 
-    assert summary["active_verified_total"] == len(active) >= 531
-    assert summary["historical_or_open_issue_controls"] == len(hist) >= 76
+    assert len(records) >= 610
+    assert summary["active_verified_total"] == len(active) >= 529
+    assert summary["historical_or_open_issue_controls"] == len(hist) >= 78
     assert summary["secondary_boundary_total"] == len(sec) >= 3
     assert summary["positive_and_negative_controls_s2_total"] == len(controls) >= 146
 

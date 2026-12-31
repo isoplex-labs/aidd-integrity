@@ -6,11 +6,11 @@
     "audited_components_total": 110,
     "components_with_any_s1_finding": 107,
     "components_with_active_head_finding": 105,
-    "active_verified_total": 531,
+    "active_verified_total": 529,
     "core_cross_stack_active": 28,
-    "native_forensics_active": 503,
+    "native_forensics_active": 501,
     "secondary_boundary_total": 3,
-    "historical_or_open_issue_controls": 76,
+    "historical_or_open_issue_controls": 78,
     "all_s1_rows_total": 610,
     "positive_and_negative_controls_s2_total": 146,
     "distinct_tool_entries_covered": 162,
@@ -23,21 +23,21 @@
       },
       "P2": {
         "name_zh": "多阶段建模物理条件不一致与评估指标失准",
-        "active_total": 128,
+        "active_total": 127,
         "core_cross_stack": 6,
-        "native_source_forensics": 122
+        "native_source_forensics": 121
       },
       "P3": {
         "name_zh": "并行运行、历史状态残留与模拟启动导致不可复现",
-        "active_total": 103,
+        "active_total": 104,
         "core_cross_stack": 5,
-        "native_source_forensics": 98
+        "native_source_forensics": 99
       },
       "P4": {
         "name_zh": "低精度浮点数、底层编译器与数值边界引发精度失真",
-        "active_total": 84,
+        "active_total": 82,
         "core_cross_stack": 4,
-        "native_source_forensics": 80
+        "native_source_forensics": 78
       },
       "B0": {
         "name_zh": "公开评测基准数据集自身结构与标签错误",
@@ -266,14 +266,13 @@
       },
       "C2": {
         "name_zh": "第二类 · 结构生成与能量打分阶段的分子构象或物理环境不一致",
-        "total_rows": 97,
-        "active_total": 97,
-        "critical_total": 37,
-        "affected_components": 48,
-        "affected_components_pct": 43.6,
+        "total_rows": 96,
+        "active_total": 96,
+        "critical_total": 36,
+        "affected_components": 47,
+        "affected_components_pct": 42.7,
         "affected_component_ids": [
           "SW-09",
-          "SW-101",
           "SW-11",
           "SW-18",
           "SW-24",
@@ -335,13 +334,12 @@
           },
           "M06": {
             "name_zh": "模式 2.2 · 计算接口在传递分子时丢失净电荷、自旋状态、金属辅因子或周期边界设置",
-            "total": 80,
-            "active_head": 80,
-            "critical": 26,
-            "affected_components": 45,
+            "total": 79,
+            "active_head": 79,
+            "critical": 25,
+            "affected_components": 44,
             "affected_component_ids": [
               "SW-09",
-              "SW-101",
               "SW-11",
               "SW-18",
               "SW-24",
@@ -405,8 +403,8 @@
       },
       "C3": {
         "name_zh": "第三类 · 并行运行、历史数据残留与模拟启动顺序导致结果不可复现",
-        "total_rows": 105,
-        "active_total": 103,
+        "total_rows": 106,
+        "active_total": 104,
         "critical_total": 35,
         "affected_components": 59,
         "affected_components_pct": 53.6,
@@ -532,12 +530,13 @@
           },
           "M09": {
             "name_zh": "模式 3.2 · 多线程读取顺序不固定或同批次分子共用随机数序列",
-            "total": 22,
-            "active_head": 21,
+            "total": 23,
+            "active_head": 22,
             "critical": 7,
-            "affected_components": 21,
+            "affected_components": 22,
             "affected_component_ids": [
               "SW-100",
+              "SW-102",
               "SW-105",
               "SW-16",
               "SW-22",
@@ -581,11 +580,11 @@
       },
       "C4": {
         "name_zh": "第四类 · 低精度浮点数、底层编译器与数值边界引发的精度失真",
-        "total_rows": 86,
-        "active_total": 85,
-        "critical_total": 29,
-        "affected_components": 48,
-        "affected_components_pct": 43.6,
+        "total_rows": 84,
+        "active_total": 83,
+        "critical_total": 28,
+        "affected_components": 47,
+        "affected_components_pct": 42.7,
         "affected_component_ids": [
           "SW-01",
           "SW-02",
@@ -596,7 +595,6 @@
           "SW-08",
           "SW-10",
           "SW-100",
-          "SW-102",
           "SW-11",
           "SW-12",
           "SW-14",
@@ -639,10 +637,10 @@
         "patterns": {
           "M11": {
             "name_zh": "模式 4.1 · 几何叠合、周期边界与自由能统计函数在极端数值或舍入误差下给出错误结果",
-            "total": 80,
-            "active_head": 79,
-            "critical": 26,
-            "affected_components": 42,
+            "total": 78,
+            "active_head": 77,
+            "critical": 25,
+            "affected_components": 41,
             "affected_component_ids": [
               "SW-03",
               "SW-05",
@@ -650,7 +648,6 @@
               "SW-08",
               "SW-10",
               "SW-100",
-              "SW-102",
               "SW-11",
               "SW-12",
               "SW-14",
@@ -830,17 +827,18 @@
       },
       "C6": {
         "name_zh": "第六类 · 软件依赖版本锁死、正式发行版滞后与版本升级引入退化",
-        "total_rows": 76,
+        "total_rows": 78,
         "active_total": 0,
-        "critical_total": 14,
-        "affected_components": 42,
-        "affected_components_pct": 38.2,
+        "critical_total": 15,
+        "affected_components": 43,
+        "affected_components_pct": 39.1,
         "affected_component_ids": [
           "SW-04",
           "SW-05",
           "SW-08",
           "SW-10",
           "SW-100",
+          "SW-102",
           "SW-104",
           "SW-109",
           "SW-15",
@@ -902,13 +900,14 @@
           },
           "M19": {
             "name_zh": "模式 6.2 · 包管理器正式发行版长期落后于开发主分支，或版本升级丢掉精度保护及公开缺陷长期未合入",
-            "total": 60,
+            "total": 62,
             "active_head": 0,
-            "critical": 8,
-            "affected_components": 33,
+            "critical": 9,
+            "affected_components": 34,
             "affected_component_ids": [
               "SW-08",
               "SW-100",
+              "SW-102",
               "SW-104",
               "SW-15",
               "SW-18",
@@ -2302,7 +2301,7 @@
       "layer_zh": "L3 · 全原子共折叠、从头蛋白/抗体设计与结构评估",
       "audited_version": "2.7 (76c5c68b)",
       "selection_basis_zh": "NVIDIA 开源生物分子大模型预处理、训练与推理框架",
-      "active_head_defects": 3,
+      "active_head_defects": 2,
       "version_lag_or_open_issues": 0,
       "verified_controls": 1,
       "primary_citations": "[S114]"
@@ -2314,8 +2313,8 @@
       "layer_zh": "L2 · 量子化学、紧束缚、MolSSI 接口与机器学习势",
       "audited_version": "1.3.1.dev3 (65aab86a)",
       "selection_basis_zh": "Microsoft Research 开源通用原子基础机器学习势",
-      "active_head_defects": 3,
-      "version_lag_or_open_issues": 0,
+      "active_head_defects": 2,
+      "version_lag_or_open_issues": 2,
       "verified_controls": 1,
       "primary_citations": "[S115]"
     },
@@ -6119,7 +6118,7 @@
     },
     {
       "atlas_id": "ATL-C1-119",
-      "origin_id": "NC-500",
+      "origin_id": "NC-498",
       "principle": "P1",
       "principle_label_zh": "文件读写、预处理与力场转换中的信息改写",
       "track": "native_source_forensics",
@@ -6132,7 +6131,7 @@
       "trigger_zh": "默认/常规调用静默触发 (exit 0)",
       "location": "src/plinder/data/annotations/cif_utils.py:411-417",
       "mechanism_summary": "[状态顺序或参数覆盖] When _atom_site.pdbx_formal_charge is absent in an mmCIF entry, PLINDER skips CCD formal-charge lookup and lets RDKit valence-fill metal ions with implicit hydrogens.",
-      "quantitative_impact": "Parsing RCSB 2Y4I magnesium cofactor without a formal-charge column produces neutral [MgH2] (q=0) instead of CCD [Mg+2] (q=+2, exit 0), corrupting metal cofactor annotations.",
+      "quantitative_impact": "Parsing RCSB 2Y4I magnesium cofactor fixture without a formal-charge column produces neutral [MgH2] (q=0) instead of CCD [Mg+2] (q=+2, exit 0), corrupting metal cofactor annotations.",
       "upstream_status_zh": "最新 HEAD 未修复 (177c0bda)",
       "guard_or_fix": "Populate missing _atom_site formal charges from the mmCIF Chemical Component Dictionary (CCD) template before RDKit sanitization.",
       "evidence_path": "evidence/native_core_hunt/native_core_candidates_r8.csv",
@@ -10305,33 +10304,6 @@
     },
     {
       "atlas_id": "ATL-C2-073",
-      "origin_id": "NC-496",
-      "principle": "P2",
-      "principle_label_zh": "多阶段建模物理条件不一致与评估指标失准",
-      "track": "native_source_forensics",
-      "track_zh": "源码与原生内核级取证",
-      "category": "active_verified",
-      "severity": "CRITICAL",
-      "tool": "NVIDIA BioNeMo",
-      "tested_version": "2.7 HEAD (76c5c68b)",
-      "stage_zh": "生物分子序列分片与语言模型批处理打包",
-      "trigger_zh": "默认/常规调用静默触发 (exit 0)",
-      "location": "models/esm2/collator.py:165-177",
-      "mechanism_summary": "[公式符号或索引偏差] Packed-sequence ESM-2 collator computes cumulative cu_seqlens offsets from padded sequence lengths rather than unpadded true token lengths.",
-      "quantitative_impact": "Packing padded ESM-2 sequences yields offsets [0, 16, 32] (32 positions) instead of true unpadded [0, 9, 22] (22 positions), causing attention spans to cross sequence boundaries (exit 0).",
-      "upstream_status_zh": "最新 HEAD 未修复 (76c5c68b)",
-      "guard_or_fix": "Compute packed cu_seqlens strictly from unpadded attention-mask lengths rather than padded tensor widths.",
-      "evidence_path": "evidence/native_core_hunt/native_core_candidates_r8.csv",
-      "macro_category": "C2",
-      "macro_category_zh": "第二类 · 结构生成与能量打分阶段的分子构象或物理环境不一致",
-      "pattern_id": "M06",
-      "pattern_name_zh": "模式 2.2 · 计算接口在传递分子时丢失净电荷、自旋状态、金属辅因子或周期边界设置",
-      "software_ids": [
-        "SW-101"
-      ]
-    },
-    {
-      "atlas_id": "ATL-C2-074",
       "origin_id": "NC-50",
       "principle": "P2",
       "principle_label_zh": "多阶段建模物理条件不一致与评估指标失准",
@@ -10358,7 +10330,7 @@
       ]
     },
     {
-      "atlas_id": "ATL-C2-075",
+      "atlas_id": "ATL-C2-074",
       "origin_id": "NC-52",
       "principle": "P2",
       "principle_label_zh": "多阶段建模物理条件不一致与评估指标失准",
@@ -10385,7 +10357,7 @@
       ]
     },
     {
-      "atlas_id": "ATL-C2-076",
+      "atlas_id": "ATL-C2-075",
       "origin_id": "NC-55",
       "principle": "P2",
       "principle_label_zh": "多阶段建模物理条件不一致与评估指标失准",
@@ -10412,7 +10384,7 @@
       ]
     },
     {
-      "atlas_id": "ATL-C2-077",
+      "atlas_id": "ATL-C2-076",
       "origin_id": "NC-60",
       "principle": "P2",
       "principle_label_zh": "多阶段建模物理条件不一致与评估指标失准",
@@ -10439,7 +10411,7 @@
       ]
     },
     {
-      "atlas_id": "ATL-C2-078",
+      "atlas_id": "ATL-C2-077",
       "origin_id": "NC-64",
       "principle": "P2",
       "principle_label_zh": "多阶段建模物理条件不一致与评估指标失准",
@@ -10466,7 +10438,7 @@
       ]
     },
     {
-      "atlas_id": "ATL-C2-079",
+      "atlas_id": "ATL-C2-078",
       "origin_id": "NC-69",
       "principle": "P2",
       "principle_label_zh": "多阶段建模物理条件不一致与评估指标失准",
@@ -10494,7 +10466,7 @@
       ]
     },
     {
-      "atlas_id": "ATL-C2-080",
+      "atlas_id": "ATL-C2-079",
       "origin_id": "NC-73",
       "principle": "P2",
       "principle_label_zh": "多阶段建模物理条件不一致与评估指标失准",
@@ -10521,7 +10493,7 @@
       ]
     },
     {
-      "atlas_id": "ATL-C2-081",
+      "atlas_id": "ATL-C2-080",
       "origin_id": "NC-75",
       "principle": "P2",
       "principle_label_zh": "多阶段建模物理条件不一致与评估指标失准",
@@ -10548,7 +10520,7 @@
       ]
     },
     {
-      "atlas_id": "ATL-C2-082",
+      "atlas_id": "ATL-C2-081",
       "origin_id": "NC-81",
       "principle": "P2",
       "principle_label_zh": "多阶段建模物理条件不一致与评估指标失准",
@@ -10575,7 +10547,7 @@
       ]
     },
     {
-      "atlas_id": "ATL-C2-083",
+      "atlas_id": "ATL-C2-082",
       "origin_id": "NC-89",
       "principle": "P2",
       "principle_label_zh": "多阶段建模物理条件不一致与评估指标失准",
@@ -10602,7 +10574,7 @@
       ]
     },
     {
-      "atlas_id": "ATL-C2-084",
+      "atlas_id": "ATL-C2-083",
       "origin_id": "NC-173",
       "principle": "P2",
       "principle_label_zh": "多阶段建模物理条件不一致与评估指标失准",
@@ -10629,7 +10601,7 @@
       ]
     },
     {
-      "atlas_id": "ATL-C2-085",
+      "atlas_id": "ATL-C2-084",
       "origin_id": "NC-278",
       "principle": "P2",
       "principle_label_zh": "多阶段建模物理条件不一致与评估指标失准",
@@ -10656,7 +10628,7 @@
       ]
     },
     {
-      "atlas_id": "ATL-C2-086",
+      "atlas_id": "ATL-C2-085",
       "origin_id": "NC-299",
       "principle": "P2",
       "principle_label_zh": "多阶段建模物理条件不一致与评估指标失准",
@@ -10683,7 +10655,7 @@
       ]
     },
     {
-      "atlas_id": "ATL-C2-087",
+      "atlas_id": "ATL-C2-086",
       "origin_id": "NC-300",
       "principle": "P2",
       "principle_label_zh": "多阶段建模物理条件不一致与评估指标失准",
@@ -10710,7 +10682,7 @@
       ]
     },
     {
-      "atlas_id": "ATL-C2-088",
+      "atlas_id": "ATL-C2-087",
       "origin_id": "NC-304",
       "principle": "P2",
       "principle_label_zh": "多阶段建模物理条件不一致与评估指标失准",
@@ -10737,7 +10709,7 @@
       ]
     },
     {
-      "atlas_id": "ATL-C2-089",
+      "atlas_id": "ATL-C2-088",
       "origin_id": "NC-368",
       "principle": "P2",
       "principle_label_zh": "多阶段建模物理条件不一致与评估指标失准",
@@ -10764,7 +10736,7 @@
       ]
     },
     {
-      "atlas_id": "ATL-C2-090",
+      "atlas_id": "ATL-C2-089",
       "origin_id": "NC-370",
       "principle": "P2",
       "principle_label_zh": "多阶段建模物理条件不一致与评估指标失准",
@@ -10791,7 +10763,7 @@
       ]
     },
     {
-      "atlas_id": "ATL-C2-091",
+      "atlas_id": "ATL-C2-090",
       "origin_id": "NC-372",
       "principle": "P2",
       "principle_label_zh": "多阶段建模物理条件不一致与评估指标失准",
@@ -10818,7 +10790,7 @@
       ]
     },
     {
-      "atlas_id": "ATL-C2-092",
+      "atlas_id": "ATL-C2-091",
       "origin_id": "NC-452",
       "principle": "P2",
       "principle_label_zh": "多阶段建模物理条件不一致与评估指标失准",
@@ -10845,7 +10817,7 @@
       ]
     },
     {
-      "atlas_id": "ATL-C2-093",
+      "atlas_id": "ATL-C2-092",
       "origin_id": "NC-461",
       "principle": "P2",
       "principle_label_zh": "多阶段建模物理条件不一致与评估指标失准",
@@ -10872,7 +10844,7 @@
       ]
     },
     {
-      "atlas_id": "ATL-C2-094",
+      "atlas_id": "ATL-C2-093",
       "origin_id": "NC-90",
       "principle": "P2",
       "principle_label_zh": "多阶段建模物理条件不一致与评估指标失准",
@@ -10899,7 +10871,7 @@
       ]
     },
     {
-      "atlas_id": "ATL-C2-095",
+      "atlas_id": "ATL-C2-094",
       "origin_id": "NC-91",
       "principle": "P2",
       "principle_label_zh": "多阶段建模物理条件不一致与评估指标失准",
@@ -10926,7 +10898,7 @@
       ]
     },
     {
-      "atlas_id": "ATL-C2-096",
+      "atlas_id": "ATL-C2-095",
       "origin_id": "NC-92",
       "principle": "P2",
       "principle_label_zh": "多阶段建模物理条件不一致与评估指标失准",
@@ -10953,7 +10925,7 @@
       ]
     },
     {
-      "atlas_id": "ATL-C2-097",
+      "atlas_id": "ATL-C2-096",
       "origin_id": "NC-93",
       "principle": "P2",
       "principle_label_zh": "多阶段建模物理条件不一致与评估指标失准",
@@ -12716,7 +12688,7 @@
     },
     {
       "atlas_id": "ATL-C3-065",
-      "origin_id": "NC-499",
+      "origin_id": "NC-497",
       "principle": "P3",
       "principle_label_zh": "并行运行、历史状态残留与模拟启动导致不可复现",
       "track": "native_source_forensics",
@@ -12729,7 +12701,7 @@
       "trigger_zh": "默认/常规调用静默触发 (exit 0)",
       "location": "src/mattersim/datasets/utils/build.py:123",
       "mechanism_summary": "[状态顺序或参数覆盖] Single-worker vs multi-worker dataset preprocessing takes divergent code paths that alter graph cutoff/triplet generation and target energy alignment.",
-      "quantitative_impact": "Running dataset build with 1 worker produces target energy -28.0 eV, 30 edges, and 104 triplets vs -28.2 eV, 16 edges, and 30 triplets under multi-worker build on identical inputs (exit 0).",
+      "quantitative_impact": "Running dataset build with 1 worker produces target energy -28.0 eV, 30 edges, and 104 triplets vs -28.2 eV, 16 edges, and 30 triplets under serial/explicit-target build on identical inputs (exit 0).",
       "upstream_status_zh": "最新 HEAD 未修复 (65aab86a)",
       "guard_or_fix": "Route single-worker and multi-worker dataset builders through the exact same per-structure conversion and target-binding function.",
       "evidence_path": "evidence/native_core_hunt/native_core_candidates_r8.csv",
@@ -13503,6 +13475,33 @@
     },
     {
       "atlas_id": "ATL-C3-094",
+      "origin_id": "NC-496",
+      "principle": "P3",
+      "principle_label_zh": "并行运行、历史状态残留与模拟启动导致不可复现",
+      "track": "native_source_forensics",
+      "track_zh": "源码与原生内核级取证",
+      "category": "active_verified",
+      "severity": "HIGH",
+      "tool": "MatterSim",
+      "tested_version": "1.3.1.dev3 HEAD (65aab86a)",
+      "stage_zh": "通用原子基础势应力计算与多进程构图",
+      "trigger_zh": "默认/常规调用静默触发 (exit 0)",
+      "location": "src/mattersim/datasets/utils/build.py:90-107; src/mattersim/datasets/utils/converter.py:181-218",
+      "mechanism_summary": "[状态顺序或参数覆盖] Threaded dataset preprocessing (multithreading=1) passes caller-owned ASE Atoms objects to worker threads without copying, mutating cell, pbc, and atomic coordinates in-place.",
+      "quantitative_impact": "Loading an isolated water molecule with multithreading=1 flips all caller pbc flags to True, assigns a 26.1972 A cell, and stretches the caller object's direct O-H separation from 0.95756 A to 25.97375 A in-place (exit 0).",
+      "upstream_status_zh": "最新 HEAD 未修复 (65aab86a)",
+      "guard_or_fix": "Deep-copy each input Atoms structure before threaded graph conversion just as the serial path does so caller coordinates and PBC flags remain immutable.",
+      "evidence_path": "evidence/native_core_hunt/native_core_candidates_r8.csv",
+      "macro_category": "C3",
+      "macro_category_zh": "第三类 · 并行运行、历史数据残留与模拟启动顺序导致结果不可复现",
+      "pattern_id": "M09",
+      "pattern_name_zh": "模式 3.2 · 多线程读取顺序不固定或同批次分子共用随机数序列",
+      "software_ids": [
+        "SW-102"
+      ]
+    },
+    {
+      "atlas_id": "ATL-C3-095",
       "origin_id": "NC-61",
       "principle": "P3",
       "principle_label_zh": "并行运行、历史状态残留与模拟启动导致不可复现",
@@ -13529,7 +13528,7 @@
       ]
     },
     {
-      "atlas_id": "ATL-C3-095",
+      "atlas_id": "ATL-C3-096",
       "origin_id": "NC-87",
       "principle": "P3",
       "principle_label_zh": "并行运行、历史状态残留与模拟启动导致不可复现",
@@ -13556,7 +13555,7 @@
       ]
     },
     {
-      "atlas_id": "ATL-C3-096",
+      "atlas_id": "ATL-C3-097",
       "origin_id": "SEC-01",
       "principle": "P3",
       "principle_label_zh": "并行运行、历史状态残留与模拟启动导致不可复现",
@@ -13583,7 +13582,7 @@
       ]
     },
     {
-      "atlas_id": "ATL-C3-097",
+      "atlas_id": "ATL-C3-098",
       "origin_id": "CS-P3-03",
       "principle": "P3",
       "principle_label_zh": "并行运行、历史状态残留与模拟启动导致不可复现",
@@ -13610,7 +13609,7 @@
       ]
     },
     {
-      "atlas_id": "ATL-C3-098",
+      "atlas_id": "ATL-C3-099",
       "origin_id": "CS-P3-04",
       "principle": "P3",
       "principle_label_zh": "并行运行、历史状态残留与模拟启动导致不可复现",
@@ -13637,7 +13636,7 @@
       ]
     },
     {
-      "atlas_id": "ATL-C3-099",
+      "atlas_id": "ATL-C3-100",
       "origin_id": "NC-15",
       "principle": "P3",
       "principle_label_zh": "并行运行、历史状态残留与模拟启动导致不可复现",
@@ -13664,7 +13663,7 @@
       ]
     },
     {
-      "atlas_id": "ATL-C3-100",
+      "atlas_id": "ATL-C3-101",
       "origin_id": "NC-279",
       "principle": "P3",
       "principle_label_zh": "并行运行、历史状态残留与模拟启动导致不可复现",
@@ -13691,7 +13690,7 @@
       ]
     },
     {
-      "atlas_id": "ATL-C3-101",
+      "atlas_id": "ATL-C3-102",
       "origin_id": "NC-31",
       "principle": "P3",
       "principle_label_zh": "并行运行、历史状态残留与模拟启动导致不可复现",
@@ -13718,7 +13717,7 @@
       ]
     },
     {
-      "atlas_id": "ATL-C3-102",
+      "atlas_id": "ATL-C3-103",
       "origin_id": "NC-413",
       "principle": "P3",
       "principle_label_zh": "并行运行、历史状态残留与模拟启动导致不可复现",
@@ -13745,7 +13744,7 @@
       ]
     },
     {
-      "atlas_id": "ATL-C3-103",
+      "atlas_id": "ATL-C3-104",
       "origin_id": "NC-44",
       "principle": "P3",
       "principle_label_zh": "并行运行、历史状态残留与模拟启动导致不可复现",
@@ -13772,7 +13771,7 @@
       ]
     },
     {
-      "atlas_id": "ATL-C3-104",
+      "atlas_id": "ATL-C3-105",
       "origin_id": "NC-448",
       "principle": "P3",
       "principle_label_zh": "并行运行、历史状态残留与模拟启动导致不可复现",
@@ -13799,7 +13798,7 @@
       ]
     },
     {
-      "atlas_id": "ATL-C3-105",
+      "atlas_id": "ATL-C3-106",
       "origin_id": "SEC-02",
       "principle": "P3",
       "principle_label_zh": "并行运行、历史状态残留与模拟启动导致不可复现",
@@ -15749,60 +15748,6 @@
     },
     {
       "atlas_id": "ATL-C4-072",
-      "origin_id": "NC-497",
-      "principle": "P4",
-      "principle_label_zh": "低精度浮点数、底层编译器与数值边界引发精度失真",
-      "track": "native_source_forensics",
-      "track_zh": "源码与原生内核级取证",
-      "category": "active_verified",
-      "severity": "CRITICAL",
-      "tool": "MatterSim",
-      "tested_version": "1.3.1.dev3 HEAD (65aab86a)",
-      "stage_zh": "通用原子基础势应力计算与多进程构图",
-      "trigger_zh": "默认/常规调用静默触发 (exit 0)",
-      "location": "src/mattersim/forcefield/potential.py:811-865",
-      "mechanism_summary": "[公式符号或索引偏差] Stress normalization divides the strain derivative by signed det(cell) rather than absolute volume |det(cell)|, flipping the sign of all stress components for left-handed lattice bases.",
-      "quantitative_impact": "Swapping two lattice vectors of a crystal cell reverses MatterSim reported normal tensile stress from +1.23155e-4 to -1.23147e-4 eV/A^3 while the finite-difference energy derivative stays positive (exit 0).",
-      "upstream_status_zh": "最新 HEAD 未修复 (65aab86a)",
-      "guard_or_fix": "Normalize virial/stress by abs(torch.linalg.det(cell)) so stress sign is invariant to lattice vector handedness.",
-      "evidence_path": "evidence/native_core_hunt/native_core_candidates_r8.csv",
-      "macro_category": "C4",
-      "macro_category_zh": "第四类 · 低精度浮点数、底层编译器与数值边界引发的精度失真",
-      "pattern_id": "M11",
-      "pattern_name_zh": "模式 4.1 · 几何叠合、周期边界与自由能统计函数在极端数值或舍入误差下给出错误结果",
-      "software_ids": [
-        "SW-102"
-      ]
-    },
-    {
-      "atlas_id": "ATL-C4-073",
-      "origin_id": "NC-498",
-      "principle": "P4",
-      "principle_label_zh": "低精度浮点数、底层编译器与数值边界引发精度失真",
-      "track": "native_source_forensics",
-      "track_zh": "源码与原生内核级取证",
-      "category": "active_verified",
-      "severity": "HIGH",
-      "tool": "MatterSim",
-      "tested_version": "1.3.1.dev3 HEAD (65aab86a)",
-      "stage_zh": "通用原子基础势应力计算与多进程构图",
-      "trigger_zh": "默认/常规调用静默触发 (exit 0)",
-      "location": "src/mattersim/datasets/utils/converter.py:216-218",
-      "mechanism_summary": "[公式符号或索引偏差] GraphConverter wraps or shifts mixed-PBC slab coordinates inconsistently along open axes, breaking translation invariance of two-body edges and three-body angle triplets.",
-      "quantitative_impact": "Translating a mixed-PBC slab drops neighbor edges from 6 to 2 and angle triplets from 6 to 0, changing total potential energy by 5.23 meV (exit 0).",
-      "upstream_status_zh": "最新 HEAD 未修复 (65aab86a)",
-      "guard_or_fix": "Apply periodic wrapping exclusively along axes where pbc[axis] is True so mixed-PBC slab energies and triplets remain translation-invariant.",
-      "evidence_path": "evidence/native_core_hunt/native_core_candidates_r8.csv",
-      "macro_category": "C4",
-      "macro_category_zh": "第四类 · 低精度浮点数、底层编译器与数值边界引发的精度失真",
-      "pattern_id": "M11",
-      "pattern_name_zh": "模式 4.1 · 几何叠合、周期边界与自由能统计函数在极端数值或舍入误差下给出错误结果",
-      "software_ids": [
-        "SW-102"
-      ]
-    },
-    {
-      "atlas_id": "ATL-C4-074",
       "origin_id": "NC-58",
       "principle": "P4",
       "principle_label_zh": "低精度浮点数、底层编译器与数值边界引发精度失真",
@@ -15830,7 +15775,7 @@
       ]
     },
     {
-      "atlas_id": "ATL-C4-075",
+      "atlas_id": "ATL-C4-073",
       "origin_id": "NC-71",
       "principle": "P4",
       "principle_label_zh": "低精度浮点数、底层编译器与数值边界引发精度失真",
@@ -15857,7 +15802,7 @@
       ]
     },
     {
-      "atlas_id": "ATL-C4-076",
+      "atlas_id": "ATL-C4-074",
       "origin_id": "NC-72",
       "principle": "P4",
       "principle_label_zh": "低精度浮点数、底层编译器与数值边界引发精度失真",
@@ -15884,7 +15829,7 @@
       ]
     },
     {
-      "atlas_id": "ATL-C4-077",
+      "atlas_id": "ATL-C4-075",
       "origin_id": "NC-77",
       "principle": "P4",
       "principle_label_zh": "低精度浮点数、底层编译器与数值边界引发精度失真",
@@ -15911,7 +15856,7 @@
       ]
     },
     {
-      "atlas_id": "ATL-C4-078",
+      "atlas_id": "ATL-C4-076",
       "origin_id": "NC-82",
       "principle": "P4",
       "principle_label_zh": "低精度浮点数、底层编译器与数值边界引发精度失真",
@@ -15938,7 +15883,7 @@
       ]
     },
     {
-      "atlas_id": "ATL-C4-079",
+      "atlas_id": "ATL-C4-077",
       "origin_id": "NC-97",
       "principle": "P4",
       "principle_label_zh": "低精度浮点数、底层编译器与数值边界引发精度失真",
@@ -15965,7 +15910,7 @@
       ]
     },
     {
-      "atlas_id": "ATL-C4-080",
+      "atlas_id": "ATL-C4-078",
       "origin_id": "SEC-03",
       "principle": "P4",
       "principle_label_zh": "低精度浮点数、底层编译器与数值边界引发精度失真",
@@ -15992,7 +15937,7 @@
       ]
     },
     {
-      "atlas_id": "ATL-C4-081",
+      "atlas_id": "ATL-C4-079",
       "origin_id": "CS-P4-01",
       "principle": "P4",
       "principle_label_zh": "低精度浮点数、底层编译器与数值边界引发精度失真",
@@ -16019,7 +15964,7 @@
       ]
     },
     {
-      "atlas_id": "ATL-C4-082",
+      "atlas_id": "ATL-C4-080",
       "origin_id": "CS-P4-04",
       "principle": "P4",
       "principle_label_zh": "低精度浮点数、底层编译器与数值边界引发精度失真",
@@ -16046,7 +15991,7 @@
       ]
     },
     {
-      "atlas_id": "ATL-C4-083",
+      "atlas_id": "ATL-C4-081",
       "origin_id": "NC-271",
       "principle": "P4",
       "principle_label_zh": "低精度浮点数、底层编译器与数值边界引发精度失真",
@@ -16073,7 +16018,7 @@
       ]
     },
     {
-      "atlas_id": "ATL-C4-084",
+      "atlas_id": "ATL-C4-082",
       "origin_id": "CS-P4-02",
       "principle": "P4",
       "principle_label_zh": "低精度浮点数、底层编译器与数值边界引发精度失真",
@@ -16101,7 +16046,7 @@
       ]
     },
     {
-      "atlas_id": "ATL-C4-085",
+      "atlas_id": "ATL-C4-083",
       "origin_id": "NC-272",
       "principle": "P1",
       "principle_label_zh": "文件读写、预处理与力场转换中的信息改写",
@@ -16129,7 +16074,7 @@
       ]
     },
     {
-      "atlas_id": "ATL-C4-086",
+      "atlas_id": "ATL-C4-084",
       "origin_id": "CS-P4-03",
       "principle": "P4",
       "principle_label_zh": "低精度浮点数、底层编译器与数值边界引发精度失真",
@@ -16510,7 +16455,7 @@
     },
     {
       "atlas_id": "ATL-C5-014",
-      "origin_id": "NC-503",
+      "origin_id": "NC-501",
       "principle": "P2",
       "principle_label_zh": "多阶段建模物理条件不一致与评估指标失准",
       "track": "native_source_forensics",
@@ -16521,11 +16466,11 @@
       "tested_version": "0.3.1+ HEAD (82d02c53)",
       "stage_zh": "多任务 ADMET 骨架切分、交叉验证与校准",
       "trigger_zh": "默认/常规调用静默触发 (exit 0)",
-      "location": "openadmet/models/eval/cross_validation.py:148",
-      "mechanism_summary": "[公式符号或索引偏差] Cross-validation evaluation reports scikit-learn negated scorer values directly as relative absolute error without restoring positive error polarity.",
-      "quantitative_impact": "Five-fold cross-validation reports relative absolute error as -0.993546294 instead of +0.993546294 (exit 0), reversing minimization direction in automated model selection.",
+      "location": "openadmet/models/eval/cross_validation.py:141-152,297-332",
+      "mechanism_summary": "[公式符号或索引偏差] Cross-validation evaluation strips the neg_ scorer prefix from greater_is_better=False scikit-learn scorers and reports negated values directly as relative absolute error (RAE).",
+      "quantitative_impact": "Five-fold cross-validation reports mean relative absolute error as -0.993546294 instead of +0.993546294 (exit 0), reversing minimization direction relative to the non-CV evaluator.",
       "upstream_status_zh": "最新 HEAD 未修复 (82d02c53)",
-      "guard_or_fix": "Negate greater_is_better=False sklearn scorer outputs when reporting loss metrics such as RAE/MAE/RMSE.",
+      "guard_or_fix": "Restore positive loss polarity when extracting greater_is_better=False sklearn scorer outputs before computing CV summaries.",
       "evidence_path": "evidence/native_core_hunt/native_core_candidates_r8.csv",
       "macro_category": "C5",
       "macro_category_zh": "第五类 · 质量评估指标自身算错与公开评测基准存在数据错误",
@@ -17354,7 +17299,7 @@
     },
     {
       "atlas_id": "ATL-C5-045",
-      "origin_id": "NC-501",
+      "origin_id": "NC-499",
       "principle": "B0",
       "principle_label_zh": "公开评测基准数据集自身结构与标签错误",
       "track": "native_source_forensics",
@@ -17366,10 +17311,10 @@
       "stage_zh": "蛋白–配体防泄漏划分与相似性/配体标注评测",
       "trigger_zh": "默认/常规调用静默触发 (exit 0)",
       "location": "src/plinder/core/scores/ligand.py:85-111",
-      "mechanism_summary": "[公式符号或索引偏差] Cross-set ECFP4 ligand similarity aggregation mis-indexes or drops asymmetric query/target pairs when computing maximum train-test similarity scores.",
-      "quantitative_impact": "Evaluating cross-set maximum ECFP4 similarity under-reports compound A as 46 instead of true 67 (missing a >=60 leakage threshold) and drops a query completely in a second pair test (exit 0).",
+      "mechanism_summary": "[公式符号或索引偏差] Cross-set ECFP4 ligand similarity aggregation mis-indexes asymmetric query/target pairs by grouping on the target set before mapping query systems.",
+      "quantitative_impact": "Evaluating cross-set maximum ECFP4 similarity under-reports aspirin against a 67%-similar neighbor as 46 (missing a >=60 leakage threshold) depending on target ID order (exit 0).",
       "upstream_status_zh": "最新 HEAD 未修复 (177c0bda)",
-      "guard_or_fix": "Symmetrize or preserve directional query->reference similarity rows before taking per-query maxima across split sets.",
+      "guard_or_fix": "Orient every similarity pair by query-set membership before grouping and taking per-query-system maxima across split sets.",
       "evidence_path": "evidence/native_core_hunt/native_core_candidates_r8.csv",
       "macro_category": "C5",
       "macro_category_zh": "第五类 · 质量评估指标自身算错与公开评测基准存在数据错误",
@@ -17381,7 +17326,7 @@
     },
     {
       "atlas_id": "ATL-C5-046",
-      "origin_id": "NC-502",
+      "origin_id": "NC-500",
       "principle": "B0",
       "principle_label_zh": "公开评测基准数据集自身结构与标签错误",
       "track": "native_source_forensics",
@@ -17393,10 +17338,10 @@
       "stage_zh": "多任务 ADMET 骨架切分、交叉验证与校准",
       "trigger_zh": "默认/常规调用静默触发 (exit 0)",
       "location": "openadmet/models/split/scaffold.py:94-100",
-      "mechanism_summary": "[状态顺序或参数覆盖] ScaffoldSplitter performs the train/validation sub-split randomly (or without re-grouping by scaffold) after separating the test set, leaking scaffolds and exact duplicates between train and validation.",
-      "quantitative_impact": "Splitting a dataset with ScaffoldSplitter leaks 12 shared scaffolds and 15/30 (50.0%) validation molecules onto training scaffolds and exact duplicates (expected 0 shared keys, exit 0).",
+      "mechanism_summary": "[状态顺序或参数覆盖] ScaffoldSplitter performs the train/validation sub-split via row-level train_test_split without grouping by scaffold after separating the test set, leaking training scaffolds into validation.",
+      "quantitative_impact": "Three-way splitting (0.70/0.10/0.20) with ScaffoldSplitter leaks 12 shared scaffolds and 15/30 (50.0%) validation molecules onto training scaffolds (expected 0 shared scaffolds, exit 0).",
       "upstream_status_zh": "最新 HEAD 未修复 (82d02c53)",
-      "guard_or_fix": "Apply scaffold-grouped partitioning to both the test split and the train/validation split, asserting zero scaffold or InChIKey overlap across all three partitions.",
+      "guard_or_fix": "Apply scaffold-grouped partitioning to both the test split and the train/validation split, asserting zero scaffold overlap across all three partitions.",
       "evidence_path": "evidence/native_core_hunt/native_core_candidates_r8.csv",
       "macro_category": "C5",
       "macro_category_zh": "第五类 · 质量评估指标自身算错与公开评测基准存在数据错误",
@@ -17990,7 +17935,7 @@
       "location": "src/biotraj/trr.pyx:341,390-414",
       "mechanism_summary": "[未清空内存或越界访问] TRRTrajectoryFile.read() returns uninitialized heap RAM or stale Frame-0 coords on x_size==0 velocity/force TRR frames (unfixed at HEAD; open PR #18)",
       "quantitative_impact": "Live-reproduced uninitialized 4.61e-36 nm coords on valid velocity-only TRR frames",
-      "upstream_status_zh": "上游已有公开 Issue (open_pr_18)",
+      "upstream_status_zh": "上游已有公开 PR (#18，HEAD 未合入)",
       "guard_or_fix": "隔离运行态缓冲/随机源并校验初始化前后状态不变量 (src/biotraj/trr.pyx:341,390-414)",
       "evidence_path": "evidence/native_core_hunt/native_core_candidates_r3.csv",
       "macro_category": "C6",
@@ -18017,7 +17962,7 @@
       "location": "Bio/PDB/Atom.py:296-298",
       "mechanism_summary": "[公式符号或索引偏差] Atom.strictly_equals() compares self to self (unfixed at HEAD; open PR #5282)",
       "quantitative_impact": "Returns True for Atom(C,+1,r=1.7) vs Atom(FE,-2,r=2.5)",
-      "upstream_status_zh": "上游已有公开 Issue (open_pr_5282)",
+      "upstream_status_zh": "上游已有公开 PR (#5282，HEAD 未合入)",
       "guard_or_fix": "对生成构象与约束/打分输入执行独立几何与能量一致性复核 (Bio/PDB/Atom.py:296-298)",
       "evidence_path": "evidence/native_core_hunt/native_core_candidates_r3.csv",
       "macro_category": "C6",
@@ -18424,7 +18369,7 @@
       "location": "pdbtools/pdb_selaltloc.py:169-177,263-280",
       "mechanism_summary": "[状态顺序或参数覆盖] pdb_selaltloc string comparison across single-to-double-digit residue boundary corrupts altloc selection (unfixed at HEAD; open PR #188).",
       "quantitative_impact": "1EJG first two THR residues shifted from 1,2 to 9,10: default pdb_selaltloc drops 30 lines down to 6.",
-      "upstream_status_zh": "上游已有公开 Issue (open_pr_188)",
+      "upstream_status_zh": "上游已有公开 PR (#188，HEAD 未合入)",
       "guard_or_fix": "Compare integer residue numbers and full residue keys in pdb_selaltloc.py.",
       "evidence_path": "evidence/native_core_hunt/native_core_candidates_r5.csv",
       "macro_category": "C6",
@@ -18451,7 +18396,7 @@
       "location": "pdbtools/pdb_merge.py:19-24,82-89",
       "mechanism_summary": "[状态顺序或参数覆盖] pdb_merge retains intermediate END records between merged structures (unfixed at HEAD; open PR #198).",
       "quantitative_impact": "pdb_merge 1CRN.pdb 1BPI.pdb emits two END records and 327 duplicate atom serials.",
-      "upstream_status_zh": "上游已有公开 Issue (open_pr_198)",
+      "upstream_status_zh": "上游已有公开 PR (#198，HEAD 未合入)",
       "guard_or_fix": "Emit only one trailing END record and optionally renumber serials in pdb_merge.py.",
       "evidence_path": "evidence/native_core_hunt/native_core_candidates_r5.csv",
       "macro_category": "C6",
@@ -18532,7 +18477,7 @@
       "location": "datamol/conformers/_conformers.py:300-311,363-370",
       "mechanism_summary": "[状态顺序或参数覆盖] Conformer clustering confuses positional index with non-contiguous conformer IDs (unfixed at HEAD; open PR #253).",
       "quantitative_impact": "5 Ibuprofen conformers with IDs [1,0,2,3,4]: 2/5 conformers swap cluster assignments ([4,0,2],[3,1] vs true [4,1,2],[3,0]).",
-      "upstream_status_zh": "上游已有公开 Issue (open_pr_253)",
+      "upstream_status_zh": "上游已有公开 PR (#253，HEAD 未合入)",
       "guard_or_fix": "Map cluster positions back through list(mol.GetConformers()) IDs in _conformers.py.",
       "evidence_path": "evidence/native_core_hunt/native_core_candidates_r5.csv",
       "macro_category": "C6",
@@ -18748,7 +18693,7 @@
       "location": "deepchem/trans/transformers.py:483-486,535-538,560-563",
       "mechanism_summary": "[状态顺序或参数覆盖] NormalizationTransformer fails to replace zero feature std with 1.0, overflowing extrapolated features to 1.797e308 (unfixed at HEAD; open PR #5295).",
       "quantitative_impact": "Constant training feature [2,2,2] evaluated on new sample 3 outputs 1.797693e308 and untransforms to 2.",
-      "upstream_status_zh": "上游已有公开 Issue (open_pr_5295)",
+      "upstream_status_zh": "上游已有公开 PR (#5295，HEAD 未合入)",
       "guard_or_fix": "Replace zero std with 1.0 for X consistently with y in NormalizationTransformer.",
       "evidence_path": "evidence/native_core_hunt/native_core_candidates_r5.csv",
       "macro_category": "C6",
@@ -18775,7 +18720,7 @@
       "location": "deepchem/feat/molecule_featurizers/rdkit_descriptors.py:77-84,146-162",
       "mechanism_summary": "[状态顺序或参数覆盖] RDKitDescriptors applies labels_only=True binarization even when is_normalized=True, contradicting documented precedence (unfixed at HEAD; open PR #5401).",
       "quantitative_impact": "Aspirin with is_normalized=True, labels_only=True: 190/200 columns alter (MolWt 0.00965 -> 1.0).",
-      "upstream_status_zh": "上游已有公开 Issue (open_pr_5401)",
+      "upstream_status_zh": "上游已有公开 PR (#5401，HEAD 未合入)",
       "guard_or_fix": "Skip labels_only binarization when is_normalized=True in rdkit_descriptors.py.",
       "evidence_path": "evidence/native_core_hunt/native_core_candidates_r5.csv",
       "macro_category": "C6",
@@ -18884,7 +18829,7 @@
       "location": "esm/utils/structure/protein_structure.py:144-151; protein_chain.py:704-710,735-750",
       "mechanism_summary": "[公式符号或索引偏差] ProteinChain.rmsd() and align() omit a det(R)=+1 Kabsch reflection guard, aligning mirror-image proteins to 0 A RMSD (unfixed at HEAD; open PR #429).",
       "quantitative_impact": "1UBQ reflected across z=0: default ProteinChain.rmsd() returns 3.77e-15 A vs exact proper all-atom RMSD 10.8275 A; align() inverts all 70 N-CA-C-CB chiral volumes.",
-      "upstream_status_zh": "上游已有公开 Issue (open_pr_429)",
+      "upstream_status_zh": "上游已有公开 PR (#429，HEAD 未合入)",
       "guard_or_fix": "Enforce det(R)=+1 in Kabsch SVD unless reflection is explicitly requested.",
       "evidence_path": "evidence/native_core_hunt/native_core_candidates_r5.csv",
       "macro_category": "C6",
@@ -19423,9 +19368,9 @@
       "trigger_zh": "已装发行版触发 (上游已修或已登记)",
       "location": "deepmd/pt_expt/neighbor/region.py:72",
       "mechanism_summary": "[公式符号或索引偏差] PyTorch/dpmodel periodic neighbor construction assumes positive cell determinant (right-handed basis), dropping periodic edges when lattice vectors are reversed.",
-      "quantitative_impact": "Reversing cell basis handedness on a skewed periodic cell drops directed edges from 2 (at 0.90 A) to 0 (exit 0); tracked in open issue deepmd-kit#6275.",
-      "upstream_status_zh": "上游已有公开 Issue (#6275)",
-      "guard_or_fix": "Use absolute cell volume and reciprocal-vector norms independent of basis handedness in neighbor region tiling.",
+      "quantitative_impact": "Reversing cell basis handedness on a skewed periodic cell drops directed edges from 6 to 2 (losing all 4 boundary-crossing edges",
+      "upstream_status_zh": "上游已有公开 Issue (0)",
+      "guard_or_fix": "embargoed_until_preprint",
       "evidence_path": "evidence/native_core_hunt/native_core_candidates_r8.csv",
       "macro_category": "C6",
       "macro_category_zh": "第六类 · 软件依赖版本锁死、正式发行版滞后与版本升级引入退化",
@@ -19449,10 +19394,10 @@
       "stage_zh": "多任务 ADMET 骨架切分、交叉验证与校准",
       "trigger_zh": "已装发行版触发 (上游已修或已登记)",
       "location": "openadmet/models/active_learning/committee.py:206",
-      "mechanism_summary": "[公式符号或索引偏差] Isotonic regression uncertainty calibration fits in [0, 1] proportion space and applies the model directly to raw unscaled standard deviations, clipping distinct spreads to 1.0.",
-      "quantitative_impact": "Under a 10x target unit change, calibrated uncertainties saturate to [1.0, 1.0] instead of [1.969697, 3.484848] (exit 0); tracked in open issue openadmet-models#516.",
+      "mechanism_summary": "[公式符号或索引偏差] Isotonic regression uncertainty calibration fits in [0, 1] proportion space and applies the model directly to raw unscaled standard deviations, violating scale equivariance.",
+      "quantitative_impact": "Under a 10x target unit rescaling, calibrated median uncertainty saturates to 1.0000 instead of 9.8842 (exit 0); tracked in open issue openadmet-models#516.",
       "upstream_status_zh": "上游已有公开 Issue (#516)",
-      "guard_or_fix": "Rescale raw ensemble standard deviations consistently or map via CDF quantile calibration rather than evaluating proportion-space isotonic curves on raw std values.",
+      "guard_or_fix": "Apply coverage-proportion isotonic maps to interval quantiles or fit a scale-equivariant variance factor rather than mapping dimensional std values into [0",
       "evidence_path": "evidence/native_core_hunt/native_core_candidates_r8.csv",
       "macro_category": "C6",
       "macro_category_zh": "第六类 · 软件依赖版本锁死、正式发行版滞后与版本升级引入退化",
@@ -19460,6 +19405,60 @@
       "pattern_name_zh": "模式 6.2 · 包管理器正式发行版长期落后于开发主分支，或版本升级丢掉精度保护及公开缺陷长期未合入",
       "software_ids": [
         "SW-104"
+      ]
+    },
+    {
+      "atlas_id": "ATL-C6-077",
+      "origin_id": "ISS-61",
+      "principle": "P4",
+      "principle_label_zh": "低精度浮点数、底层编译器与数值边界引发精度失真",
+      "track": "native_source_forensics",
+      "track_zh": "源码与原生内核级取证",
+      "category": "historical_or_open_issue",
+      "severity": "CRITICAL",
+      "tool": "MatterSim",
+      "tested_version": "1.3.1.dev3 HEAD (65aab86a)",
+      "stage_zh": "通用原子基础势应力计算与多进程构图",
+      "trigger_zh": "已装发行版触发 (上游已修或已登记)",
+      "location": "src/mattersim/forcefield/potential.py:791-813;840-866",
+      "mechanism_summary": "[公式符号或索引偏差] Stress normalization divides the strain derivative by signed det(cell) rather than absolute volume |det(cell)|, flipping the sign of all stress components for left-handed lattice bases.",
+      "quantitative_impact": "Swapping two lattice vectors reverses MatterSim reported normal stress from +1.23147e-4 to -1.23147e-4 eV/A^3 while the energy-strain derivative stays +1.23155e-4 (exit 0); tracked in open PR mattersim#200.",
+      "upstream_status_zh": "上游已有公开 PR (#200，HEAD 未合入)",
+      "guard_or_fix": "Normalize virial/stress by abs(torch.linalg.det(cell)) so stress sign is invariant to lattice vector handedness (unmerged in HEAD).",
+      "evidence_path": "evidence/native_core_hunt/native_core_candidates_r8.csv",
+      "macro_category": "C6",
+      "macro_category_zh": "第六类 · 软件依赖版本锁死、正式发行版滞后与版本升级引入退化",
+      "pattern_id": "M19",
+      "pattern_name_zh": "模式 6.2 · 包管理器正式发行版长期落后于开发主分支，或版本升级丢掉精度保护及公开缺陷长期未合入",
+      "software_ids": [
+        "SW-102"
+      ]
+    },
+    {
+      "atlas_id": "ATL-C6-078",
+      "origin_id": "ISS-62",
+      "principle": "P4",
+      "principle_label_zh": "低精度浮点数、底层编译器与数值边界引发精度失真",
+      "track": "native_source_forensics",
+      "track_zh": "源码与原生内核级取证",
+      "category": "historical_or_open_issue",
+      "severity": "HIGH",
+      "tool": "MatterSim",
+      "tested_version": "1.3.1.dev3 HEAD (65aab86a)",
+      "stage_zh": "通用原子基础势应力计算与多进程构图",
+      "trigger_zh": "已装发行版触发 (上游已修或已登记)",
+      "location": "src/mattersim/datasets/utils/converter.py:216-218",
+      "mechanism_summary": "[公式符号或索引偏差] Legacy GraphConverter applies modulo-one fractional wrapping to all three axes regardless of pbc flags, folding nonperiodic slab atoms across open boundaries.",
+      "quantitative_impact": "For water in a 9x9x10 A slab (PBC on x/y only) with H at z=-0.727 A",
+      "upstream_status_zh": "上游已有公开 Issue (1)",
+      "guard_or_fix": "embargoed_until_preprint",
+      "evidence_path": "evidence/native_core_hunt/native_core_candidates_r8.csv",
+      "macro_category": "C6",
+      "macro_category_zh": "第六类 · 软件依赖版本锁死、正式发行版滞后与版本升级引入退化",
+      "pattern_id": "M19",
+      "pattern_name_zh": "模式 6.2 · 包管理器正式发行版长期落后于开发主分支，或版本升级丢掉精度保护及公开缺陷长期未合入",
+      "software_ids": [
+        "SW-102"
       ]
     }
   ],

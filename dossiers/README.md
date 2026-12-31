@@ -38,7 +38,7 @@
 
 ---
 
-## 二、持续扩充的底层源码与原生内核级取证池（`NC-01` – `NC-503`）
+## 二、持续扩充的底层源码与原生内核级取证池（`NC-01` – `NC-501`）
 
 - [`NATIVE_CORE_SILENT_FAILURE_CANDIDATES.md`](NATIVE_CORE_SILENT_FAILURE_CANDIDATES.md)：第一轮 31 项 C / C++ / Fortran / Cython 原生内核活体复现静默失效（`NC-01`–`NC-31` + `SEC-01`–`03`）与 16 项清白阴性对照。
 - [`NATIVE_CORE_ROUND2_CANDIDATES.md`](NATIVE_CORE_ROUND2_CANDIDATES.md)：第二轮 101 项最新 `HEAD` 未修复源码级活体复现静默失效（`NC-32`–`NC-132`）与新增 19 项阴性对照（累计 `35` 项）。
@@ -47,4 +47,4 @@
 - [`NATIVE_CORE_ROUND5_CANDIDATES.md`](NATIVE_CORE_ROUND5_CANDIDATES.md)：第五轮严格去重后的 75 项量子化学/MolSSI、MM/PBSA、口袋/结构比对、化学标准化与抗体/系综建模活体静默失效（`NC-280`–`NC-354`，另单列第六类版本记录 `ISS-14`–`41` 与 `INST-10`–`12`）与新增 12 项清白阴性对照（累计 `69` 项源码级对照）。
 - [`NATIVE_CORE_ROUND6_CANDIDATES.md`](NATIVE_CORE_ROUND6_CANDIDATES.md)：第六轮聚焦高引用默认主路径严格去重后的 60 项活体静默失效（`NC-355`–`NC-414`，新增 `PyMOL`、`Foldseek`、`MMseqs2`、`DSSP/mkdssp` 四大基础工具及 `GROMACS`/`OpenMM`/`RDKit`/`ASE`/`OpenFold3`/`Protenix`/`Boltz-2`/`RF3`/`Chemprop` 核心主线，另单列 `ISS-42`–`55` 与 `INST-13`–`15`）与新增 16 项清白阴性对照（累计 `85` 项源码级对照 + `20` 项跨栈参考基线 = `105` 项）。
 - [`NATIVE_CORE_ROUND7_DIRECTED_COMPLETENESS.md`](NATIVE_CORE_ROUND7_DIRECTED_COMPLETENESS.md)：第七轮面向既有 87 款组件图谱未探单元的定向补全筛选（`NC-415`–`NC-454`，40 项活体静默失效 + `NEG-86`–`105` 共 20 项清白阴性对照）。
-- [`NATIVE_CORE_ROUND8_SUPPLY_CHAIN.md`](NATIVE_CORE_ROUND8_SUPPLY_CHAIN.md)：第八轮聚焦 **2025–2026 活跃开源供应链 23 款零覆盖新工具**（`PyTorch Geometric`、`LAMMPS`、`DeePMD-kit v3`、`NVIDIA BioNeMo`、`MatterSim`、`PLINDER`、`OpenADMET-Models`、`cinnabar`、`gufe`、`deeptime`、`openmm-ml`、`e3nn`、`NequIP`、`TorchMD-Net`、`SevenNet`、`Orb-models`、`scikit-fingerprints`、`SELFIES`、`RFantibody`、`ImmuneBuilder`、`BioPhi`、`PXDesign`、`SimpleFold2`、`IntelliFold`），严格筛选出 **49 项 `HEAD` 未修活体静默失效（`NC-455`–`NC-503`）**、5 项开放 Issue 对照（`ISS-56`–`60`）、1 项依赖锁死对照（`INST-16`）与 **21 项清白阴性对照（`NEG-106`–`126`）**（累计 `110` 款软件、`610` 条 S1 记录、`146` 项 S2 对照）。
+- [`NATIVE_CORE_ROUND8_SUPPLY_CHAIN.md`](NATIVE_CORE_ROUND8_SUPPLY_CHAIN.md)：第八轮聚焦 **2025–2026 活跃开源供应链 23 款零覆盖新工具**（`PyTorch Geometric`、`LAMMPS`、`DeePMD-kit v3`、`NVIDIA BioNeMo`、`MatterSim`、`PLINDER`、`OpenADMET-Models`、`cinnabar`、`gufe`、`deeptime`、`openmm-ml`、`e3nn`、`NequIP`、`TorchMD-Net`、`SevenNet`、`Orb-models`、`scikit-fingerprints`、`SELFIES`、`RFantibody`、`ImmuneBuilder`、`BioPhi`、`PXDesign`、`SimpleFold2`、`IntelliFold`），严格筛选出 **47 项 `HEAD` 未修活体静默失效（`NC-455`–`NC-501`）**、7 项开放 Issue/PR 对照（`ISS-56`–`62`）、1 项依赖锁死对照（`INST-16`）与 **21 项清白阴性对照（`NEG-106`–`126`）**（累计 `110` 款软件、`610` 条 S1 记录、`146` 项 S2 对照）。

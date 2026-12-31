@@ -768,11 +768,12 @@ EXPLICIT_NC_PRINCIPLE = {
     # Cluster 4: PyG, DeePMD-kit v3, NVIDIA BioNeMo, MatterSim, PLINDER, OpenADMET-Models
     "NC-490": "P1", "NC-491": "P1",
     "NC-492": "P4", "NC-493": "P3",
-    "NC-494": "P1", "NC-495": "P1", "NC-496": "P2",
-    "NC-497": "P4", "NC-498": "P4", "NC-499": "P3",
-    "NC-500": "P1", "NC-501": "B0", "NC-502": "B0", "NC-503": "P2",
-    # Round 8 Open Upstream Issues & Pinned-Dependency Control
+    "NC-494": "P1", "NC-495": "P1",
+    "NC-496": "P3", "NC-497": "P3",
+    "NC-498": "P1", "NC-499": "B0", "NC-500": "B0", "NC-501": "P2",
+    # Round 8 Open Upstream Issues/PRs & Pinned-Dependency Control
     "ISS-56": "P4", "ISS-57": "P4", "ISS-58": "P1", "ISS-59": "P4", "ISS-60": "P2",
+    "ISS-61": "P4", "ISS-62": "P4",
     "INST-16": "P1",
 }
 
@@ -1071,6 +1072,8 @@ def format_upstream_zh(status_raw: str, category: str) -> str:
     s = status_raw.strip()
     if category == "installed_fixed_head" or s.startswith("fixed_"):
         return f"上游最新 HEAD 已修 ({s.replace('fixed_at_', '')})"
+    if s.startswith("open_pr_"):
+        return f"上游已有公开 PR (#{s.replace('open_pr_', '')}，HEAD 未合入)"
     if category == "open_upstream_issue" or s.startswith("open_issue"):
         return f"上游已有公开 Issue ({s.replace('open_issue_', '#')})"
     if "partially_patched" in s:
