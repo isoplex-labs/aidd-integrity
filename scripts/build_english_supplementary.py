@@ -13,6 +13,7 @@ exact numeric and record parity with registry/master_silent_failures_registry.js
 """
 from __future__ import annotations
 
+import argparse
 import csv
 import json
 import re
@@ -196,6 +197,12 @@ SW_BASIS_EN = {
     "SW-108": "ByteDance Seed open-source all-atom de novo protein binder design framework",
     "SW-109": "Apple ML Research lightweight flow-matching protein and complex folding framework",
     "SW-110": "Apache-2.0 open-source all-atom biomolecular co-folding framework",
+    "SW-111": "AstraZeneca industrial generative chemistry platform for de novo, scaffold-decoration (LibInvent), linker (LinkInvent) and Mol2Mol optimization",
+    "SW-112": "AstraZeneca open-source tree-search (MCTS / Retro*) computer-aided retrosynthesis planning engine",
+    "SW-113": "Open-source C++/Python ab initio electronic-structure quantum-chemistry suite (HF/DFT/MP2/SAPT/DDX/QM-MM)",
+    "SW-114": "Differentiable array transformation and XLA JIT compiler substrate powering AlphaFold 3, ColabFold and JAX-MD",
+    "SW-115": "Open-source all-atom biomolecular co-folding and antibody-antigen structure prediction framework with TFG steering",
+    "SW-116": "Microsoft Research all-atom generative biomolecular conformational ensemble and ligand-complex sampler",
 }
 
 CORE_EN = {
@@ -663,6 +670,12 @@ STAGE_TOOL_EN = {
     "PXDesign": "All-atom binder design PDB/mmCIF conversion",
     "SimpleFold2": "Flow-matching multimer mmCIF serialization",
     "IntelliFold": "All-atom biomolecular co-folding export",
+    "REINVENT4": "Generative chemistry LibInvent/LinkInvent attachment & RL scoring",
+    "AiZynthFinder": "Computer-aided retrosynthesis stock lookup, MCTS & route scoring",
+    "Psi4": "Ab initio quantum-chemistry analytic derivatives & external potentials",
+    "JAX / XLA": "Differentiable linear algebra, special functions & XLA compilation",
+    "OpenDDE": "All-atom co-folding mmCIF I/O, clash evaluation & TFG dihedral steering",
+    "BioEmu-2": "All-atom conformational ensemble rigid alignment & structure/trajectory I/O",
 }
 
 
@@ -734,9 +747,26 @@ def assert_zero_cjk(label: str, text: str) -> None:
 
 
 def main() -> int:
+    ap = argparse.ArgumentParser(description="Compile pure-English Supplementary Information and CSVs.")
+    ap.add_argument("--v2", action="store_true", help="Write isolated bioRxiv v2 (116 tools / 647 S1 / 170 S2) outputs without touching biorxiv_v1/")
+    args = ap.parse_args()
+
     db = json.loads(REG_JSON.read_text(encoding="utf-8"))
     s = db["summary"]
     n_sw = s["audited_components_total"]
+    n_s1 = s["all_s1_rows_total"]
+    n_s2 = s["positive_and_negative_controls_s2_total"]
+
+    if args.v2:
+        out_dir = ROOT / "manuscript" / "biorxiv_v2"
+        out_md = ROOT / "manuscript" / "SUPPLEMENTARY_INFORMATION_V2_EN.md"
+        out_s0 = out_dir / f"Supplementary_Data_0_Software_Inventory_{n_sw}.csv"
+        out_s1 = out_dir / f"Supplementary_Data_1_Silent_Failures_{n_s1}.csv"
+        out_s2 = out_dir / f"Supplementary_Data_2_Verified_Controls_{n_s2}.csv"
+    else:
+        out_dir = BIORXIV_DIR
+        out_md = OUT_MD
+        out_s0, out_s1, out_s2 = OUT_S0, OUT_S1, OUT_S2
 
     # 1. Translate Software Inventory (110 components)
     sw_rows_en = []
@@ -830,8 +860,8 @@ def main() -> int:
         ctl_rows_en.append(row)
 
     # 4. Write pure-English CSVs
-    BIORXIV_DIR.mkdir(parents=True, exist_ok=True)
-    for out_csv, rows in [(OUT_S0, sw_rows_en), (OUT_S1, rec_rows_en), (OUT_S2, ctl_rows_en)]:
+    out_dir.mkdir(parents=True, exist_ok=True)
+    for out_csv, rows in [(out_s0, sw_rows_en), (out_s1, rec_rows_en), (out_s2, ctl_rows_en)]:
         with out_csv.open("w", encoding="utf-8", newline="\n") as f:
             w = csv.DictWriter(f, fieldnames=list(rows[0].keys()), lineterminator="\n")
             w.writeheader()
@@ -850,7 +880,7 @@ def main() -> int:
         "",
         "**Authors:** Jianyu Lin, Zhengwang Luo, Binbin Su* (Isoplex Labs; *Corresponding author)",
         "",
-        "**Accompanying machine-readable datasets:** `Supplementary_Data_0_Software_Inventory_110.csv` (Supplementary Table S0), `Supplementary_Data_1_Silent_Failures_610.csv` (Supplementary Table S1), and `Supplementary_Data_2_Verified_Controls_146.csv` (Supplementary Table S2).",
+        f"**Accompanying machine-readable datasets:** `{out_s0.name}` (Supplementary Table S0), `{out_s1.name}` (Supplementary Table S1), and `{out_s2.name}` (Supplementary Table S2).",
         "",
         "### Methodological notes on component inclusion and root-cause deduplication",
         "",
@@ -899,7 +929,7 @@ def main() -> int:
         "",
         "---",
         "",
-        "## 3. Supplementary Table S1 (Supplementary Data 1): Master Registry of 610 Silent-Failure Root Causes",
+        f"## 3. Supplementary Table S1 (Supplementary Data 1): Master Registry of {len(rec_rows_en)} Silent-Failure Root Causes",
         "",
     ])
 
@@ -942,23 +972,67 @@ def main() -> int:
             f"{md_esc(c['audited_scope'])} | {md_esc(c['verified_result'])} | `{md_esc(c['evidence_path'])}` |"
         )
 
-    lines.extend([
-        "",
-        "---",
-        "",
-        f"## 5. Supplementary References (`[S1]`-`[S{len(db['supplementary_references'])}]`, covering all {n_sw} evaluated components)",
-        "",
-    ])
+    if args.v2:
+        w20_census = list(csv.DictReader((ROOT / "evidence" / "supplementary_w20" / "ds_w20_r8_github_exposure_census.csv").open(encoding="utf-8")))
+        lines.extend([
+            "",
+            "---",
+            "",
+            "## 5. Supplementary Table S3: W20 Round-8 Downstream Counterfactual Decision-Impact Benchmarks (24 NC IDs, 141,710 Live Rows)",
+            "",
+            "Paired CPU counterfactual benchmarks executed end-to-end across six active supply-chain modules quantify when verified `HEAD` defects flip real medicinal-chemistry, ADMET, MD, RBFE and conformational-selection decisions alongside explicit negative controls and non-flipping boundaries (`evidence/supplementary_w20/`):",
+            "",
+            "| Benchmark | Packages & NC IDs | Verified Decision Impact (`HEAD` vs Guarded) | Explicit Control / Non-Flipping Boundary |",
+            "| :--- | :--- | :--- | :--- |",
+            "| **B1 · Chiral & E/Z Graph Round-Trip** | `PyTorch Geometric` (`NC-490`, `NC-491`) | Inverts `24/198` (`12.12%`) ChEMBL-37 FDA drugs (`33/603` centers) & merges `30/30` ChEMBL-35 `E/Z` pairs; swaps `1` `D3` top-10 hit (`pKi 9.50 -> 7.30`, `158.5x` potency gap); flips `7/14` `3PBL` Vina docking pairs (median ProLIF F1 `0.562`). | `D3` top-20% list unchanged; `SERT` (`78` pairs) & `beta2` (`35` pairs) `0` strict flips; `4/4` non-inverted docking controls exact (`F1=1.0`). |",
+            "| **B2 · ADMET Splitting, CV & AD** | `OpenADMET-Models` (`NC-500`, `NC-501`), `scikit-fingerprints` (`NC-488`, `NC-489`) | `52.50%` (`2,205/4,200`) Lipophilicity validation rows share training scaffolds (`+0.0665` RMSE & `+0.1083` R^2 optimism; `4/10` selection swaps); negative CV RAE selects `Dummy` over `RF_leaf1`; integer `test_size` doubles (`2.0x`); AD misses `14/14` OOD drugs (`100%`). | Under common train+val refit on the `4` swapped seeds, upstream winners did not underperform (`-0.01781` mean RMSE delta); primary effect is validation optimism. |",
+            "| **B3 · Alchemical Soft-Core MD** | `LAMMPS` (`NC-461`, `NC-462`, `NC-463`) | `r-RESPA` 1-4 doubling shifts `lambda=1` gauche fraction by `-5.238 pp` (`[-5.615, -4.860]`, `16` seeds) and TI by `-0.06938 kcal/mol`; `lambda=0.5` Ewald split switch shifts BAR by `-6.9017 kcal/mol`; Class II `PairIJ` reload zeroes `8-12 A` Coulomb (`+8.3195 kcal/mol` TI). | Full `0->1` Ewald charging TI difference (`-0.258 [-1.895, +1.379] kcal/mol`) spans zero as physical endpoints cancel; patched `r-RESPA` matches Verlet. |",
+            "| **B4 · Metalloprotein Charge & FEP Graphs** | `gufe` (`NC-466`, `NC-468`), `cinnabar` (`NC-464`, `NC-465`) | `Fe(II)->+3` adds `+1 e` across `7/7` RCSB `FE2+AKG` complexes (bare vacuum delta `-193.94 kcal/mol`); `30/30` `E/Z` graph InChIKeys collapse; `12/12` identical-model CAT subgraphs report `p=0.0` significant; replicate row reversal flips `60/113` (`53.1%`) cycle-closure calls. | Single-replicate CAT edge reversal changes cycle error by `0.0 kcal/mol`; `gufe` full coordinates change `0.0 A`. |",
+            "| **B5 · Benchmark Leakage & Hybrid ML/MM** | `PLINDER` (`NC-498`, `NC-499`), `openmm-ml` (`NC-473`, `NC-474`) | `52/52` divalent metal ions neutralized (`13/52` `[MgH2]`/`[CaH2]`, `185/185` `+2` ProLIF contacts dropped); `65/322` (`20.2%`) true test leaks explicitly under-reported below `60`; solvated `ACE-ALA-NME` `ANI-1ccx` TI shifts `-15.04 kJ/mol` (`-3.59 kcal/mol`); `94/200` boundary frames spike `+382.5` to `+1,343.5 kJ/mol`. | Default element-only ProLIF retains `185/185` contacts; interior frames (`106/200`) exhibit `0` link-atom spikes. |",
+            "| **B6 · Kinetics & MLIP State Reuse** | `deeptime` (`NC-469`, `NC-470`, `NC-472`), `MatterSim` (`NC-496`), `NequIP` (`NC-478`), `Orb` (`NC-484`, `NC-486`) | `72/96` driven Markov chains return `0` hitting prob & `28/72` driven rates err up to `57.1%`; single-mode TICA flips `3/24` bond lags; `MatterSim` threaded coordinate wrap flips `15/16` clinical drug lowest-E conformers (`3.79 kcal/mol` penalty); `NequIP` stale labels flip `8/16`; `Orb` SciPy skewed cell (`k=4`) drops `604/5,348` edges. | `18/18` empirical peptide MSM pairs exact (`4.2e-13%`); torsion TICA lags stable; official `OrbMol-v2` weights refresh state cleanly (`0` cache error) and `knn_alchemi` loses `0` edges. |",
+            "",
+            "### 5.1 W20 Read-Only Public GitHub Exposure Census (18 Queries, 356 Distinct Repositories)",
+            "",
+            "Executed via read-only GitHub code search across `356` distinct non-upstream public repositories (`352` inspected; `9` repository-ID overlap with the `318` classified `W19` repositories, extending the cumulative `W16 + W19 + W20` public code audit to `>= 900` distinct repository evaluations):",
+            "",
+            "| Query ID | Package & Default API Pattern | Mechanism | Inspected Repos | Exposed Repos | Exposure Rate (95% Wilson CI) |",
+            "| :--- | :--- | :--- | :---: | :---: | :---: |",
+        ])
+        for wr in w20_census:
+            lines.append(
+                f"| `{wr['query_id']}` | {md_esc(wr['tool_pattern'])} | `{wr['mechanism']}` | `{wr['inspected']}` | `{wr['exposed']}` | **`{float(wr['pct']):.1f}%`** (`{float(wr['wilson_low_pct']):.1f}%-{float(wr['wilson_high_pct']):.1f}%`) |"
+            )
+        lines.extend([
+            "",
+            "---",
+            "",
+            "## 6. Offline Responsible Upstream Disclosure & Minimal Patch Packets (`PKT-01`-`PKT-15`)",
+            "",
+            "Fifteen archival, maintainer-ready responsible disclosure packets with pinned commit SHAs, minimal standalone reproducers, and verified minimal patches are staged offline under `upstream_disclosures/v2_patch_packets/` (strictly archival; zero automated upstream issues or pull requests submitted): `01_pyg_chiral_ez.md` (`NC-490/491`), `02_openadmet_scaffold_cv.md` (`NC-500/501`), `03_lammps_softcore_respa_ewald_class2.md` (`NC-461/462/463`), `04_gufe_fe2_ez.md` (`NC-466/467/468`), `05_cinnabar_bootstrap_cycle.md` (`NC-464/465`), `06_openmm_ml_offset_linkatom.md` (`NC-473/474/475`), `07_reinvent4_libinvent_scoring.md` (`NC-502-509`), `08_aizynthfinder_ez_fingerprint_scorer.md` (`NC-510-515`), `09_psi4_ddx_field_extern.md` (`NC-516-518`, `ISS-63`), `10_jax_polar_betainc_norm.md` (`NC-519-521`), `11_opendde_dihedral_clash_cif.md` (`NC-522-530`), `12_bioemu2_rigid_align_stereo_mse.md` (`NC-531-537`), `13_plinder_metal_ecfp4.md` (`NC-498/499`), `14_mlip_mattersim_orb_nequip.md` (`NC-496/497/484/477/478`), and `15_rdkit_gromacs_parmchk2.md` (`NC-385`, `CS-P3-03`, `CS-P3-04`).",
+            "",
+            "---",
+            "",
+            f"## 7. Supplementary References (`[S1]`-`[S{len(db['supplementary_references'])}]`, covering all {n_sw} evaluated components)",
+            "",
+        ])
+    else:
+        lines.extend([
+            "",
+            "---",
+            "",
+            f"## 5. Supplementary References (`[S1]`-`[S{len(db['supplementary_references'])}]`, covering all {n_sw} evaluated components)",
+            "",
+        ])
     for sr in db["supplementary_references"]:
-        cit = sr["citation"].replace("—", "--").replace("–", "-") if False else sr["citation"]
+        cit = sr["citation"]
         assert_zero_cjk(f"SRef:{sr['id']}", cit)
         lines.append(f"- **[{sr['id']}]** {cit}")
     lines.append("")
 
     md_text = "\n".join(lines)
-    assert_zero_cjk("SUPPLEMENTARY_INFORMATION_EN.md", md_text)
-    OUT_MD.write_text(md_text, encoding="utf-8")
-    print(f"Successfully compiled 100% pure-English Supplementary Information ({len(rec_rows_en)} S1 rows, {len(ctl_rows_en)} S2 controls, {len(sw_rows_en)} S0 tools, 0 CJK chars).")
+    assert_zero_cjk(out_md.name, md_text)
+    out_md.write_text(md_text, encoding="utf-8")
+    print(f"Successfully compiled 100% pure-English Supplementary Information -> {out_md.name} ({len(rec_rows_en)} S1 rows, {len(ctl_rows_en)} S2 controls, {len(sw_rows_en)} S0 tools, 0 CJK chars).")
     return 0
 
 

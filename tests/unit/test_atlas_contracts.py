@@ -380,6 +380,6 @@ def test_missing_truncated_and_conflicting_selectors_cannot_certify_gaff2():
 
 def test_both_public_namespaces_export_the_same_contracts():
     exported = [name for name in sdk.__all__ if name.startswith(("predict_", "audit_", "sanitize_"))]
-    assert len(exported) == 13
+    assert len(exported) == 21
     for name in exported:
         assert name in contracts.__all__ and getattr(sdk, name) is getattr(contracts, name)

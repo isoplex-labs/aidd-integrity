@@ -81,6 +81,16 @@ from .stereo_verifier import (
     compare_chiral_volumes,
     compute_tetrahedral_signed_volume,
 )
+from .supply_chain_guards import (
+    audit_fep_benchmark_replicates_and_ties,
+    audit_graph_chiral_parity_permutation,
+    audit_lammps_softcore_deck,
+    audit_metal_oxidation_and_cif_charges,
+    audit_psi4_derivative_and_extern_deck,
+    audit_retrosynthesis_stereo_and_weights,
+    audit_rigid_transform_and_dihedral_singularity,
+    audit_scaffold_split_and_cv_polarity,
+)
 from .tail_fallback import ContactRetentionProbe, DualStagePoseLock, TopMarginGuard
 
 __all__ = [
@@ -106,12 +116,16 @@ __all__ = [
     "audit_docking_reproducibility",
     "audit_ensemble_and_multiwindow_isolation",
     "audit_explicit_h_and_protide_context",
+    "audit_fep_benchmark_replicates_and_ties",
     "audit_float_ulp_budget",
+    "audit_graph_chiral_parity_permutation",
     "audit_gromacs_mdp_hmr",
     "audit_gromacs_topology_cmap",
     "audit_ipsae_token_mask_alignment",
+    "audit_lammps_softcore_deck",
     "audit_ligandmpnn_nonzero_ligand",
     "audit_meeko_dummy_atoms",
+    "audit_metal_oxidation_and_cif_charges",
     "audit_metric_and_rmsd_invariant_math",
     "audit_mlip_calculator_state",
     "audit_mmcif_nonpolymer_label_seq_id",
@@ -122,6 +136,10 @@ __all__ = [
     "audit_pH74_charge_consistency",
     "audit_parmchk2_cli_flags",
     "audit_pdb_formal_charge_and_element_columns",
+    "audit_psi4_derivative_and_extern_deck",
+    "audit_retrosynthesis_stereo_and_weights",
+    "audit_rigid_transform_and_dihedral_singularity",
+    "audit_scaffold_split_and_cv_polarity",
     "audit_sequential_state_isolation",
     "audit_so3_and_mirror_invariance",
     "audit_pocket_occupancy_periodic",

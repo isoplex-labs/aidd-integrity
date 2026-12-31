@@ -10,6 +10,8 @@ from .catalog import CATALOG_PATH, load_atlas_catalog, summarize_atlas
 from .contracts import (
     audit_gromacs_mdp_hmr,
     audit_gromacs_topology_cmap,
+    audit_lammps_softcore_deck,
+    audit_psi4_derivative_and_extern_deck,
     audit_sdf_v2000_valence_hygiene,
     predict_ncrit_boundary,
     sanitize_v2000_valence,
@@ -129,6 +131,10 @@ def _audit(args: argparse.Namespace) -> dict:
             _read_text_with_latin1_fallback(args.path),
             force_field=args.force_field,
         )
+    if args.command == "audit-lammps":
+        return audit_lammps_softcore_deck(_read_text_with_latin1_fallback(args.path))
+    if args.command == "audit-psi4":
+        return audit_psi4_derivative_and_extern_deck(_read_text_with_latin1_fallback(args.path))
 
     # A one-to-one byte mapping preserves SDF properties in any source encoding.
     sdf = args.path.read_bytes().decode("latin-1")
@@ -179,7 +185,9 @@ def main(argv: list[str] | None = None) -> int:
     top.add_argument("--force-field", type=str.lower, choices=("ff19sb", "charmm36", "generic"),
                      default="ff19sb", help="Force-field CMAP sharing policy (default ff19sb)")
     sdf = sub.add_parser("audit-sdf", help="Check explicit V2000 atom valences")
-    for command in (mdp, top, sdf):
+    lammps_p = sub.add_parser("audit-lammps", help="Check LAMMPS softcore r-RESPA, Ewald, and Class II PairIJ hazards")
+    psi4_p = sub.add_parser("audit-psi4", help="Check Psi4 DDX, static-field, and QMMMbohr/EXTERN derivative hazards")
+    for command in (mdp, top, sdf, lammps_p, psi4_p):
         command.add_argument("path", type=Path)
     sdf.add_argument("--fix-out", type=Path, help="Write a new copy with overrides cleared")
     sdf.add_argument("--template-smiles", type=str, default=None,
@@ -206,7 +214,7 @@ def main(argv: list[str] | None = None) -> int:
         help="Also run live canary probes against AIDD tools installed in the current environment",
     )
     bench.add_argument("--out", type=Path, default=None, help="Optional JSON output report path")
-    for command in (boundary, mdp, top, sdf, summary, bench):
+    for command in (boundary, mdp, top, sdf, lammps_p, psi4_p, summary, bench):
         command.add_argument("--json", action="store_true", help="Emit machine-readable JSON")
     args = parser.parse_args(argv)
     if args.command == "doctor":
