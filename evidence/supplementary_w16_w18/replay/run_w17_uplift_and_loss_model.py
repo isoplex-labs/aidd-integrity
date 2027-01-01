@@ -36,6 +36,17 @@ def clopper_pearson(k: int, n: int, alpha: float = 0.05) -> tuple[float, float]:
 
 def build_paired_uplift() -> list[dict]:
     """Compile 10 paired Before-vs-After task-level scientific metrics from W1-W15."""
+    # Load Boltz-2 Stage-1/Stage-2 & eutomer concordance directly from primary table_09b (no mixed endpoints)
+    t09b_rows = list(csv.DictReader((AIDD_ROOT / "evidence/tables/table_09b_w8_cognate_eutomer_distomer.csv").open(encoding="utf-8")))
+    t09b_def = next(r for r in t09b_rows if r["policy"] == "default")
+    t09b_pot = next(r for r in t09b_rows if r["policy"] == "potentials")
+    b2_stg2_n = int(t09b_def["stage2_n"])
+    b2_stg2_ok = b2_stg2_n - int(t09b_def["stage2_stereo_err"])
+    b2_pot_stg1_n = int(t09b_pot["stage1_n"])
+    b2_pot_stg1_ok = b2_pot_stg1_n - int(t09b_pot["stage1_stereo_err"])
+    b2_eut_pic50_before = int(t09b_def["native_pIC50_dir_correct"])
+    b2_eut_pic50_after = int(t09b_def["locked_pIC50_dir_correct"])
+
     tasks = [
         {
             "task_id": "U01_VS_POSE_REPRO",
@@ -80,27 +91,27 @@ def build_paired_uplift() -> list[dict]:
             "task_id": "U04_COFOLD_STEREO_AFFINITY",
             "pathology": "P3",
             "stage": "共折叠与亲和力打分",
-            "label_zh": "Boltz-2 亲和力评估构型保真率 (12对同源对映体, n=120)",
-            "metric_name": "Affinity-Stage Stereochemical Fidelity (%)",
-            "k_before": 44,
-            "n_before": 120,
-            "k_after": 120,
-            "n_after": 120,
+            "label_zh": "Boltz-2 亲和力构型保真率（默认 Stage-2 vs Potentials 锁定 Stage-1，n=120）",
+            "metric_name": "Affinity-Stage Stereochemical Fidelity (Default Stg-2 vs Potentials Stg-1 Locked, %)",
+            "k_before": b2_stg2_ok,
+            "n_before": b2_stg2_n,
+            "k_after": b2_pot_stg1_ok,
+            "n_after": b2_pot_stg1_n,
             "speedup_x": 1.17,
-            "source_table": "TABLE_09B",
+            "source_table": "TABLE_09B (default stage2 44/120 -> potentials stage1 locked 120/120)",
         },
         {
             "task_id": "U05_EUTOMER_POTENCY_ORDER",
             "pathology": "P3",
             "stage": "手性药物优/劣映体排序",
-            "label_zh": "湿实验优映体>劣映体活性方向一致率 (n=12 同测定对)",
-            "metric_name": "Eutomer > Distomer Potency Concordance (%)",
-            "k_before": 5,
+            "label_zh": "湿实验优映体>劣映体 pIC50 排序一致率（n=12 同测定对，同端点）",
+            "metric_name": "Eutomer > Distomer pIC50 Concordance (%)",
+            "k_before": b2_eut_pic50_before,
             "n_before": 12,
-            "k_after": 9,
+            "k_after": b2_eut_pic50_after,
             "n_after": 12,
             "speedup_x": 1.17,
-            "source_table": "TABLE_09B",
+            "source_table": "TABLE_09B (native_pIC50=6/12 -> locked_pIC50=9/12; prob: 5/12 -> 8/12)",
         },
         {
             "task_id": "U06_CHEMPROP_SMILES_INVARIANCE",

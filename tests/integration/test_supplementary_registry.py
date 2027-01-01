@@ -50,7 +50,7 @@ def test_supplementary_registry_in_sync_and_evidence_paths_exist():
     assert summary["secondary_boundary_total"] == len(sec) >= 3
     assert summary["positive_and_negative_controls_s2_total"] == len(controls) >= 170
 
-    ncs_out = ROOT / "manuscript" / "figures" / "atlas_ncs" / "out"
+    ncs_out = ROOT / "manuscript" / "figures" / "atlas_ncs_en" / "out"
     for stem in (
         "fig1_atlas_overview",
         "fig2_principle1_lossless",
@@ -63,6 +63,9 @@ def test_supplementary_registry_in_sync_and_evidence_paths_exist():
     ):
         assert (ncs_out / f"{stem}.pdf").is_file(), f"Missing NCS vector figure: {stem}.pdf"
         assert (ncs_out / f"{stem}.png").is_file(), f"Missing NCS 600-DPI figure: {stem}.png"
+    manifest_path = ncs_out / "panel_provenance_manifest.json"
+    assert manifest_path.is_file(), "Missing panel_provenance_manifest.json"
+    assert len(json.loads(manifest_path.read_text(encoding="utf-8"))) == 32
 
     valid_principles = {"P1", "P2", "P3", "P4", "B0"}
     valid_macros = {"C1", "C2", "C3", "C4", "C5", "C6"}

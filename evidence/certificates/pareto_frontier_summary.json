@@ -12,6 +12,9 @@
       ],
       "energy_delta_pct": -18.17,
       "integrity_pass_rate": 1.0,
+      "integrity_passed": 2,
+      "integrity_total": 2,
+      "integrity_criterion": "flips==0 & new_invalid==0 & substitutions==0 & max_fit_A<0.05",
       "approved": true
     },
     {
@@ -25,6 +28,9 @@
       ],
       "energy_delta_pct": -4.92,
       "integrity_pass_rate": 1.0,
+      "integrity_passed": 48576,
+      "integrity_total": 48576,
+      "integrity_criterion": "byte-equal CIF outputs (576) + exact NPZ arrays (48,000)",
       "approved": true
     },
     {
@@ -38,6 +44,9 @@
       ],
       "energy_delta_pct": -14.04,
       "integrity_pass_rate": 1.0,
+      "integrity_passed": 72,
+      "integrity_total": 72,
+      "integrity_criterion": "cached_lowx2 parity rows with rmsd_A<0.50 & |delta_iptm|<0.01",
       "approved": true
     },
     {
@@ -51,6 +60,9 @@
       ],
       "energy_delta_pct": -88.71,
       "integrity_pass_rate": 1.0,
+      "integrity_passed": 3,
+      "integrity_total": 3,
+      "integrity_criterion": "worst_dE_meV_atom<=0.01 & worst_max_dF_meV_A<=0.1 across N=501/2001/5001",
       "approved": true
     },
     {
@@ -64,6 +76,9 @@
       ],
       "energy_delta_pct": -57.64,
       "integrity_pass_rate": 1.0,
+      "integrity_passed": 1024,
+      "integrity_total": 1024,
+      "integrity_criterion": "exact pose & score match across 4 paired rep comparisons x 256 ligands",
       "approved": true
     },
     {
@@ -77,6 +92,9 @@
       ],
       "energy_delta_pct": -11.76,
       "integrity_pass_rate": 1.0,
+      "integrity_passed": 32,
+      "integrity_total": 32,
+      "integrity_criterion": "md_workers fixed/graph gromacs_w4 rows with check==True & mesh_end==72 & lincs_warnings==0",
       "approved": true
     },
     {
@@ -90,6 +108,9 @@
       ],
       "energy_delta_pct": null,
       "integrity_pass_rate": 1.0,
+      "integrity_passed": 12,
+      "integrity_total": 12,
+      "integrity_criterion": "qm_parity rows with check==True vs CPU PySCF FP64 reference",
       "approved": true
     }
   ]

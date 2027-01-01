@@ -31,7 +31,7 @@
 
 | Evidence Group | Files | CSV | JSON | Total Size |
 | :--- | ---: | ---: | ---: | ---: |
-| `core` | 2 | 0 | 2 | 102.9 KB |
+| `core` | 2 | 0 | 2 | 104.1 KB |
 | `tier1_public` | 18 | 14 | 4 | 523.8 KB |
 | `tier2_probes` | 17 | 0 | 17 | 235.6 KB |
 | `decision_impact` | 1 | 0 | 1 | 12.0 KB |
@@ -49,7 +49,7 @@
 | `codex_w12` | 16 | 9 | 7 | 863.0 KB |
 | `codex_w13` | 19 | 6 | 13 | 9.2 MB |
 | `codex_w15` | 1 | 0 | 1 | 670.0 KB |
-| `certificates` | 8 | 0 | 8 | 9.7 KB |
+| `certificates` | 8 | 0 | 8 | 11.9 KB |
 | `community_impact` | 2 | 0 | 2 | 88.7 KB |
 
 ## 3. Complete SHA-256-Indexed Raw Data Table Catalog
@@ -57,7 +57,7 @@
 | Raw ID | Layer | Relative Path | Fmt | Size | Rows / Keys | SHA-256 (12) | Provenance & Scope |
 | :--- | :--- | :--- | :---: | ---: | ---: | :--- | :--- |
 | `RAW-CORE-01` | `L1-L5` | [evidence/findings_ledger.json](../findings_ledger.json) | JSON | 21.1 KB | 2 top keys | `a994810c2b9f` | Machine-checkable master ledger of 12 verified silent integrity fault classes (AIDD-BUG-01..12) |
-| `RAW-CORE-02` | `P1-P4` | [evidence/atlas_catalog.json](../atlas_catalog.json) | JSON | 81.8 KB | 8 top keys | `c90a2219539a` | W14 unified machine-readable Atlas v0.2 catalog (4 pathologies P1-P4 + S0, 76 exemplars, 20 positive controls, Regime I-III bounds) |
+| `RAW-CORE-02` | `P1-P4` | [evidence/atlas_catalog.json](../atlas_catalog.json) | JSON | 83.0 KB | 8 top keys | `783d26090db1` | W14 unified machine-readable Atlas v0.2 catalog (4 pathologies P1-P4 + S0, 76 exemplars, 20 positive controls, Regime I-III bounds) |
 | `RAW-T1-01` | `L1-L2` | [evidence/tier1_public/chai_parity.csv](../tier1_public/chai_parity.csv) | CSV | 78.6 KB | 456 rows | `8a9ef19f1f51` | Chai-1 v0.6.1 cached/MPS numerical parity bounds on 3HTB_s5 and 1TIM_s5 |
 | `RAW-T1-02` | `L1-L2` | [evidence/tier1_public/cuda_phase2_boltz2.csv](../tier1_public/cuda_phase2_boltz2.csv) | CSV | 6.8 KB | 14 rows | `b83e046f8ca6` | Boltz-2 v2.2.1 eager vs CUDA Graph & FP8/BF16 DiT parity, timing, and Wh on prot_no_msa and 2CBA |
 | `RAW-T1-03` | `L1-L2` | [evidence/tier1_public/cuda_phase2_boltzgen.csv](../tier1_public/cuda_phase2_boltzgen.csv) | CSV | 5.3 KB | 12 rows | `113566b9f5f2` | BoltzGen v0.3.2 kernel acceleration parity, residue substitution, and Wh records |
@@ -208,14 +208,14 @@
 | `RAW-W13-18` | `P2` | [evidence/codex_w13/w13_unseen_25_ligands.csv](../codex_w13/w13_unseen_25_ligands.csv) | CSV | 13.1 KB | 25 rows | `8426df07b9ba` | W13 25 unseen public FDA/PDB ligands (zero overlap with W2 50-drug panel) |
 | `RAW-W13-19` | `P1-P4` | [evidence/codex_w13/w13_workload_timings.json](../codex_w13/w13_workload_timings.json) | JSON | 220.3 KB | 4 top keys | `5843fefc6957` | W13 matched OFF23 single-call and 100-step NVE baseline timings |
 | `RAW-W15-01` | `P1,P4,Regime I` | [evidence/codex_w15/w15_summary_cross_hardware.json](../codex_w15/w15_summary_cross_hardware.json) | JSON | 670.0 KB | 7 top keys | `72e11bd93972` | W15 Phase 1+2 cross-hardware verification summary (Turing T4 sm_75 x Ampere A100 sm_80 x Ada L4 sm_89 [native FP8] x CPU x Blackwell sm_120): Inductor torch 2.11 vs 2.14, W13 48-pt MLIP & cuEq, Boltz-2 255 runs (FP32 0/75 flips, L4 native FP8 vs BW), OpenMM 1UBQ (A100 1:2 FP64), GPU4PySCF streams/DF4, cuEq L=100->101 |
-| `RAW-CERT-01` | `L1-L5` | [evidence/certificates/CERT-BOLTZ2-EXACT-GRAPH.json](../certificates/CERT-BOLTZ2-EXACT-GRAPH.json) | JSON | 1010 B | 12 top keys | `3fcc81a00deb` | SHA-256 EquivalenceCertificate (CERT-BOLTZ2-EXACT-GRAPH) |
-| `RAW-CERT-02` | `L1-L5` | [evidence/certificates/CERT-BOLTZGEN-EXACT-NATIVE.json](../certificates/CERT-BOLTZGEN-EXACT-NATIVE.json) | JSON | 1018 B | 12 top keys | `0b02f15e603c` | SHA-256 EquivalenceCertificate (CERT-BOLTZGEN-EXACT-NATIVE) |
-| `RAW-CERT-03` | `L1-L5` | [evidence/certificates/CERT-CHAI1-CACHED-LOW-2XMPS.json](../certificates/CERT-CHAI1-CACHED-LOW-2XMPS.json) | JSON | 1.1 KB | 12 top keys | `b1c02f89aac0` | SHA-256 EquivalenceCertificate (CERT-CHAI1-CACHED-LOW-2XMPS) |
-| `RAW-CERT-04` | `L1-L5` | [evidence/certificates/CERT-GPU4PYSCF-FP64-EXACT.json](../certificates/CERT-GPU4PYSCF-FP64-EXACT.json) | JSON | 979 B | 12 top keys | `956ed849d47f` | SHA-256 EquivalenceCertificate (CERT-GPU4PYSCF-FP64-EXACT) |
-| `RAW-CERT-05` | `L1-L5` | [evidence/certificates/CERT-GROMACS-FIXED-PME-4XMPS.json](../certificates/CERT-GROMACS-FIXED-PME-4XMPS.json) | JSON | 1.1 KB | 12 top keys | `ab8351879146` | SHA-256 EquivalenceCertificate (CERT-GROMACS-FIXED-PME-4XMPS) |
-| `RAW-CERT-06` | `L1-L5` | [evidence/certificates/CERT-MACE-GUARDED-COMPILE.json](../certificates/CERT-MACE-GUARDED-COMPILE.json) | JSON | 1.1 KB | 12 top keys | `358104a73be5` | SHA-256 EquivalenceCertificate (CERT-MACE-GUARDED-COMPILE) |
-| `RAW-CERT-07` | `L1-L5` | [evidence/certificates/CERT-UNIDOCK-OMP1-4XMPS.json](../certificates/CERT-UNIDOCK-OMP1-4XMPS.json) | JSON | 1.3 KB | 12 top keys | `990b7d1f967e` | SHA-256 EquivalenceCertificate (CERT-UNIDOCK-OMP1-4XMPS) |
-| `RAW-CERT-08` | `L1-L5` | [evidence/certificates/pareto_frontier_summary.json](../certificates/pareto_frontier_summary.json) | JSON | 2.2 KB | 2 top keys | `d5561de36d6a` | Summary index of 7 core machine-checkable SHA-256 EquivalenceCertificates |
+| `RAW-CERT-01` | `L1-L5` | [evidence/certificates/CERT-BOLTZ2-EXACT-GRAPH.json](../certificates/CERT-BOLTZ2-EXACT-GRAPH.json) | JSON | 1.1 KB | 12 top keys | `aea11d9532a6` | SHA-256 EquivalenceCertificate (CERT-BOLTZ2-EXACT-GRAPH) |
+| `RAW-CERT-02` | `L1-L5` | [evidence/certificates/CERT-BOLTZGEN-EXACT-NATIVE.json](../certificates/CERT-BOLTZGEN-EXACT-NATIVE.json) | JSON | 1.1 KB | 12 top keys | `06cf07f972df` | SHA-256 EquivalenceCertificate (CERT-BOLTZGEN-EXACT-NATIVE) |
+| `RAW-CERT-03` | `L1-L5` | [evidence/certificates/CERT-CHAI1-CACHED-LOW-2XMPS.json](../certificates/CERT-CHAI1-CACHED-LOW-2XMPS.json) | JSON | 1.3 KB | 12 top keys | `06125471ffec` | SHA-256 EquivalenceCertificate (CERT-CHAI1-CACHED-LOW-2XMPS) |
+| `RAW-CERT-04` | `L1-L5` | [evidence/certificates/CERT-GPU4PYSCF-FP64-EXACT.json](../certificates/CERT-GPU4PYSCF-FP64-EXACT.json) | JSON | 1.1 KB | 12 top keys | `4301bcd1339f` | SHA-256 EquivalenceCertificate (CERT-GPU4PYSCF-FP64-EXACT) |
+| `RAW-CERT-05` | `L1-L5` | [evidence/certificates/CERT-GROMACS-FIXED-PME-4XMPS.json](../certificates/CERT-GROMACS-FIXED-PME-4XMPS.json) | JSON | 1.3 KB | 12 top keys | `bb3d3f9016e3` | SHA-256 EquivalenceCertificate (CERT-GROMACS-FIXED-PME-4XMPS) |
+| `RAW-CERT-06` | `L1-L5` | [evidence/certificates/CERT-MACE-GUARDED-COMPILE.json](../certificates/CERT-MACE-GUARDED-COMPILE.json) | JSON | 1.2 KB | 12 top keys | `a0059f6ffd2f` | SHA-256 EquivalenceCertificate (CERT-MACE-GUARDED-COMPILE) |
+| `RAW-CERT-07` | `L1-L5` | [evidence/certificates/CERT-UNIDOCK-OMP1-4XMPS.json](../certificates/CERT-UNIDOCK-OMP1-4XMPS.json) | JSON | 1.5 KB | 12 top keys | `cbb4af239dfc` | SHA-256 EquivalenceCertificate (CERT-UNIDOCK-OMP1-4XMPS) |
+| `RAW-CERT-08` | `L1-L5` | [evidence/certificates/pareto_frontier_summary.json](../certificates/pareto_frontier_summary.json) | JSON | 3.2 KB | 2 top keys | `0236bd3791f5` | Summary index of 7 core machine-checkable SHA-256 EquivalenceCertificates |
 | `RAW-IMP-01` | `L1-L5` | [evidence/community_impact/community_adoption_metrics_20261225.json](../community_impact/community_adoption_metrics_20261225.json) | JSON | 54.0 KB | 7 top keys | `af73c8105c95` | Live primary API snapshot (GitHub stars/forks/issues, PyPI monthly downloads, OpenAlex paper citations, Zenodo stats, and upstream issue signals) across 34 audited tools |
 | `RAW-IMP-02` | `L1-L5` | [evidence/community_impact/community_evaluation_and_debug_value.json](../community_impact/community_evaluation_and_debug_value.json) | JSON | 34.7 KB | 4 top keys | `76c0faa99765` | Sourced 2025-2026 academic/pharma community evaluation, real practitioner pain points, and direct debug-value mapping for all 34 audited tools |
 

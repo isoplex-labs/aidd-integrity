@@ -1640,6 +1640,9 @@
           "energy_delta_pct": -18.17,
           "integrity_pass_rate": 1.0,
           "parity_bounds": {
+            "integrity_passed": 2,
+            "integrity_total": 2,
+            "integrity_criterion": "flips==0 & new_invalid==0 & substitutions==0 & max_fit_A<0.05",
             "prot_no_msa_vs_eager": 1.5159,
             "2CBA_vs_eager": 1.3236,
             "max_all_atom_fit_A": 0.0,
@@ -1670,6 +1673,9 @@
           "energy_delta_pct": -4.92,
           "integrity_pass_rate": 1.0,
           "parity_bounds": {
+            "integrity_passed": 48576,
+            "integrity_total": 48576,
+            "integrity_criterion": "byte-equal CIF outputs (576) + exact NPZ arrays (48,000)",
             "cifs_byte_equal_official": "576/576",
             "arrays_exact_vs_fixed": "48000/48000",
             "different_vs_fixed": 0,
@@ -1699,10 +1705,15 @@
           "energy_delta_pct": -14.04,
           "integrity_pass_rate": 1.0,
           "parity_bounds": {
+            "integrity_passed": 72,
+            "integrity_total": 72,
+            "integrity_criterion": "cached_lowx2 parity rows with rmsd_A<0.50 & |delta_iptm|<0.01",
+            "max_rmsd_A": 0.2052,
+            "max_abs_delta_iptm": 0.00557,
             "3HTB_s5_speedup": 1.9963,
             "1TIM_s5_speedup": 1.4273,
             "3HTB_s5_rate_cand_s": 0.1842,
-            "note": "Exact numerical drift bounded by chai_parity.csv; stereochemistry still requires L3 verifier."
+            "note": "Numerical parity bounded by chai_parity.csv; stereochemistry still requires L3 verifier."
           },
           "wave": "W1",
           "source": "evidence/certificates/CERT-CHAI1-CACHED-LOW-2XMPS.json",
@@ -1727,6 +1738,9 @@
           "energy_delta_pct": null,
           "integrity_pass_rate": 1.0,
           "parity_bounds": {
+            "integrity_passed": 12,
+            "integrity_total": 12,
+            "integrity_criterion": "qm_parity rows with check==True vs CPU PySCF FP64 reference",
             "max_abs_dE_Eh": 2.0327206584624946e-10,
             "max_vector_grad_err_Eh_bohr": 5.982075949361791e-07,
             "all_checks_passed": "12/12"
@@ -1754,10 +1768,13 @@
           "energy_delta_pct": -11.76,
           "integrity_pass_rate": 1.0,
           "parity_bounds": {
+            "integrity_passed": 32,
+            "integrity_total": 32,
+            "integrity_criterion": "md_workers fixed/graph gromacs_w4 rows with check==True & mesh_end==72 & lincs_warnings==0",
             "fixed_pme_4xmps_ns_day": 1490.77,
             "fixed_pme_4xmps_iqr_ns_day": 4.25,
             "fixed_pme_graph_4xmps_ns_day": 1522.96,
-            "unique_pme_meshes_across_110_replicas": 1,
+            "unique_pme_meshes": 1,
             "unique_cutoffs_nm": [
               1.0
             ],
@@ -1786,6 +1803,9 @@
           "energy_delta_pct": -88.71,
           "integrity_pass_rate": 1.0,
           "parity_bounds": {
+            "integrity_passed": 3,
+            "integrity_total": 3,
+            "integrity_criterion": "worst_dE_meV_atom<=0.01 & worst_max_dF_meV_A<=0.1 across N=501/2001/5001",
             "n501_speedup": 2.7799,
             "n2001_speedup": 9.1357,
             "n5001_speedup": 8.7292,
@@ -1817,6 +1837,9 @@
           "energy_delta_pct": -57.64,
           "integrity_pass_rate": 1.0,
           "parity_bounds": {
+            "integrity_passed": 1024,
+            "integrity_total": 1024,
+            "integrity_criterion": "exact pose & score match across 4 paired rep comparisons x 256 ligands",
             "throughput_ligands_per_s": 93.69,
             "vs_single_batch64_x": 2.6593,
             "vs_single_batch256_x": 1.2135,
@@ -2137,13 +2160,13 @@
     }
   },
   "source_sha256": {
-    "evidence/certificates/CERT-BOLTZ2-EXACT-GRAPH.json": "3fcc81a00deb83a657bca6d16eaa5b28b19b8c3e9ee9c185b605886ecd53986b",
-    "evidence/certificates/CERT-BOLTZGEN-EXACT-NATIVE.json": "0b02f15e603cb1cbfc4fb5a5e0005bfeeefa135a6f8189b17a97a23ead29788c",
-    "evidence/certificates/CERT-CHAI1-CACHED-LOW-2XMPS.json": "b1c02f89aac06b52f51989fd551efa5ee730d44f5a0e2ac0ff3d6ac42a1bf776",
-    "evidence/certificates/CERT-GPU4PYSCF-FP64-EXACT.json": "956ed849d47f1e6f77849f9a08cdd1a9a2052e3f267f54988d9c223c90c3acc9",
-    "evidence/certificates/CERT-GROMACS-FIXED-PME-4XMPS.json": "ab8351879146b2efed9e4236a8ddf2eb6a5429e19807c1ef4cbaa665c2ef962e",
-    "evidence/certificates/CERT-MACE-GUARDED-COMPILE.json": "358104a73be50c2a3e7f38a71d00b97f76b3c93e9150b5720e7eb8ec570d0026",
-    "evidence/certificates/CERT-UNIDOCK-OMP1-4XMPS.json": "990b7d1f967e63683e950fa1c2e44bf01cdb626517f7a2968b04b76b8de4f40a",
+    "evidence/certificates/CERT-BOLTZ2-EXACT-GRAPH.json": "aea11d9532a68da6b077ec31acc03767a79e278ed1b12a8a16c127fcf2a11667",
+    "evidence/certificates/CERT-BOLTZGEN-EXACT-NATIVE.json": "06cf07f972dfa716255a58ca0d1343149456afd910df56971b46d7a8073837dc",
+    "evidence/certificates/CERT-CHAI1-CACHED-LOW-2XMPS.json": "06125471ffecac76b02aa0ca2a4afb863fdd4ecbc888ac6380094100b8079718",
+    "evidence/certificates/CERT-GPU4PYSCF-FP64-EXACT.json": "4301bcd1339fc18d1bf6aff43f441cf0bf31cf29feab2181f2d2dfec8e9b267a",
+    "evidence/certificates/CERT-GROMACS-FIXED-PME-4XMPS.json": "bb3d3f9016e3165558e2bfd1eefd7f6eb834b0bd951e43ebe814212658746cd1",
+    "evidence/certificates/CERT-MACE-GUARDED-COMPILE.json": "a0059f6ffd2f90909d3f976c747a7a637f8d70b29276d06a73df705d57ff06b7",
+    "evidence/certificates/CERT-UNIDOCK-OMP1-4XMPS.json": "cbb4af239dfc9f087ab75028ab1dabf4c6aa38002cfb3b41174a873cc6600f51",
     "evidence/codex_w1/w1_cofold_silent_traps.json": "cea96ad4c062fde5cb7c03a1856ab78d8f22fa9f009b534a0f9e46220c844691",
     "evidence/codex_w1/w1_cofold_stereo_benchmark.json": "f196531db1d5e431ec094c7c23ec0f53961dd90a0b84d6901e88599e17586a96",
     "evidence/codex_w1/w1_selective_fallback_pareto.json": "e01e6d6ffd1eb81e0e5ac467dab3526e9622530b30b12d66f1b3942219fec4d6",

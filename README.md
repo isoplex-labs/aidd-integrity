@@ -2,7 +2,7 @@
 
 **An atlas of silent failures in modern AI drug design toolchains**
 
-**目标期刊与当前版本**：*Nature Computational Science*（`Analysis`） · **`bioRxiv v2` 全套多图正式提交包**（`Main Figures 1–6` + `Extended Data Figures 1–2` + `Main Tables 1–3` + `Extended Data Tables 1–2` + `Supplementary Tables S0–S3`；`116` 款工具 / `647` 条 S1 根因 / `170` 项 S2 对照 / `W20` `141,710` 行反事实 / `>900` 次公开仓库评估；同时完整只读归档已投稿的 `bioRxiv v1` `110` 款单图快照）  
+**目标期刊与当前版本**：*Nature Computational Science*（`Analysis`） · **`bioRxiv v2` 全套多图正式提交包**（`Main Figures 1–6` + `Extended Data Figures 1–2` + `Main Tables 1–3` + `Extended Data Tables 1–2` + `Supplementary Tables S0–S3`；`116` 款工具 / `647` 条 S1 根因 / `170` 项 S2 对照 / `W20` `141,710` 行反事实 / `896` 个独立分类公开仓库评估；同时完整只读归档已投稿的 `bioRxiv v1` `110` 款单图快照）  
 **核心文稿与投稿导航**：[**`bioRxiv v2` 全英文提交包与编译 PDF**](manuscript/biorxiv_v2/BIORXIV_V2_SUBMISSION_CHECKLIST.md) · [英文正文 v2 (`MANUSCRIPT_BIORXIV_V2_EN.md`)](manuscript/MANUSCRIPT_BIORXIV_V2_EN.md) · [中文正文 v2 (`MANUSCRIPT_DRAFT_V2_ZH.md`)](manuscript/MANUSCRIPT_DRAFT_V2_ZH.md) · [v1 → v2 修订摘要](manuscript/biorxiv_v2/V1_TO_V2_REVISION_SUMMARY.md) · [`Figure 1` (`v1 → v2`) 同步对齐指南](manuscript/biorxiv_v2/FIG1_V1_TO_V2_SYNC_GUIDE.md) · [纯英文补充材料总表 v2 (`S0–S3`, `[S1]–[S129]`)](manuscript/SUPPLEMENTARY_INFORMATION_V2_EN.md) · [离线 Top-15 负责任披露与最小补丁包 (`PKT-01`–`PKT-15`)](upstream_disclosures/v2_patch_packets/README.md) · [已投稿 `bioRxiv v1` 锁定存档 (`110` 款单图版)](manuscript/biorxiv_v1/BIORXIV_SUBMISSION_CHECKLIST.md)
 
 ![早期 AI 药物设计多软件串联流程与 6 大类别 × 19 种具体错误模式双维度静默失效层级图谱（116 款组件 · 647 条根因 · 170 项对照）](manuscript/figures/atlas_ncs_en/out/fig1_atlas_overview.png)

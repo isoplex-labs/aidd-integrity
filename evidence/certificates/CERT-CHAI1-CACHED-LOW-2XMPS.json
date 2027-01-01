@@ -18,10 +18,15 @@
   "vram_ratio": 3.3081,
   "integrity_pass_rate": 1.0,
   "parity_bounds": {
+    "integrity_passed": 72,
+    "integrity_total": 72,
+    "integrity_criterion": "cached_lowx2 parity rows with rmsd_A<0.50 & |delta_iptm|<0.01",
+    "max_rmsd_A": 0.2052,
+    "max_abs_delta_iptm": 0.00557,
     "3HTB_s5_speedup": 1.9963,
     "1TIM_s5_speedup": 1.4273,
     "3HTB_s5_rate_cand_s": 0.1842,
-    "note": "Exact numerical drift bounded by chai_parity.csv; stereochemistry still requires L3 verifier."
+    "note": "Numerical parity bounded by chai_parity.csv; stereochemistry still requires L3 verifier."
   },
   "artifact_sha256": {
     "evidence/tier1_public/summary.csv": "cc0887c2360709be087a3ce062ea05fe0b2b3651ac3f0421550178ed4bbd31fd",

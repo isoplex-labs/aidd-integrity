@@ -1,0 +1,246 @@
+{
+  "ED Fig. 1a": {
+    "sources": [
+      "evidence/codex_w13/w13_cross_seam_matrix.csv"
+    ],
+    "note": "12x6 matrix loaded cell-by-cell from CSV."
+  },
+  "ED Fig. 1b": {
+    "sources": [
+      "evidence/tables/table_12a_w11_gnina_litpcba_cnnscore.csv",
+      "evidence/codex_w11/w11_gnina_litpcba_audit.json",
+      "evidence/supplementary_w16_w18/w18_e1_5new_targets_results.json",
+      "evidence/supplementary_w16_w18/e4a_1ubq_10ns_cmap.json"
+    ],
+    "note": "GNINA W11 (Top-100) & W18 (Top-50) separated; all 74 internal 1UBQ residues (res 2-75, Gly10 at x=10, C-term tail 73-75 retained)."
+  },
+  "ED Fig. 1c": {
+    "sources": [
+      "evidence/supplementary_w16_w18/w17b_montecarlo_rd_loss.json",
+      "evidence/tables/table_18e_r3_principle_loss_and_recovery_waterfall.csv"
+    ],
+    "note": "Exact MC medians & 90% CIs ($49.5k, $18.3k/30 cpds, $11.4k, $5.0k/64 SPR, $1.2k) + exact table_18e waterfall ($66.4k->$0 at x=0.0)."
+  },
+  "ED Fig. 1d": {
+    "sources": [
+      "evidence/tables/table_10b_w10_critical_ff_fep_md_faults.csv",
+      "evidence/tables/table_18d_r3_rtx6000_mlip_split_readout_scaling.csv"
+    ],
+    "note": "Exact parmchk2 582/2,368 & 0/640 (0 at x=0.0) + all 8 water-shell groups from table_18d (shell mean atoms 45.8-2,415.8; naive FP32 peak 3.9207 kcal/mol at 1424-atom system in mean-1,426 shell; exact 0.0 points marked on floor)."
+  },
+  "ED Fig. 2a": {
+    "sources": [
+      "evidence/tables/table_11a_w9_clinical_resistance.csv",
+      "evidence/codex_w9/w9_assay_sources.csv"
+    ],
+    "note": "All 8 exact coordinates + 3 rightward > lower-bound arrows; BTK C481S experimental IC50 ratio (178/8.5 nM = 20.94x) computed directly from w9_assay_sources.csv vs -1.00 ΔpIC50 (~10.1x) predicted inversion."
+  },
+  "ED Fig. 2b": {
+    "sources": [
+      "evidence/tables/table_12b_w11_abag_decoy_calibration.csv",
+      "evidence/tables/table_11c_w9_metalloprotein_audit.csv",
+      "evidence/codex_w9/w9_structure_sources.csv"
+    ],
+    "note": "Exact Boltz-2 decoy rejection & AUROC (ipTM 0.725, ipSAE 0.775, combined 0.805); 3NXU verified as CYP3A4 (P08684, ritonavir), ΔRMSD +4.33 Å."
+  },
+  "ED Fig. 2c": {
+    "sources": [
+      "evidence/supplementary_w20/ds_w20_plinder_openmmml_impact.csv",
+      "evidence/tables/table_10c_w10_litpcba_15targets_hygiene.csv",
+      "evidence/tables/table_04g_cycpeptmpdb4d_errata.csv",
+      "evidence/codex_w10/w10_tdc_admet_hygiene.csv",
+      "evidence/supplementary_w16_w18/w18_e4c_thrombin_openmm_500ps.json"
+    ],
+    "note": "PLINDER directed/test: 400 total queries (251 plotted with both sims, 149 missing HEAD sim, 322 total leaks, 65 explicitly <60); discrete counts (CycPept Total=100, LIT-PCBA=92, TDC canonical-isomer cross-split overlaps=0 across 8 tasks) separated from Å displacement."
+  },
+  "ED Fig. 2d": {
+    "sources": [
+      "evidence/tables/table_18g_r3_live_toolchain_canaries_rtx6000.csv",
+      "evidence/tables/table_07a_w6_mlip_precision_sweep.csv",
+      "evidence/tables/table_15a_w15_inductor_crosshw.csv",
+      "evidence/supplementary_w16_w18/w17a_paired_task_uplift.csv",
+      "evidence/supplementary_w16_w18/e5_posebusters_0_7_1_live.json"
+    ],
+    "note": "Native P1-P4 canary grouping (16 caught, 3 clean, 1 skipped) + 2 paired version upgrades (PyTorch 2.11->2.14.1, MACE 0.3.17->0.3.18) cleanly separated from 2 single-version HEAD baselines (Uni-Dock 1.2.0, PoseBusters 0.7.1 --mol; no duplicated bars)."
+  },
+  "Fig. 1a": {
+    "sources": [
+      "manuscript/figures/fig1_atlas_overview.jpg",
+      "evidence/codex_w11/w11_multichain_precision_samples.csv"
+    ],
+    "note": "Top 428-px illustrated 4-scene overview cropped from fig1_atlas_overview.jpg (byte-identical to v1 archive, no Matplotlib Lanczos resampling), with v2 scene-2 subtitle patched to matched 1AHW FP8 sample-1 pLDDT = 85.4 (pairing with 64.33 A antigen-aligned Fab C-alpha centroid shift)."
+  },
+  "Fig. 1b": {
+    "sources": [
+      "registry/master_silent_failures_registry.json"
+    ],
+    "note": "19x116 panorama matrix (647 S1 records, 170 S2 controls shown strictly on tool-level downward track)."
+  },
+  "Fig. 1c": {
+    "sources": [
+      "registry/master_silent_failures_registry.json",
+      "evidence/native_core_hunt/native_core_candidates.csv",
+      "evidence/native_core_hunt/native_core_candidates_r2.csv",
+      "evidence/native_core_hunt/native_core_candidates_r3.csv",
+      "evidence/native_core_hunt/native_core_candidates_r4.csv",
+      "evidence/native_core_hunt/native_core_candidates_r5.csv",
+      "evidence/native_core_hunt/native_core_candidates_r6.csv",
+      "evidence/native_core_hunt/native_core_candidates_r7.csv",
+      "evidence/native_core_hunt/native_core_candidates_r8.csv",
+      "evidence/native_core_hunt/native_core_candidates_r9.csv"
+    ],
+    "note": "Rule-based implementation-layer (447/181/19) -> 6-category -> output-class (222/211/117/97) Sankey across all 647 S1 records (implementation languages mapped from all 9 native_core_candidates*.csv files)."
+  },
+  "Fig. 1d": {
+    "sources": [
+      "registry/master_silent_failures_registry.json"
+    ],
+    "note": "5x6 affected-tools-per-layer bubbles + 3-status layer bars strictly separating active_verified (565), secondary_boundary (3), and historical_or_open_issue (79)."
+  },
+  "Fig. 2a": {
+    "sources": [
+      "evidence/supplementary_w20/ds_w20_pyg_chiral_ez_impact.csv",
+      "evidence/supplementary_w20/w20_r8_downstream_summary.json"
+    ],
+    "note": "NC-490/491: 24/198 FDA flips, 30/30 E/Z merged; sar234 docking strictly filtered (28 inv, 8 ctrl, deterministic offsets)."
+  },
+  "Fig. 2b": {
+    "sources": [
+      "evidence/tables/table_09b_w8_cognate_eutomer_distomer.csv",
+      "evidence/supplementary_w16_w18/e5_posebusters_0_7_1_live.json",
+      "evidence/native_core_hunt/native_core_candidates_r9.csv"
+    ],
+    "note": "Same-endpoint comparisons only: Boltz-2 potentials Stg-2 48/120->Stage-1 locked 120/120; pIC50 6/12->9/12; prob 5/12->8/12; PoseBusters 0/21->21/21; R9 case callouts without synthetic population denominator."
+  },
+  "Fig. 2c": {
+    "sources": [
+      "evidence/supplementary_w20/ds_w20_gufe_cinnabar_fep_impact.csv",
+      "evidence/supplementary_w20/w20_r8_downstream_summary.json"
+    ],
+    "note": "gufe NC-468 7/7 FE2+AKG vacuum Coulomb shifts; PLINDER NC-498 explicitly scoped to charge-filtered contacts (185 lost vs 0 default element-only)."
+  },
+  "Fig. 2d": {
+    "sources": [
+      "evidence/native_core_hunt/native_core_candidates_r9.csv",
+      "evidence/native_core_hunt/negative_controls.csv",
+      "evidence/native_core_hunt/r9_reports/report_r9_opendde_bioemu2.md"
+    ],
+    "note": "All 7 bars computed live from native_core_candidates_r9.csv (NC-523/524/526/527/532/537), negative_controls.csv (3 OpenDDE, 3 BioEmu-2), and report_r9_opendde_bioemu2.md (0/15 OC, 0/17 BC failed = total - summary pass count); zeros at x=0.0."
+  },
+  "Fig. 3a": {
+    "sources": [
+      "evidence/supplementary_w20/ds_w20_openadmet_skfp_leakage_cv.csv.gz",
+      "evidence/supplementary_w20/w20_r8_downstream_summary.json"
+    ],
+    "note": "60 HEAD vs 60 guarded rows + 5-model NC-501 CV RAE; deterministic horizontal offsets (zero RNG); raw means vs paired excess estimator distinguished."
+  },
+  "Fig. 3b": {
+    "sources": [
+      "evidence/supplementary_w20/ds_w20_lammps_fep_respa_ewald.csv"
+    ],
+    "note": "Per-seed paired differences for NC-461/462/463 with deterministic vertical offsets (zero RNG)."
+  },
+  "Fig. 3c": {
+    "sources": [
+      "evidence/supplementary_w20/ds_w20_plinder_openmmml_impact.csv"
+    ],
+    "note": "200 real ML/MM frames (94 boundary, 106 interior) + 4 paired ANI-1ccx TI replicas."
+  },
+  "Fig. 3d": {
+    "sources": [
+      "evidence/supplementary_w20/ds_w20_gufe_cinnabar_fep_impact.csv",
+      "evidence/supplementary_w20/w20_r8_downstream_summary.json"
+    ],
+    "note": "113 NC-465 replicate cycle closures (60 flipped, 53 unchanged) + separate NC-464 identical-model bootstrap callout."
+  },
+  "Fig. 4a": {
+    "sources": [
+      "evidence/supplementary_w19/ds_rdkit_assign_tautomer_crippen.csv",
+      "evidence/supplementary_w20/w20_r8_downstream_summary.json"
+    ],
+    "note": "Explicit unit-specific denominators per bar (drugs, driven directions + 0/18 MD, sheared edges); clean control plotted strictly at x=0.0."
+  },
+  "Fig. 4b": {
+    "sources": [
+      "evidence/tables/table_03b_cofold_batch_rng.csv",
+      "evidence/codex_w8/w8_litpcba_vs_enrichment.json",
+      "evidence/codex_w8/w8_litpcba_enrichment_table.csv",
+      "evidence/supplementary_w16_w18/w18_e1_5new_targets_results.json",
+      "evidence/certificates/CERT-UNIDOCK-OMP1-4XMPS.json"
+    ],
+    "note": "Boltz-2 slot drift from table_03b; Uni-Dock OMP=6 and OMP=1 Top-25 Jaccard both read directly (W8 t6_b64/t1_b64 5-run pairwise median vs W18 4-run pairwise mean); MTORC1 hits25 from w8 CSV (1-4 b64, 0-3 b256); 2.66x 4xMPS speedup scoped to independent 3HTB certificate."
+  },
+  "Fig. 4c": {
+    "sources": [
+      "evidence/codex_w10/w10_openfe_and_lincs_audit.json",
+      "evidence/supplementary_w16_w18/e4b_p043_2_5ns.json"
+    ],
+    "note": "100% unclipped raw MD trajectories: 24 W10 relaxed runs (min 135.3 K > y_lo 125 K, 0 clipped) + 61 sampled trace pts of 1261-frame raw (1151-frame pbc_nojump_verified) PKM2 p043 MD."
+  },
+  "Fig. 4d": {
+    "sources": [
+      "evidence/native_core_hunt/native_core_candidates_r9.csv",
+      "evidence/native_core_hunt/r9_reports/report_r9_qm_jax.md"
+    ],
+    "note": "All values parsed live from native_core_candidates_r9.csv (NC-516/518/529/530/531) & report_r9_qm_jax.md (0/18 x 24 sparse checks, Sylvester 1.0/0.5); heterogeneous units in native-unit table."
+  },
+  "Fig. 5a": {
+    "sources": [
+      "evidence/codex_w13/w13_ncrit_phase_diagram.csv",
+      "evidence/codex_w13/w13_prospective_ncrit.json"
+    ],
+    "note": "All 480 primary ladder rows plotted (overflow >5e5 on top band, exact per-row 0.5 ULP_pred, exact FN split: 66 fp32_raw + 48 bf16_autocast = 114/312; cast-only 0/312)."
+  },
+  "Fig. 5b": {
+    "sources": [
+      "evidence/codex_w6/w6_mace_omol_nve_trace.csv",
+      "evidence/tables/table_07b_w6_nve_energy_and_speed.csv",
+      "evidence/tables/table_15a_w15_inductor_crosshw.csv"
+    ],
+    "note": "Exact NVE window (18-34 fs) + exact table_15a counts [8, 13, 8, 8, 0]/20 (PT 2.14.1 verified across T4/A100/L4)."
+  },
+  "Fig. 5c": {
+    "sources": [
+      "evidence/tables/table_15d_w15_openmm_and_qm_crosshw.csv"
+    ],
+    "note": "All 12 (throughput, drift) points loaded directly from table_15d OpenMM_8.4_1UBQ."
+  },
+  "Fig. 5d": {
+    "sources": [
+      "evidence/tables/table_14d_w13_regime3_oracle_audit.csv",
+      "evidence/codex_w11/w11_multichain_precision_samples.csv",
+      "evidence/tables/table_15c_w15_boltz2_fp32_crosshw.csv"
+    ],
+    "note": "All 8 independent internal rules from table_14d (min 11/11 recall FPR = 113/259); 1AHW top FP8 vs FP32 DockQ LRMSD (41.83 A, 0/73 contacts, pLDDT 85.64) from w11_multichain_precision_samples.csv; L4 vs Blackwell FP8 top-1 flips (9-10/15) from table_15c."
+  },
+  "Fig. 6a": {
+    "sources": [
+      "evidence/supplementary_w16_w18/w16_wild_prevalence_audit.json",
+      "evidence/supplementary_w19/ds_cofold_and_prevalence_summary.json",
+      "evidence/supplementary_w20/ds_w20_r8_github_exposure_census.json",
+      "evidence/supplementary_w20/ds_w20_r8_github_exposure_census.csv"
+    ],
+    "note": "Exact SHA-256 union of classified public repos: 268 W16 + 318 W19 + 352 W20 - 12 - 24 - 9 + 3 = 896; NequIP 39/39=100%, MACE explicit FP32 1/40=2.5%."
+  },
+  "Fig. 6b": {
+    "sources": [
+      "evidence/supplementary_w16_w18/w17a_paired_task_uplift.csv"
+    ],
+    "note": "All 10 tasks loaded directly from w17a (U05 same-endpoint pIC50 50.0%->75.0%, U04 labeled Stage-1 lock)."
+  },
+  "Fig. 6c": {
+    "sources": [
+      "evidence/tables/table_13a_w12_linked_summary.csv",
+      "evidence/codex_w12/w12_linked_campaign_summary.json"
+    ],
+    "note": "All 3 stacks (A/B/C) active counts (1/4/3 terminal), wall times, NVML Wh, violations (231/0/0), S1 EF20, and S4 Spearman rho loaded directly from disk."
+  },
+  "Fig. 6d": {
+    "sources": [
+      "evidence/codex_w13/w13_probe_overhead_scaling.csv",
+      "evidence/tables/table_18a_r3_interaction_and_qc_ablation_25drugs.csv",
+      "evidence/tables/table_18b_r3_gfn2xtb_charge_parity_24drugs.csv"
+    ],
+    "note": "All 6 raw CPU probe scaling series loaded from w13 CSV; exact table_18a (n=25, mirror n=17) & table_18b (n=24: 15/24 uninverted under q=0; guard blocks 24/24 q=0 drops restoring exact true-q reference)."
+  }
+}

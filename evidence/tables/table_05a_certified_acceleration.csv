@@ -1,10 +1,10 @@
-certificate_id,tool,tier_mode,speedup_median_x,speedup_iqr_or_ci,energy_delta_pct,integrity_pass_rate,approved,primary_source
-CERT-BOLTZ2-EXACT-GRAPH,Boltz-2 v2.2.1,exact,1.42,"[1.372, 1.468]",-18.17,1.0,True,evidence/tier1_public/cuda_phase2_boltz2.csv
-CERT-BOLTZGEN-EXACT-NATIVE,BoltzGen v0.3.2,exact,1.13,"[1.130, 1.130]",-4.92,1.0,True,evidence/tier1_public/cuda_phase2_cli64.csv
-CERT-CHAI1-CACHED-LOW-2XMPS,Chai-1 v0.6.1,bounded,1.712,"[1.570, 1.854]",-14.04,1.0,True,"evidence/tier1_public/summary.csv, evidence/tier1_public/chai_parity.csv"
-CERT-MACE-GUARDED-COMPILE,MACE-MP-0 (MACE-Torch 0.3.17/0.3.18),bounded,8.729,"[5.755, 8.932]",-88.71,1.0,True,evidence/tier1_public/cuda_phase2_mace.csv
-CERT-UNIDOCK-OMP1-4XMPS,Uni-Dock v1.2.0,exact,2.659,"[2.659, 2.659]",-57.64,1.0,True,"evidence/tier1_public/summary.csv, evidence/tier1_public/dock_parity.csv, evidence/tier2_probes/wave2_unidock_vs_decision_impact.json"
-CERT-GROMACS-FIXED-PME-4XMPS,GROMACS 2026.4,exact,1.68,"[1.670, 1.689]",-11.76,1.0,True,"evidence/tier1_public/summary.csv, evidence/tier1_public/md_workers.csv"
-CERT-GPU4PYSCF-FP64-EXACT,GPU4PySCF (FP64 DFT),exact,10.257,"[8.553, 10.975]",,1.0,True,evidence/tier1_public/qm_parity.csv
-W3-CERT-MACE-OFF23-FP64E0,MACE-OFF23 (cuEq + FP64-E0 readout),bounded (MAE 0.000204 kcal/mol),5.895,"[5.856, 5.935] (9.48x resident)",,1.0,True,evidence/codex_w3/w3_mace_off23_fp32_exhaustion_and_fix.json
-W4-CERT-OPENMM-MIXED-NVE,OpenMM 8.4 (mixed vs double NVE),bounded (126.3x lower drift vs single),16.252,88.4% of single,,1.0,True,evidence/codex_w4/w4_md_precision_pbc_pme.json
+certificate_id,tool,tier_mode,speedup_median_x,speedup_iqr_or_ci,energy_delta_pct,integrity_pass_rate,integrity_passed,integrity_total,integrity_criterion,approved,primary_source
+CERT-BOLTZ2-EXACT-GRAPH,Boltz-2 v2.2.1,exact,1.42,"[1.372, 1.468]",-18.17,1.0,2,2,flips==0 & new_invalid==0 & substitutions==0 & max_fit_A<0.05,True,evidence/tier1_public/cuda_phase2_boltz2.csv
+CERT-BOLTZGEN-EXACT-NATIVE,BoltzGen v0.3.2,exact,1.13,"[1.130, 1.130]",-4.92,1.0,48576,48576,"byte-equal CIF outputs (576) + exact NPZ arrays (48,000)",True,evidence/tier1_public/cuda_phase2_cli64.csv
+CERT-CHAI1-CACHED-LOW-2XMPS,Chai-1 v0.6.1,bounded,1.712,"[1.570, 1.854]",-14.04,1.0,72,72,cached_lowx2 parity rows with rmsd_A<0.50 & |delta_iptm|<0.01,True,"evidence/tier1_public/summary.csv, evidence/tier1_public/chai_parity.csv"
+CERT-MACE-GUARDED-COMPILE,MACE-MP-0 (MACE-Torch 0.3.17/0.3.18),bounded,8.729,"[5.755, 8.932]",-88.71,1.0,3,3,worst_dE_meV_atom<=0.01 & worst_max_dF_meV_A<=0.1 across N=501/2001/5001,True,evidence/tier1_public/cuda_phase2_mace.csv
+CERT-UNIDOCK-OMP1-4XMPS,Uni-Dock v1.2.0,exact,2.659,"[2.659, 2.659]",-57.64,1.0,1024,1024,exact pose & score match across 4 paired rep comparisons x 256 ligands,True,"evidence/tier1_public/summary.csv, evidence/tier1_public/dock_parity.csv, evidence/tier2_probes/wave2_unidock_vs_decision_impact.json"
+CERT-GROMACS-FIXED-PME-4XMPS,GROMACS 2026.4,exact,1.68,"[1.670, 1.689]",-11.76,1.0,32,32,md_workers fixed/graph gromacs_w4 rows with check==True & mesh_end==72 & lincs_warnings==0,True,"evidence/tier1_public/summary.csv, evidence/tier1_public/md_workers.csv"
+CERT-GPU4PYSCF-FP64-EXACT,GPU4PySCF (FP64 DFT),exact,10.257,"[8.553, 10.975]",,1.0,12,12,qm_parity rows with check==True vs CPU PySCF FP64 reference,True,evidence/tier1_public/qm_parity.csv
+W3-CERT-MACE-OFF23-FP64E0,MACE-OFF23 (cuEq + FP64-E0 readout),bounded (MAE 0.000204 kcal/mol),5.895,"[5.856, 5.935] (9.48x resident)",,1.0,40,40,40/40 solvated MACE-OFF23 clusters |dE| < 1.0 kcal/mol (max 0.000763 kcal/mol),True,evidence/codex_w3/w3_mace_off23_fp32_exhaustion_and_fix.json
+W4-CERT-OPENMM-MIXED-NVE,OpenMM 8.4 (mixed vs double NVE),bounded (126.3x lower drift vs single),16.252,88.4% of single,,1.0,3,3,"3/3 OpenMM 8.4 mixed NVE replicates within double-precision signed drift envelope [-28.07, 48.30] kJ/(mol*ns)",True,evidence/codex_w4/w4_md_precision_pbc_pme.json

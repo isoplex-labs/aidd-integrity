@@ -18,6 +18,9 @@
   "vram_ratio": 3.8442,
   "integrity_pass_rate": 1.0,
   "parity_bounds": {
+    "integrity_passed": 1024,
+    "integrity_total": 1024,
+    "integrity_criterion": "exact pose & score match across 4 paired rep comparisons x 256 ligands",
     "throughput_ligands_per_s": 93.69,
     "vs_single_batch64_x": 2.6593,
     "vs_single_batch256_x": 1.2135,

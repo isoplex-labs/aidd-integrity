@@ -24,7 +24,7 @@ This document records the exact, cell-by-cell numerical changes between the subm
 ## 2. Panel-by-Panel Changes (`a`–`d`)
 
 ### Panel a (Representative Failure Scenes)
-- **Zero numerical or graphical changes**: All four illustrative scenes (`PDB 3HTB` rifampicin `1.4 Å` vs `18.9 Å`; `PDB 1AHW` Fab detachment `64.3 Å` at `pLDDT = 85.6`; explicit-water `FP32` `1.44 kcal/mol` discretization steps; `PDB 1M17` `EGFR`–erlotinib `SO(3)` rotation flipping druggability `0.64 → 0.32` across `57%` of views) remain identical and are preserved at full resolution.
+- **Preserved 4-scene raster with exact `v2` sample-1 `pLDDT` fix**: The top 428-px illustrated header from `manuscript/figures/fig1_atlas_overview.jpg` (byte-identical to the locked `v1` archive) is preserved at full resolution (`PDB 3HTB` rifampicin `1.4 Å` vs `18.9 Å`; `PDB 1AHW` `FP8` matched `sample 1` antigen-aligned `Fab` Cα centroid detachment `64.3 Å`; explicit-water `FP32` `1.44 kcal/mol` discretization steps; `PDB 1M17` `EGFR`–erlotinib `SO(3)` rotation flipping druggability `0.64 → 0.32` across `57%` of views), while `v2` explicitly updates the scene-2 subtitle overlay to **`sample-1 pLDDT = 85.4`** (read directly from `w11_multichain_precision_samples.csv` row 147) so the `64.3 Å` detachment and `pLDDT` belong to the exact same `FP8` sample (distinct from the top-ranked `FP8` pose: `41.8 Å` DockQ LRMSD vs `FP32`, `pLDDT = 85.6`). The locked `v1` archive remains untouched.
 
 ### Panel b (`19 × 116` Panorama OncoPrint Matrix)
 Six newly audited active supply-chain columns are added in blue labels within their respective functional layers:

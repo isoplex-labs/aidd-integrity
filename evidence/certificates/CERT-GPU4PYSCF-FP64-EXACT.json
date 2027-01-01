@@ -18,6 +18,9 @@
   "vram_ratio": null,
   "integrity_pass_rate": 1.0,
   "parity_bounds": {
+    "integrity_passed": 12,
+    "integrity_total": 12,
+    "integrity_criterion": "qm_parity rows with check==True vs CPU PySCF FP64 reference",
     "max_abs_dE_Eh": 2.0327206584624946e-10,
     "max_vector_grad_err_Eh_bohr": 5.982075949361791e-07,
     "all_checks_passed": "12/12"

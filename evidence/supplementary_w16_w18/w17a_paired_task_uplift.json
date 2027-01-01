@@ -78,14 +78,14 @@
     "task_id": "U04_COFOLD_STEREO_AFFINITY",
     "pathology": "P3",
     "stage": "共折叠与亲和力打分",
-    "label_zh": "Boltz-2 亲和力评估构型保真率 (12对同源对映体, n=120)",
-    "metric_name": "Affinity-Stage Stereochemical Fidelity (%)",
+    "label_zh": "Boltz-2 亲和力构型保真率（默认 Stage-2 vs Potentials 锁定 Stage-1，n=120）",
+    "metric_name": "Affinity-Stage Stereochemical Fidelity (Default Stg-2 vs Potentials Stg-1 Locked, %)",
     "k_before": 44,
     "n_before": 120,
     "k_after": 120,
     "n_after": 120,
     "speedup_x": 1.17,
-    "source_table": "TABLE_09B",
+    "source_table": "TABLE_09B (default stage2 44/120 -> potentials stage1 locked 120/120)",
     "rate_before_pct": 36.67,
     "ci95_before_pct": [
       28.06,
@@ -103,26 +103,26 @@
     "task_id": "U05_EUTOMER_POTENCY_ORDER",
     "pathology": "P3",
     "stage": "手性药物优/劣映体排序",
-    "label_zh": "湿实验优映体>劣映体活性方向一致率 (n=12 同测定对)",
-    "metric_name": "Eutomer > Distomer Potency Concordance (%)",
-    "k_before": 5,
+    "label_zh": "湿实验优映体>劣映体 pIC50 排序一致率（n=12 同测定对，同端点）",
+    "metric_name": "Eutomer > Distomer pIC50 Concordance (%)",
+    "k_before": 6,
     "n_before": 12,
     "k_after": 9,
     "n_after": 12,
     "speedup_x": 1.17,
-    "source_table": "TABLE_09B",
-    "rate_before_pct": 41.67,
+    "source_table": "TABLE_09B (native_pIC50=6/12 -> locked_pIC50=9/12; prob: 5/12 -> 8/12)",
+    "rate_before_pct": 50.0,
     "ci95_before_pct": [
-      15.17,
-      72.33
+      21.09,
+      78.91
     ],
     "rate_after_pct": 75.0,
     "ci95_after_pct": [
       42.81,
       94.51
     ],
-    "abs_uplift_pp": 33.33,
-    "rel_fold": 1.8
+    "abs_uplift_pp": 25.0,
+    "rel_fold": 1.5
   },
   {
     "task_id": "U06_CHEMPROP_SMILES_INVARIANCE",

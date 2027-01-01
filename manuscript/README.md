@@ -12,7 +12,7 @@
    - [`biorxiv_v2/BIORXIV_V2_SUBMISSION_CHECKLIST.md`](biorxiv_v2/BIORXIV_V2_SUBMISSION_CHECKLIST.md)（门户投稿一键复制元数据、`240`-词摘要与上传清单）
    - [`biorxiv_v2/V1_TO_V2_REVISION_SUMMARY.md`](biorxiv_v2/V1_TO_V2_REVISION_SUMMARY.md) & [`biorxiv_v2/FIG1_V1_TO_V2_SYNC_GUIDE.md`](biorxiv_v2/FIG1_V1_TO_V2_SYNC_GUIDE.md)（`v1 → v2` 增量修订摘要与 `Figure 1` 逐面板数字同步对照）
 2. **[`MANUSCRIPT_DRAFT_V2_ZH.md`](MANUSCRIPT_DRAFT_V2_ZH.md)**  
-   与 `MANUSCRIPT_BIORXIV_V2_EN.md` 逐章逐表逐图对齐的中文 v2 全套正文稿（覆盖 `116` 款组件、`647` 条 S1、`170` 项 S2、Round-9 六包补齐、`W20` 反事实、`>900` 仓库评估、`aidd-integrity v0.2.0` 及 `[1]–[82]` 文献）。
+   与 `MANUSCRIPT_BIORXIV_V2_EN.md` 逐章逐表逐图对齐的中文 v2 全套正文稿（覆盖 `116` 款组件、`647` 条 S1、`170` 项 S2、Round-9 六包补齐、`W20` 反事实、`896` 个独立分类公开仓库评估、`aidd-integrity v0.2.0` 及 `[1]–[82]` 文献）。
 3. **[`figures/atlas_ncs_en/out/`](figures/atlas_ncs_en/out/)**  
    纯英文 NCS 出版级多图套件（`183 mm`，`600 DPI` PNG + 矢量 PDF，均通过零 CJK 与零缺字核验，由 `python3 manuscript/figures/atlas_ncs_en/build_ncs_atlas_en.py` 一键重建）：
    - `fig1_atlas_overview.{png,pdf}` · `fig2_principle1_lossless.{png,pdf}` · `fig3_principle2_alignment.{png,pdf}` · `fig4_principle3_determinism.{png,pdf}` · `fig5_principle4_precision.{png,pdf}` · `fig6_ecosystem_and_remediation.{png,pdf}`

@@ -1372,6 +1372,9 @@ def build_table_05() -> None:
             "speedup_iqr_or_ci": f"[{iqr_lo:.3f}, {iqr_hi:.3f}]",
             "energy_delta_pct": "" if c["energy_delta_pct"] is None else c["energy_delta_pct"],
             "integrity_pass_rate": c["integrity_pass_rate"],
+            "integrity_passed": c.get("integrity_passed", full.get("parity_bounds", {}).get("integrity_passed", "")),
+            "integrity_total": c.get("integrity_total", full.get("parity_bounds", {}).get("integrity_total", "")),
+            "integrity_criterion": c.get("integrity_criterion", full.get("parity_bounds", {}).get("integrity_criterion", "")),
             "approved": c["approved"],
             "primary_source": ", ".join(full.get("artifact_sha256", {}).keys()),
         })
@@ -1379,28 +1382,45 @@ def build_table_05() -> None:
             f"`{c['certificate_id']}`", c["tool"], f"`{c['mode']}`",
             f"{c['speedup_median']:.3f}x", f"[{iqr_lo:.3f}, {iqr_hi:.3f}]",
             "—" if c["energy_delta_pct"] is None else f"{c['energy_delta_pct']:+.2f}%",
-            fmt_pct(c["integrity_pass_rate"], 1), "PASS" if c["approved"] else "FAIL",
+            fmt_pct(c["integrity_pass_rate"], 1) + (
+                f" ({c['integrity_passed']}/{c['integrity_total']})"
+                if c.get("integrity_total") else ""
+            ), "PASS" if c["approved"] else "FAIL",
         ])
 
-    # Append W3 MACE-OFF23 FP64-E0 and W4 OpenMM mixed NVE
+    # Append W3 MACE-OFF23 FP64-E0 and W4 OpenMM mixed NVE (dynamically computed from JSONs)
     mace_ci = w3m["nve"]["timing"]["speedup_vs_fp64_paired_bootstrap95"]
+    w3_hyd = w3m["summary_kcal_mol"]["fp32_cueq_fix"]["hydrated"]
+    w3_total = int(w3_hyd["n"])
+    w3_passed = w3_total - int(w3_hyd["abs_above_1"])
+    w3_max_err = float(w3_hyd["max_abs"])
+    w3_mae = float(w3_hyd["mean_abs"])
     t5a_csv.append({
         "certificate_id": "W3-CERT-MACE-OFF23-FP64E0",
         "tool": "MACE-OFF23 (cuEq + FP64-E0 readout)",
-        "tier_mode": "bounded (MAE 0.000204 kcal/mol)",
+        "tier_mode": f"bounded (MAE {w3_mae:.6f} kcal/mol)",
         "speedup_median_x": round(w3m["nve"]["timing"]["speedup_vs_fp64"], 3),
         "speedup_iqr_or_ci": f"[{mace_ci[0]:.3f}, {mace_ci[1]:.3f}] (9.48x resident)",
         "energy_delta_pct": "",
-        "integrity_pass_rate": 1.0,
-        "approved": True,
+        "integrity_pass_rate": w3_passed / w3_total,
+        "integrity_passed": w3_passed,
+        "integrity_total": w3_total,
+        "integrity_criterion": f"{w3_passed}/{w3_total} solvated MACE-OFF23 clusters |dE| < 1.0 kcal/mol (max {w3_max_err:.6f} kcal/mol)",
+        "approved": w3_passed == w3_total,
         "primary_source": "evidence/codex_w3/w3_mace_off23_fp32_exhaustion_and_fix.json",
     })
     t5a_md.append([
         "`W3-CERT-MACE-OFF23-FP64E0`", "MACE-OFF23 (cuEq + FP64-E0)", "`bounded`",
         f"{w3m['nve']['timing']['speedup_vs_fp64']:.3f}x", f"[{mace_ci[0]:.3f}, {mace_ci[1]:.3f}] (9.48x res.)",
-        f"+{w3m['nve']['timing']['overhead_percent']:.3f}% vs raw", "100.0% (40/40)", "PASS",
+        f"+{w3m['nve']['timing']['overhead_percent']:.3f}% vs raw",
+        f"{fmt_pct(w3_passed / w3_total, 1)} ({w3_passed}/{w3_total})", "PASS" if w3_passed == w3_total else "FAIL",
     ])
     omm_cmp = w4m["openmm_nve"]["comparison"]
+    omm_sum = w4m["openmm_nve"]["summary"]
+    dbl_lo, dbl_hi = omm_sum["double"]["linear_drift_kJ_mol_ns"]["range"]
+    mix_reps = omm_sum["mixed"]["signed_drift_by_rep_kJ_mol_ns"]
+    w4_total = len(mix_reps)
+    w4_passed = sum(1 for v in mix_reps if dbl_lo <= float(v) <= dbl_hi)
     t5a_csv.append({
         "certificate_id": "W4-CERT-OPENMM-MIXED-NVE",
         "tool": "OpenMM 8.4 (mixed vs double NVE)",
@@ -1408,19 +1428,23 @@ def build_table_05() -> None:
         "speedup_median_x": round(omm_cmp["mixed_over_double_median_speed"], 3),
         "speedup_iqr_or_ci": f"{100.0*omm_cmp['mixed_over_single_median_speed']:.1f}% of single",
         "energy_delta_pct": "",
-        "integrity_pass_rate": 1.0,
-        "approved": True,
+        "integrity_pass_rate": w4_passed / w4_total,
+        "integrity_passed": w4_passed,
+        "integrity_total": w4_total,
+        "integrity_criterion": f"{w4_passed}/{w4_total} OpenMM 8.4 mixed NVE replicates within double-precision signed drift envelope [{dbl_lo:.2f}, {dbl_hi:.2f}] kJ/(mol*ns)",
+        "approved": w4_passed == w4_total,
         "primary_source": "evidence/codex_w4/w4_md_precision_pbc_pme.json",
     })
     t5a_md.append([
         "`W4-CERT-OPENMM-MIXED-NVE`", "OpenMM 8.4 (`mixed` vs `double`)", "`bounded`",
         f"{omm_cmp['mixed_over_double_median_speed']:.3f}x", f"{100.0*omm_cmp['mixed_over_single_median_speed']:.1f}% of single",
-        "—", "100.0% (3/3 reps)", "PASS",
+        "—", f"{fmt_pct(w4_passed / w4_total, 1)} ({w4_passed}/{w4_total} reps)", "PASS" if w4_passed == w4_total else "FAIL",
     ])
     write_csv(
         "table_05a_certified_acceleration.csv",
         ["certificate_id", "tool", "tier_mode", "speedup_median_x", "speedup_iqr_or_ci",
-         "energy_delta_pct", "integrity_pass_rate", "approved", "primary_source"],
+         "energy_delta_pct", "integrity_pass_rate", "integrity_passed", "integrity_total",
+         "integrity_criterion", "approved", "primary_source"],
         t5a_csv,
     )
 
@@ -2576,7 +2600,7 @@ def build_table_10() -> None:
         {
             "fault": "GROMACS 2026.4 built-in HMR (mass-repartition-factor=3) + gen-vel=yes",
             "scope": "1UBQ & 3HTB-JZ4 (2/4 fs x 3 seeds = 12 runs, gen-temp=300 K)",
-            "observed": f"12/12 start at {hmr['start_K'][0]:.2f}-{hmr['start_K'][1]:.2f} K (vs {ord_md['start_K'][0]:.2f}-{ord_md['start_K'][1]:.2f} K ordinary control); cools to {hmr['last_quarter_mean_K'][0]:.2f}-{hmr['last_quarter_mean_K'][1]:.2f} K by 2 ps (hiding initial thermal shock)",
+            "observed": f"12/12 start at {hmr['start_K'][0]:.2f}-{hmr['start_K'][1]:.2f} K (vs {ord_md['start_K'][0]:.2f}-{ord_md['start_K'][1]:.2f} K ordinary control); last-quarter mean (1.5-2.0 ps) {hmr['last_quarter_mean_K'][0]:.2f}-{hmr['last_quarter_mean_K'][1]:.2f} K (hiding initial thermal shock)",
             "exit_code": f"0 ({hmr['lincs_warnings']} LINCS warnings)",
         },
         {

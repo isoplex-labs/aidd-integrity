@@ -18,10 +18,13 @@
   "vram_ratio": 3.9619,
   "integrity_pass_rate": 1.0,
   "parity_bounds": {
+    "integrity_passed": 32,
+    "integrity_total": 32,
+    "integrity_criterion": "md_workers fixed/graph gromacs_w4 rows with check==True & mesh_end==72 & lincs_warnings==0",
     "fixed_pme_4xmps_ns_day": 1490.77,
     "fixed_pme_4xmps_iqr_ns_day": 4.25,
     "fixed_pme_graph_4xmps_ns_day": 1522.96,
-    "unique_pme_meshes_across_110_replicas": 1,
+    "unique_pme_meshes": 1,
     "unique_cutoffs_nm": [
       1.0
     ],

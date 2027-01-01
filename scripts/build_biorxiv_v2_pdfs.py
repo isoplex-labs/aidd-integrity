@@ -802,7 +802,7 @@ def build_supplementary_tex() -> None:
         r"\endgroup",
         r"",
         r"\section{Supplementary Table S3: W20 Counterfactual Benchmarks and Public GitHub Exposure Census}",
-        r"Paired CPU counterfactual benchmarks across six active supply-chain modules (\texttt{141,710} live rows across \texttt{24} Round-8 \texttt{NC} IDs) and an expanded 18-query read-only GitHub exposure census (\texttt{356} distinct non-upstream repositories, \texttt{352} inspected; \texttt{9} repository-ID overlap with \texttt{W19}) are summarized below (raw tables in \texttt{evidence/\allowbreak{}supplementary\_\allowbreak{}w20/}).",
+        r"Paired CPU counterfactual benchmarks across six active supply-chain modules (\texttt{141,710} live rows across \texttt{24} Round-8 \texttt{NC} IDs) and an expanded 18-query read-only GitHub exposure census (\texttt{356} distinct non-upstream repositories, \texttt{352} inspected; exact inclusion--exclusion union across identifiable classified repositories: \texttt{268} \texttt{W16} + \texttt{318} \texttt{W19} + \texttt{352} \texttt{W20} $-$ \texttt{12} $-$ \texttt{24} $-$ \texttt{9} + \texttt{3} = \texttt{896} distinct classified repositories) are summarized below (raw tables in \texttt{evidence/\allowbreak{}supplementary\_\allowbreak{}w20/}).",
         r"",
         r"\subsection{W20 Read-Only Public GitHub Exposure Census (18 Queries, 356 Distinct Repositories)}",
         r"\begingroup",

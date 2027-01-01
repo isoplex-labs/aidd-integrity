@@ -16,7 +16,7 @@
 | Silent Production Fault | Audited Scope | Quantitative Primary Measurement | Exit / Diagnostics |
 | :--- | :--- | :--- | :---: |
 | AmberTools 24.8 parmchk2 -s gaff2 nondeterminism | 74 distinguishable FDA drug MOL2 x 32 calls (2,368 total) | 582/2,368 silently output GAFF1 (vs 0/640 with -s 2); 55/74 drugs >1 kcal/mol (max \|dE\|=50.14 kcal/mol, max \|dF\|=1941.56 kJ/mol/nm); 69/1200 conformer flips (3 global minimum flips) | 0 (0 warnings) |
-| GROMACS 2026.4 built-in HMR (mass-repartition-factor=3) + gen-vel=yes | 1UBQ & 3HTB-JZ4 (2/4 fs x 3 seeds = 12 runs, gen-temp=300 K) | 12/12 start at 614.97-627.67 K (vs 298.27-302.46 K ordinary control); cools to 296.10-304.92 K by 2 ps (hiding initial thermal shock) | 0 (0 LINCS warnings) |
+| GROMACS 2026.4 built-in HMR (mass-repartition-factor=3) + gen-vel=yes | 1UBQ & 3HTB-JZ4 (2/4 fs x 3 seeds = 12 runs, gen-temp=300 K) | 12/12 start at 614.97-627.67 K (vs 298.27-302.46 K ordinary control); last-quarter mean (1.5-2.0 ps) 296.10-304.92 K (hiding initial thermal shock) | 0 (0 LINCS warnings) |
 | OpenFE IndustryBenchmarks2024 JACS thrombin reversed light-chain residues | 11 ligands, 14 RBFE edges (CYS1-ASP1A-ALA1B-GLU1C reversed vs 2ZFF) | 5 unphysical 4.99-7.06 A C-N peptide bonds; +746,506.24 kJ/mol initial energy spike (+539,888.75 nonbonded, +202,721.02 bond) | 0 (0 OpenFE/OpenMM warnings) |
 | OpenBabel 3.1.0 & 3.2.1 explicit zero-charge SMILES ([C+0]/[C-0]) | 83 FDA parent/state inputs | +0: 83/83 shifted +1e (RDKit readable 1/83); -0: 83/83 shifted -1e (RDKit readable 0/83) | 0 (0 warnings) |
 

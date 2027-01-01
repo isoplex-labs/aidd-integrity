@@ -25,7 +25,7 @@ from PIL import Image
 
 from style_en import (
     CAT_COLORS, EVIDENCE, INK, MUTED, REPO_ROOT, RULE, SLATE, V1_FIG1_JPG,
-    despine, new_plate, panel_tag, save_plate,
+    despine, new_plate, panel_tag, record_provenance, save_plate, write_provenance_manifest,
 )
 
 PATTERN_SHORT = {
@@ -71,7 +71,7 @@ CAT_SANKEY = {
 LAYER_HEADERS = [
     ("L1", "JIT &\ngraphs"),
     ("L2", "Quantum & ML\npotentials"),
-    ("L3", "Co-folding, design & structure search"),
+    ("L3", "Co-folding, design\n& structure search"),
     ("L4", "Docking &\ncheminformatics"),
     ("L5", "MD, force fields &\nfree energy"),
 ]
@@ -153,13 +153,15 @@ def _sankey_ribbon(ax, x0, y0_lo, y0_hi, x1, y1_lo, y1_hi, color, alpha=0.28):
     ax.add_patch(PathPatch(MplPath(verts, codes), facecolor=color, edgecolor="none", alpha=alpha, zorder=2))
 
 
-def _load_language_map() -> dict[str, str]:
+def _load_language_map() -> tuple[dict[str, str], list[str]]:
     lang_map: dict[str, str] = {}
+    lang_sources: list[str] = []
     for p in sorted(glob.glob(str(EVIDENCE / "native_core_hunt" / "native_core_candidates*.csv"))):
+        lang_sources.append(Path(p).resolve().relative_to(REPO_ROOT.resolve()).as_posix())
         with open(p, encoding="utf-8", newline="") as f:
             for row in csv.DictReader(f):
                 lang_map[row["id"]] = row.get("language", "")
-    return lang_map
+    return lang_map, lang_sources
 
 
 def _classify_sankey_nodes(recs: list[dict], lang_map: dict[str, str]):
@@ -257,13 +259,29 @@ def build_fig1(extra_dir: Path | None = None) -> None:
     fig = new_plate(234.0)
 
     # ==========================================================================
-    # Panel a: Full-res crop of the illustrated 4-scene header from v1 Fig 1
+    # Panel a: Full-res crop of the illustrated 4-scene header from v1 Fig 1,
+    # with v2 sample-1 pLDDT correction read directly from w11 CSV (v1 untouched)
     # ==========================================================================
+    w11_s1 = next(
+        r for r in csv.DictReader((EVIDENCE / "codex_w11" / "w11_multichain_precision_samples.csv").open(encoding="utf-8"))
+        if r["engine"] == "boltz" and r["mode"] == "fp8" and r["seed"] == "12011"
+        and r["name"] == "1AHW" and r["choice"] == "1" and r["reference"] == "fp32"
+    )
+    plddt_s1 = float(w11_s1["plddt"])
+
     im_v1 = Image.open(V1_FIG1_JPG).convert("RGB")
     w_v1, _h_v1 = im_v1.size
     im_a = im_v1.crop((0, 0, w_v1, 428))
     ax_a = fig.add_axes([0.008, 0.788, 0.984, 0.207])
-    ax_a.imshow(im_a, interpolation="lanczos")
+    ax_a.imshow(im_a)
+    # Replace only the scene-2 bottom subtitle so 64.3 Å (sample 1) pairs with sample-1 pLDDT 85.4
+    ax_a.add_patch(Rectangle((470, 391), 258, 22, facecolor="white", edgecolor="none", zorder=4))
+    ax_a.text(
+        598.0, 402.0,
+        f"Zero native contacts; sample-1 pLDDT = {plddt_s1:.1f}",
+        ha="center", va="center", fontsize=3.85, color="#7A5B85",
+        fontfamily="DejaVu Sans", zorder=5,
+    )
     ax_a.axis("off")
 
     # ==========================================================================
@@ -344,10 +362,11 @@ def build_fig1(extra_dir: Path | None = None) -> None:
     mat_bot = 0.365
     mat_h = 0.330
 
-    # 1) Top stacked failure bars + downward passed-control bars
+    # 1) Top stacked failure bars + downward tool-level S2 passed-control bars (exact unclipped heights)
+    max_ctl = max(ctl_count.values()) if ctl_count else 1
     ax_top = fig.add_axes([mat_left, top_bot, mat_width, top_h])
     ax_top.set_xlim(-0.8, total_x + 0.4)
-    ax_top.set_ylim(-9.5, 31.0)
+    ax_top.set_ylim(-(max_ctl + 1.5), 31.0)
     ax_top.axhline(0, color=INK, lw=0.55, zorder=5)
 
     for x, sw in zip(col_x, col_sw):
@@ -364,7 +383,7 @@ def build_fig1(extra_dir: Path | None = None) -> None:
                 y0 += v
         nc = ctl_count[sid]
         if nc > 0:
-            ax_top.add_patch(Rectangle((x - 0.36, -min(nc, 9.0)), 0.72, min(nc, 9.0), facecolor="#94A3B8", edgecolor="none", alpha=0.72, zorder=3))
+            ax_top.add_patch(Rectangle((x - 0.36, -nc), 0.72, nc, facecolor="#009E73", edgecolor="none", alpha=0.82, zorder=3))
 
     for ly, ltitle, xs, xe, cnt in layer_spans:
         ax_top.plot([xs - 0.35, xe + 0.35], [30.2, 30.2], color=INK, lw=0.85, clip_on=False)
@@ -379,7 +398,7 @@ def build_fig1(extra_dir: Path | None = None) -> None:
     ax_top.spines["bottom"].set_visible(False)
     ax_top.spines["left"].set_linewidth(0.5)
     ax_top.text(-6.0, 16.0, "Detected\nfailures", fontsize=4.65, fontweight="semibold", color=INK, ha="right", va="center")
-    ax_top.text(-6.0, -4.5, "Passed\ncontrols", fontsize=4.25, color=MUTED, ha="right", va="center")
+    ax_top.text(-6.0, -0.5 * max_ctl, f"S2 controls\n(n={len(ctls)})", fontsize=4.15, fontweight="semibold", color="#009E73", ha="right", va="center")
 
     # 2) Main 19 x 116 OncoPrint Matrix
     ax_m = fig.add_axes([mat_left, mat_bot, mat_width, mat_h])
@@ -407,17 +426,8 @@ def build_fig1(extra_dir: Path | None = None) -> None:
                 ax_m.add_patch(Rectangle((x - 0.37, ry - 0.38), 0.74, 0.76, facecolor="#788496", edgecolor="none", zorder=3))
                 ax_m.plot([x - 0.33, x + 0.33], [ry + 0.33, ry - 0.33], color="white", lw=0.45, zorder=4)
 
-    primary_row_by_layer = {"L1": "M11", "L2": "M06", "L3": "M01", "L4": "M01", "L5": "M03"}
-    for x, sw in zip(col_x, col_sw):
-        sid = sw["software_id"]
-        if ctl_count[sid] > 0:
-            pref = [primary_row_by_layer[sw["layer"]], "M06", "M08", "M11", "M15"]
-            placed = 0
-            for pm in pref:
-                if (sid, pm) not in cell_sev and placed < min(2, ctl_count[sid]):
-                    r_idx = [i for i, (_c, m) in enumerate(row_info) if m == pm][0]
-                    _draw_checkmark(ax_m, x, row_y[r_idx], sx=0.23, sy=0.20, lw=0.52)
-                    placed += 1
+    # Note: Verified S2 clean controls (n=170) are recorded at tool level (downward green bars
+    # in ax_top) without heuristic empty-cell checkmark placement inside the 19x116 pattern grid.
 
     # Concise bottom rotated tool labels (<= 18 chars so they stay cleanly above y=0.295!)
     for x, sw in zip(col_x, col_sw):
@@ -495,10 +505,10 @@ def build_fig1(extra_dir: Path | None = None) -> None:
     ax_leg.set_ylim(0, 10)
     ax_leg.axis("off")
     leg_items = [
-        (1, "#2D3A4B", "Severe silent failure", False, False),
-        (20, "#9BA8B8", "Moderate silent failure", False, False),
-        (41, "#788496", "Version lag / open issue", True, False),
-        (63, "white", "Clean control verified", False, True),
+        (0, "#2D3A4B", "Severe silent failure", False, False),
+        (19, "#9BA8B8", "Moderate silent failure", False, False),
+        (39, "#788496", "Version lag / open issue", True, False),
+        (61, "#009E73", "S2 controls (tool track)", False, False),
         (82, "#0F4C81", "Blue label: Round-9 added", False, False),
     ]
     for lx, col, lbl, hatch, chk in leg_items:
@@ -518,7 +528,7 @@ def build_fig1(extra_dir: Path | None = None) -> None:
     ax_c.set_ylim(0, 108)
     ax_c.axis("off")
 
-    lang_map = _load_language_map()
+    lang_map, lang_sources = _load_language_map()
     impl_by_rec, out_by_rec = _classify_sankey_nodes(recs, lang_map)
 
     impl_order = [("Python", "Python modeling &\nevaluation", "#3F6D9E"),
@@ -632,9 +642,10 @@ def build_fig1(extra_dir: Path | None = None) -> None:
         layer_labels_y.append(f"{LAYER_SHORT_D[ly]} ({n_ly})")
 
         ly_recs = [r for r in recs if any(sid in ly_set for sid in r["software_ids"])]
-        unf = sum(1 for r in ly_recs if r["category"] != "historical_or_open_issue")
+        act = sum(1 for r in ly_recs if r["category"] == "active_verified")
+        sec = sum(1 for r in ly_recs if r["category"] == "secondary_boundary")
         lag = sum(1 for r in ly_recs if r["category"] == "historical_or_open_issue")
-        bar_data.append((unf, lag))
+        bar_data.append((act, sec, lag))
 
         for c_i, c_code in enumerate(cats_d):
             aff = len({sid for r in recs if r["macro_category"] == c_code for sid in r["software_ids"] if sid in ly_set})
@@ -659,22 +670,30 @@ def build_fig1(extra_dir: Path | None = None) -> None:
     ax_d1.tick_params(length=0)
 
     ax_d2.set_ylim(4.65, -0.65)
-    ax_d2.set_xlim(0, 330)
+    ax_d2.set_xlim(0, 368)
     ax_d2.set_title("Root causes & fix status", fontsize=4.9, fontweight="bold", color=INK, pad=5)
-    for r_i, (unf, lag) in enumerate(bar_data):
-        tot = unf + lag
-        ax_d2.barh(r_i, unf, height=0.52, color="#2D3A4B", edgecolor="none", zorder=3)
-        ax_d2.barh(r_i, lag, left=unf, height=0.52, color="#9BA8B8", edgecolor="none", zorder=3)
-        pct_u = round(100.0 * unf / max(1, tot))
+    for r_i, (act, sec, lag) in enumerate(bar_data):
+        tot = act + sec + lag
+        ax_d2.barh(r_i, act, height=0.52, color="#2D3A4B", edgecolor="none", zorder=3)
+        if sec > 0:
+            ax_d2.barh(r_i, sec, left=act, height=0.52, color="#D97706", edgecolor="none", zorder=3)
+        ax_d2.barh(r_i, lag, left=act + sec, height=0.52, color="#9BA8B8", edgecolor="none", zorder=3)
+        pct_u = round(100.0 * act / max(1, tot))
         lbl = f"{tot} ({pct_u}%)" if tot >= 20 else f"{tot}"
         ax_d2.text(tot + 6, r_i, lbl, fontsize=4.35, fontweight="semibold", color=INK, va="center")
 
-    pct_head_all = round(100.0 * s["active_verified_total"] / n_s1)
-    pct_lag_all = 100 - pct_head_all
-    ax_d2.add_patch(Rectangle((120, -0.58), 16, 0.28, facecolor="#2D3A4B", edgecolor="none"))
-    ax_d2.text(142, -0.44, f"Unfixed on HEAD ({pct_head_all}%)", fontsize=4.0, color=INK, va="center")
-    ax_d2.add_patch(Rectangle((120, -0.18), 16, 0.28, facecolor="#9BA8B8", edgecolor="none"))
-    ax_d2.text(142, -0.04, f"Open issue / lag ({pct_lag_all}%)", fontsize=4.0, color=SLATE, va="center")
+    n_act_all = sum(1 for r in recs if r["category"] == "active_verified")
+    n_sec_all = sum(1 for r in recs if r["category"] == "secondary_boundary")
+    n_lag_all = sum(1 for r in recs if r["category"] == "historical_or_open_issue")
+    pct_head_all = 100.0 * n_act_all / n_s1
+    pct_sec_all = 100.0 * n_sec_all / n_s1
+    pct_lag_all = 100.0 * n_lag_all / n_s1
+    ax_d2.add_patch(Rectangle((98, -0.64), 15, 0.22, facecolor="#2D3A4B", edgecolor="none"))
+    ax_d2.text(118, -0.53, f"Unfixed HEAD ({n_act_all}, {pct_head_all:.1f}%)", fontsize=3.7, color=INK, va="center")
+    ax_d2.add_patch(Rectangle((98, -0.34), 15, 0.22, facecolor="#D97706", edgecolor="none"))
+    ax_d2.text(118, -0.23, f"Boundary ({n_sec_all}, {pct_sec_all:.1f}%)", fontsize=3.7, color="#B45309", va="center")
+    ax_d2.add_patch(Rectangle((98, -0.04), 15, 0.22, facecolor="#9BA8B8", edgecolor="none"))
+    ax_d2.text(118, 0.07, f"Open issue/lag ({n_lag_all}, {pct_lag_all:.1f}%)", fontsize=3.7, color=SLATE, va="center")
 
     ax_d2.set_yticks([])
     ax_d2.set_xticks([0, 100, 200, 300])
@@ -682,6 +701,30 @@ def build_fig1(extra_dir: Path | None = None) -> None:
     ax_d2.set_xlabel("Root-cause failure sites", fontsize=4.7)
     despine(ax_d2, left=True, bottom=True)
 
+    record_provenance(
+        "Fig. 1a",
+        [
+            "manuscript/figures/fig1_atlas_overview.jpg",
+            "evidence/codex_w11/w11_multichain_precision_samples.csv",
+        ],
+        f"Top 428-px illustrated 4-scene overview cropped from fig1_atlas_overview.jpg (byte-identical to v1 archive, no Matplotlib Lanczos resampling), with v2 scene-2 subtitle patched to matched 1AHW FP8 sample-1 pLDDT = {plddt_s1:.1f} (pairing with 64.33 A antigen-aligned Fab C-alpha centroid shift).",
+    )
+    record_provenance(
+        "Fig. 1b",
+        ["registry/master_silent_failures_registry.json"],
+        f"19x{n_sw} panorama matrix ({n_s1} S1 records, {len(ctls)} S2 controls shown strictly on tool-level downward track).",
+    )
+    record_provenance(
+        "Fig. 1c",
+        ["registry/master_silent_failures_registry.json", *lang_sources],
+        f"Rule-based implementation-layer (447/181/19) -> 6-category -> output-class (222/211/117/97) Sankey across all {n_s1} S1 records (implementation languages mapped from all {len(lang_sources)} native_core_candidates*.csv files).",
+    )
+    record_provenance(
+        "Fig. 1d",
+        ["registry/master_silent_failures_registry.json"],
+        f"5x6 affected-tools-per-layer bubbles + 3-status layer bars strictly separating active_verified ({n_act_all}), secondary_boundary ({n_sec_all}), and historical_or_open_issue ({n_lag_all}).",
+    )
+    write_provenance_manifest(extra_dir=extra_dir)
     save_plate(fig, "fig1_atlas_overview", extra_dir)
 
 

@@ -120,7 +120,7 @@ def embed_3d_viewport(
 ) -> tuple[int, int]:
     im = Image.open(ASSETS_3D / img_name)
     w, h = im.size
-    ax.imshow(im, extent=(0, w, h, 0), interpolation="lanczos")
+    ax.imshow(im, extent=(0, w, h, 0))
     ax.set_xlim(0, w)
     ax.set_ylim(h, 0)
     ax.set_xticks([])
@@ -197,5 +197,45 @@ def load_json(rel_path: str) -> dict:
     return json.loads((REPO_ROOT / rel_path).read_text(encoding="utf-8"))
 
 
+def deterministic_offsets(n: int, spread: float = 0.12) -> np.ndarray:
+    """Purely deterministic centered golden-ratio horizontal/vertical offsets (zero RNG)."""
+    if n <= 1:
+        return np.zeros(n, dtype=float)
+    seq = ((np.arange(n, dtype=float) + 0.5) * 0.6180339887498949) % 1.0
+    return (seq - 0.5) * 2.0 * spread
+
+
+_PROVENANCE_LOG: dict[str, dict] = {}
+
+
+def reset_provenance_manifest() -> None:
+    """Clear in-memory provenance log and on-disk manifest before a clean full build."""
+    _PROVENANCE_LOG.clear()
+    manifest_path = OUT_DIR / "panel_provenance_manifest.json"
+    if manifest_path.exists():
+        manifest_path.unlink()
+
+
+def record_provenance(panel_id: str, sources: list[str], note: str = "") -> None:
+    """Record exact evidence file paths feeding each panel for audit transparency."""
+    _PROVENANCE_LOG[panel_id] = {"sources": sources, "note": note}
+
+
+def write_provenance_manifest(extra_dir: Path | None = None) -> Path:
+    manifest_path = OUT_DIR / "panel_provenance_manifest.json"
+    existing = {}
+    if manifest_path.exists():
+        existing = json.loads(manifest_path.read_text(encoding="utf-8"))
+    existing.update(_PROVENANCE_LOG)
+    ordered = {k: existing[k] for k in sorted(existing)}
+    payload = json.dumps(ordered, indent=2, ensure_ascii=False) + "\n"
+    manifest_path.write_text(payload, encoding="utf-8")
+    if extra_dir is not None:
+        extra_dir.mkdir(parents=True, exist_ok=True)
+        (extra_dir / "panel_provenance_manifest.json").write_text(payload, encoding="utf-8")
+    return manifest_path
+
+
 def save_dual_en(fig: plt.Figure, out_stem: Path, extra_dir: Path | None = None) -> tuple[Path, Path]:
+    write_provenance_manifest(extra_dir=extra_dir)
     return save_plate(fig, out_stem.name, extra_dir=extra_dir)

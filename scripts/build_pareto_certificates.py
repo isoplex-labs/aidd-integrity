@@ -37,6 +37,8 @@ def main() -> int:
     b2_rows = load_csv("evidence/tier1_public/cuda_phase2_boltz2.csv")
     bg_rows = load_csv("evidence/tier1_public/cuda_phase2_cli64.csv")
     mace_rows = load_csv("evidence/tier1_public/cuda_phase2_mace.csv")
+    chai_parity_rows = load_csv("evidence/tier1_public/chai_parity.csv")
+    md_worker_rows = load_csv("evidence/tier1_public/md_workers.csv")
     qm_rows = load_csv("evidence/tier1_public/qm_parity.csv")
     vs_json = json.loads((ROOT / "evidence/tier2_probes/wave2_unidock_vs_decision_impact.json").read_text())
 
@@ -47,6 +49,12 @@ def main() -> int:
     b2_graph_117 = find_row(b2_rows, fixture="prot_no_msa", mode="graph")
     b2_eager_260 = find_row(b2_rows, fixture="2CBA", mode="eager")
     b2_graph_260 = find_row(b2_rows, fixture="2CBA", mode="graph")
+    b2_graph_list = [b2_graph_117, b2_graph_260]
+    b2_passed = sum(
+        1 for r in b2_graph_list
+        if int(r["flips"]) == 0 and int(r["new_invalid"]) == 0 and int(r["substitutions"]) == 0 and float(r["max_fit_A"]) < 0.05
+    )
+    b2_total = len(b2_graph_list)
     b2_wh_delta = 100.0 * (float(b2_graph_117["wh"]) - float(b2_eager_117["wh"])) / float(b2_eager_117["wh"])
     b2_vram = float(b2_graph_117["peak_mib"]) / float(b2_eager_117["peak_mib"])
     certs.append(
@@ -62,8 +70,11 @@ def main() -> int:
                 dataset_or_fixture="Public prot_no_msa (L=117) and PDB 2CBA (L=260)",
             ),
             paired_speedups=[float(b2_graph_117["vs_eager"]), float(b2_graph_260["vs_eager"])],
-            integrity_pass_rate=1.0,
+            integrity_pass_rate=b2_passed / b2_total,
             parity_bounds={
+                "integrity_passed": b2_passed,
+                "integrity_total": b2_total,
+                "integrity_criterion": "flips==0 & new_invalid==0 & substitutions==0 & max_fit_A<0.05",
                 "prot_no_msa_vs_eager": round(float(b2_graph_117["vs_eager"]), 4),
                 "2CBA_vs_eager": round(float(b2_graph_260["vs_eager"]), 4),
                 "max_all_atom_fit_A": max(float(b2_graph_117["max_fit_A"]), float(b2_graph_260["max_fit_A"])),
@@ -80,6 +91,8 @@ def main() -> int:
     # 2. BoltzGen v0.3.2 Native Exact 64-design CLI (metadata-fixed + exact kernels)
     bg_off = find_row(bg_rows, mode="official")
     bg_nat = find_row(bg_rows, mode="native")
+    bg_passed = int(bg_nat["cifs_equal_official"]) + int(bg_nat["arrays_exact"])
+    bg_total = 576 + 48000
     bg_wh_delta = 100.0 * (float(bg_nat["wh"]) - float(bg_off["wh"])) / float(bg_off["wh"])
     bg_vram = float(bg_nat["peak_mib"]) / float(bg_off["peak_mib"])
     certs.append(
@@ -95,8 +108,11 @@ def main() -> int:
                 dataset_or_fixture="Public 64-design de novo peptide/protein CLI benchmark",
             ),
             paired_speedups=[float(bg_nat["vs_official"])],
-            integrity_pass_rate=1.0,
+            integrity_pass_rate=bg_passed / bg_total,
             parity_bounds={
+                "integrity_passed": bg_passed,
+                "integrity_total": bg_total,
+                "integrity_criterion": "byte-equal CIF outputs (576) + exact NPZ arrays (48,000)",
                 "cifs_byte_equal_official": f"{bg_nat['cifs_equal_official']}/576",
                 "arrays_exact_vs_fixed": f"{bg_nat['arrays_exact']}/48000",
                 "different_vs_fixed": int(bg_nat["different_exact"]),
@@ -114,6 +130,9 @@ def main() -> int:
     ch_3htb_opt = find_row(summary_rows, series="chai", case="3HTB_s5", variant="cached_lowx2")
     ch_1tim_stock = find_row(summary_rows, series="chai", case="1TIM_s5", variant="stock")
     ch_1tim_opt = find_row(summary_rows, series="chai", case="1TIM_s5", variant="cached_lowx2")
+    ch_parity_opt = [r for r in chai_parity_rows if r["variant"] == "cached_lowx2"]
+    ch_passed = sum(1 for r in ch_parity_opt if float(r["rmsd_A"]) < 0.50 and abs(float(r["delta_iptm"])) < 0.01)
+    ch_total = len(ch_parity_opt)
     ch_wh_delta = 100.0 * (float(ch_3htb_opt["wh"]) - float(ch_3htb_stock["wh"])) / float(ch_3htb_stock["wh"])
     ch_vram = float(ch_3htb_opt["peak_mib"]) / float(ch_3htb_stock["peak_mib"])
     certs.append(
@@ -129,12 +148,17 @@ def main() -> int:
                 dataset_or_fixture="Public PDB 3HTB_s5 and PDB 1TIM_s5",
             ),
             paired_speedups=[float(ch_3htb_opt["stock_x"]), float(ch_1tim_opt["stock_x"])],
-            integrity_pass_rate=1.0,
+            integrity_pass_rate=ch_passed / ch_total,
             parity_bounds={
+                "integrity_passed": ch_passed,
+                "integrity_total": ch_total,
+                "integrity_criterion": "cached_lowx2 parity rows with rmsd_A<0.50 & |delta_iptm|<0.01",
+                "max_rmsd_A": round(max(float(r["rmsd_A"]) for r in ch_parity_opt), 4),
+                "max_abs_delta_iptm": round(max(abs(float(r["delta_iptm"])) for r in ch_parity_opt), 5),
                 "3HTB_s5_speedup": round(float(ch_3htb_opt["stock_x"]), 4),
                 "1TIM_s5_speedup": round(float(ch_1tim_opt["stock_x"]), 4),
                 "3HTB_s5_rate_cand_s": round(float(ch_3htb_opt["rate"]), 4),
-                "note": "Exact numerical drift bounded by chai_parity.csv; stereochemistry still requires L3 verifier.",
+                "note": "Numerical parity bounded by chai_parity.csv; stereochemistry still requires L3 verifier.",
             },
             energy_delta_pct=round(ch_wh_delta, 2),
             vram_ratio=round(ch_vram, 4),
@@ -150,6 +174,9 @@ def main() -> int:
     m_2001 = find_row(mace_rows, case="hydrated2001", mode="cueq_compile_guard")
     m_5001 = find_row(mace_rows, case="hydrated5001", mode="cueq_compile_guard")
     m_2001_base = find_row(mace_rows, case="hydrated2001", mode="e3nn")
+    m_list = [m_501, m_2001, m_5001]
+    m_passed = sum(1 for r in m_list if float(r["worst_dE_meV_atom"]) <= 0.01 and float(r["worst_max_dF_meV_A"]) <= 0.1)
+    m_total = len(m_list)
     m_wh_delta = 100.0 * (float(m_2001["wh_per_eval"]) - float(m_2001_base["wh_per_eval"])) / float(m_2001_base["wh_per_eval"])
     m_vram = float(m_2001["peak_mib"]) / float(m_2001_base["peak_mib"])
     certs.append(
@@ -165,8 +192,11 @@ def main() -> int:
                 dataset_or_fixture="Hydrated public drug clusters (N=501, 2001, 5001 atoms)",
             ),
             paired_speedups=[float(m_501["vs_e3nn"]), float(m_2001["vs_e3nn"]), float(m_5001["vs_e3nn"])],
-            integrity_pass_rate=1.0,
+            integrity_pass_rate=m_passed / m_total,
             parity_bounds={
+                "integrity_passed": m_passed,
+                "integrity_total": m_total,
+                "integrity_criterion": "worst_dE_meV_atom<=0.01 & worst_max_dF_meV_A<=0.1 across N=501/2001/5001",
                 "n501_speedup": round(float(m_501["vs_e3nn"]), 4),
                 "n2001_speedup": round(float(m_2001["vs_e3nn"]), 4),
                 "n5001_speedup": round(float(m_5001["vs_e3nn"]), 4),
@@ -187,6 +217,12 @@ def main() -> int:
     ud_wh_delta = 100.0 * (float(ud_b64_w4["wh"]) - float(ud_b64_w1["wh"])) / float(ud_b64_w1["wh"])
     ud_vram = float(ud_b64_w4["peak_mib"]) / float(ud_b64_w1["peak_mib"])
     vs_fixed = vs_json["comparisons"]["fixed_omp1"]["b64_w4"]
+    ud_passed = sum(
+        round(r["exact_pose_match_frac"] * r["n_common"])
+        if float(r["score_abs_max_kcal"]) == 0.0 else 0
+        for r in vs_fixed["per_rep"]
+    )
+    ud_total = sum(int(r["n_common"]) for r in vs_fixed["per_rep"])
     certs.append(
         create_equivalence_certificate(
             certificate_id="CERT-UNIDOCK-OMP1-4XMPS",
@@ -200,8 +236,11 @@ def main() -> int:
                 dataset_or_fixture="Public PDB 3HTB (256 deduplicated public ligands x 5 reps)",
             ),
             paired_speedups=[float(ud_b64_w4["same_batch_x"])],
-            integrity_pass_rate=1.0,
+            integrity_pass_rate=ud_passed / ud_total,
             parity_bounds={
+                "integrity_passed": ud_passed,
+                "integrity_total": ud_total,
+                "integrity_criterion": "exact pose & score match across 4 paired rep comparisons x 256 ligands",
                 "throughput_ligands_per_s": round(float(ud_b64_w4["rate"]), 2),
                 "vs_single_batch64_x": round(float(ud_b64_w4["same_batch_x"]), 4),
                 "vs_single_batch256_x": round(float(ud_b64_w4["one_launch_x"]), 4),
@@ -225,6 +264,9 @@ def main() -> int:
     gm_stock = find_row(summary_rows, series="md", case="1UBQ", variant="gromacs_w1")
     gm_fixed = find_row(summary_rows, series="md_fixed", case="1UBQ", variant="gromacs_w4")
     gm_graph = find_row(summary_rows, series="md_graph", case="1UBQ", variant="gromacs_w4")
+    gm_w4_rows = [r for r in md_worker_rows if r["series"] in ("md_fixed", "md_graph") and r["variant"] == "gromacs_w4"]
+    gm_passed = sum(1 for r in gm_w4_rows if r["check"] == "True" and r["mesh_end"] == "72" and int(r["lincs_warnings"]) == 0)
+    gm_total = len(gm_w4_rows)
     # Energy per ns simulated: wh / (rate * seconds / 86400) -> proportional to 1 / rate_per_w
     gm_wh_per_ns_stock = 1.0 / float(gm_stock["rate_per_w"])
     gm_wh_per_ns_fixed = 1.0 / float(gm_fixed["rate_per_w"])
@@ -242,14 +284,17 @@ def main() -> int:
                 dataset_or_fixture="Public PDB 1UBQ explicit-solvent MD ensemble",
             ),
             paired_speedups=[float(gm_fixed["stock_auto_1_x"]), float(gm_graph["stock_auto_1_x"])],
-            integrity_pass_rate=1.0,
+            integrity_pass_rate=gm_passed / gm_total,
             parity_bounds={
+                "integrity_passed": gm_passed,
+                "integrity_total": gm_total,
+                "integrity_criterion": "md_workers fixed/graph gromacs_w4 rows with check==True & mesh_end==72 & lincs_warnings==0",
                 "fixed_pme_4xmps_ns_day": round(float(gm_fixed["rate"]), 2),
                 "fixed_pme_4xmps_iqr_ns_day": round(float(gm_fixed["rate_iqr"]), 2),
                 "fixed_pme_graph_4xmps_ns_day": round(float(gm_graph["rate"]), 2),
-                "unique_pme_meshes_across_110_replicas": 1,
-                "unique_cutoffs_nm": [1.0],
-                "lincs_warnings": 0,
+                "unique_pme_meshes": len(set(r["mesh_end"] for r in gm_w4_rows)),
+                "unique_cutoffs_nm": sorted({float(r["cutoff_end_nm"]) for r in gm_w4_rows}),
+                "lincs_warnings": sum(int(r["lincs_warnings"]) for r in gm_w4_rows),
             },
             energy_delta_pct=round(gm_energy_delta, 2),
             vram_ratio=round(float(gm_fixed["peak_mib"]) / float(gm_stock["peak_mib"]), 4),
@@ -264,6 +309,8 @@ def main() -> int:
     qm_speedups = [float(r["scf_speedup"]) for r in qm_rows]
     qm_max_dE = max(abs(float(r["dE_Eh"])) for r in qm_rows)
     qm_max_dF = max(float(r["max_vector_Eh_bohr"]) for r in qm_rows)
+    qm_passed = sum(1 for r in qm_rows if r["check"] == "True")
+    qm_total = len(qm_rows)
     certs.append(
         create_equivalence_certificate(
             certificate_id="CERT-GPU4PYSCF-FP64-EXACT",
@@ -277,11 +324,14 @@ def main() -> int:
                 dataset_or_fixture="4 public PubChem drug molecules (CID 2244, 39912, 156391, 15725919)",
             ),
             paired_speedups=qm_speedups,
-            integrity_pass_rate=1.0,
+            integrity_pass_rate=qm_passed / qm_total,
             parity_bounds={
+                "integrity_passed": qm_passed,
+                "integrity_total": qm_total,
+                "integrity_criterion": "qm_parity rows with check==True vs CPU PySCF FP64 reference",
                 "max_abs_dE_Eh": qm_max_dE,
                 "max_vector_grad_err_Eh_bohr": qm_max_dF,
-                "all_checks_passed": f"{sum(1 for r in qm_rows if r['check']=='True')}/{len(qm_rows)}",
+                "all_checks_passed": f"{qm_passed}/{qm_total}",
             },
             energy_delta_pct=None,
             vram_ratio=None,
@@ -305,6 +355,9 @@ def main() -> int:
             "speedup_iqr": [round(x, 3) for x in cert.speedup_iqr],
             "energy_delta_pct": cert.energy_delta_pct,
             "integrity_pass_rate": cert.integrity_pass_rate,
+            "integrity_passed": cert.parity_bounds.get("integrity_passed"),
+            "integrity_total": cert.parity_bounds.get("integrity_total"),
+            "integrity_criterion": cert.parity_bounds.get("integrity_criterion"),
             "approved": cert.approved_for_production,
         })
 

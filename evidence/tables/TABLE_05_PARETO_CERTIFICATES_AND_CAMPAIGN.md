@@ -6,13 +6,13 @@
 
 | Certificate ID | Tool / Engine | Tier Mode | Median Speedup | IQR / 95% CI | Energy Delta | Integrity Pass | Status |
 | :--- | :--- | :--- | ---: | ---: | ---: | ---: | :---: |
-| `CERT-BOLTZ2-EXACT-GRAPH` | Boltz-2 v2.2.1 | `exact` | 1.420x | [1.372, 1.468] | -18.17% | 100.0% | PASS |
-| `CERT-BOLTZGEN-EXACT-NATIVE` | BoltzGen v0.3.2 | `exact` | 1.130x | [1.130, 1.130] | -4.92% | 100.0% | PASS |
-| `CERT-CHAI1-CACHED-LOW-2XMPS` | Chai-1 v0.6.1 | `bounded` | 1.712x | [1.570, 1.854] | -14.04% | 100.0% | PASS |
-| `CERT-MACE-GUARDED-COMPILE` | MACE-MP-0 (MACE-Torch 0.3.17/0.3.18) | `bounded` | 8.729x | [5.755, 8.932] | -88.71% | 100.0% | PASS |
-| `CERT-UNIDOCK-OMP1-4XMPS` | Uni-Dock v1.2.0 | `exact` | 2.659x | [2.659, 2.659] | -57.64% | 100.0% | PASS |
-| `CERT-GROMACS-FIXED-PME-4XMPS` | GROMACS 2026.4 | `exact` | 1.680x | [1.670, 1.689] | -11.76% | 100.0% | PASS |
-| `CERT-GPU4PYSCF-FP64-EXACT` | GPU4PySCF (FP64 DFT) | `exact` | 10.257x | [8.553, 10.975] | — | 100.0% | PASS |
+| `CERT-BOLTZ2-EXACT-GRAPH` | Boltz-2 v2.2.1 | `exact` | 1.420x | [1.372, 1.468] | -18.17% | 100.0% (2/2) | PASS |
+| `CERT-BOLTZGEN-EXACT-NATIVE` | BoltzGen v0.3.2 | `exact` | 1.130x | [1.130, 1.130] | -4.92% | 100.0% (48576/48576) | PASS |
+| `CERT-CHAI1-CACHED-LOW-2XMPS` | Chai-1 v0.6.1 | `bounded` | 1.712x | [1.570, 1.854] | -14.04% | 100.0% (72/72) | PASS |
+| `CERT-MACE-GUARDED-COMPILE` | MACE-MP-0 (MACE-Torch 0.3.17/0.3.18) | `bounded` | 8.729x | [5.755, 8.932] | -88.71% | 100.0% (3/3) | PASS |
+| `CERT-UNIDOCK-OMP1-4XMPS` | Uni-Dock v1.2.0 | `exact` | 2.659x | [2.659, 2.659] | -57.64% | 100.0% (1024/1024) | PASS |
+| `CERT-GROMACS-FIXED-PME-4XMPS` | GROMACS 2026.4 | `exact` | 1.680x | [1.670, 1.689] | -11.76% | 100.0% (32/32) | PASS |
+| `CERT-GPU4PYSCF-FP64-EXACT` | GPU4PySCF (FP64 DFT) | `exact` | 10.257x | [8.553, 10.975] | — | 100.0% (12/12) | PASS |
 | `W3-CERT-MACE-OFF23-FP64E0` | MACE-OFF23 (cuEq + FP64-E0) | `bounded` | 5.895x | [5.856, 5.935] (9.48x res.) | +0.098% vs raw | 100.0% (40/40) | PASS |
 | `W4-CERT-OPENMM-MIXED-NVE` | OpenMM 8.4 (`mixed` vs `double`) | `bounded` | 16.252x | 88.4% of single | — | 100.0% (3/3 reps) | PASS |
 

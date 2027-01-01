@@ -15,6 +15,12 @@ dependencies = [
 
 [project.optional-dependencies]
 chem = ["rdkit>=2024.3"]
+figures = [
+    "matplotlib>=3.8",
+    "pillow>=10.0",
+    "scipy>=1.11",
+    "numpy>=1.24",
+]
 dev = ["pytest>=8.0"]
 
 [project.scripts]
